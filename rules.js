@@ -43,17 +43,31 @@ function rankPow(s,r){return s.p*(1+0.2*((r||1)-1));}
 function skillMp(c,s){return rankMp(s,skillRank(c,s.id));}
 /* t3335u phase 3 (Eve): "strongest 5". A skill's strength = power x rank (rankPow: p x (1+0.2(rank-1))) for damage skills and heals;
    guard skills (Rally, Smoke Veil, Bulwark, Vanish, Eagle Stance, Arcane Ward) have no power and count 0. Loadout: the best heal first if the
-   member knows one (only mages do), then damage skills strongest first (ties: learned first), then other heals, then guards. */
-const CLEARLY_BETTER=1.25;
-function skillScore(c,id){const s=skillDef(c,id);return !s||s.k==="guard"?0:rankPow(s,skillRank(c,id));}
+   member knows one (only mages do), then damage skills strongest first (ties: learned first), then other heals, then guards.
+   t3335u phase 4 (Eve):
+   - all-target damage skills (all:1) score power x rank x AOE_TARGETS, the real average foe count per fight: encounter() rolls 1-3 foes
+     (mean 2.0); rooms measure 1.99 and hallways 2.07 game-wide (zone 1 hallway packs 2.32), so 2.0. Heals with all:1 are not weighted.
+   - a rogue's hide skills (Smoke Veil, Vanish: hide:1) score HIDE_VALUE x her best single-target damage score. A hidden rogue lands her next
+     hit as a sure x2.0 critical (HIDE_MUL), so the hide turn adds about (2.0 - 1) = one more best hit. Her strongest 5 always keep her best
+     hide skill (highest rank, then lower MP, then learned first), like a mage keeps her best heal. Other guards still count 0. */
+const CLEARLY_BETTER=1.25,AOE_TARGETS=2.0,HIDE_VALUE=1.0;
+function isHide(c,s){return !!(s&&s.k==="guard"&&s.hide&&c&&c.cls==="rogue");}
+function bestSingle(c){let b=0;(c.skills||[]).forEach(id=>{const s=skillDef(c,id);if(s&&/^(phys|magic)$/.test(s.k)&&!s.all)b=Math.max(b,rankPow(s,skillRank(c,id)));});return b;}
+function skillScore(c,id){const s=skillDef(c,id);if(!s)return 0;if(s.k==="guard")return isHide(c,s)?HIDE_VALUE*bestSingle(c):0;const p=rankPow(s,skillRank(c,id));return /^(phys|magic)$/.test(s.k)&&s.all?p*AOE_TARGETS:p;}
+function bestHide(c,ids){return ids.filter(id=>isHide(c,skillDef(c,id))).map((id,i)=>[id,i]).sort((x,y)=>skillRank(c,y[0])-skillRank(c,x[0])||skillMp(c,skillDef(c,x[0]))-skillMp(c,skillDef(c,y[0]))||x[1]-y[1]).map(x=>x[0])[0]||null;}
 function strongest5(c){const sk=(c.skills||[]).filter((id,i,a)=>skillDef(c,id)&&a.indexOf(id)===i),by=k=>sk.filter(id=>skillDef(c,id).k===k||(k==="dmg"&&/^(phys|magic)$/.test(skillDef(c,id).k)));
  const ord=a=>a.map((id,i)=>[id,i]).sort((x,y)=>skillScore(c,y[0])-skillScore(c,x[0])||x[1]-y[1]).map(x=>x[0]);
- const heals=ord(by("heal")),out=heals.slice(0,1).concat(ord(by("dmg")),heals.slice(1),by("guard"));return out.slice(0,LOADOUT);}
+ const heals=ord(by("heal")),hd=bestHide(c,sk),out=heals.slice(0,1).concat(hd?[hd]:[],ord(by("dmg")),heals.slice(1),by("guard").filter(id=>id!==hd));return out.slice(0,LOADOUT);}
 function activeOf(c){const sk=c.skills||[];if(Array.isArray(c.active)){const a=[];c.active.forEach(id=>{if(sk.includes(id)&&skillDef(c,id)&&!a.includes(id)&&a.length<LOADOUT)a.push(id);});return a;}return strongest5(c);}
 /* a newly learned skill: joins the active 5 while there is room; when full, a damage skill replaces the weakest active damage skill and a heal
-   the weakest active heal, only when it is clearly better (strength >= 1.25x). Guards only fill room. Returns {in, out} or null. */
+   the weakest active heal, only when it is clearly better (strength >= 1.25x). Guards only fill room. Returns {in, out} or null.
+   t3335u phase 4: a rogue's hide skill always gets in when she has no hide skill active (it replaces her weakest active damage skill);
+   with one already active it replaces it only when clearly better (Smoke Veil and Vanish score the same, so the first one stays). */
 function autoSlot(c,id){if(!Array.isArray(c.active)||c.active.includes(id))return null;const s=skillDef(c,id);if(!s)return null;
- if(c.active.length<LOADOUT){c.active.push(id);return {in:id,out:null};}if(s.k==="guard")return null;
+ if(c.active.length<LOADOUT){c.active.push(id);return {in:id,out:null};}
+ if(isHide(c,s)){const cur=c.active.find(x=>isHide(c,skillDef(c,x)));if(cur){if(skillScore(c,id)<CLEARLY_BETTER*skillScore(c,cur)||skillScore(c,id)<=skillScore(c,cur))return null;c.active[c.active.indexOf(cur)]=id;return {in:id,out:cur};}
+  const dm=c.active.filter(x=>{const d=skillDef(c,x);return d&&/^(phys|magic)$/.test(d.k);});if(!dm.length)return null;const w=dm.slice().sort((a,b)=>skillScore(c,a)-skillScore(c,b))[0];c.active[c.active.indexOf(w)]=id;return {in:id,out:w};}
+ if(s.k==="guard")return null;
  const same=c.active.filter(x=>{const d=skillDef(c,x);return d&&(s.k==="heal"?d.k==="heal":/^(phys|magic)$/.test(d.k));});if(!same.length)return null;
  const weak=same.slice().sort((a,b)=>skillScore(c,a)-skillScore(c,b))[0];if(skillScore(c,id)<CLEARLY_BETTER*skillScore(c,weak))return null;
  c.active[c.active.indexOf(weak)]=id;return {in:id,out:weak};}
@@ -716,7 +730,7 @@ function planParty(hero,seed){const races=COMPANIONS.map(d=>companionRace(d,hero
 function companionFor(tIdx,party,plan){const nx=(plan||COMPANIONS)[party.length-1];return nx&&nx.tavern===tIdx?nx:null;}
 function makeCompanion(def,lvl){const c=newChar(def.name,def.race,def.cls,def.alloc,def.skill);c.stats.con=Math.max(c.stats.con,c.stats.sta);/* t2360u: free CON = STA keeps companion HP/DEF as before */while(c.lvl<lvl){c.lvl++;}c.hp=maxHp(c,1);c.mp=maxMp(c);c.companion=true;c.role=def.role;
  const kit={rogue:["dagger","leather"],mage:["staff","robe"],warrior:["sword","cap"],archer:["bow","leather"]}[def.cls];kit.forEach(id=>{c.bag.push(id);if(canEquip(c,id,ITEMS[id].slot))equip(c,id,ITEMS[id].slot);});return c;}
-const RPG={CLEARLY_BETTER,skillScore,strongest5,autoSlot,COMBO,MCRIT_MUL,comboH,comboK,comboOf,LOADOUT,MAX_RANK,picksReached,picksTaken,picksPending,skillDef,skillRank,rankMp,rankPow,skillMp,activeOf,migrateSkills,pickOptions,takePick,setActive,poisonOf,useEffect,clampPoints,migrateStats,conOf,critChance,CRIT_MUL,HIDE_MUL,CAP,START_POINTS,cost,spendCost,CLASSES,RACES,allowed,armorCap,SKILLS,skillSlots,pointsEarned,xpNeed,newChar,raise,lower,maxHp,maxMp,power,magicPower,defense,carryLimit,bagWeight,canCarry,gainXp,learn,
+const RPG={CLEARLY_BETTER,AOE_TARGETS,HIDE_VALUE,isHide,bestSingle,bestHide,skillScore,strongest5,autoSlot,COMBO,MCRIT_MUL,comboH,comboK,comboOf,LOADOUT,MAX_RANK,picksReached,picksTaken,picksPending,skillDef,skillRank,rankMp,rankPow,skillMp,activeOf,migrateSkills,pickOptions,takePick,setActive,poisonOf,useEffect,clampPoints,migrateStats,conOf,critChance,CRIT_MUL,HIDE_MUL,CAP,START_POINTS,cost,spendCost,CLASSES,RACES,allowed,armorCap,SKILLS,skillSlots,pointsEarned,xpNeed,newChar,raise,lower,maxHp,maxMp,power,magicPower,defense,carryLimit,bagWeight,canCarry,gainXp,learn,
  ITEMS,CHEST_GEAR,CHEST_JEWELS,treasure,SLOTS,canEquip,equip,unequip,MONSTERS,MECH,ARMOR,MECH_TEXT,DIVE,DIVE_LOW,REFLECT_KEEP,REFLECT_BACK,ENRAGE_AT,ENRAGE,GUARD,guarded,enraged,monTag,GAZE,BREATH,REGROW,BURN_PCT,BURN_ROUNDS,GOLEM_FOCUS,GOLEM_RAGE_AT,GOLEM_RAGE,GOLEM_CHIP,GOLEM_HIT,GOLEM_SWEEP,GOLEM_SMASH,golemChip,golemBlow,guardText,golemRage,ZONE_TOUGH,ZONE_MUL,ZONE_MINLVL,ZONE_MAXLVL,ROLES,BOSS,makeBoss,DIFF,partyLevel,overlevelExpMul,centreFactor,monsterLevel,makeMonster,rng,encounter,roomEncounter,loot,hit,Fight,simulate,isSavePoint,COMPANIONS,companionFor,makeCompanion,planParty,companionRace,START_KIT};
 if(typeof module!=="undefined"&&module.exports)module.exports=RPG;else root.RPG=RPG;
 })(typeof window!=="undefined"?window:this);

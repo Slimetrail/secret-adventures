@@ -562,7 +562,10 @@ function doAct(cmd,arg,targ,ally){closeBranch();const c=live.party[turnI],before
  const text=F.act(turnI,cmd,arg,targ,ally),t0=motionTime();let animated=false;
  F.m.forEach((m,i)=>{if(m.hp<before[i]){fx.push({i,hero:turnI,t0,dur:850,k:valid?(s.k==="magic"?"magic":"skill"):"hit"});animated=true;}});
  if(valid&&s.k==="heal"){fx.push({ally:true,t0,dur:850,k:"heal"});animated=true;}if(animated)motionEnd=t0+850;
- say(text);turnI++;nextAlive();if(!F.over&&turnI>=live.party.length){const out=F.monstersTurn(),fight=F;
+ say(text);turnI++;nextAlive();if(!F.over&&turnI>=live.party.length){const hp0=live.party.map(m=>m.hp),out=F.monstersTurn(),fight=F;
+  /* t3335u phase 4: fightLow = a member went down (KO) or crossed below 25% max HP in this monster turn; talk-picker.js limits it (1 per fight, ~1 in 3 fights, not on a warning round) */
+  if(!F.over){let low=null;live.party.forEach((m,i)=>{if(low&&low.kind==="down")return;const mh=R.maxHp(m,hpMul());if(hp0[i]>0&&m.hp<=0)low={i,kind:"down"};else if(!low&&m.hp>0&&hp0[i]>=mh*.25&&m.hp<mh*.25)low={i,kind:"low-hp"};});
+   if(low){low.warn=out.some(t=>/Defend!|Finish it|Hit it with a skill/.test(t));h6("fightLow",low);}}
   (F.motionHits||[]).forEach(e=>{const t0=motionTime();fx.push({...e,k:"enemy",t0,dur:650});motionEnd=t0+650;});
   setTimeout(()=>{if(out.length&&F===fight&&!F.over)say(out.join(". "));},450);turnI=0;nextAlive();}drawMenu();}
 // t2397u: after a win (boss too) or a successful run, every knocked-out member wakes with exactly 1 HP and stays there until healed.
@@ -749,6 +752,8 @@ S.onRoomOpen=id=>{if(!live||localStorage.getItem(DEV_NOFIGHT)==="1")return;const
  if(r.k==="monster"){stepsSince=0;fightHere("room");}
  else if(r.k==="treasure"){const l=R.treasure(r.z,(live.seed^(id*2654435761))>>>0,R.partyLevel(live.party),live.party);live.gold+=l.gold;treasurePanel(l);}
  else if(r.k==="story")h6("wall",id);};
+// t3335u phase 4: a known art room entered again (talk-picker.js decides; at most once per room per rest)
+S.onRoomRevisit=id=>{if(!live||ui||localStorage.getItem(DEV_NOFIGHT)==="1")return;const r=M.rooms[id];if(r&&r.k==="story")h6("wallAgain",id);};
 // ================= Stage 5: economy, shops, cooking, tent =================
 const E=window.ECON;
 function s5init(){if(!live)return;if(live.steps==null)live.steps=0;live.fresh=live.fresh||{};live.recipes=live.recipes||{};if(live.tentWear==null)live.tentWear=0;cleanDishMixes();}

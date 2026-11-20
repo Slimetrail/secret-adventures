@@ -55,4 +55,4 @@ test("validate rejects absent speakers, bad context, bad gate, bad PLACE, duplic
 test("index.html and sw.js: batch14 after batch13 and before package-dialogue; zone4-banter last; pins match",()=>{const h=read("index.html"),s=read("sw.js");
  for(const x of [h,s]){a.equal(x.split("batch14-talks.js?v=1").length-1,1);a.equal(x.split("zone4-banter.js?v=2").length-1,1);}
  a.ok(h.indexOf("batch13-talks.js?v=")<h.indexOf("batch14-talks.js")&&h.indexOf("batch14-talks.js")<h.indexOf("package-dialogue.js?v="));
- const srcs=[...h.matchAll(/<script src="([^"]+)"/g)].map(m=>m[1]);a.equal(srcs[srcs.length-1],"zone4-banter.js?v=2");a.match(s,/^const VER="110",/);});
+ const srcs=[...h.matchAll(/<script src="([^"]+)"/g)].map(m=>m[1]);/* t3335u phase 4: talk-picker.js (with any t3338u batches before it) wraps the hooks after zone4-banter, so zone4-banter is the last of the older modules */const zb=srcs.indexOf("zone4-banter.js?v=2");a.ok(zb>=0&&srcs.slice(zb+1).every(x=>/^(t3338u-talks-b\d+|talk-picker)\.js\?v=\d+$/.test(x)),srcs.slice(zb).join(","));a.equal(srcs[srcs.length-1],"talk-picker.js?v=1");a.match(s,/^const VER="110",/);});

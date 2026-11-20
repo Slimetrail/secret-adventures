@@ -292,7 +292,7 @@ document.getElementById("dbg").addEventListener("pointerdown",e=>{e.preventDefau
 window.addEventListener("keydown",e=>{const k={ArrowUp:"fwd",w:"fwd",ArrowDown:"back",s:"back",ArrowLeft:"left",a:"left",ArrowRight:"right",d:"right"}[e.key];if(k){e.preventDefault();act(k);}});
 function dirToRoom(rid){const rc=M.rooms[rid]&&M.rooms[rid].c;if(!rc)return -1;for(let i=0;i<4;i++)if(st.x+DIRS[i][0]===rc[0]&&st.y+DIRS[i][1]===rc[1]&&canMove(st.x,st.y,i))return i;return -1;}
 function playRoom(rid){if(!(rid>=0)||!M.rooms[rid])return false;if(!solvedR[rid])solvedR[rid]=1;
- if(!clearedR[rid]){clearedR[rid]=1;saveRooms();if(window.SOTA&&SOTA.onRoomOpen)SOTA.onRoomOpen(rid);}else saveRooms();return true;}
+ if(!clearedR[rid]){clearedR[rid]=1;saveRooms();if(window.SOTA&&SOTA.onRoomOpen)SOTA.onRoomOpen(rid);}else{saveRooms();/* t3335u phase 4: art room revisits may draw a talk */if(window.SOTA&&SOTA.onRoomRevisit)SOTA.onRoomRevisit(rid);}return true;}
 function enterDoor(rid){if(blocked()||!(rid>=0)||!M.rooms[rid])return false;const d=dirToRoom(rid);if(d<0)return false;const nx=st.x+DIRS[d][0],ny=st.y+DIRS[d][1];
  if(!contentCap.allowsStep(st.x,st.y,nx,ny)){bump=performance.now();contentCapToast();updHud();return false;}
  if(locked(rid)){bump=performance.now();if(window.SOTA&&SOTA.openPuzzle)SOTA.openPuzzle(rid,"fwd");updHud();return true;}

@@ -46,7 +46,7 @@ test("four race paintings are listed in both offline manifests and versions agre
 });
 test("spoken story, existing opening and content cap stay byte-identical; no steal dialogue written",()=>{
  const locks={"package-story-data.js": "6e8b2da31662bff47e193956cc78e6f3f8070247d1ee051d5d1be2a5f9a82598", "story.js": "7c40396bf41d87ffffd7dad50c37cb482bd1bfca3008e66bb939af432fadc6d0" /* t2766u/t2768u boss lock settings only */, "story-data.js": "203470a2ab02eb2647024c9ef87618a42a3226fe229db4c2fb001b1e71a4b6a3", "t2103u-text.js": "900a7db214e9b090490a6a5934723a1665f5238622a5ea529ccba925f670ada8", "content-cap.js": "7e88c2de6a922097988aa22c41da20f87002699ce98a892c4223e12546fab8af"}; // t2404u: story.js changed only for the t2393u review→credits split; t2419u: content-cap.js is now maxZone 4
- for(const [f,hash] of Object.entries(locks))a.equal(crypto.createHash("sha256").update(fs.readFileSync(f)).digest("hex"),hash,f);
+ for(const [f,hash] of Object.entries(locks))a.equal(crypto.createHash("sha256").update(f==="story.js"?require("./t3335u_p4_story_undo.js").undo(fs.readFileSync(f,"utf8")):fs.readFileSync(f)).digest("hex"),hash,f);/* t3335u phase 4: story.js minus the exact Phase 4 portrait-code edits must still be the locked file */
  a.doesNotMatch(source,/play\(["'](?:steal|opening)["']/);
 });
 

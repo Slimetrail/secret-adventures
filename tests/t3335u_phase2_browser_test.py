@@ -43,7 +43,7 @@ def old_save(p):
 def t_old_save_party(p):
   b,pg,o=old_save(p)
   L=ev(pg,'SOTA.rpg.live().party.map(c=>({s:c.skills,a:RPG.activeOf(c),p:RPG.picksPending(c)}))')
-  want={'mage':['mend','nova','rift','bolt','frost'],'rogue':['assassin','shadow','stab','poison','flurry']}  # t3335u phase 3: strongest 5
+  want={'mage':['mend','rift','storm','nova','bolt'],'rogue':['smoke','assassin','flurry','shadow','stab']}  # t3335u phase 3: strongest 5; phase 4: all-target x2.0, rogue keeps a hide skill
   for k,c in enumerate(L):T.check(c['s']==o['party'][k]['skills'],f'skills changed {c}');T.check(c['a']==want[o['party'][k]['cls']],f'active {c}');T.check(c['p']==3,f'picks {c}')
   T.check('Skills tab' in ev(pg,'document.getElementById("s4toast").textContent||""'),'no one-time Skills note on load')
   ev(pg,'SOTA.rpg.partyScreen()');pg.wait_for_timeout(300)
@@ -57,7 +57,7 @@ def t_skills_tab(p):
   w=ev(pg,'[...document.querySelectorAll("#skpanel [data-skslot]")].map(e=>Math.round(e.getBoundingClientRect().width))');T.check(min(w)>=52,f'slot widths {w}')
   h=ev(pg,'[...document.querySelectorAll("#skpanel [data-skslot],#skpanel .skuse,[data-sktab]")].map(e=>Math.round(e.getBoundingClientRect().height))');T.check(min(h)>=44,f'tap heights {h}')
   fs=ev(pg,'[...document.querySelectorAll("#skpanel .skn:not([data-fit]),#skpanel .skm")].map(e=>parseFloat(getComputedStyle(e).fontSize))');T.check(min(fs)>=12 and max(fs)<=13,f'label sizes {fs}')
-  T.check(ev(pg,'!!document.querySelector("#skpanel [data-skrow=storm]")'),'storm (the weakest) not in the unused list')
+  T.check(ev(pg,'!!document.querySelector("#skpanel [data-skrow=frost]")'),'frost (the weakest since phase 4) not in the unused list')
   # t3335u phase 3: Graphics icons (whole CSS px, pixelated, real svg art, no letters) and the painted tab
   ic=ev(pg,'[...document.querySelectorAll("#skpanel .skic")].map(e=>{const r=e.getBoundingClientRect(),cs=getComputedStyle(e);return {w:r.width,h:r.height,ir:cs.imageRendering,svg:!!e.querySelector("svg.sic-svg"),t:e.textContent,sm:e.classList.contains("sm")}})')
   T.check(ic and all(x['svg'] and x['t']=='' and x['ir']=='pixelated' for x in ic),f'icons not art/pixelated {ic[:3]}')
@@ -67,9 +67,9 @@ def t_skills_tab(p):
   T.check('paper-tile' in ev(pg,'getComputedStyle(document.getElementById("skpanel")).backgroundImage'),'panel paper art missing')
   sw=ev(pg,'[...document.querySelectorAll("#skpanel [data-skslot]")].map(e=>e.getBoundingClientRect().width)');T.check(all(abs(w-60)<0.01 for w in sw),f'slots not 60 px at 360: {sw}')
   ev(pg,'document.getElementById("skpanel").scrollIntoView({block:"start"})');pg.wait_for_timeout(200);shot(pg,'skills-tab.png')
-  tap(pg,'[data-skuse=storm]');T.check(ev(pg,'!!document.querySelector("[data-skswapnote=storm]")'),'no swap prompt');noover(pg,'skills-tab-swap')
-  tap(pg,'[data-skslot="1"]');a=ev(pg,'RPG.activeOf(SOTA.rpg.live().party[0])');T.check(a==['mend','storm','rift','bolt','frost'],f'swap result {a}')
-  T.check(ev(pg,'!!document.querySelector("#skpanel [data-skrow=nova]")'),'nova not moved to the unused list');b.close()
+  tap(pg,'[data-skuse=frost]');T.check(ev(pg,'!!document.querySelector("[data-skswapnote=frost]")'),'no swap prompt');noover(pg,'skills-tab-swap')
+  tap(pg,'[data-skslot="4"]');a=ev(pg,'RPG.activeOf(SOTA.rpg.live().party[0])');T.check(a==['mend','rift','storm','nova','frost'],f'swap result {a}')
+  T.check(ev(pg,'!!document.querySelector("#skpanel [data-skrow=bolt]")'),'bolt not moved to the unused list');b.close()
 
 def t_pick(p):
   b,pg,o=old_save(p);ev(pg,'SOTA.rpg.bagScreen(1)');pg.wait_for_timeout(300);tap(pg,'[data-learn="1"]');T.check(ui(pg)=='skill',f'pick screen not open {ui(pg)}')

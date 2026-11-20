@@ -33,7 +33,7 @@ function talkPresent(lines,deps){const codes=[].concat(deps||[]).map(compCode);(
  return codes.every(c=>!c||!!who(c));}
 const PARTIAL_OK={opening:1,wall:1,"art-room":1,boss:1,ending:1};
 function resolve(lines){return lines.filter(([w])=>w==="N"||w==="D"||/^K[1-4]$/.test(w)||who(w)).map(([w,e,t])=>{const m=w==="N"||w==="D"||/^K[1-4]$/.test(w)?null:who(w);
- return {w,e:e||"calm",t:fill(t),name:/^K[1-4]$/.test(w)?["Brannoc","Wynn","Sylvaine","Miso"][+w[1]-1]:w==="N"?"":w==="D"?"Dad":(window.CompanionDisplay?window.CompanionDisplay.displayName(m,live()):m.name),art:m?(SHEET[m.race]||"knight"):null};});}
+ return {w,e:e||"calm",t:fill(t),name:/^K[1-4]$/.test(w)?["Brannoc","Wynn","Sylvaine","Miso"][+w[1]-1]:w==="N"?"":w==="D"?"Dad":(window.CompanionDisplay?window.CompanionDisplay.displayName(m,live()):m.name),art:m?(SHEET[m.race]||"knight"):null,race:m?m.race:null};});}
 function zoneNow(){try{return S.state().zone||1;}catch(e){return 1;}}
 const dark=()=>zoneNow()>=4;
 function explored(){const s=st();return (S.rooms?S.rooms().solved.length:0)+(s?Object.keys(s.walls).length:0);}
@@ -55,9 +55,19 @@ function nextScene(){const sc=queue.shift();if(!sc){close();return;}build();cur=
  q(".s6btns").innerHTML="";document.documentElement.classList.add("s6open");if(sc.opt.visualOnly){cur.ending=true;cur.typing=false;q(".s6name").textContent="";q(".s6name").style.visibility="hidden";q(".s6pf").className="s6pf none";q(".s6t").textContent="";btns([["Back to the maze",()=>finish(),"back"]]);}else adv();}
 function adv(){if(!cur)return;cur.i++;if(cur.i>=cur.L.length){const sc=cur;cur=null;if(sc.opt.end){cur=sc;cur.i=sc.L.length-1;cur.ending=true;sc.opt.end();return;}
   if(queue.length)nextScene();else close();if(sc.opt.done)sc.opt.done();return;}show();}
+// only the current speaker's mood is loaded; on a load error: PNG (if the sheet has one), then the existing race art, then nothing
+function setPortrait(p,pt,ln){const PT=window.SA_PORTRAITS,tries=[[pt.src,pt.x2?pt.src+" 1x, "+pt.x2+" 2x":null]];if(pt.png)tries.push([pt.png,null]);
+ if(pt.kind==="party"&&ln.art){const lg=PT.portrait("?",ln.art,ln.race,ln.e,{PARTY:{},OWNERS:{}});if(lg)tries.push([lg.src,null]);}
+ const key=tries.map(t=>t[0]).join("|");p.dataset.art=pt.sheet;p.dataset.emo=pt.mood;if(p.dataset.tries===key)return;p.dataset.tries=key;let k=0;
+ const put=()=>{const t=tries[k];p.setAttribute("srcset",t[1]||t[0]+" 1x");p.setAttribute("src",t[0]);};/* an explicit 1x: Chrome otherwise keeps the 2x density after a fallback */
+ p.onerror=()=>{if(p.dataset.tries!==key)return;k++;if(k<tries.length)put();else{p.onerror=null;p.removeAttribute("srcset");p.removeAttribute("src");}};put();}
 function show(){const ln=cur.L[cur.i],pf=q(".s6pf"),p=q(".s6p");box.dataset.line=cur.i;box.dataset.who=ln.w;box.dataset.emo=ln.e;
  const paintedCamp=cur.kind==="camp"&&/^art6\/camp\//.test(cur.opt.bg||"");
- pf.className="s6pf"+(!paintedCamp&&ln.art?"":ln.w==="D"?" dad":" none");if(ln.art&&!paintedCamp){const src="art6/"+ln.art+"-"+ln.e+".webp";if(p.getAttribute("src")!==src)p.setAttribute("src",src);p.dataset.art=ln.art;p.dataset.emo=ln.e;}else{p.removeAttribute("src");p.dataset.art="";p.dataset.emo="";}
+ /* t3335u phase 4: the portrait comes from portraits-data.js (mood fallback table, owner slot K1-K4, tall box at the art's ratio, top anchored, WebP then PNG, 2x) */
+ const PT=window.SA_PORTRAITS,pt=PT&&!paintedCamp&&(ln.art||/^K[1-4]$/.test(ln.w))?PT.portrait(ln.w,ln.art,ln.race,ln.e):null;
+ if(PT){pf.className="s6pf"+(pt?"":ln.w==="D"?" dad":" none");if(pt){const h=PT.boxHeight(pt);pf.dataset.kind=pt.kind;pf.style.height=h+"px";box.style.setProperty("--pfh",h+"px");setPortrait(p,pt,ln);}
+  else{delete pf.dataset.kind;pf.style.height="";box.style.removeProperty("--pfh");p.removeAttribute("src");p.removeAttribute("srcset");delete p.dataset.tries;p.dataset.art="";p.dataset.emo="";}}
+ else{pf.className="s6pf"+(!paintedCamp&&ln.art?"":ln.w==="D"?" dad":" none");if(ln.art&&!paintedCamp){const src="art6/"+ln.art+"-"+ln.e+".webp";if(p.getAttribute("src")!==src)p.setAttribute("src",src);p.dataset.art=ln.art;p.dataset.emo=ln.e;}else{p.removeAttribute("src");p.dataset.art="";p.dataset.emo="";}}
  pf.classList.remove("flash");void pf.offsetWidth;pf.classList.add("flash");
  q(".s6name").textContent=ln.name;q(".s6name").style.visibility=ln.name?"visible":"hidden";q(".s6more").classList.remove("on");
  const tx=q(".s6t");tx.textContent="";tx.classList.toggle("note",ln.w==="N");cur.typing=true;let k=0;const me=cur;
@@ -218,10 +228,10 @@ const css=document.createElement("style");css.textContent=`
 .s6d.camp-scene .s6bg{height:100%;opacity:1;mask-image:none;-webkit-mask-image:none}
 .s6d.camp-scene .s6pf{display:none}
 .s6bg{position:absolute;left:0;right:0;top:0;height:42vh;background-size:cover;background-position:center;-webkit-mask-image:linear-gradient(#000 60%,transparent);mask-image:linear-gradient(#000 60%,transparent);opacity:.95}
-.s6wall{display:none;position:absolute;left:50%;top:calc(12px + env(safe-area-inset-top));transform:translateX(-50%);max-width:88vw;max-height:calc(100vh - 360px);border:2px solid #6f58b8;border-radius:6px;box-shadow:0 0 24px rgba(0,0,0,.8)}
+.s6wall{display:none;position:absolute;left:50%;top:calc(12px + env(safe-area-inset-top));transform:translateX(-50%);max-width:88vw;max-height:calc(100vh - 236px - var(--pfh,124px));border:2px solid #6f58b8;border-radius:6px;box-shadow:0 0 24px rgba(0,0,0,.8)}
 .s6box{position:absolute;left:10px;right:10px;bottom:calc(14px + env(safe-area-inset-bottom))}
 .s6pf{width:124px;height:124px;border:2px solid #b89cff;border-radius:10px;overflow:hidden;background:#140c22;box-shadow:0 4px 14px rgba(0,0,0,.7)}
-.s6pf img{width:100%;height:100%;display:block;object-fit:cover}
+.s6pf img{width:100%;height:100%;display:block;object-fit:cover;object-position:50% 0}
 .s6pf.none{visibility:hidden;height:0;border:0}
 .s6pf.dad img{display:none}.s6pf.dad{background:radial-gradient(circle at 50% 38%,#3a3048 0 17%,transparent 18%),radial-gradient(ellipse at 50% 100%,#3a3048 0 45%,transparent 46%),linear-gradient(#1c1428,#0c0812)}
 .s6pf.flash{animation:s6f .28s ease-out}@keyframes s6f{0%{filter:brightness(1.9);transform:scale(1.05)}100%{filter:none;transform:none}}
