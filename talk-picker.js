@@ -37,7 +37,7 @@ function validate(batches,rooms,opt){opt=opt||{};const errors=[],warnings=[],tal
   info.push({batch:bn,n:b.talks.length,test:b.test===true});
   b.talks.forEach((t,i)=>{const id=t&&t.id!=null?String(t.id):bn+"#"+i,bad=w=>errors.push({batch:bn,id,why:w}),warn=w=>warnings.push({batch:bn,id,why:w});let ok=true;const no=w=>{bad(w);ok=false;};
    if(!t||typeof t!=="object")return no("not an object");
-   if(ids.has(id))no("duplicate id");if(!/^T38-[A-Za-z0-9+_-]+$/.test(id))warn("id does not follow T38-<slot>-<room|tavern|zone>-<mix>-NN");
+   if(ids.has(id))no("duplicate id");if(!(b.test===true?/^TEST[0-9]+-[A-Za-z0-9+_-]+$/:/^T38-[A-Za-z0-9+_-]+$/).test(id))warn(b.test===true?"test batch ids must start TEST<NN>- so they never clash with a real batch":"id does not follow T38-<slot>-<room|tavern|zone>-<mix>-NN");
    if(!SLOTS.includes(t.slot))no("slot must be one of "+SLOTS.join(", "));
    if(!MIXES.includes(t.mix))no("mix must be one of "+MIXES.join(" | ")+" (sorted names)");
    const hasA=t.mix==="brunn+mira+sorrel";

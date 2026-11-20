@@ -9,7 +9,7 @@ const good=()=>({id:"T38-art-5-mira-01",slot:"art-room",place:"zone1-02-slime",r
 const batch=talks=>[{version:1,brief:"t3338u",batch:"X",talks}];
 const errs=t=>T.validate(batch([t]),rooms).errors.map(e=>e.why).join(" | ");
 test("validator: the TEST-ONLY fixture passes only with allowTest; it is skipped (0 talks) otherwise",()=>{
- const v=T.validate(fixture(),rooms,{allowTest:true});a.equal(v.errors.length,0,JSON.stringify(v.errors.slice(0,3)));a.equal(v.talks.length,61);
+ const v=T.validate(fixture(),rooms,{allowTest:true});a.equal(v.errors.length,0,JSON.stringify(v.errors.slice(0,3)));a.equal(v.talks.length,61);a.equal(v.warnings.length,0,JSON.stringify(v.warnings.slice(0,3)));a.ok(v.talks.every(t=>/^TEST01-/.test(t.id)),"t3335u phase 5 (Eve): every fixture id is TEST01-only, never a real T38- id");
  const v2=T.validate(fixture(),rooms);a.equal(v2.talks.length,0);a.ok(v2.batches[0].skipped);a.equal(T.validate(batch([good()]),rooms).talks.length,1);});
 test("validator rejects: moods outside the 9, class/race words, spoilers, speakers outside the mix, bad rooms, tavern pairs, teller, fight length, duplicates",()=>{
  const m=(f,re)=>{const t=good();f(t);a.match(errs(t),re);};
@@ -84,9 +84,9 @@ test("fight gaps: low-hp in about 1 of 3 fights (gap 2-4), win line every 3-5 wi
  const src=read("talk-picker.js");a.match(src,/F\.m\.some\(m=>m\.boss\)\)return r;/);a.match(src,/afterDue\(s\)\)return r;/);a.match(src,/ev\.warn\)return false/);a.match(src,/fightState\.low\|\|!fightState\.lowOk/);});
 test("wiring: index order, sw SHELL, pins, VER 110, hooks in party.js / game.js / story.js, fixture not shipped, Mend r9 icons",()=>{
  const h=read("index.html"),sw=read("sw.js");a.match(sw,/^const VER="110",/);
- const srcs=[...h.matchAll(/<script src="([^"]+)"/g)].map(m=>m[1]);const zb=srcs.indexOf("zone4-banter.js?v=2");a.equal(srcs[srcs.length-1],"talk-picker.js?v=1");a.ok(zb>=0&&srcs.slice(zb+1).every(s=>/^(t3338u-talks-b\d+|talk-picker)\.js\?v=\d+$/.test(s)));
+ const srcs=[...h.matchAll(/<script src="([^"]+)"/g)].map(m=>m[1]);const zb=srcs.indexOf("zone4-banter.js?v=2");a.equal(srcs[srcs.length-1],"talk-picker.js?v=2");a.ok(zb>=0&&srcs.slice(zb+1).every(s=>/^(t3338u-talks-b\d+|talk-picker)\.js\?v=\d+$/.test(s)));
  a.ok(srcs.indexOf("portraits-data.js?v=1")>=0&&srcs.indexOf("portraits-data.js?v=1")<srcs.indexOf("story.js?v=27"));
- for(const f of ["portraits-data.js?v=1","talk-picker.js?v=1","story.js?v=27","game.js?v=27","party.js?v=49","skill-icons.js?v=2"]){a.ok(sw.includes('"'+f+'"'),"sw "+f);a.ok(h.includes('"'+f+'"'),"html "+f);}
+ for(const f of ["portraits-data.js?v=1","talk-picker.js?v=2","story.js?v=27","game.js?v=27","party.js?v=49","skill-icons.js?v=2"]){a.ok(sw.includes('"'+f+'"'),"sw "+f);a.ok(h.includes('"'+f+'"'),"html "+f);}
  a.ok(!/t3338u-talks-test|fixtures\//.test(h+sw),"the test fixture is not shipped");
  const batches=fs.readdirSync(root).filter(f=>/^t3338u-talks-b\d+\.js$/.test(f));for(const b of batches){a.ok(h.includes(b+"?v="));a.ok(sw.includes(b+"?v="));}
  const loaded=batches.map(b=>CK.load(path.join(root,b))).flatMap(r=>r.batches||[]);a.equal(T.validate(loaded,rooms).errors.length,0,"shipped batches pass the validator");

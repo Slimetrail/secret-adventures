@@ -5,7 +5,7 @@
 const S=window.SOTA,P=window.PUZ,M=window.MAZE;
 const el=document.getElementById("puz"),board=document.getElementById("pboard"),info=document.getElementById("pinfo"),stat=document.getElementById("pstat"),ttl=document.getElementById("ptitle"),enter=document.getElementById("penter");
 const INS=["Turn the mirrors so the light reaches the gem.","Tap a light to flip it and the lights next to it. Turn every light off.","Connect the matching pipe outlets.","Slide the blocks so the gold block leaves on the right.","Slide the tiles into order, 1 first, gap last."];
-const INS_PIPES="Tap a tile to turn it. Join each numbered pipe’s two outlets with no leaks.";
+const INS_PIPES="Tap a tile to turn it. Join the outlets that share a number. Every tile must be part of a pipe, pipes can’t touch, and an open end may face the outer wall but never a rock or a closed side.";/* t3335u phase 5: pipes v2 rules */
 const INS_SUDOKU="Tap an empty square, then a number. Each row, column, and bold box needs every number once.";
 const ZC=[null,"#c9a24a","#7f9a55","#6c8fb5","#b8636a","#8f6db5"];
 let cur=null,openFlag=false;const kept=new Map(),gens=new Map();const ft=[];
@@ -39,11 +39,18 @@ function render(){const t0=performance.now();const {pz,s}=cur,done=P.solved(pz,s
  else if(pz.t===1){/* t2768u Lights Out: square light-up buttons; a tap flips it and its 4 neighbours */const n=pz.n,c=Math.min(72,cellSize(n,0.6)),W=n*c;
   s.g.forEach((v,i)=>{const x=i%n,y=(i/n)|0;h+=btn("plight"+(v?" on":""),`data-mv="${i}" aria-label="Light row ${y+1}, column ${x+1}, ${v?"on":"off"}"`,"",`left:${x*c+3}px;top:${y*c+3}px;width:${c-6}px;height:${c-6}px`);});
   h=`<div class="pgrid plights" style="width:${W}px;height:${W}px;background:#2b1a0e">${h}</div><div class="plcount">Lights on: ${s.g.filter(Boolean).length}</div>`;}
- else if(pz.t===2&&pz.mode==='pipes'){const n=pz.n,c=Math.max(32,Math.min(52,Math.floor(Math.min(layout().aw,layout().ah)/(n+1)))),pad=Math.round(c*.5),W=n*c+2*pad,colors=['#276b97','#a2372e','#3b7336','#745195','#8a5b10'];
-  for(let i=0;i<s.a.length;i++){const color=colors[pz.pipe[i]],mask=s.a[i];let paths='';[[c/2,0],[c,c/2],[c/2,c],[0,c/2]].forEach(([x,y],d)=>{if(mask&(1<<d))paths+=`M${c/2} ${c/2} L${x} ${y} `;});
-   h+=btn('ppipe',`data-mv="${i}" aria-label="Turn pipe ${pz.pipe[i]+1}, row ${(i/n|0)+1}, column ${i%n+1}"`,`<svg viewBox="0 0 ${c} ${c}" width="100%" height="100%"><path d="${paths}" fill="none" stroke="${color}" stroke-width="${c*.18}"/><circle cx="${c/2}" cy="${c/2}" r="${c*.21}" fill="#f3e2b5"/><text x="${c/2}" y="${c*.62}" text-anchor="middle" font-size="${c*.32}" fill="${color}">${pz.pipe[i]+1}</text></svg>`,`left:${pad+i%n*c}px;top:${pad+(i/n|0)*c}px;width:${c}px;height:${c}px`);}
-  let ports='';pz.ends.forEach((pair,p)=>pair.forEach(([i,d])=>{const [dx,dy]=[[0,-1],[1,0],[0,1],[-1,0]][d],x=pad+(i%n+.5)*c+dx*c*.7,y=pad+((i/n|0)+.5)*c+dy*c*.7;ports+=`<circle cx="${x}" cy="${y}" r="${c*.21}" fill="${colors[p]}"/><text x="${x}" y="${y+c*.115}" font-size="${c*.3}" text-anchor="middle" fill="white">${p+1}</text>`;}));
-  h=`<div class="pgrid" style="width:${W}px;height:${W}px;background:${ZC[pz.zone]}22">${h}${svg(W,W,ports)}</div>`;}
+ else if(pz.t===2&&pz.mode==='pipes'){/* t3335u phase 5: pipes v2. Tiles are plain ink (no pipe colour or number); only the outlets show them; rocks are stone.
+   Padding 0.3 cell so a 7x7 board keeps 44 px+ tiles at 360 wide. When solved, each pipe is painted in its outlet colour. */
+  const n=pz.n,L=layout(),aw=L.land?L.aw:innerWidth-16,c=Math.max(44,Math.min(56,Math.floor(Math.min(aw,L.ah)/(n+.6)))),pad=Math.round(c*.3),W=n*c+2*pad,colors=['#276b97','#a2372e','#3b7336','#745195','#8a5b10'];
+  let paint=null;if(done){paint=new Array(s.a.length).fill(-1);pz.ends.forEach((e,p)=>{const q=[e[0][0]];while(q.length){const i=q.pop();if(paint[i]>=0)continue;paint[i]=p;for(let d=0;d<4;d++)if(s.a[i]&(1<<d)){const x=i%n+[0,1,0,-1][d],y=(i/n|0)+[-1,0,1,0][d];if(x>=0&&y>=0&&x<n&&y<n)q.push(y*n+x);}}});}
+  for(let i=0;i<s.a.length;i++){const st=`left:${pad+i%n*c}px;top:${pad+(i/n|0)*c}px;width:${c}px;height:${c}px`;
+   if(pz.rock[i]){h+=`<div class="prock" aria-hidden="true" style="${st}"></div>`;continue;}
+   const mask=s.a[i],ink=paint&&paint[i]>=0?colors[paint[i]]:'#3b2a1a';let paths='',one=-1,k=0;[[c/2,0],[c,c/2],[c/2,c],[0,c/2]].forEach(([x,y],d)=>{if(mask&(1<<d)){paths+=`M${c/2} ${c/2} L${x} ${y} `;one=d;k++;}});
+   const cap=k===1?`<circle cx="${c/2}" cy="${c/2}" r="${c*.17}" fill="${ink}"/>`:`<circle cx="${c/2}" cy="${c/2}" r="${c*.09}" fill="${ink}"/>`;
+   h+=btn('ppipe',`data-mv="${i}" aria-label="Turn tile, row ${(i/n|0)+1}, column ${i%n+1}"`,`<svg viewBox="0 0 ${c} ${c}" width="100%" height="100%"><path d="${paths}" fill="none" stroke="${ink}" stroke-width="${c*.2}" stroke-linecap="butt"/>${cap}</svg>`,st);}
+  let ports='';pz.ends.forEach((e,p)=>e.forEach(([i,d])=>{const [dx,dy]=[[0,-1],[1,0],[0,1],[-1,0]][d],x=pad+(i%n+.5)*c+dx*(c*.5+pad*.5),y=pad+((i/n|0)+.5)*c+dy*(c*.5+pad*.5),r=c*.19;
+   ports+=`<circle cx="${x}" cy="${y}" r="${r}" fill="${colors[p]}" stroke="#2b1a0e" stroke-width="1.5"/><text x="${x}" y="${y+r*.36}" font-size="${Math.round(c*.25)}" font-weight="700" text-anchor="middle" fill="white">${p+1}</text>`;}));
+  h=`<div class="pgrid ppipes" style="width:${W}px;height:${W}px;background:${ZC[pz.zone]}22">${h}${svg(W,W,ports).replace('pointer-events:none','pointer-events:none;overflow:visible;z-index:1')}</div>`;}
  else if(pz.t===2&&pz.mode==='sudoku'){const n=pz.n,c=Math.max(30,Math.min(44,Math.floor(Math.min(layout().aw-8,layout().ah-116)/n))),W=c*n;
   for(let i=0;i<s.a.length;i++){const x=i%n,y=i/n|0,fixed=!!pz.given[i];h+=btn('pscell'+(fixed?' given':'')+(i===sudokuCell?' selected':'')+(i===sudokuCell&&s.wrong?' conflict':''),`data-cell="${i}" ${fixed?'disabled':''} aria-label="Row ${y+1}, column ${x+1}${fixed?', given':''}${s.a[i]?', '+s.a[i]:', empty'}"`,s.a[i]||'',`left:${x*c}px;top:${y*c}px;width:${c}px;height:${c}px;font-size:${Math.round(c*.52)}px;border-left-width:${x%pz.bw===0?3:1}px;border-top-width:${y%pz.bh===0?3:1}px`);}
   h=`<div class="pgrid psudoku" role="group" aria-label="${n} by ${n} Sudoku" style="width:${W}px;height:${W}px">${h}</div><div class="pskeys">`;
@@ -91,6 +98,7 @@ window.addEventListener("resize",()=>{if(openFlag)render();});
 const css=document.createElement("style");css.textContent=`
 #puz.content2{overflow:auto;touch-action:pan-y}
 .ppipe,.pscell{position:absolute;box-sizing:border-box;border-radius:2px}
+.prock{position:absolute;box-sizing:border-box;border-radius:6px 4px 7px 5px;background:radial-gradient(circle at 35% 30%,#a59c90,#6f665c 65%,#4b443d);border:2.5px solid #2b1a0e;box-shadow:inset 0 0 0 3px rgba(255,255,255,.08)}
 .pscell{font-weight:400;background:#f4e7c8;box-shadow:none}
 .pscell.given{font-weight:700;background:#dfcea8;color:#34281e;opacity:1}
 .pscell.selected{background:#c4dcf0;outline:3px solid #276b97;outline-offset:-4px;z-index:1}

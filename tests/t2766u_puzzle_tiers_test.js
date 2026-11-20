@@ -15,10 +15,10 @@ function lightsMinBrute(pz,s){const n=pz.n,N=n*n;if(N>16)return null;let best=99
 const measure={
  0:(g)=>mirrorMinFlip(g.pz,g.s),
  1:(g)=>{const b=lightsMinBrute(g.pz,g.s),s=P.lightsSolve(g.pz.n,g.s.g).length;if(b!==null)a.equal(s,b,'GF(2) minimum = brute force');return s;},
- 2:(g)=>g.pz.mode==='pipes'?g.pz.n*g.pz.n:g.pz.given.filter(v=>!v).length+100, // pipes: board cells; Sudoku: blanks (+100 so any Sudoku ranks above any pipes board)
+ 2:(g)=>g.pz.mode==='pipes'?Math.round(100*(1-P.pipeSearch(g.pz,1,Infinity).fixed)):g.pz.given.filter(v=>!v).length+100, // t3335u phase 5 pipes v2: % of tiles NOT fixed by plain logic (0-100); Sudoku: blanks (+100 so any Sudoku ranks above any pipes board)
  3:(g)=>P.bfsBlocks(g.pz,g.s,2000000).length,
  4:(g)=>{const n=g.pz.n;let h=0;g.s.a.forEach((v,i)=>{if(v){h+=Math.abs((v-1)%n-i%n)+Math.abs(((v-1)/n|0)-(i/n|0));}});return h+n*1000;}}; // size first, then Manhattan lower bound
-const FLOOR={0:t=>P.DIFF.mirror.minFlip[t],1:t=>P.DIFF.lights.minPress[t],2:(t,g)=>g.pz.mode==='pipes'?P.DIFF.pipes.n[t]**2:81-P.DIFF.sudoku.clues[t]+100,3:t=>P.DIFF.block.minMoves[t],4:t=>P.DIFF.tile.n[t]*1000+P.DIFF.tile.minDist[t]};
+const FLOOR={0:t=>P.DIFF.mirror.minFlip[t],1:t=>P.DIFF.lights.minPress[t],2:(t,g)=>g.pz.mode==='pipes'?Math.round(100*(1-P.DIFF.pipes.maxFixed[t])):81-P.DIFF.sudoku.clues[t]+100,3:t=>P.DIFF.block.minMoves[t],4:t=>P.DIFF.tile.n[t]*1000+P.DIFF.tile.minDist[t]};
 const results={};
 function check(type,z,seed){const t=TIER(z),zone=zoneFor(type,z),t0=Date.now(),g=P.make(type,zone,seed,t),ms=Date.now()-t0;
  a.equal(g.pz.tier,t);a.ok(!P.solved(g.pz,g.s),'start not solved');a.ok(P.fits(g.pz,g.s));
@@ -31,7 +31,7 @@ test('the tier table: zone z uses tier z+1 (the shift), boss uses tier 7; table 
  for(const [k,row] of Object.entries(P.DIFF))for(const [f,v] of Object.entries(row))a.equal(v.length,P.TIERS+1,k+'.'+f);
  a.equal(P.NAMES[1],'Lights Out');for(const r of M.rooms){const g=P.forRoom(r);a.equal(g.pz.tier,r.z+1);a.equal(g.pz.zone,r.z);a.equal(g.pz.t,r.p,'type slot unchanged');if(r.p===2)a.equal(g.pz.mode,r.z<=2?'pipes':'sudoku','pipes zones 1-2, Sudoku 3-5 kept');}});
 test('settings strictly increase per type z1<z2<z3<z4<z5<boss (the guaranteed floor of each type)',()=>{
- const F=[t=>P.DIFF.mirror.minFlip[t],t=>P.DIFF.lights.minPress[t],t=>t<=3?P.DIFF.pipes.n[t]**2:81-P.DIFF.sudoku.clues[t]+100,t=>P.DIFF.block.minMoves[t],t=>P.DIFF.tile.n[t]*1000+P.DIFF.tile.minDist[t]];
+ const F=[t=>P.DIFF.mirror.minFlip[t],t=>P.DIFF.lights.minPress[t],t=>t<=3?Math.round(100*(1-P.DIFF.pipes.maxFixed[t])):81-P.DIFF.sudoku.clues[t]+100,t=>P.DIFF.block.minMoves[t],t=>P.DIFF.tile.n[t]*1000+P.DIFF.tile.minDist[t]];
  for(let type=0;type<5;type++){const v=STEPS.map(z=>F[type](TIER(z)));for(let i=1;i<v.length;i++)a.ok(v[i]>v[i-1],`type ${type}: ${STEPS[i-1]}=${v[i-1]} !< ${STEPS[i]}=${v[i]}`);}
  // and the old zone 2 row is the floor for the new zone 1 (shift down one zone): old zone 2 = mirror 5x5/4/2, block 5x5 4 blocks, tile 3x3 16 moves, pipes 2
  a.ok(P.DIFF.mirror.n[2]>=5&&P.DIFF.mirror.m[2]>=4&&P.DIFF.mirror.hit[2]>=2);a.ok(P.DIFF.pipes.count[2]>=2);a.ok(P.DIFF.block.n[2]>=5&&P.DIFF.block.b[2]>=4&&P.DIFF.block.minMoves[2]>=5);a.ok(P.DIFF.tile.n[2]>=3&&P.DIFF.tile.minDist[2]>=10);
@@ -92,8 +92,8 @@ test('old saves load: same save keys, half-solved boss door keeps its solved loc
  const st=read('story.js');a.ok(st.includes('const FINAL_LOCK=window.PUZ.make(1,5,713507,window.PUZ.BOSS_TIER);'));a.ok(st.includes('FINAL_LOCK2=window.PUZ.make(4,5,731117,window.PUZ.BOSS_TIER),FINAL_LOCK3=window.PUZ.make(3,5,731119,window.PUZ.BOSS_TIER);'));
  a.ok(st.indexOf('if(!s.finalLock){box();')<st.indexOf('else if(!s.finalLock2){'));});
 test('VER 107 pins; locked files and the wait text unchanged; story.js changed only in the boss lock puzzle settings',()=>{
- const sw=read('sw.js'),html=read('index.html');a.match(sw,/^const VER="110",/);for(const p of ['puzzles.js?v=18','puzzle-ui.js?v=19','story.js?v=27'])for(const s of [sw,html])a.equal(s.split(p).length-1,1,p);
- for(const p of ['puzzles.js?v=16','puzzles.js?v=17','puzzle-ui.js?v=18','story.js?v=25'])for(const s of [sw,html])a.ok(!s.includes(p),p);
+ const sw=read('sw.js'),html=read('index.html');a.match(sw,/^const VER="110",/);for(const p of ['puzzles.js?v=19','puzzle-ui.js?v=20','story.js?v=27'])/* t3335u phase 5: pipes v2 */for(const s of [sw,html])a.equal(s.split(p).length-1,1,p);
+ for(const p of ['puzzles.js?v=16','puzzles.js?v=17','puzzles.js?v=18','puzzle-ui.js?v=18','puzzle-ui.js?v=19','story.js?v=25'])for(const s of [sw,html])a.ok(!s.includes(p),p);
  a.ok(read('game.js').includes('d.textContent="Please wait for update to continue.";'));const cp=require('node:child_process');let base=null;try{base=cp.execSync('git rev-parse --verify -q e2ad309^{commit}',{cwd:root}).toString().trim();}catch(e){}
  if(base){for(const f of ['story-data.js','art6/seam/tints.json','econ-held-crafts.js'])a.ok(cp.execSync('git show e2ad309:'+f,{cwd:root,maxBuffer:1<<26}).equals(fs.readFileSync(path.join(root,f))),f);
   const cut=t=>{const i=t.indexOf('// Centre lock'),j=t.indexOf(' btns([["‹ Open the door"');a.ok(i>0&&j>i);return t.slice(0,i)+t.slice(j);};

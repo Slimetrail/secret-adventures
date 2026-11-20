@@ -73,7 +73,7 @@ def t_art(p):
   ev(pg,'SOTA.onRoomOpen(4)');ls=drain(pg,stop=lambda c:c['text'].startswith('[test] room 4 alone'))
   T.check(ls and ls[-1]['text'].startswith('[test] room 4 alone, first find') and ls[-1]['scene']=='art-room',f'art first {ls[-3:]}')
   T.check(any(not x['text'].startswith('[test]') for x in ls),'the fixed wall piece plays before the new talk')
-  shot(pg,'art-room-first-hero.png');drain(pg);l=last(pg)[-1];T.check(l['id'].startswith('T38-art-4-hero-') and l['visit']=='first',f'last {l}')
+  shot(pg,'art-room-first-hero.png');drain(pg);l=last(pg)[-1];T.check(l['id'].startswith('TEST01-art-4-hero-') and l['visit']=='first',f'last {l}')
   ev(pg,'(()=>{const L=SOTA.rpg.live();L.party.push(RPG.makeCompanion(RPG.COMPANIONS[0],12));SOTA.rpg.s6.st().seen.join0=1;})()')
   ev(pg,'SOTA.onRoomRevisit(4)');T.check(not story(pg),'the first find counts for this rest: no revisit talk until a camp')
   ev(pg,'S6H.camp(0)');drain(pg)
@@ -81,7 +81,7 @@ def t_art(p):
   shot(pg,'art-room-revisit-mira.png');drain(pg);id1=last(pg)[-1]['id']
   ev(pg,'SOTA.onRoomRevisit(4)');T.check(not story(pg),'second revisit in the same rest stays quiet')
   ev(pg,'S6H.camp(0)');drain(pg);ev(pg,'SOTA.onRoomRevisit(4)');ls=drain(pg);id2=last(pg)[-1]['id']
-  T.check(id2.startswith('T38-art-4-mira-1') and id2!=id1,f'after a rest a different later talk {id1} {id2}');b.close()
+  T.check(id2.startswith('TEST01-art-4-mira-1') and id2!=id1,f'after a rest a different later talk {id1} {id2}');b.close()
 def t_portraits(p):
   b,pg=game(p,race='cat',mira=True)
   ev(pg,'SA_PORTRAITS.PARTY.Q={base:"tests/fixtures/t3338u-portraits/test",moods:["calm","happy","shock","angry"],ratio:[1,2],png:true,x2:true}')
@@ -121,11 +121,11 @@ def t_fights(p):
   b,pg=game(p,mira=True)
   ev(pg,'(()=>{const L=SOTA.rpg.live();L.t38=Object.assign(L.t38||{},{lowGap:1,lowN:0,winGap:1,winN:0});SOTA.rpg.s6.st().afterGap=99;})()')
   fight(pg);o=ev(pg,'(()=>{const f=document.getElementById("s6fl");return f?{t38:f.dataset.t38||"",phase:f.dataset.phase,text:f.textContent}:null})()')
-  T.check(o and o['t38'].startswith('T38-fight-start-mira'),f'start overlay {o}');shot(pg,'fight-start-line.png')
+  T.check(o and o['t38'].startswith('TEST01-fight-start-mira'),f'start overlay {o}');shot(pg,'fight-start-line.png')
   T.check(ev(pg,'S6H.fightLow({i:0,kind:"low-hp",warn:true})')==False,'no line on a warning round')
   T.check(ev(pg,'S6H.fightLow({i:1,kind:"down"})')==False,'Mira is the one down and only Mira lines exist -> silent')
   T.check(ev(pg,'S6H.fightLow({i:0,kind:"down"})')==True,'hero down -> Mira line');o=ev(pg,'(()=>{const f=document.getElementById("s6fl");return f?{t38:f.dataset.t38,phase:f.dataset.phase}:null})()')
-  T.check(o['phase']=='down' and o['t38'].startswith('T38-fight-down-mira'),f'down {o}');shot(pg,'fight-down-line.png')
+  T.check(o['phase']=='down' and o['t38'].startswith('TEST01-fight-down-mira'),f'down {o}');shot(pg,'fight-down-line.png')
   T.check(ev(pg,'S6H.fightLow({i:0,kind:"low-hp"})')==False,'at most 1 per fight')
   # win: one line on the Victory panel
   ev(pg,'(()=>{const F=SOTA.rpg.fight();F.m.forEach(m=>{m.hp=1;});})()')
@@ -133,7 +133,7 @@ def t_fights(p):
     if ev(pg,'!SOTA.rpg.fight()||!!SOTA.rpg.fight().over'):break
     i=ev(pg,'SOTA.rpg.turn()');T.ttap(pg,f'#fparty [data-hero="{i}"]');T.ttap(pg,'#s4br [data-cmd4=attack]');T.ttap(pg,'#s4br [data-tgt="0"]');pg.wait_for_timeout(300)
   pg.wait_for_timeout(500);w=ev(pg,'(()=>{const x=document.querySelector("#fmenu .t38win");return x?{t38:x.dataset.t38,text:x.textContent}:null})()')
-  T.check(w and w['t38'].startswith('T38-fight-win-mira'),f'win line {w}');shot(pg,'fight-win-line.png');tap(pg,'#fdone');drain(pg)
+  T.check(w and w['t38'].startswith('TEST01-fight-win-mira'),f'win line {w}');shot(pg,'fight-win-line.png');tap(pg,'#fdone');drain(pg)
   # boss win: never
   ev(pg,'(()=>{const L=SOTA.rpg.live();L.t38.winGap=1;L.t38.winN=0;})()');fight(pg,boss=True);ev(pg,'(()=>{const F=SOTA.rpg.fight();F.m.forEach(m=>{m.hp=1;});})()')
   for _ in range(12):

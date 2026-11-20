@@ -7,7 +7,7 @@
 "test": true,
 "talks": [
 {
-"id": "T38-art-4-hero-01",
+"id": "TEST01-art-4-hero-01",
 "slot": "art-room",
 "place": "zone1-01-rat-entrance",
 "room_id": 4,
@@ -34,7 +34,7 @@
 "journal": null
 },
 {
-"id": "T38-art-4-hero-02",
+"id": "TEST01-art-4-hero-02",
 "slot": "art-room",
 "place": "zone1-01-rat-entrance",
 "room_id": 4,
@@ -61,7 +61,7 @@
 "journal": null
 },
 {
-"id": "T38-art-4-hero-03",
+"id": "TEST01-art-4-hero-03",
 "slot": "art-room",
 "place": "zone1-01-rat-entrance",
 "room_id": 4,
@@ -88,7 +88,7 @@
 "journal": null
 },
 {
-"id": "T38-art-4-hero-04",
+"id": "TEST01-art-4-hero-04",
 "slot": "art-room",
 "place": "zone1-01-rat-entrance",
 "room_id": 4,
@@ -115,7 +115,7 @@
 "journal": null
 },
 {
-"id": "T38-art-4-hero-05",
+"id": "TEST01-art-4-hero-05",
 "slot": "art-room",
 "place": "zone1-01-rat-entrance",
 "room_id": 4,
@@ -142,7 +142,7 @@
 "journal": null
 },
 {
-"id": "T38-art-4-mira-01",
+"id": "TEST01-art-4-mira-01",
 "slot": "art-room",
 "place": "zone1-01-rat-entrance",
 "room_id": 4,
@@ -169,7 +169,7 @@
 "journal": "[test] journal note 1"
 },
 {
-"id": "T38-art-4-mira-02",
+"id": "TEST01-art-4-mira-02",
 "slot": "art-room",
 "place": "zone1-01-rat-entrance",
 "room_id": 4,
@@ -196,7 +196,7 @@
 "journal": null
 },
 {
-"id": "T38-art-4-mira-03",
+"id": "TEST01-art-4-mira-03",
 "slot": "art-room",
 "place": "zone1-01-rat-entrance",
 "room_id": 4,
@@ -223,7 +223,7 @@
 "journal": null
 },
 {
-"id": "T38-art-4-mira-04",
+"id": "TEST01-art-4-mira-04",
 "slot": "art-room",
 "place": "zone1-01-rat-entrance",
 "room_id": 4,
@@ -250,7 +250,7 @@
 "journal": null
 },
 {
-"id": "T38-art-4-mira-05",
+"id": "TEST01-art-4-mira-05",
 "slot": "art-room",
 "place": "zone1-01-rat-entrance",
 "room_id": 4,
@@ -277,7 +277,7 @@
 "journal": null
 },
 {
-"id": "T38-art-4-mira-11",
+"id": "TEST01-art-4-mira-11",
 "slot": "art-room",
 "place": "zone1-01-rat-entrance",
 "room_id": 4,
@@ -299,7 +299,7 @@
 "journal": null
 },
 {
-"id": "T38-art-4-mira-12",
+"id": "TEST01-art-4-mira-12",
 "slot": "art-room",
 "place": "zone1-01-rat-entrance",
 "room_id": 4,
@@ -321,7 +321,7 @@
 "journal": null
 },
 {
-"id": "T38-art-4-mira-13",
+"id": "TEST01-art-4-mira-13",
 "slot": "art-room",
 "place": "zone1-01-rat-entrance",
 "room_id": 4,
@@ -343,7 +343,7 @@
 "journal": null
 },
 {
-"id": "T38-art-4-mira-14",
+"id": "TEST01-art-4-mira-14",
 "slot": "art-room",
 "place": "zone1-01-rat-entrance",
 "room_id": 4,
@@ -365,7 +365,7 @@
 "journal": null
 },
 {
-"id": "T38-art-4-mira-15",
+"id": "TEST01-art-4-mira-15",
 "slot": "art-room",
 "place": "zone1-01-rat-entrance",
 "room_id": 4,
@@ -387,7 +387,7 @@
 "journal": null
 },
 {
-"id": "T38-tav-1-mira-first-01",
+"id": "TEST01-tav-1-mira-first-01",
 "slot": "tavern",
 "place": "tavern:1",
 "room_id": null,
@@ -412,7 +412,7 @@
 "journal": null
 },
 {
-"id": "T38-tav-1-mira-first-02",
+"id": "TEST01-tav-1-mira-first-02",
 "slot": "tavern",
 "place": "tavern:1",
 "room_id": null,
@@ -437,7 +437,7 @@
 "journal": null
 },
 {
-"id": "T38-tav-1-mira-first-03",
+"id": "TEST01-tav-1-mira-first-03",
 "slot": "tavern",
 "place": "tavern:1",
 "room_id": null,
@@ -462,7 +462,7 @@
 "journal": null
 },
 {
-"id": "T38-tav-1-mira-later-01",
+"id": "TEST01-tav-1-mira-later-01",
 "slot": "tavern",
 "place": "tavern:1",
 "room_id": null,
@@ -487,7 +487,7 @@
 "journal": null
 },
 {
-"id": "T38-tav-1-mira-later-02",
+"id": "TEST01-tav-1-mira-later-02",
 "slot": "tavern",
 "place": "tavern:1",
 "room_id": null,
@@ -512,7 +512,7 @@
 "journal": null
 },
 {
-"id": "T38-tav-1-mira-later-03",
+"id": "TEST01-tav-1-mira-later-03",
 "slot": "tavern",
 "place": "tavern:1",
 "room_id": null,
@@ -537,7 +537,7 @@
 "journal": null
 },
 {
-"id": "T38-tav-4-m3-save-01",
+"id": "TEST01-tav-4-m3-save-01",
 "slot": "tavern",
 "place": "tavern:4",
 "room_id": null,
@@ -562,7 +562,7 @@
 "journal": null
 },
 {
-"id": "T38-tav-4-m3-died-01",
+"id": "TEST01-tav-4-m3-died-01",
 "slot": "tavern",
 "place": "tavern:4",
 "room_id": null,
@@ -587,7 +587,7 @@
 "journal": null
 },
 {
-"id": "T38-camp-z1-mira-01",
+"id": "TEST01-camp-z1-mira-01",
 "slot": "camp",
 "place": null,
 "room_id": null,
@@ -615,7 +615,7 @@
 "journal": null
 },
 {
-"id": "T38-camp-z1-mira-02",
+"id": "TEST01-camp-z1-mira-02",
 "slot": "camp",
 "place": null,
 "room_id": null,
@@ -643,7 +643,7 @@
 "journal": null
 },
 {
-"id": "T38-camp-z1-mira-03",
+"id": "TEST01-camp-z1-mira-03",
 "slot": "camp",
 "place": null,
 "room_id": null,
@@ -671,7 +671,7 @@
 "journal": null
 },
 {
-"id": "T38-camp-z1-mira-04",
+"id": "TEST01-camp-z1-mira-04",
 "slot": "camp",
 "place": null,
 "room_id": null,
@@ -699,7 +699,7 @@
 "journal": null
 },
 {
-"id": "T38-camp-z1-mira-05",
+"id": "TEST01-camp-z1-mira-05",
 "slot": "camp",
 "place": null,
 "room_id": null,
@@ -727,7 +727,7 @@
 "journal": null
 },
 {
-"id": "T38-food-z-mira-01",
+"id": "TEST01-food-z-mira-01",
 "slot": "after-food",
 "place": null,
 "room_id": null,
@@ -747,7 +747,7 @@
 "journal": null
 },
 {
-"id": "T38-food-z-mira-02",
+"id": "TEST01-food-z-mira-02",
 "slot": "after-food",
 "place": null,
 "room_id": null,
@@ -767,7 +767,7 @@
 "journal": null
 },
 {
-"id": "T38-food-z-mira-03",
+"id": "TEST01-food-z-mira-03",
 "slot": "after-food",
 "place": null,
 "room_id": null,
@@ -787,7 +787,7 @@
 "journal": null
 },
 {
-"id": "T38-fight-start-mira-01",
+"id": "TEST01-fight-start-mira-01",
 "slot": "fight",
 "place": null,
 "room_id": null,
@@ -807,7 +807,7 @@
 "journal": null
 },
 {
-"id": "T38-fight-start-hero-01",
+"id": "TEST01-fight-start-hero-01",
 "slot": "fight",
 "place": null,
 "room_id": null,
@@ -827,7 +827,7 @@
 "journal": null
 },
 {
-"id": "T38-fight-start-mira-02",
+"id": "TEST01-fight-start-mira-02",
 "slot": "fight",
 "place": null,
 "room_id": null,
@@ -847,7 +847,7 @@
 "journal": null
 },
 {
-"id": "T38-fight-start-hero-02",
+"id": "TEST01-fight-start-hero-02",
 "slot": "fight",
 "place": null,
 "room_id": null,
@@ -867,7 +867,7 @@
 "journal": null
 },
 {
-"id": "T38-fight-start-mira-03",
+"id": "TEST01-fight-start-mira-03",
 "slot": "fight",
 "place": null,
 "room_id": null,
@@ -887,7 +887,7 @@
 "journal": null
 },
 {
-"id": "T38-fight-start-hero-03",
+"id": "TEST01-fight-start-hero-03",
 "slot": "fight",
 "place": null,
 "room_id": null,
@@ -907,7 +907,7 @@
 "journal": null
 },
 {
-"id": "T38-fight-start-mira-04",
+"id": "TEST01-fight-start-mira-04",
 "slot": "fight",
 "place": null,
 "room_id": null,
@@ -927,7 +927,7 @@
 "journal": null
 },
 {
-"id": "T38-fight-start-hero-04",
+"id": "TEST01-fight-start-hero-04",
 "slot": "fight",
 "place": null,
 "room_id": null,
@@ -947,7 +947,7 @@
 "journal": null
 },
 {
-"id": "T38-fight-low-hp-mira-01",
+"id": "TEST01-fight-low-hp-mira-01",
 "slot": "fight",
 "place": null,
 "room_id": null,
@@ -967,7 +967,7 @@
 "journal": null
 },
 {
-"id": "T38-fight-low-hp-hero-01",
+"id": "TEST01-fight-low-hp-hero-01",
 "slot": "fight",
 "place": null,
 "room_id": null,
@@ -987,7 +987,7 @@
 "journal": null
 },
 {
-"id": "T38-fight-low-hp-mira-02",
+"id": "TEST01-fight-low-hp-mira-02",
 "slot": "fight",
 "place": null,
 "room_id": null,
@@ -1007,7 +1007,7 @@
 "journal": null
 },
 {
-"id": "T38-fight-low-hp-hero-02",
+"id": "TEST01-fight-low-hp-hero-02",
 "slot": "fight",
 "place": null,
 "room_id": null,
@@ -1027,7 +1027,7 @@
 "journal": null
 },
 {
-"id": "T38-fight-low-hp-mira-03",
+"id": "TEST01-fight-low-hp-mira-03",
 "slot": "fight",
 "place": null,
 "room_id": null,
@@ -1047,7 +1047,7 @@
 "journal": null
 },
 {
-"id": "T38-fight-low-hp-hero-03",
+"id": "TEST01-fight-low-hp-hero-03",
 "slot": "fight",
 "place": null,
 "room_id": null,
@@ -1067,7 +1067,7 @@
 "journal": null
 },
 {
-"id": "T38-fight-down-mira-01",
+"id": "TEST01-fight-down-mira-01",
 "slot": "fight",
 "place": null,
 "room_id": null,
@@ -1087,7 +1087,7 @@
 "journal": null
 },
 {
-"id": "T38-fight-down-hero-01",
+"id": "TEST01-fight-down-hero-01",
 "slot": "fight",
 "place": null,
 "room_id": null,
@@ -1107,7 +1107,7 @@
 "journal": null
 },
 {
-"id": "T38-fight-down-mira-02",
+"id": "TEST01-fight-down-mira-02",
 "slot": "fight",
 "place": null,
 "room_id": null,
@@ -1127,7 +1127,7 @@
 "journal": null
 },
 {
-"id": "T38-fight-down-hero-02",
+"id": "TEST01-fight-down-hero-02",
 "slot": "fight",
 "place": null,
 "room_id": null,
@@ -1147,7 +1147,7 @@
 "journal": null
 },
 {
-"id": "T38-fight-win-mira-01",
+"id": "TEST01-fight-win-mira-01",
 "slot": "fight",
 "place": null,
 "room_id": null,
@@ -1167,7 +1167,7 @@
 "journal": null
 },
 {
-"id": "T38-fight-win-hero-01",
+"id": "TEST01-fight-win-hero-01",
 "slot": "fight",
 "place": null,
 "room_id": null,
@@ -1187,7 +1187,7 @@
 "journal": null
 },
 {
-"id": "T38-fight-win-mira-02",
+"id": "TEST01-fight-win-mira-02",
 "slot": "fight",
 "place": null,
 "room_id": null,
@@ -1207,7 +1207,7 @@
 "journal": null
 },
 {
-"id": "T38-fight-win-hero-02",
+"id": "TEST01-fight-win-hero-02",
 "slot": "fight",
 "place": null,
 "room_id": null,
@@ -1227,7 +1227,7 @@
 "journal": null
 },
 {
-"id": "T38-fight-win-mira-03",
+"id": "TEST01-fight-win-mira-03",
 "slot": "fight",
 "place": null,
 "room_id": null,
@@ -1247,7 +1247,7 @@
 "journal": null
 },
 {
-"id": "T38-fight-win-hero-03",
+"id": "TEST01-fight-win-hero-03",
 "slot": "fight",
 "place": null,
 "room_id": null,
@@ -1267,7 +1267,7 @@
 "journal": null
 },
 {
-"id": "T38-fight-win-mira-04",
+"id": "TEST01-fight-win-mira-04",
 "slot": "fight",
 "place": null,
 "room_id": null,
@@ -1287,7 +1287,7 @@
 "journal": null
 },
 {
-"id": "T38-fight-win-hero-04",
+"id": "TEST01-fight-win-hero-04",
 "slot": "fight",
 "place": null,
 "room_id": null,
@@ -1307,7 +1307,7 @@
 "journal": null
 },
 {
-"id": "T38-fight-after-mira-01",
+"id": "TEST01-fight-after-mira-01",
 "slot": "fight",
 "place": null,
 "room_id": null,
@@ -1327,7 +1327,7 @@
 "journal": null
 },
 {
-"id": "T38-fight-after-hero-01",
+"id": "TEST01-fight-after-hero-01",
 "slot": "fight",
 "place": null,
 "room_id": null,
@@ -1347,7 +1347,7 @@
 "journal": null
 },
 {
-"id": "T38-fight-after-mira-02",
+"id": "TEST01-fight-after-mira-02",
 "slot": "fight",
 "place": null,
 "room_id": null,
@@ -1367,7 +1367,7 @@
 "journal": null
 },
 {
-"id": "T38-fight-after-hero-02",
+"id": "TEST01-fight-after-hero-02",
 "slot": "fight",
 "place": null,
 "room_id": null,

@@ -1,6 +1,6 @@
 /* Secret of the Adventure - Stage 3 puzzle logic (no drawing). Same code runs in the game and in node (tools/solver.js).
    Every puzzle is made from a fixed seed per room, so a reload gives the same puzzle. Types: 0 mirror beams, 1 Lights Out (t2768u, was levers),
-   2 pipe connections (zones 1-2) or Sudoku (zones 3-5), 3 moving blocks, 4 sliding tiles.
+   2 pipe connections (zones 1-2; v2 since t3335u phase 5) or Sudoku (zones 3-5), 3 moving blocks, 4 sliding tiles.
    t2768u: type 1 (was levers) is now Lights Out: a square grid of lights; a press flips that light and its 4 neighbours; goal is all lights off. */
 (function(root){
 "use strict";
@@ -15,7 +15,10 @@ const NAMES=["Mirror beams","Lights Out","Pipes / Sudoku","Moving blocks","Slidi
 const DIFF={
  mirror:{n:[0,4,5,6,6,7,7,7],m:[0,3,6,8,10,12,14,16],hit:[0,2,3,4,5,6,7,8],minFlip:[0,1,2,3,4,5,6,7]},
  lights:{n:[0,3,4,4,5,5,5,5],minPress:[0,2,6,7,9,11,12,14]},
- pipes:{n:[0,4,5,6,7,8,9,10],count:[0,2,3,4,5,6,7,8]},
+ /* t3335u phase 5 (t3344u): pipes v2. Grid at most 7x7 so tiles stay 44 px+ at 360 wide. The bands (min..max-1) of solver guesses and of
+    fewest taps do not overlap, so both rise strictly z1<z2<...<boss; maxFixed (share of tiles fixed by plain neighbour logic) falls. VER 109: n [0,4,5,6,7,8,9,10], count [0,2,3,4,5,6,7,8]. */
+ pipes:{n:[0,5,6,7,7,7,7,7],count:[0,2,3,3,3,3,3,2],tees:[0,0,0,1,1,0,0,1],rocks:[0,1,1,2,1,1,1,1],minGuess:[0,2,12,60,150,300,500,800],maxGuess:[0,12,60,150,300,500,800,1300],
+  maxFixed:[0,.8,.6,.5,.45,.4,.35,.3],minRot:[0,30,50,72,84,92,100,108],maxRot:[0,40,64,84,92,100,108,116],maxStraight:[0,.45,.45,.45,.45,.45,.45,.45]},
  sudoku:{n:[0,4,6,6,9,9,9,9],bh:[0,2,2,2,3,3,3,3],clues:[0,8,20,16,34,29,26,25]},
  block:{n:[0,4,6,6,6,6,6,6],b:[0,3,6,7,8,9,10,11],minMoves:[0,3,10,13,16,19,22,28]},
  tile:{n:[0,3,3,4,4,4,5,5],minDist:[0,4,14,22,30,36,56,72]}};
@@ -56,29 +59,78 @@ function genLights(z,r){const n=DIFF.lights.n[z],N=n*n,need=DIFF.lights.minPress
 function bits(v){let c=0;while(v){c+=v&1;v>>=1;}return c;}
 function minPress(pz,s){const m=lightsSolve(pz.n,(s&&lightsOk(pz,s)?s.g:pz.start));return m?m.length:-1;}
 // ---- 2 pipe connections / Sudoku: search-verified, with no stored answers ----
+// t3335u phase 5 (Jeremy t3344u, "pipes are way too easy"): pipes v2. VER 109 pipes were row snakes made of straights, every tile
+// coloured with its pipe number, so plain neighbour logic fixed 100% of tiles with no guessing. v2 rules (pz.v=2):
+//  - pipes are winding routes between numbered outlets on the edge; a T-pipe has 3 outlets; every other tile is a dead-end branch
+//    hanging off a pipe (end caps, corners, tees); a few rocks (fixed stone) bend the routes;
+//  - tiles are NOT coloured: only the outlets show colour and number; the player works out which tile belongs to which pipe;
+//  - solved = every opening meets an opening on the next tile or faces the outer wall (never a rock); every outlet is met; each pipe's
+//    outlets are joined; two pipes never join; every tile belongs to a pipe that reaches an outlet;
+//  - the generator keeps a puzzle only if the solver proves exactly ONE answer and it lands in the tier's band of solver guesses
+//    (branch points), at most maxFixed of the tiles are fixed by plain neighbour logic, and every tile starts wrong with the
+//    minimum rotations inside the tier's band. The answer is not stored; the generator retries on the same seed stream (repeatable).
 const PIPE_DIR=[[0,-1],[1,0],[0,1],[-1,0]];
 const rotPipe=m=>((m<<1)&15)|(m>>3);
 function pipeRotations(m){const a=[];for(let k=0;k<4;k++){if(!a.includes(m))a.push(m);m=rotPipe(m);}return a;}
-function pipeDomains(pz){const n=pz.n,ports=new Map();pz.ends.forEach(e=>e.forEach(([i,d])=>ports.set(i+':'+d,true)));
- return pz.shape.map((mask,i)=>pipeRotations(mask).filter(m=>PIPE_DIR.every(([dx,dy],d)=>{const x=i%n+dx,y=(i/n|0)+dy,j=y*n+x,on=!!(m&(1<<d));if(x<0||y<0||x>=n||y>=n)return on===ports.has(i+':'+d);if(pz.pipe[j]!==pz.pipe[i])return !on;return true;})));}
-function pipesSolved(pz,s){if(!s||!Array.isArray(s.a)||s.a.length!==pz.shape.length)return false;const n=pz.n,ds=pipeDomains(pz);if(s.a.some((m,i)=>!ds[i].includes(m)))return false;
- for(let i=0;i<s.a.length;i++)for(let d=0;d<4;d++){const [dx,dy]=PIPE_DIR[d],x=i%n+dx,y=(i/n|0)+dy;if(x>=0&&y>=0&&x<n&&y<n&&!!(s.a[i]&(1<<d))!==!!(s.a[y*n+x]&(1<<((d+2)%4))))return false;}
- for(let p=0;p<pz.count;p++){const seen=new Set(),q=[pz.ends[p][0][0]];while(q.length){const i=q.pop();if(seen.has(i))continue;seen.add(i);for(let d=0;d<4;d++)if(s.a[i]&(1<<d)){const [dx,dy]=PIPE_DIR[d],x=i%n+dx,y=(i/n|0)+dy;if(x>=0&&y>=0&&x<n&&y<n)q.push(y*n+x);}}
-  if(!seen.has(pz.ends[p][1][0])||seen.size!==pz.pipe.filter(v=>v===p).length)return false;}return true;}
-function solvePipes(pz,s){const n=pz.n;function search(dom){let changed=true;while(changed){changed=false;for(let i=0;i<dom.length;i++){if(!dom[i].length)return null;for(let d=0;d<4;d++){const [dx,dy]=PIPE_DIR[d],x=i%n+dx,y=(i/n|0)+dy;if(x<0||y<0||x>=n||y>=n)continue;const j=y*n+x,keep=dom[i].filter(m=>dom[j].some(v=>!!(m&(1<<d))===!!(v&(1<<((d+2)%4)))));if(keep.length!==dom[i].length){dom[i]=keep;changed=true;}}}}
- let k=-1;for(let i=0;i<dom.length;i++)if(dom[i].length>1&&(k<0||dom[i].length<dom[k].length))k=i;
- if(k<0){const a=dom.map(v=>v[0]);return pipesSolved(pz,{a})?a:null;}
- for(const v of dom[k]){const next=dom.map(a=>a.slice());next[k]=[v];const hit=search(next);if(hit)return hit;}return null;}
- const a=search(pipeDomains(pz));if(!a)return null;const moves=[];for(let i=0;i<a.length;i++){let mask=s.a[i];for(let k=0;k<4&&mask!==a[i];k++){moves.push(i);mask=rotPipe(mask);}}return moves;}
-function genPipes(z,r){/* z = tier */const n=DIFF.pipes.n[z],count=DIFF.pipes.count[z],heights=Array(count).fill(1);for(let extra=n-count;extra>0;extra--)heights[ri(r,count)]++;
- const pipe=Array(n*n),masks=Array(n*n).fill(0),ends=[];let base=0;
- for(let p=0;p<count;p++){const path=[],flip=r()<.5,reverse=r()<.5;for(let row=0;row<heights[p];row++){const y=base+(reverse?heights[p]-1-row:row);for(let col=0;col<n;col++){const x=((row%2===0)!==flip)?col:n-1-col;path.push(y*n+x);}}
-  path.forEach(i=>pipe[i]=p);for(let k=0;k<path.length-1;k++){const i=path[k],j=path[k+1],d=j===i+1?1:j===i-1?3:j===i+n?2:0;masks[i]|=1<<d;masks[j]|=1<<((d+2)%4);}
-  const first=path[0],last=path[path.length-1],fd=first%n===0?3:1,ld=last%n===0?3:1;masks[first]|=1<<fd;masks[last]|=1<<ld;ends.push([[first,fd],[last,ld]]);base+=heights[p];}
- const shape=masks.map(m=>pipeRotations(5).includes(m)?5:3),pz={t:2,mode:'pipes',n,count,pipe,shape,ends};
- // Shuffle orientations only; the hidden construction is discarded. Prove via independent constraint search.
- let s;do{s={a:shape.map(m=>{for(let k=ri(r,4);k>0;k--)m=rotPipe(m);return m;})};}while(pipesSolved(pz,s));
- if(!solvePipes(pz,s))throw new Error('pipe generation verification failed');return {pz,s};}
+const pipeCanon=m=>Math.min(...pipeRotations(m)),pipeBits=m=>(m&1)+(m>>1&1)+(m>>2&1)+(m>>3&1);
+function pipeNb(n,i,d){const x=i%n+PIPE_DIR[d][0],y=(i/n|0)+PIPE_DIR[d][1];return x<0||y<0||x>=n||y>=n?-1:y*n+x;}
+function pipeTaps(from,to){let m=from;for(let k=0;k<4;k++){if(m===to)return k;m=rotPipe(m);}return 99;}
+// the rotations a tile may take before any neighbour logic: outlets must be met, no opening faces a rock; rocks have none
+function pipeDomains(pz){const n=pz.n,port=new Set();pz.ends.forEach(e=>e.forEach(([i,d])=>port.add(i*4+d)));
+ return pz.shape.map((m,i)=>pz.rock[i]?[0]:pipeRotations(m).filter(v=>{for(let d=0;d<4;d++){const j=pipeNb(n,i,d);if(j<0){if(port.has(i*4+d)&&!(v&(1<<d)))return false;}else if(pz.rock[j]&&(v&(1<<d)))return false;}return true;}));}
+// joins: each pipe's outlets in one network, no network with two pipes, every tile in a network that reaches an outlet
+function pipeNetOk(pz,a){const n=pz.n,comp=new Array(a.length).fill(-1);let c=0;
+ for(let i=0;i<a.length;i++){if(comp[i]>=0||pz.rock[i])continue;const q=[i];comp[i]=c;while(q.length){const k=q.pop();for(let d=0;d<4;d++)if(a[k]&(1<<d)){const j=pipeNb(n,k,d);if(j>=0&&!pz.rock[j]&&comp[j]<0){comp[j]=c;q.push(j);}}}c++;}
+ const owner=new Map();for(let p=0;p<pz.ends.length;p++){const cs=new Set(pz.ends[p].map(([i])=>comp[i]));if(cs.size!==1)return false;const k=[...cs][0];if(owner.has(k))return false;owner.set(k,p);}
+ for(let i=0;i<a.length;i++)if(!pz.rock[i]&&!owner.has(comp[i]))return false;return true;}
+function pipesSolved(pz,s){if(!s||!Array.isArray(s.a)||!pz||pz.v!==2||s.a.length!==pz.shape.length)return false;const n=pz.n,ds=pipeDomains(pz);if(s.a.some((m,i)=>!ds[i].includes(m)))return false;
+ for(let i=0;i<s.a.length;i++)for(let d=0;d<4;d++){const j=pipeNb(n,i,d);if(j>=0&&!pz.rock[i]&&!pz.rock[j]&&!!(s.a[i]&(1<<d))!==!!(s.a[j]&(1<<((d+2)%4))))return false;}return pipeNetOk(pz,s.a);}
+// the solver: neighbour logic (arc consistency on every shared side) + guessing on the tile with the fewest choices.
+// Returns {sols (up to lim), guesses (branch points), dead (branches that failed), fixed (share of tiles fixed by logic alone), over}.
+function pipeSearch(pz,lim,maxGuess){const n=pz.n,N=pz.shape.length,R=pipeDomains(pz),ON=[],st={sols:[],guesses:0,dead:0,fixed:0,over:false};
+ for(let i=0;i<N;i++){ON.push([0,0,0,0]);R[i].forEach((m,k)=>{for(let d=0;d<4;d++)if(m&(1<<d))ON[i][d]|=1<<k;});}
+ const FULL=R.map(r=>(1<<r.length)-1),pc=x=>(x&1)+(x>>1&1)+(x>>2&1)+(x>>3&1),wall=(i,d)=>{const j=pipeNb(n,i,d);return j<0||pz.rock[j];};
+ function prop(dom,q){while(q.length){const i=q.pop();if(pz.rock[i])continue;for(let d=0;d<4;d++){const j=pipeNb(n,i,d);if(j<0||pz.rock[j])continue;const e=(d+2)%4,jOn=dom[j]&ON[j][e],jOff=dom[j]&~ON[j][e]&FULL[j];
+    let k=dom[i];if(!jOn)k&=~ON[i][d];if(!jOff)k&=ON[i][d];if(k!==dom[i]){if(!k)return false;dom[i]=k;q.push(i);for(let d2=0;d2<4;d2++){const j2=pipeNb(n,i,d2);if(j2>=0&&!pz.rock[j2])q.push(j2);}}}}return true;}
+ const d0=Int8Array.from(FULL);if(!prop(d0,[...Array(N).keys()]))return st;let tiles=0,fx=0;for(let i=0;i<N;i++)if(!pz.rock[i]){tiles++;if(pc(d0[i])===1)fx++;}st.fixed=fx/tiles;
+ (function rec(dom){if(st.sols.length>=lim||st.over)return;let k=-1,kc=9;for(let i=0;i<N;i++){const c=pc(dom[i]);if(c>1&&c<kc){k=i;kc=c;}}
+  if(k<0){const a=R.map((r,i)=>r[31-Math.clz32(dom[i])]);if(pipesSolved(pz,{a}))st.sols.push(a);else st.dead++;return;}
+  if(++st.guesses>maxGuess){st.over=true;return;}
+  for(let b=0;b<R[k].length;b++){if(!(dom[k]&(1<<b)))continue;const nx=dom.slice();nx[k]=1<<b;const q=[];for(let d=0;d<4;d++){const j=pipeNb(n,k,d);if(j>=0&&!pz.rock[j])q.push(j);}if(prop(nx,q))rec(nx);else st.dead++;if(st.sols.length>=lim||st.over)return;}})(d0);
+ return st;}
+// moves = tile taps from state s to the one answer (null if none)
+function solvePipes(pz,s){const st=pipeSearch(pz,1,Infinity);if(!st.sols.length)return null;const a=st.sols[0],moves=[];for(let i=0;i<a.length;i++){for(let k=pipeTaps(s.a[i],a[i]);k>0;k--)moves.push(i);}return moves;}
+// difficulty meter (tests, tools/pipe-metrics.js): fewest taps, answers (capped), guesses, dead ends, fixed share, pieces
+function pipeMetrics(pz,s,cap){const st=pipeSearch(pz,cap||50,Infinity),tiles=pz.shape.filter((m,i)=>!pz.rock[i]);
+ return {n:pz.n,pipes:pz.count,outlets:pz.ends.reduce((t,e)=>t+e.length,0),rocks:pz.rock.filter(Boolean).length,solutions:st.sols.length,
+  minTaps:st.sols.length?Math.min(...st.sols.map(a=>a.reduce((t,m,i)=>t+pipeTaps(s.a[i],m),0))):null,guesses:st.guesses,deadEnds:st.dead,fixed:st.fixed,
+  capTiles:tiles.filter(m=>pipeBits(m)===1).length,teeTiles:tiles.filter(m=>pipeBits(m)===3).length,straight:tiles.filter(m=>m===5).length/tiles.length,startCorrect:st.sols.length?s.a.filter((m,i)=>!pz.rock[i]&&m===st.sols[0][i]&&pipeRotations(m).length>1).length:null};}
+function pipeRoute(n,r,blocked,from,goal){const w=Array.from({length:n*n},()=>1+ri(r,9)),dist=new Array(n*n).fill(1e9),prev=new Array(n*n).fill(-1),done=new Uint8Array(n*n);dist[from]=0;
+ for(;;){let u=-1;for(let i=0;i<n*n;i++)if(!done[i]&&dist[i]<1e9&&(u<0||dist[i]<dist[u]))u=i;if(u<0)return null;done[u]=1;if(goal.has(u)&&u!==from){const p=[u];while(p[0]!==from)p.unshift(prev[p[0]]);return p;}
+  for(let d=0;d<4;d++){const j=pipeNb(n,u,d);if(j<0||done[j]||(blocked[j]&&!goal.has(j)))continue;if(dist[u]+w[j]<dist[j]){dist[j]=dist[u]+w[j];prev[j]=u;}}}}
+function pipeBuild(z,r){const D=DIFF.pipes,n=D.n[z],N=n*n,rock=new Array(N).fill(false),used=new Array(N).fill(false),mask=new Array(N).fill(0),ends=[];
+ for(let k=0;k<D.rocks[z];){const i=ri(r,N),x=i%n,y=i/n|0;if(x===0||y===0||x===n-1||y===n-1||rock[i])continue;rock[i]=true;k++;}
+ const ports=[];for(let i=0;i<n;i++)ports.push([i,0],[(n-1)*n+i,2],[i*n,3],[i*n+n-1,1]);const portCell=new Set();
+ const take=()=>{for(let t=0;t<60;t++){const p=ports[ri(r,ports.length)];if(!portCell.has(p[0])&&!used[p[0]]){portCell.add(p[0]);return p;}}return null;};
+ const link=(i,j)=>{for(let d=0;d<4;d++)if(pipeNb(n,i,d)===j){mask[i]|=1<<d;mask[j]|=1<<((d+2)%4);}};
+ for(let p=0;p<D.count[z];p++){const a=take(),b=a&&take();if(!b)return null;const path=pipeRoute(n,r,used.map((u,i)=>u||rock[i]),a[0],new Set([b[0]]));if(!path||path.length<4)return null;
+  path.forEach(i=>used[i]=true);for(let k=0;k<path.length-1;k++)link(path[k],path[k+1]);mask[a[0]]|=1<<a[1];mask[b[0]]|=1<<b[1];const e=[a,b];
+  if(p<D.tees[z]){const c=take();if(!c)return null;const on=new Set(path.filter(i=>i!==a[0]&&i!==b[0]&&pipeBits(mask[i])<3)),pth=pipeRoute(n,r,used.map((u,i)=>(u||rock[i])&&!on.has(i)),c[0],on);if(!pth)return null;
+   pth.slice(0,-1).forEach(i=>used[i]=true);for(let k=0;k<pth.length-1;k++)link(pth[k],pth[k+1]);mask[c[0]]|=1<<c[1];e.push(c);}
+  ends.push(e);}
+ for(;;){const opts=[];let free=0;for(let i=0;i<N;i++){if(used[i]||rock[i])continue;free++;for(let d=0;d<4;d++){const j=pipeNb(n,i,d);if(j>=0&&used[j]&&pipeBits(mask[j])<3)opts.push([i,j]);}}
+  if(!free)break;if(!opts.length){/* a pocket no branch can reach becomes stone (at most one extra rock) */for(let i=0;i<N;i++)if(!used[i]&&!rock[i])rock[i]=true;break;}const [i,j]=opts[ri(r,opts.length)];link(i,j);used[i]=true;}
+ if(rock.filter(Boolean).length>D.rocks[z]+1)return null;return {n,rock,mask,ends};}
+function genPipes(z,r){/* z = tier */const D=DIFF.pipes;
+ for(let tries=1;tries<=4000;tries++){const b=pipeBuild(z,r);if(!b)continue;const shape=b.mask.map((m,i)=>b.rock[i]?0:pipeCanon(m)),pz={t:2,mode:'pipes',v:2,n:b.n,count:b.ends.length,shape,rock:b.rock,ends:b.ends};
+  const tiles=shape.filter((m,i)=>!b.rock[i]);if(tiles.filter(m=>m===5).length>D.maxStraight*tiles.length)continue;
+  const st=pipeSearch(pz,2,D.maxGuess[z]-1);if(st.over||st.sols.length!==1||st.guesses<D.minGuess[z]||st.fixed>D.maxFixed[z])continue;const sol=st.sols[0];
+  // every tile starts wrong; then the fewest taps is moved into the tier's band by turning 4-way tiles one step past (3 taps) or one short (1 tap)
+  const a=sol.map((m,i)=>{if(b.rock[i])return 0;const o=pipeRotations(m).filter(v=>v!==m);return o.length?o[ri(r,o.length)]:m;}),taps=()=>a.reduce((t,m,i)=>t+pipeTaps(m,sol[i]),0);
+  const four=shuffle(r,a.map((_,i)=>i).filter(i=>pipeRotations(sol[i]).length===4));
+  for(const i of four){const t=taps();if(t>=D.minRot[z]&&t<D.maxRot[z])break;if(t<D.minRot[z]&&pipeTaps(a[i],sol[i])<3)a[i]=rotPipe(sol[i]);else if(t>=D.maxRot[z]&&pipeTaps(a[i],sol[i])>1)a[i]=rotPipe(rotPipe(rotPipe(sol[i])));}
+  const t=taps();if(t<D.minRot[z]||t>=D.maxRot[z])continue;const s={a};pz.tries=tries;return {pz,s};}
+ throw new Error('pipe generation failed');}
 function sudokuGroups(pz){const n=pz.n,groups=[];for(let y=0;y<n;y++)groups.push(Array.from({length:n},(_,x)=>y*n+x));for(let x=0;x<n;x++)groups.push(Array.from({length:n},(_,y)=>y*n+x));
  for(let y=0;y<n;y+=pz.bh)for(let x=0;x<n;x+=pz.bw){const g=[];for(let dy=0;dy<pz.bh;dy++)for(let dx=0;dx<pz.bw;dx++)g.push((y+dy)*n+x+dx);groups.push(g);}return groups;}
 function sudokuValid(pz,a,complete){if(!Array.isArray(a)||a.length!==pz.n*pz.n||a.some(v=>!Number.isInteger(v)||v<0||v>pz.n||complete&&v===0))return false;
@@ -145,14 +197,14 @@ const GEN=[genMirror,genLights,genContent,genBlock,genTile];
 function make(type,zone,seed,tier){const t=tier||tierOf(zone),r=rng(seed);const g=(type==="pipes"?genPipes:type==="sudoku"?genSudoku:GEN[type])(t,r,zone);g.pz.zone=zone;g.pz.tier=t;g.pz.seed=seed;return g;}
 // t2768u: a kept state from before this change (old lever shape {p:[...]}) or any state that does not fit the puzzle is not used; the caller starts fresh.
 function fits(pz,s){if(!s||typeof s!=="object")return false;if(pz.t===0)return Array.isArray(s.o)&&s.o.length===pz.mir.length;if(pz.t===1)return lightsOk(pz,s);
- if(pz.t===2)return Array.isArray(s.a)&&s.a.length===(pz.mode==="pipes"?pz.shape.length:pz.n*pz.n);if(pz.t===3)return Array.isArray(s.q)&&s.q.length===pz.blk.length;return Array.isArray(s.a)&&s.a.length===pz.n*pz.n;}
+ if(pz.t===2){if(pz.mode!=="pipes")return Array.isArray(s.a)&&s.a.length===pz.n*pz.n;/* t3335u phase 5: a kept pipe state must be v2 tile turns of this board */const ds=pz.v===2?pipeDomains(pz):null;return !!ds&&Array.isArray(s.a)&&s.a.length===pz.shape.length&&s.a.every((m,i)=>pz.rock[i]?m===0:pipeRotations(pz.shape[i]).includes(m));}if(pz.t===3)return Array.isArray(s.q)&&s.q.length===pz.blk.length;return Array.isArray(s.a)&&s.a.length===pz.n*pz.n;}
 function forRoom(room){return make(room.p,room.z,(room.id+1)*9973+17*room.z);}
 function clone(s){return JSON.parse(JSON.stringify(s));}
 // apply one move; returns the new state (input not changed). Moves: 0 mirror k, 1 Lights Out tile i, 2 pipe tile index or Sudoku [cell, value], 3 [block, dir], 4 tile position
 function apply(pz,s,mv){s=clone(s);
  if(pz.t===0){if(mv>=0&&mv<pz.mir.length)s.o[mv]^=1;}
  else if(pz.t===1){if(lightsOk(pz,s)&&Number.isInteger(mv)&&mv>=0&&mv<pz.n*pz.n)s.g=lightsPress(pz.n,s.g,mv);}
- else if(pz.t===2){if(pz.mode==="pipes"){if(Number.isInteger(mv)&&mv>=0&&mv<s.a.length)s.a[mv]=rotPipe(s.a[mv]);}
+ else if(pz.t===2){if(pz.mode==="pipes"){if(Array.isArray(s.a)&&Number.isInteger(mv)&&mv>=0&&mv<s.a.length&&!(pz.rock&&pz.rock[mv]))s.a[mv]=rotPipe(s.a[mv]);/* t3335u phase 5: rocks never turn; a broken state is left alone */}
   else if(pz.mode==="sudoku"&&Array.isArray(mv)){const [i,v]=mv;if(Number.isInteger(i)&&i>=0&&i<s.a.length&&!pz.given[i]&&Number.isInteger(v)&&v>=0&&v<=pz.n){s.a[i]=v;s.wrong=sudokuValid(pz,s.a,false)?0:1;}}}
  else if(pz.t===3){const[i,d]=mv;if(blockMoves(pz,s).some(m=>m[0]===i&&m[1]===d))return bstep(pz,s,i,d);}
  else if(pz.t===4){const b=s.a.indexOf(0);if(tileNb(pz.n,b).includes(mv)){s.a[b]=s.a[mv];s.a[mv]=0;}}
@@ -160,8 +212,8 @@ function apply(pz,s,mv){s=clone(s);
 function solved(pz,s){if(pz.t===0)return trace(pz,s).exit===pz.tgt;if(pz.t===1)return lightsOk(pz,s)&&s.g.every(v=>v===0);
  if(pz.t===2)return pz.mode==="pipes"?pipesSolved(pz,s):pz.mode==="sudoku"&&sudokuValid(pz,s.a,true);if(pz.t===3)return bsolved(pz,s);return tsolved(pz,s);}
 function paramsTier(t){const D=DIFF;return{mirror:`${D.mirror.n[t]}x${D.mirror.n[t]}, ${D.mirror.m[t]} mirrors, beam uses ${D.mirror.hit[t]}+, ${D.mirror.minFlip[t]}+ turns`,lights:`${D.lights.n[t]}x${D.lights.n[t]} Lights Out, ${D.lights.minPress[t]}+ presses`,
- pipes:`${D.pipes.n[t]}x${D.pipes.n[t]}, ${D.pipes.count[t]} separate pipe connections`,sudoku:`${D.sudoku.n[t]}x${D.sudoku.n[t]} Sudoku, ${D.sudoku.clues[t]} or fewer clues`,block:`${D.block.n[t]}x${D.block.n[t]}, ${D.block.b[t]} blocks, ${D.block.minMoves[t]}+ moves`,tile:`${D.tile.n[t]}x${D.tile.n[t]}, ${D.tile.minDist[t]}+ slides`};}
+ pipes:`${D.pipes.n[t]}x${D.pipes.n[t]}, ${D.pipes.count[t]} pipes${D.pipes.tees[t]?", "+D.pipes.tees[t]+" with 3 outlets":""}, ${D.pipes.rocks[t]} rock${D.pipes.rocks[t]>1?"s":""}, ${D.pipes.minRot[t]}+ turns`,sudoku:`${D.sudoku.n[t]}x${D.sudoku.n[t]} Sudoku, ${D.sudoku.clues[t]} or fewer clues`,block:`${D.block.n[t]}x${D.block.n[t]}, ${D.block.b[t]} blocks, ${D.block.minMoves[t]}+ moves`,tile:`${D.tile.n[t]}x${D.tile.n[t]}, ${D.tile.minDist[t]}+ slides`};}
 function params(z){return paramsTier(tierOf(z));}
-const P={rng,make,forRoom,apply,solved,fits,trace,lightsMask,lightsPress,lightsSolve,mirrorWithin,tileMan,occ,farBlocks,blockMoves,bfsBlocks,solvePipes,solveSudoku,sudokuSearch,sudokuValid,pipesSolved,rotPipe,tileNb,minPress,DIFF,ZONE_TIER,BOSS_TIER,TIERS,tierOf,NAMES,params,paramsTier,clone};
+const P={rng,make,forRoom,apply,solved,fits,trace,lightsMask,lightsPress,lightsSolve,mirrorWithin,tileMan,occ,farBlocks,blockMoves,bfsBlocks,solvePipes,pipeSearch,pipeMetrics,pipeDomains,pipeNetOk,pipeTaps,pipeRotations,solveSudoku,sudokuSearch,sudokuValid,pipesSolved,rotPipe,tileNb,minPress,DIFF,ZONE_TIER,BOSS_TIER,TIERS,tierOf,NAMES,params,paramsTier,clone};
 if(typeof module!=="undefined"&&module.exports)module.exports=P;else root.PUZ=P;
 })(this);
