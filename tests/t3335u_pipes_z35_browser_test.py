@@ -4,7 +4,7 @@ zone 3, 4, 5 and the boss row, with one room solved and the room that is now a p
 Each save is loaded through the title screen (long-press Continue), then the hero WALKS with real taps on the maze buttons from the camp
 to the pipe room's door, turns to it and taps the door drawn in the 3D view: the puzzle opens through the game's own door path (not a test hook).
  checks: position restored, the solved room stays solved, the open room is not solved, it opens as a fresh v2 pipe board at the
- room's tier (z3 t4, z4 t5, z5 t6, boss row t7), the title names the zone, board fits 360 px, no clipped buttons, no page errors.
+ room's tier (z3 t4, z4 t5, z5 t6, boss row t7), the title names the zone (the boss row says Boss Door since t3418u), board fits 360 px, no clipped buttons, no page errors.
  Random fights are switched off for the walk only (localStorage sota.dev.nofight=1, set AFTER the save has loaded).
  FINAL_LOCK: the boss door lock is still Lights Out at tier 7, seed 713507.
 Usage: python tests/t3335u_pipes_z35_browser_test.py [base_url]   (Z35_SHOTS=dir for screenshots, Z35_SAVES=dir of saved json)"""
@@ -62,7 +62,7 @@ def case(tag,key,shoot):
     title=ev(pg,'document.getElementById("ptitle").textContent');tiles=ev(pg,'document.querySelectorAll("#pboard [data-mv]").length')
     print('OPENED',json.dumps({'save':f'{tag}-{key}','steps_walked':n,'door_tap':tp,'room':rid,'mode':mode,'tier':tier,'v':v,'solved':st['solved'],'title':title,'tap_targets':tiles}),flush=True)
     T.check(mode=='pipes' and v==2,f'room {rid} is not a v2 pipe board ({mode},{v})');T.check(tier==TIER[key],f'tier {tier} != {TIER[key]}')
-    T.check(st['solved'] is False,'pipe room opens solved');T.check(f'Zone {ZN[key]}' in title,f'title {title!r}')
+    T.check(st['solved'] is False,'pipe room opens solved');T.check((' \u00b7 Boss Door' if key=='boss' else f' \u00b7 Zone {ZN[key]}') in title,f'title {title!r}')  # t3418u D: boss-row rooms say Boss Door
     T.check(tiles>0,'no tappable tiles')
     if shoot:shot(pg,f'{key}-room{rid}-pipes-tier{tier}-from-{tag}-save.png')
     else:noover(pg,f'{tag}-{key}')

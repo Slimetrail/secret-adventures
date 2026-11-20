@@ -1,6 +1,7 @@
 """t3335u title fix (VER 110): the puzzle screen title always shows in full, in the real game.
 For every puzzle type in every zone (room puzzles, the first room of each type and zone), plus the longest title
-(a doubled pipes door: "Pipe connections · Zone 2 · Double (1 of 2)"), at 360x780@3, 412x915@1 and 800x400 (landscape):
+(a doubled pipes door: "Pipe connections · Zone 2 · Double (1 of 2)"), the boss-row rooms 77 and 84 ("Pipe connections · Boss Door",
+plain and doubled; t3418u), at 360x780@3, 412x915@1 and 800x400 (landscape):
  each " · " part stays on one line, the whole text shows (no ellipsis, no clipping, no horizontal overflow), at most 2 lines, font >= 16 CSS px,
  the title box overlaps no visible button (reset, close, the fixed Party button, ...), and the board still fits on screen.
 Shots at 360x780@3 (toasts cleared, overflow + clip checks): pipes, Sudoku, Lights Out and the longest title.
@@ -67,11 +68,9 @@ def check_title(pg,label):
   T.check(m['fs']>=16,f'{label}: font under 16 px {m}');T.check(m['lines']<=2,f'{label}: more than 2 lines {m}')
   T.check(m['sw']<=m['cw']+1 and m['sh']<=m['ch']+1,f'{label}: title text cut {m}');T.check(m['ell']!='ellipsis','ellipsis');T.check(m['parts'] and all(n==1 for n in m['parts']),f'{label}: a title part is split across lines {m}')
   T.check(m['left']>=0 and m['right']<=m['vw'] and m['top']>=0,f'{label}: title off screen {m}');T.check(not m['overlap'],f'{label}: title under buttons {m["overlap"]}');T.check(not m['headHit'],f'{label}: a header button box intersects the title {m["headHit"]}')
-  if KNOWN_WIDE(label,m):print('KNOWN (already at 3c6b766, not part of this fix): mirror board 8 px past the right edge at 360',label,round(m['boardRight']),flush=True);T.check(m['boardRight']<=369,f'{label}: wider than before {m}')
-  else:T.check(m['boardRight']<=m['vw']+1,f'{label}: board off screen {m}')
+  # t3418u (commit D): the zone 4-5 mirror boards now fit too (they reached x=368 at 360 before), no allowance left
+  T.check(m['boardRight']<=m['vw']+1,f'{label}: board off screen {m}')
   T.check(m['boardBottom']<=m['vh']+1,f'{label}: board below the screen {m}');return m
-# 3c6b766 already drew the zone 4-5 mirror boards (44 px minimum cells) to x=368 at 360 wide; this fix does not change board widths
-KNOWN_WIDE=lambda label,m:m['vw']==360 and m['text'].startswith('Mirror beams') and (' Zone 4' in m['text'] or ' Zone 5' in m['text'])
 ROOMS='''(()=>{const o=[];for(let z=1;z<=5;z++)for(let p=0;p<=4;p++){const r=MAZE.rooms.find(x=>x.z===z&&x.p===p);if(r)o.push([r.id,z,p]);}return o;})()'''
 def all_titles(p,w,h,dpr,tag,shots=False):
   b,pg=game(p,w,h,dpr);rooms=ev(pg,ROOMS);T.check(len(rooms)>=20,f'rooms {rooms}');names=set()
@@ -82,6 +81,13 @@ def all_titles(p,w,h,dpr,tag,shots=False):
     if shots and ty==2 and z==3:shot(pg,f'title-sudoku-z3-room{rid}.png')
     ev(pg,'SOTA.puzzle.close()')
   T.check({'Mirror beams','Lights Out','Pipe connections','Sudoku','Moving blocks','Sliding tiles'}<=names,f'types seen {names}')
+  # t3418u: the boss-row pipe rooms 77 and 84 say "Boss Door" (not "Zone 5"), plain and doubled
+  for rid in (77,84):
+    ev(pg,f'SOTA.openPuzzle({rid})');pg.wait_for_timeout(200);m=check_title(pg,f'{tag} boss room {rid}');T.check(m['text']=='Pipe connections \u00b7 Boss Door',f'room {rid} title {m["text"]}')
+    if shots:shot(pg,f'title-boss-door-room{rid}.png')
+    ev(pg,'SOTA.puzzle.close()')
+  ev(pg,'(()=>{const L=SOTA.rpg.live();L.lockFail=Object.assign(L.lockFail||{},{77:2});})()');ev(pg,'SOTA.openPuzzle(77)');pg.wait_for_timeout(200)
+  m=check_title(pg,f'{tag} boss room 77 doubled');T.check(m['text']=='Pipe connections \u00b7 Boss Door \u00b7 Double (1 of 2)',f'doubled boss title {m["text"]}');ev(pg,'SOTA.puzzle.close()')
   # the longest title: a doubled pipes door (the Rogue's lockpick failed on it), zone 2 room 9
   ev(pg,'(()=>{const L=SOTA.rpg.live();L.lockFail=Object.assign(L.lockFail||{},{9:2});})()');ev(pg,'SOTA.openPuzzle(9)');pg.wait_for_timeout(200)
   m=check_title(pg,f'{tag} longest');T.check(m['text']=='Pipe connections \u00b7 Zone 2 \u00b7 Double (1 of 2)',f'longest title text {m["text"]}')

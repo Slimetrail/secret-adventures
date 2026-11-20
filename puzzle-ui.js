@@ -24,11 +24,16 @@ function layout(){const land=innerWidth>innerHeight;el.classList.toggle("land",l
 function keepParts(){const t=ttl.textContent||"";if(typeof document==="undefined"||!document.createElement||!ttl.replaceChildren||t.indexOf(" \u00B7 ")<0)return;const n=[];t.split(" \u00B7 ").forEach((x,i)=>{if(i)n.push(document.createTextNode(" \u00B7 "));const sp=document.createElement("span");sp.style.whiteSpace="nowrap";sp.textContent=x;n.push(sp);});ttl.replaceChildren(...n);}
 // t3335u title fix: the whole title always shows (no ellipsis): it wraps to at most 2 lines, shrinking from 21 px (19 px landscape) to 16 px if needed
 function fitTitle(){if(!ttl||!ttl.style||typeof ttl.scrollHeight!=="number")return;keepParts();const max=el.classList.contains("land")?19:21;let f=max;ttl.style.fontSize=f+"px";while(f>16&&ttl.scrollHeight>Math.ceil(2*1.2*f)+2){f--;ttl.style.fontSize=f+"px";}ttl.dataset.fs=f;}
+// t3418u: mirror board layout. Cells keep cellSize (44 px minimum); in portrait, if the 0.7-cell side margins (light source and
+// an outside gem) would push the board past the screen, the margins shrink to what is left (not under 0.3 cell), so 7x7 boards fit 360 px.
+function mirLayout(n){const L=layout(),c=cellSize(n,1.4);let pad=Math.round(c*.7);const room=innerWidth-10-n*c,tight=!L.land&&2*pad>room;if(tight)pad=Math.max(Math.ceil(c*.3),Math.floor(room/2));return{c,pad,tight,W:n*c+2*pad};}
+// t3418u: the two boss-row pipe rooms (77, 84; PIPE_ROOMS 1 = boss tier) are labelled "Boss Door" instead of "Zone 5"
+function zoneLabel(id,z){return P.PIPE_ROOMS&&P.PIPE_ROOMS[id]===1?"Boss Door":"Zone "+z;}
 function cellSize(n,extra){const L=layout();return Math.max(44,Math.floor(Math.min(L.aw/(n+extra),L.ah/(n+extra))));}
 const svg=(w,h,inner)=>`<svg viewBox="0 0 ${w} ${h}" width="${w}" height="${h}" style="position:absolute;left:0;top:0;pointer-events:none">${inner}</svg>`;
 function btn(cls,attrs,html,style){return `<button class="pz ${cls}" ${attrs} style="${style||""}">${html}</button>`;}
 function render(){const t0=performance.now();const {pz,s}=cur,done=P.solved(pz,s);let h="";
- if(pz.t===0){const n=pz.n,c=cellSize(n,1.4),pad=Math.round(c*.7),W=n*c+2*pad,tr=P.trace(pz,s),om=new Map();pz.mir.forEach((m,k)=>om.set(m,k));
+ if(pz.t===0){const n=pz.n,ML=mirLayout(n),c=ML.c,pad=ML.pad,W=ML.W,tr=P.trace(pz,s),om=new Map();pz.mir.forEach((m,k)=>om.set(m,k));
   const[tx,ty]=pz.tgt.split(",").map(Number);
   for(let y=0;y<n;y++)for(let x=0;x<n;x++){const k=om.get(y*n+x),st=`left:${pad+x*c}px;top:${pad+y*c}px;width:${c}px;height:${c}px`;
    if(k===undefined)h+=`<div class="pcell" style="${st}"></div>`;
@@ -36,7 +41,7 @@ function render(){const t0=performance.now();const {pz,s}=cur,done=P.solved(pz,s
     h+=btn("pmir",`data-mv="${k}" aria-label="Mirror"`,`<svg viewBox="0 0 ${c} ${c}" width="100%" height="100%"><path d="${l}" stroke="#2b1a0e" stroke-width="${c*.16}" stroke-linecap="round"/><path d="${l}" stroke="#cfe6f0" stroke-width="${c*.07}" stroke-linecap="round"/></svg>`,st);}}
   const P2=([x,y])=>`${pad+(x+.5)*c},${pad+(y+.5)*c}`;
   let ln=`<polyline points="${tr.pts.map(P2).join(" ")}" fill="none" stroke="rgba(255,190,60,.9)" stroke-width="${c*.12}" stroke-linejoin="round"/><polyline points="${tr.pts.map(P2).join(" ")}" fill="none" stroke="#fff6c8" stroke-width="${c*.04}"/>`;
-  const sx=pad-c*.45,sy=pad+(pz.r+.5)*c;ln+=`<rect x="${sx-c*.22}" y="${sy-c*.22}" width="${c*.44}" height="${c*.44}" fill="#5a3418" stroke="#2b1a0e" stroke-width="2"/><circle cx="${sx+c*.12}" cy="${sy}" r="${c*.1}" fill="#ffd060"/>`;
+  const sr=ML.tight?Math.min(c*.22,pad/2-1):c*.22,sx=ML.tight?pad/2:pad-c*.45,sy=pad+(pz.r+.5)*c;ln+=`<rect x="${sx-sr}" y="${sy-sr}" width="${2*sr}" height="${2*sr}" fill="#5a3418" stroke="#2b1a0e" stroke-width="2"/><circle cx="${ML.tight?sx+sr*.55:sx+c*.12}" cy="${sy}" r="${ML.tight?sr*.45:c*.1}" fill="#ffd060"/>`;
   const gx=pad+(Math.min(n-1,Math.max(0,tx))+.5)*c+(tx<0?-c*.55:tx>=n?c*.55:0),gy=pad+(Math.min(n-1,Math.max(0,ty))+.5)*c+(ty<0?-c*.55:ty>=n?c*.55:0),gr=c*.24;
   ln+=`<path d="M${gx} ${gy-gr} L${gx+gr} ${gy} L${gx} ${gy+gr} L${gx-gr} ${gy} Z" fill="${done?"#ffe680":"#3aa0a0"}" stroke="#2b1a0e" stroke-width="2.5"/>`;
   h=`<div class="pgrid" style="width:${W}px;height:${W}px;background:${ZC[pz.zone]}33">${h}${svg(W,W,ln)}</div>`;}
@@ -82,7 +87,7 @@ board.addEventListener("pointerdown",e=>{const b=e.target.closest("button");if(!
  if(b.dataset.mv!==undefined){const v=b.dataset.mv;move(v==="clr"?"clr":+v);}});
 function open(id,cmd){const g=gen(id);const ks=kept.get(gk(id));/* t2768u: a kept state that does not fit this puzzle (e.g. old lever presses) starts fresh */if(ks&&!P.fits(g.pz,ks))kept.delete(gk(id));
  cur={id,cmd,pz:g.pz,s:ks&&P.fits(g.pz,ks)?ks:P.clone(g.s),start:g.s};sel=cur.pz.t===3?0:-1;sudokuCell=-1;openFlag=true;el.classList.add("open");
- ttl.textContent=(cur.pz.t===2?(cur.pz.mode==="pipes"?"Pipe connections":"Sudoku"):P.NAMES[cur.pz.t])+" \u00B7 Zone "+cur.pz.zone;info.textContent=cur.pz.t===2?(cur.pz.mode==="pipes"?INS_PIPES:INS_SUDOKU):INS[cur.pz.t];
+ ttl.textContent=(cur.pz.t===2?(cur.pz.mode==="pipes"?"Pipe connections":"Sudoku"):P.NAMES[cur.pz.t])+" \u00B7 "+zoneLabel(id,cur.pz.zone);info.textContent=cur.pz.t===2?(cur.pz.mode==="pipes"?INS_PIPES:INS_SUDOKU):INS[cur.pz.t];
  const L=rounds(id);if(L>0)ttl.textContent+=" \u00B7 Double ("+(GL().total-L+1)+" of "+GL().total+")";el.dataset.double=L;lockBtn();render();fitTitle();}
 // t2759u Rogue's lockpick on this door: only a rogue hero carrying one, on a normal (not doubled, not solved) room door. Never the boss door
 // (the boss locks are story.js FINAL_LOCK puzzles, not room puzzles, so they never open this screen).
