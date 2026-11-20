@@ -174,7 +174,7 @@ test('maze cache pins advance together without changing combat pins',()=>{
  assert.match(sw,/^const VER="110",/); // gear rework rebased on live VER 99
  for(const source of [html,sw]){
   assert.ok(source.includes('maze-data.js?v=17'));assert.ok(!source.includes('maze-data.js?v=16'));
-  assert.ok(source.includes("rules.js?v=28"));assert.ok(source.includes("party.js?v=46"));
+  assert.ok(source.includes("rules.js?v=29"));assert.ok(source.includes("party.js?v=47"));
  }
 });
 console.log(`${passed} passed; 0 failed`);

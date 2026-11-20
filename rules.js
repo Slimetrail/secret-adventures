@@ -19,13 +19,53 @@ const RACES={
  cat:{name:"Cat person",classes:["mage","rogue","warrior"],armor:1,anyWeapon:false,base:{str:2,sta:9,con:9,man:5},carry:0.6}};
 function allowed(race,cls){return !!(RACES[race]&&CLASSES[cls]&&RACES[race].classes.includes(cls));}
 function armorCap(c){return RACES[c.race].armor;} // armor limits come from race only, as in the design sheet
-// skills: k = attack kind (phys / magic / heal / guard), p = power, mp = cost
+// skills: k = attack kind (phys / magic / heal / guard), p = power, mp = cost (rank 1), lv = unlock level (t3335u), hide = makes the user hidden (rogue)
+// t3335u item 1: 16 per class (64 total). The id is stable and is also the skill-icon id (rank icons <id>, <id>2, <id>3).
 const SKILLS={
- warrior:[{id:"cleave",n:"Cleave",k:"phys",p:1.6,mp:3,all:1},{id:"bash",n:"Shield Bash",k:"phys",p:1.4,mp:2},{id:"rally",n:"Rally",k:"guard",p:1,mp:3},{id:"rage",n:"Berserk Blow",k:"phys",p:2.4,mp:6},{id:"quake",n:"Ground Slam",k:"phys",p:1.9,mp:8,all:1},{id:"titan",n:"Titan Strike",k:"phys",p:3.4,mp:12}],
- rogue:[{id:"stab",n:"Backstab",k:"phys",p:1.8,mp:3},{id:"poison",n:"Poison Edge",k:"phys",p:1.5,mp:2},{id:"smoke",n:"Smoke Veil",k:"guard",p:1,mp:3},{id:"flurry",n:"Blade Flurry",k:"phys",p:1.3,mp:6,all:1},{id:"shadow",n:"Shadow Step",k:"phys",p:2.6,mp:8},{id:"assassin",n:"Final Cut",k:"phys",p:3.4,mp:12}],
- archer:[{id:"aimed",n:"Aimed Shot",k:"phys",p:1.8,mp:3},{id:"volley",n:"Volley",k:"phys",p:1.2,mp:4,all:1},{id:"pin",n:"Pinning Arrow",k:"phys",p:1.5,mp:3},{id:"hawk",n:"Hawk Eye",k:"phys",p:2.4,mp:6},{id:"rain",n:"Arrow Rain",k:"phys",p:1.8,mp:9,all:1},{id:"star",n:"Star Arrow",k:"phys",p:3.4,mp:12}],
- mage:[{id:"bolt",n:"Arcane Bolt",k:"magic",p:1.8,mp:3},{id:"frost",n:"Frost Shard",k:"magic",p:1.6,mp:3},{id:"mend",n:"Mend",k:"heal",p:1.6,mp:4},{id:"storm",n:"Void Storm",k:"magic",p:1.4,mp:7,all:1},{id:"nova",n:"Star Nova",k:"magic",p:2.8,mp:9},{id:"rift",n:"Crystal Rift",k:"magic",p:2.2,mp:14,all:1}]};
-function skillSlots(level){return 1+Math.floor(Math.min(level,CAP)/3);} // one at start, one more every 3 levels
+ warrior:[{id:"cleave",n:"Cleave",k:"phys",p:1.6,mp:3,all:1,lv:1},{id:"bash",n:"Shield Bash",k:"phys",p:1.4,mp:2,lv:1},{id:"rally",n:"Rally",k:"guard",p:1,mp:3,lv:1},{id:"rage",n:"Berserk Blow",k:"phys",p:2.4,mp:6,lv:6},{id:"quake",n:"Ground Slam",k:"phys",p:1.9,mp:8,all:1,lv:9},{id:"titan",n:"Titan Strike",k:"phys",p:3.4,mp:12,lv:12},{id:"sunder",n:"Sunder",k:"phys",p:2.6,mp:9,lv:15},{id:"whirl",n:"Whirlwind",k:"phys",p:2,mp:11,all:1,lv:18},{id:"bulwark",n:"Bulwark",k:"guard",p:1,mp:6,lv:21},{id:"crush",n:"Skull Crusher",k:"phys",p:3,mp:13,lv:24},{id:"earth",n:"Earthsplitter",k:"phys",p:2.4,mp:15,all:1,lv:27},{id:"lion",n:"Lion Strike",k:"phys",p:3.6,mp:17,lv:30},{id:"steelstorm",n:"Storm of Steel",k:"phys",p:2.8,mp:19,all:1,lv:33},{id:"colossus",n:"Colossus Blow",k:"phys",p:4,mp:21,lv:36},{id:"warlord",n:"Warlord's Wrath",k:"phys",p:3.2,mp:24,all:1,lv:39},{id:"worldbreaker",n:"Worldbreaker",k:"phys",p:4.8,mp:28,lv:45}],
+ rogue:[{id:"stab",n:"Backstab",k:"phys",p:1.8,mp:3,lv:1},{id:"poison",n:"Poison Edge",k:"phys",p:1.5,mp:2,lv:1},{id:"smoke",n:"Smoke Veil",k:"guard",p:1,mp:3,lv:1,hide:1},{id:"flurry",n:"Blade Flurry",k:"phys",p:1.3,mp:6,all:1,lv:6},{id:"shadow",n:"Shadow Step",k:"phys",p:2.6,mp:8,lv:9},{id:"assassin",n:"Final Cut",k:"phys",p:3.4,mp:12,lv:12},{id:"gouge",n:"Gouge",k:"phys",p:2.6,mp:8,lv:15},{id:"fan",n:"Fan of Knives",k:"phys",p:1.9,mp:10,all:1,lv:18},{id:"vanish",n:"Vanish",k:"guard",p:1,mp:6,lv:21,hide:1},{id:"venomfang",n:"Venom Fang",k:"phys",p:3,mp:12,lv:24},{id:"nightblades",n:"Night Blades",k:"phys",p:2.3,mp:14,all:1,lv:27},{id:"heartseeker",n:"Heartseeker",k:"phys",p:3.6,mp:16,lv:30},{id:"shadowdance",n:"Shadow Dance",k:"phys",p:2.7,mp:18,all:1,lv:33},{id:"deathmark",n:"Death Mark",k:"phys",p:4,mp:20,lv:36},{id:"eclipse",n:"Eclipse Cut",k:"phys",p:3.2,mp:23,all:1,lv:39},{id:"nightfall",n:"Nightfall",k:"phys",p:4.8,mp:27,lv:45}],
+ archer:[{id:"aimed",n:"Aimed Shot",k:"phys",p:1.8,mp:3,lv:1},{id:"volley",n:"Volley",k:"phys",p:1.2,mp:4,all:1,lv:1},{id:"pin",n:"Pinning Arrow",k:"phys",p:1.5,mp:3,lv:1},{id:"hawk",n:"Hawk Eye",k:"phys",p:2.4,mp:6,lv:6},{id:"rain",n:"Arrow Rain",k:"phys",p:1.8,mp:9,all:1,lv:9},{id:"star",n:"Star Arrow",k:"phys",p:3.4,mp:12,lv:12},{id:"piercing",n:"Piercing Shot",k:"phys",p:2.6,mp:8,lv:15},{id:"scatter",n:"Scatter Shot",k:"phys",p:1.9,mp:10,all:1,lv:18},{id:"eagle",n:"Eagle Stance",k:"guard",p:1,mp:6,lv:21},{id:"longshot",n:"Longshot",k:"phys",p:3,mp:12,lv:24},{id:"thorns",n:"Thorn Rain",k:"phys",p:2.3,mp:14,all:1,lv:27},{id:"huntmark",n:"Hunter's Mark",k:"phys",p:3.6,mp:16,lv:30},{id:"tempest",n:"Arrow Tempest",k:"phys",p:2.7,mp:18,all:1,lv:33},{id:"sunshot",n:"Sun Arrow",k:"phys",p:4,mp:20,lv:36},{id:"meteor",n:"Meteor Volley",k:"phys",p:3.2,mp:23,all:1,lv:39},{id:"comet",n:"Comet Arrow",k:"phys",p:4.8,mp:27,lv:45}],
+ mage:[{id:"bolt",n:"Arcane Bolt",k:"magic",p:1.8,mp:3,lv:1},{id:"frost",n:"Frost Shard",k:"magic",p:1.6,mp:3,lv:1},{id:"mend",n:"Mend",k:"heal",p:1.6,mp:4,lv:1},{id:"storm",n:"Void Storm",k:"magic",p:1.4,mp:7,all:1,lv:6},{id:"nova",n:"Star Nova",k:"magic",p:2.8,mp:9,lv:9},{id:"rift",n:"Crystal Rift",k:"magic",p:2.2,mp:14,all:1,lv:12},{id:"flame",n:"Flame Lance",k:"magic",p:2.6,mp:9,lv:15},{id:"renew",n:"Renewal",k:"heal",p:2.4,mp:9,lv:18},{id:"chain",n:"Chain Lightning",k:"magic",p:2,mp:13,all:1,lv:21},{id:"ward",n:"Arcane Ward",k:"guard",p:1,mp:7,lv:24},{id:"fallstar",n:"Falling Star",k:"magic",p:3.2,mp:15,lv:27},{id:"blizzard",n:"Blizzard",k:"magic",p:2.5,mp:17,all:1,lv:30},{id:"greatmend",n:"Great Mend",k:"heal",p:3.4,mp:16,lv:33},{id:"sunfire",n:"Sunfire",k:"magic",p:4,mp:21,lv:36},{id:"maelstrom",n:"Maelstrom",k:"magic",p:3.2,mp:25,all:1,lv:39},{id:"starfall",n:"Starfall",k:"magic",p:4.8,mp:30,lv:45}]};
+function skillSlots(level){return 1+Math.floor(Math.min(level,CAP)/3);} // one at start, one more every 3 levels (kept for old sims; picks below are the game rule)
+/* t3335u item 1: skills to level 50.
+   - A pick every 3 levels (L3, 6, ..., 48) plus L50 = 17 picks. pk = picks taken (new skill or upgrade); pending = picksReached(lvl) - pk.
+     An old save has no pk: it counts as skills.length-1 (each learned skill after the start one was a pick), so an L30 save with 6 skills has 5 to take.
+   - ranks[id] = 1..3. Rank r costs ceil(mp*(1+0.4*(r-1))) MP and has power p*(1+0.2*(r-1)).
+   - active = the fight loadout, at most 5 per member (Jeremy t3335u: "5 skills for each party member"). No active list = the first 5 learned. */
+const LOADOUT=5,MAX_RANK=3;
+function picksReached(level){const l=Math.min(level|0,CAP);return Math.floor(Math.min(l,48)/3)+(l>=50?1:0);}
+function picksTaken(c){return c.pk!=null?c.pk:(c.skills||[]).length-1;}/* -1 for an empty list: the start skill is free (old sims build a list from empty) */
+function picksPending(c){return Math.max(0,picksReached(c.lvl)-picksTaken(c));}
+function skillDef(c,id){return SKILLS[c.cls].find(x=>x.id===id)||null;}
+function skillRank(c,id){const r=c.ranks&&c.ranks[id];return r>=1&&r<=MAX_RANK?r|0:1;}
+function rankMp(s,r){return Math.ceil(s.mp*(1+0.4*((r||1)-1))-1e-9);}
+function rankPow(s,r){return s.p*(1+0.2*((r||1)-1));}
+function skillMp(c,s){return rankMp(s,skillRank(c,s.id));}
+function activeOf(c){const sk=c.skills||[];if(Array.isArray(c.active)){const a=[];c.active.forEach(id=>{if(sk.includes(id)&&skillDef(c,id)&&!a.includes(id)&&a.length<LOADOUT)a.push(id);});return a;}return sk.filter(id=>skillDef(c,id)).slice(0,LOADOUT);}
+// old saves (load and restore): keep every learned id, rank 1 where missing, active = first 5 learned, pk from the learned count
+function migrateSkills(c){if(!c||!Array.isArray(c.skills))return c;const seen=[];c.skills.forEach(id=>{if(!seen.includes(id))seen.push(id);});/* nothing learned is deleted (duplicates only) */c.skills=seen;
+ if(!c.ranks||typeof c.ranks!=="object")c.ranks={};c.skills.forEach(id=>{const r=c.ranks[id];if(skillDef(c,id)&&!(r>=1&&r<=MAX_RANK))c.ranks[id]=1;});Object.keys(c.ranks).forEach(id=>{if(!c.skills.includes(id))delete c.ranks[id];});
+ c.active=activeOf(c);if(!c.active.length&&c.skills.length)c.active=[c.skills[0]];if(c.pk==null)c.pk=Math.max(0,c.skills.length-1);return c;}
+function seedOf(c,seed){let h=(seed>>>0)^0x9e3779b9;const k=c.name+"|"+c.cls+"|"+picksTaken(c);for(let i=0;i<k.length;i++)h=Math.imul(h^k.charCodeAt(i),16777619)>>>0;return h>>>0;}
+function shuffle(a,r){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(r()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;}
+/* 3 cards: 1 upgrade + 2 new. Upgrade = a learned skill below rank 3, from the active 5 first, then the rest (seeded, so reopening shows the same cards).
+   New = unlocked skills not learned, lowest unlock level first, ties seeded. Fill: fewer than 2 new -> extra upgrades of other skills;
+   nothing to upgrade -> extra new; fewer than 3 options -> what exists; none -> [] (no pick offered, nothing lost). */
+function pickOptions(c,seed){if(picksPending(c)<=0)return [];const r=rng(seedOf(c,seed)),act=activeOf(c);
+ const ups=shuffle(act.filter(id=>skillRank(c,id)<MAX_RANK),r).concat(shuffle(c.skills.filter(id=>!act.includes(id)&&skillRank(c,id)<MAX_RANK),r));
+ const lvls=[...new Set(SKILLS[c.cls].filter(s=>s.lv<=c.lvl&&!c.skills.includes(s.id)).map(s=>s.lv))].sort((a,b)=>a-b);
+ const news=[].concat(...lvls.map(l=>shuffle(SKILLS[c.cls].filter(s=>s.lv===l&&!c.skills.includes(s.id)).map(s=>s.id),r)));
+ const out=[],u=ups.slice(),n=news.slice();
+ if(u.length)out.push({kind:"up",id:u.shift()});else if(n.length)out.push({kind:"new",id:n.shift()});
+ while(out.length<3&&(n.length||u.length)){if(n.length&&out.filter(o=>o.kind==="new").length<2+(ups.length?0:1))out.push({kind:"new",id:n.shift()});else if(u.length)out.push({kind:"up",id:u.shift()});else out.push({kind:"new",id:n.shift()});}
+ return out.map(o=>{const s=skillDef(c,o.id),to=o.kind==="up"?skillRank(c,o.id)+1:1;return {kind:o.kind,id:o.id,n:s.n,k:s.k,rank:to,mp:rankMp(s,to),p:+rankPow(s,to).toFixed(3),all:!!s.all,lv:s.lv};});}
+// take one card: spends a pick. A new skill joins the active list while it has room.
+function takePick(c,opt,seed){if(!opt||picksPending(c)<=0)return false;const ok=pickOptions(c,seed).some(o=>o.kind===opt.kind&&o.id===opt.id);if(!ok)return false;
+ migrateSkills(c);if(opt.kind==="up"){c.ranks[opt.id]=Math.min(MAX_RANK,skillRank(c,opt.id)+1);}else{c.skills.push(opt.id);c.ranks[opt.id]=1;if(c.active.length<LOADOUT)c.active.push(opt.id);}c.pk=picksTaken(c)+1;return true;}
+// loadout: put id in (swapping out `out` when 5 are in use) or take it out (at least 1 stays)
+function setActive(c,id,on,out){migrateSkills(c);if(!c.skills.includes(id))return false;const a=c.active;
+ if(on){if(a.includes(id))return true;if(a.length<LOADOUT){a.push(id);return true;}const k=a.indexOf(out);if(k<0)return false;a[k]=id;return true;}
+ const k=a.indexOf(id);if(k<0||a.length<=1)return false;a.splice(k,1);return true;}
 // Jeremy t2358u/t2361u: 4 stat points every level, 46 at level 10 (was 10 every other level)
 function pointsEarned(level){return START_POINTS+LEVEL_POINTS*(Math.min(level,CAP)-1);}
 // t2358u old saves: a character who spent more than the new total keeps every stat; spent is clamped to the total so
@@ -75,7 +115,7 @@ function useEffect(who,it,hpMul){const mh=maxHp(who,hpMul),mm=maxMp(who);let h=0
  if(it.mp)who.mp=Math.min(mm,who.mp+Math.round(mm*it.mp));
  if(it.buff)who.buff={str:it.buff.str||0,sta:it.buff.sta||0,f:it.buff.f||1,n:it.n};
  if(!it.heal&&!it.mp&&!it.buff)who.mp=mm;return h;}
-function learn(c,id){if(c.skills.length>=skillSlots(c.lvl))return false;const s=SKILLS[c.cls].find(x=>x.id===id);if(!s||c.skills.includes(id))return false;c.skills.push(id);return true;}
+function learn(c,id){/* t3335u: needs a pending pick and the unlock level (same count as the old skillSlots rule below L50) */if(picksPending(c)<=0)return false;const s=SKILLS[c.cls].find(x=>x.id===id);if(!s||c.skills.includes(id)||s.lv>c.lvl)return false;const pk=picksTaken(c);c.skills.push(id);c.pk=pk+1;if(c.ranks)c.ranks[id]=1;if(Array.isArray(c.active)&&c.active.length<LOADOUT)c.active.push(id);return true;}
 // items: slot, w weight (kg), a armor class 1-3, t weapon type, stats; junk has v value; potions use
 const ITEMS={
  potion:{n:"Healing potion",slot:"use",w:0/* t2734u: potions weigh nothing (was 0.5) */,heal:0.45,v:8},ether:{n:"Mana potion",slot:"use",w:0/* t2734u (was 0.5) */,mana:0.5,v:10},salts:{n:"Smelling salts",slot:"use",w:0.2,revive:0.25,battle:true,v:12}/* t2398u/t2399u: in battle only, 25% max HP */,
@@ -576,11 +616,11 @@ Fight.prototype.act=function(ci,cmd,arg,targ,ally){ // one hero action. returns 
  const c=this.p[ci],r=this.r;if(this.over||!c||c.hp<=0)return "";let t="";const foes=this.alive(this.m);const tg=foes.includes(this.m[targ])?this.m[targ]:foes[0];
  const wasHid=this.isHidden(ci);
  if(cmd==="attack"){let [dmg,cr]=tg.mech==="iron"?[golemChip(tg,c,r()),false]:this.hitCrit(ci,c,hit(power(c),tg.def,r()));if(wasHid)this.hidden.delete(ci);const iron=tg.mech==="iron",ar=iron?0:ARMOR[tg.mech],gd=guarded(this,tg);if(ar)dmg=Math.max(1,Math.round(dmg*ar));if(gd)dmg=Math.max(1,Math.round(dmg*GUARD));tg.hp=Math.max(0,tg.hp-dmg);t=c.name+(wasHid?" strikes from hiding and hits ":" hits ")+tg.n+" for "+dmg+(cr?". Critical hit!":"")+(ar||iron?". "+MECH_TEXT[tg.mech]:"")+(gd?". "+guardText(this,tg):"");}
- else if(cmd==="skill"){const s=SKILLS[c.cls].find(x=>x.id===arg);if(!s||!c.skills.includes(arg)||c.mp<s.mp)return this.act(ci,"attack",null,targ);c.mp-=s.mp;
+ else if(cmd==="skill"){const s=SKILLS[c.cls].find(x=>x.id===arg);/* t3335u: only the active 5; MP and power by rank */if(!s||!activeOf(c).includes(arg)||c.mp<skillMp(c,s))return this.act(ci,"attack",null,targ);c.mp-=skillMp(c,s);const sp=rankPow(s,skillRank(c,s.id));
   if(s.k==="heal"){/* t3350u: the player picks who Mend heals (ally = party index); with no pick it still heals the living member with the lowest HP share. The message names who was healed and the HP really gained (after the max-HP cap). */
-   const pick=Number.isInteger(ally)&&this.p[ally]&&this.p[ally].hp>0?this.p[ally]:null,w=pick||this.alive(this.p).sort((a,b)=>a.hp/maxHp(a,this.d.hp)-b.hp/maxHp(b,this.d.hp))[0],h=Math.round(magicPower(c)*s.p),was=w.hp;w.hp=Math.min(maxHp(w,this.d.hp),w.hp+h);t=c.name+" casts "+s.n+" on "+(w===c?"self":w.name)+": +"+(w.hp-was)+" HP ("+w.hp+"/"+maxHp(w,this.d.hp)+")"+this.cureText(w);}
-  else if(s.k==="guard"){this.p.forEach((x,i)=>this.guard.add(i));t=c.name+" uses "+s.n;/* t3335u: Smoke Veil also hides the rogue until her next hit */if(s.id==="smoke"&&c.cls==="rogue"){(this.hidden=this.hidden||new Set()).add(ci);t+=". "+c.name+" is hidden";}}
-  else{const list=s.all?foes:[tg],pw=(s.k==="magic"?magicPower(c):power(c))*s.p;let tot=0,crit=false,back=0,gd=false,gt="";list.forEach(f=>{let d=hit(pw,f.def,r());if(s.k!=="magic"){const x=this.hitCrit(ci,c,d);d=x[0];crit=crit||x[1];if(f.mech==="stone")d=Math.max(1,Math.round(d*STONE_SKILL));}
+   const pick=Number.isInteger(ally)&&this.p[ally]&&this.p[ally].hp>0?this.p[ally]:null,w=pick||this.alive(this.p).sort((a,b)=>a.hp/maxHp(a,this.d.hp)-b.hp/maxHp(b,this.d.hp))[0],h=Math.round(magicPower(c)*sp),was=w.hp;w.hp=Math.min(maxHp(w,this.d.hp),w.hp+h);t=c.name+" casts "+s.n+" on "+(w===c?"self":w.name)+": +"+(w.hp-was)+" HP ("+w.hp+"/"+maxHp(w,this.d.hp)+")"+this.cureText(w);}
+  else if(s.k==="guard"){this.p.forEach((x,i)=>this.guard.add(i));t=c.name+" uses "+s.n;/* t3335u: Smoke Veil and Vanish (hide:1) also hide the rogue until her next hit */if(s.hide&&c.cls==="rogue"){(this.hidden=this.hidden||new Set()).add(ci);t+=". "+c.name+" is hidden";}}
+  else{const list=s.all?foes:[tg],pw=(s.k==="magic"?magicPower(c):power(c))*sp;let tot=0,crit=false,back=0,gd=false,gt="";list.forEach(f=>{let d=hit(pw,f.def,r());if(s.k!=="magic"){const x=this.hitCrit(ci,c,d);d=x[0];crit=crit||x[1];if(f.mech==="stone")d=Math.max(1,Math.round(d*STONE_SKILL));}
    else if(f.mech==="scales"){back+=Math.round(d*REFLECT_BACK);d=Math.max(1,Math.round(d*REFLECT_KEEP));}
    if(guarded(this,f)){gd=true;gt=guardText(this,f);d=Math.max(1,Math.round(d*GUARD));}if(f.mech==="regrow")f.cut=1;f.hp=Math.max(0,f.hp-d);tot+=d;});
   // t2409u: a reflected spell hurts the caster but never knocks them out on its own
@@ -627,7 +667,7 @@ function overlevelExpMul(plvl,zone){return Math.pow(0.5,Math.max(0,plvl-ZONE_MAX
 Fight.prototype.rewards=function(seed){const plvl=partyLevel(this.p),xp=this.m.reduce((t,m)=>t+Math.round((6+m.lvl*4*ZONE_MUL[m.zone])*(m.room?2:1))*overlevelExpMul(plvl,m.zone),0),l=loot(this.m[0].zone,seed);return {xp,gold:l.gold,junk:l.junk};};
 // simple auto play (tests): every hero attacks the first foe, or uses its first attack skill when it has mana
 function simulate(party,mons,diff,seed,maxTurns){const f=new Fight(party,mons,diff,seed);for(let t=0;t<(maxTurns||200)&&!f.over;t++){
- party.forEach((c,i)=>{if(f.over||c.hp<=0)return;const s=c.skills.map(id=>SKILLS[c.cls].find(x=>x.id===id)).find(s=>s.k!=="guard"&&s.k!=="heal"&&c.mp>=s.mp);f.act(i,s?"skill":"attack",s&&s.id,0);});f.monstersTurn();}
+ party.forEach((c,i)=>{if(f.over||c.hp<=0)return;const s=activeOf(c).map(id=>SKILLS[c.cls].find(x=>x.id===id)).find(s=>s.k!=="guard"&&s.k!=="heal"&&c.mp>=skillMp(c,s));/* t3335u: active 5, rank MP */f.act(i,s?"skill":"attack",s&&s.id,0);});f.monstersTurn();}
  return f;}
 // save points: only camps and taverns
 function isSavePoint(M,x,y){return M.camps.some(c=>c[0]===x&&c[1]===y)||M.taverns.some(c=>c[0]===x&&c[1]===y);}
@@ -647,7 +687,7 @@ function planParty(hero,seed){const races=COMPANIONS.map(d=>companionRace(d,hero
 function companionFor(tIdx,party,plan){const nx=(plan||COMPANIONS)[party.length-1];return nx&&nx.tavern===tIdx?nx:null;}
 function makeCompanion(def,lvl){const c=newChar(def.name,def.race,def.cls,def.alloc,def.skill);c.stats.con=Math.max(c.stats.con,c.stats.sta);/* t2360u: free CON = STA keeps companion HP/DEF as before */while(c.lvl<lvl){c.lvl++;}c.hp=maxHp(c,1);c.mp=maxMp(c);c.companion=true;c.role=def.role;
  const kit={rogue:["dagger","leather"],mage:["staff","robe"],warrior:["sword","cap"],archer:["bow","leather"]}[def.cls];kit.forEach(id=>{c.bag.push(id);if(canEquip(c,id,ITEMS[id].slot))equip(c,id,ITEMS[id].slot);});return c;}
-const RPG={poisonOf,useEffect,clampPoints,migrateStats,conOf,critChance,CRIT_MUL,HIDE_MUL,CAP,START_POINTS,cost,spendCost,CLASSES,RACES,allowed,armorCap,SKILLS,skillSlots,pointsEarned,xpNeed,newChar,raise,lower,maxHp,maxMp,power,magicPower,defense,carryLimit,bagWeight,canCarry,gainXp,learn,
+const RPG={LOADOUT,MAX_RANK,picksReached,picksTaken,picksPending,skillDef,skillRank,rankMp,rankPow,skillMp,activeOf,migrateSkills,pickOptions,takePick,setActive,poisonOf,useEffect,clampPoints,migrateStats,conOf,critChance,CRIT_MUL,HIDE_MUL,CAP,START_POINTS,cost,spendCost,CLASSES,RACES,allowed,armorCap,SKILLS,skillSlots,pointsEarned,xpNeed,newChar,raise,lower,maxHp,maxMp,power,magicPower,defense,carryLimit,bagWeight,canCarry,gainXp,learn,
  ITEMS,CHEST_GEAR,CHEST_JEWELS,treasure,SLOTS,canEquip,equip,unequip,MONSTERS,MECH,ARMOR,MECH_TEXT,DIVE,DIVE_LOW,REFLECT_KEEP,REFLECT_BACK,ENRAGE_AT,ENRAGE,GUARD,guarded,enraged,monTag,GAZE,BREATH,REGROW,BURN_PCT,BURN_ROUNDS,GOLEM_FOCUS,GOLEM_RAGE_AT,GOLEM_RAGE,GOLEM_CHIP,GOLEM_HIT,GOLEM_SWEEP,GOLEM_SMASH,golemChip,golemBlow,guardText,golemRage,ZONE_TOUGH,ZONE_MUL,ZONE_MINLVL,ZONE_MAXLVL,ROLES,BOSS,makeBoss,DIFF,partyLevel,overlevelExpMul,centreFactor,monsterLevel,makeMonster,rng,encounter,roomEncounter,loot,hit,Fight,simulate,isSavePoint,COMPANIONS,companionFor,makeCompanion,planParty,companionRace,START_KIT};
 if(typeof module!=="undefined"&&module.exports)module.exports=RPG;else root.RPG=RPG;
 })(typeof window!=="undefined"?window:this);

@@ -29,7 +29,7 @@ function giveKit(p){p.forEach(c=>{c.bag.push("potion","potion","ether");});p[0].
 function attackOnly(F){F.p.forEach((c,i)=>{if(!F.over&&c.hp>0)F.act(i,"attack",null,0);});}
 function sensible(F){const g=F.m[0],mhp=c=>R.maxHp(c,F.d.hp);
  F.p.forEach((c,i)=>{if(F.over||c.hp<=0)return;
-  const sk=c.skills.map(id=>R.SKILLS[c.cls].find(s=>s.id===id)).filter(s=>s&&s.mp<=c.mp);
+  const sk=(R.activeOf?R.activeOf(c):c.skills).map(id=>R.SKILLS[c.cls].find(s=>s.id===id)).filter(s=>s&&s.mp<=c.mp);
   const smashNext=F.turn%3===0&&F.mark===i,sweepNext=F.turn%3===2;
   const down=F.p.findIndex(x=>x.hp<=0);if(down>=0){const k=F.p.findIndex(x=>x.hp>0&&x.bag.includes("salts"));if(k===i){F.act(i,"item","salts",down);return;}}
   if(smashNext||(sweepNext&&c.hp<mhp(c)*0.55)){F.act(i,"defend");return;}

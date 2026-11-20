@@ -54,7 +54,7 @@ def wait_quiet(pg):
 PLAN_JS='''()=>{const L=SOTA.rpg.live(),F=SOTA.rpg.fight(),i=SOTA.rpg.turn(),c=L.party[i];if(!c||c.hp<=0)return null;
  const live=F.m.map((m,j)=>[m,j]).filter(x=>x[0].hp>0),pri=m=>(m.mech==="veil"&&live.length>1)?0:m.mech==="regrow"?1:2;
  const foes=live.sort((a,b)=>pri(a[0])-pri(b[0])||a[0].hp-b[0].hp),tg=foes.length?foes[0][1]:0;
- const sk=c.skills.map(id=>RPG.SKILLS[c.cls].find(s=>s.id===id)).filter(s=>s&&s.mp<=c.mp);
+ const sk=(RPG.activeOf?RPG.activeOf(c):c.skills).map(id=>RPG.SKILLS[c.cls].find(s=>s.id===id)).filter(s=>s&&s.mp<=c.mp);
  const burning=p=>F.venom&&F.venom[L.party.indexOf(p)];
  const hurt=L.party.some(p=>p.hp>0&&(p.hp<RPG.maxHp(p,1)*0.5||(burning(p)&&p.hp<RPG.maxHp(p,1)*0.65))),heal=sk.find(s=>s.k==="heal");
  if(F.mark===i&&F.turn%3===0)return {who:i,menu:"defend",sk:null,tgt:null};

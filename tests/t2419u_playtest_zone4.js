@@ -29,7 +29,7 @@ function fight4(party, mons, seed) {
    const live = F.m.map((m, j) => [m, j]).filter(x => x[0].hp > 0);
    const pri = m => (m.mech === "shell" && live.length > 1) ? 0 : R.enraged(m) ? 1 : (m.mech === "warcry" && live.length > 1) ? 2 : 3;
    const order = live.slice().sort((a, b) => pri(a[0]) - pri(b[0]) || a[0].hp - b[0].hp), tg = order.length ? order[0][1] : 0;
-   const sk = c.skills.map(id => R.SKILLS[c.cls].find(s => s.id === id)).filter(s => s && s.mp <= c.mp);
+   const sk = (R.activeOf?R.activeOf(c):c.skills).map(id => R.SKILLS[c.cls].find(s => s.id === id)).filter(s => s && s.mp <= c.mp);
    const heal = sk.find(s => s.k === "heal"), guard = sk.find(s => s.k === "guard");
    const hurt = party.some(p => p.hp > 0 && (share(p) < 0.5 || (F.venom && F.venom[party.indexOf(p)] && share(p) < 0.6)));
    const chargeNow = F.turn % 3 === 2 && live.some(x => x[0].mech === "charge");

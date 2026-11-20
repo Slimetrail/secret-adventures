@@ -33,7 +33,7 @@ PATH_JS='''t=>{const N=SOTA.N,C=SOTA.core,D=C.DIRS,s=SOTA.state(),start=s.y*N+s.
 # the hero can pay for (non-mages keep MP for two), else Attack; always the lowest-HP foe
 PLAN_JS='''()=>{const L=SOTA.rpg.live(),F=SOTA.rpg.fight(),i=SOTA.rpg.turn(),c=L.party[i];if(!c||c.hp<=0)return null;
  const foes=F.m.map((m,j)=>[m,j]).filter(x=>x[0].hp>0).sort((a,b)=>a[0].hp-b[0].hp),tg=foes.length?foes[0][1]:0;
- const sk=c.skills.map(id=>RPG.SKILLS[c.cls].find(s=>s.id===id)).filter(s=>s&&s.mp<=c.mp);
+ const sk=(RPG.activeOf?RPG.activeOf(c):c.skills).map(id=>RPG.SKILLS[c.cls].find(s=>s.id===id)).filter(s=>s&&s.mp<=c.mp);
  const hurt=L.party.some(p=>p.hp>0&&p.hp<RPG.maxHp(p,1)*0.45),heal=sk.find(s=>s.k==="heal");
  const dmg=sk.filter(s=>s.k==="phys"||s.k==="magic").sort((a,b)=>(b.p*(b.all?foes.length:1))-(a.p*(a.all?foes.length:1)))[0];
  if(hurt&&heal)return {who:i,menu:"spells",sk:heal.id,tgt:null};

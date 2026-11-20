@@ -8,7 +8,7 @@ function liveRules(){let src=null;try{src=cp.execFileSync("git",["show","48ca418
  const m={exports:{}};new Function("module","exports","window",src)(m,m.exports,undefined);return m.exports;}
 const MAIN={warrior:"str",rogue:"sta",archer:"sta",mage:"man"};
 function hero(RR,name,race,cls,lvl){const c=RR.newChar(name,race,cls,{},RR.SKILLS[cls][0].id);c.lvl=lvl;let k=0;for(let g=0;g<400;g++){const st=(k++%3===2)?"con":MAIN[cls];if(!RR.raise(c,st)&&!RR.raise(c,st==="con"?MAIN[cls]:"con"))break;}
- c.skills=[];while(c.skills.length<RR.skillSlots(lvl)){const s=RR.SKILLS[cls].find(x=>!c.skills.includes(x.id));if(!s)break;RR.learn(c,s.id);}
+ c.skills=[];while(c.skills.length<RR.skillSlots(lvl)){const s=RR.SKILLS[cls].find(x=>!c.skills.includes(x.id));if(!s)break;RR.learn(c,s.id);}c.skills=c.skills.slice(0,5);delete c.pk;/* t3335u: Jeremy's 5-skill fight limit; both engines get the same first 5 learned */
  ({warrior:["sword","leather"],rogue:["dagger","leather"],archer:["bow","leather"],mage:["staff","robe"]})[cls].forEach(id=>{c.bag.push(id);RR.equip(c,id,RR.ITEMS[id].slot);});c.hp=RR.maxHp(c,1);c.mp=RR.maxMp(c);return c;}
 function party(RR,lvl){return [hero(RR,"Hero","human","warrior",lvl),hero(RR,"Mira","cat","rogue",lvl),hero(RR,"Sorrel","elf","mage",lvl),hero(RR,"Brunn","dwarf","archer",lvl)];}
 // a fixed mixed player (skills, heals, Defend, Attack) so every engine path runs
@@ -86,6 +86,6 @@ test("attack-only rarely beats the Golem (t2732u: about 5% at L50, tests/t2732u_
 test("content cap is zones 1-5 and pins advance together (VER 105)",()=>{
  const c={window:{}};vm.runInNewContext(read("content-cap.js"),c);a.equal(c.window.SOTA_CONTENT_CAP.DEFAULT.maxZone,5);
  const sw=read("sw.js"),html=read("index.html");a.match(sw,/^const VER="110",/);
- for(const p of ["content-cap.js?v=8","rules.js?v=28","party.js?v=46","game.js?v=26","story.js?v=26"])for(const s of [sw,html])a.ok(s.includes(p),p);
+ for(const p of ["content-cap.js?v=8","rules.js?v=29","party.js?v=47","game.js?v=26","story.js?v=26"])for(const s of [sw,html])a.ok(s.includes(p),p);
  a.ok(read("party.js").includes('const WAIT_UPDATE="Please wait for update to continue.";'));
 });

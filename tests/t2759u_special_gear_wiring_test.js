@@ -44,7 +44,7 @@ test('map.js draws the crystal path only while its end is not found, and fits it
  const src=read('map.js');a.ok(src.includes('function crystal(){'));a.ok(/!isFound\(r\.to\)/.test(src));a.ok(src.includes('el.dataset.route=cr?cr.path.length:0;'));a.ok(src.includes('const cr=crystal();if(cr&&x1>=0)'));});
 test('VER 106 pins: gear.js v1 (before econ.js), econ v19, party v43, game v26, map v18, puzzle-ui v18; locked files and the wait text unchanged',()=>{
  const sw=read('sw.js'),html=read('index.html');a.match(sw,/^const VER="110",/);
- for(const p of ['gear.js?v=1','econ.js?v=21','party.js?v=46','game.js?v=26','map.js?v=18','puzzle-ui.js?v=19'])for(const s of [sw,html])a.equal(s.split(p).length-1,1,p);
+ for(const p of ['gear.js?v=1','econ.js?v=21','party.js?v=47','game.js?v=26','map.js?v=18','puzzle-ui.js?v=19'])for(const s of [sw,html])a.equal(s.split(p).length-1,1,p);
  for(const p of ['econ.js?v=18','party.js?v=42','game.js?v=25','map.js?v=17','puzzle-ui.js?v=17'])for(const s of [sw,html])a.ok(!s.includes(p),p);
  a.ok(html.indexOf('gear.js?v=1')<html.indexOf('econ.js?v=21'));
  a.ok(read('game.js').includes('d.textContent="Please wait for update to continue.";'));

@@ -23,7 +23,7 @@ if (!R.ITEMS.c_elixir) vm.runInNewContext(fs.readFileSync(path.join(__dirname, "
 for (let i = 0; i < N * N; i++) { if (+M.zone[i] === 5) (cells[5] = cells[5] || []).push([i % N, Math.floor(i / N)]); }
 const NOKIT = process.argv.includes("--no-kit"), BLIND5 = process.argv.includes("--blind");
 const share = c => c.hp / R.maxHp(c, 1);
-function pickSkills(c) { return c.skills.map(id => R.SKILLS[c.cls].find(s => s.id === id)).filter(s => s && s.mp <= c.mp); }
+function pickSkills(c) { return (R.activeOf?R.activeOf(c):c.skills).map(id => R.SKILLS[c.cls].find(s => s.id === id)).filter(s => s && s.mp <= c.mp); }
 function useItem(F, party, i, ids, tgi) { for (const id of ids) { const k = party[i].bag.indexOf(id); if (k >= 0 && F.act(i, "item", id, tgi)) return true; } return false; }
 function fight5(party, mons, seed, boss) {
  const F = new R.Fight(party, mons, "normal", seed); let rounds = 0;

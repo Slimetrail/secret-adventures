@@ -106,5 +106,5 @@ test('old saves (33306be shape, no new fields) load and play: same save keys; ne
  const h=harness();at(h,14,49);a.equal(h.r.doSave(),true);const keys=[...h.storage.keys()].filter(k=>/^sota\.party/.test(k)).sort();
  a.deepEqual(keys,['sota.party','sota.party.active','sota.party.slot0']);const o=JSON.parse(h.storage.get('sota.party.slot0'));for(const k of ['hide','lastTav','crystal','lockFail'])delete o[k];
  const h2=harness({'sota.party.slot0':JSON.stringify(o),'sota.party':JSON.stringify(o),'sota.party.active':'0'});const L=h2.r.live();
- a.ok(L&&L.party.length===1);for(const k of ['hide','crystal','lockFail'])a.equal(L[k],undefined,k);a.equal(h2.r.special.route(),null);
+ /* t3335u: this save sits on Tavern 1 with no Mira, so the old-save companion repair adds her once (joinRepair) */a.ok(L&&L.party.length===1+(L.joinRepair||[]).length);a.deepEqual([...(L.joinRepair||[])],['Mira']);for(const k of ['hide','crystal','lockFail'])a.equal(L[k],undefined,k);a.equal(h2.r.special.route(),null);
  at(h2,0,43);h2.S.afterStep(-1);h2.r.special.tick(1000);a.equal(h2.r.special.whyNot('g_rope'),"You don't have one.");});

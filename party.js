@@ -26,8 +26,18 @@ function saveSlots(){const slots=Array.from({length:4},(_,i)=>readSave(SLOT+i));
  if(!slots.some(Boolean)){const old=readSave(SAVE);if(old){slots[0]=old;try{localStorage.setItem(SLOT+0,JSON.stringify(old));}catch(e){}}}return slots;}
 {const slots=saveSlots();let i=0;try{i=Number(localStorage.getItem(ACTIVE)||0);}catch(e){}
  activeSlot=Number.isInteger(i)&&i>=0&&i<4&&slots[i]?i:Math.max(0,slots.findIndex(Boolean));
- if(slots[activeSlot]){save=slots[activeSlot];live=clone(save);live.party.forEach(R.clampPoints);/* t2358u/t2360u old saves */wakeLoaded();migrateMealBuffs(live);/* t2778u */migrateSaltsBoxes(live);ensureVseed();}}
+ if(slots[activeSlot]){save=slots[activeSlot];live=clone(save);live.party.forEach(c=>{R.clampPoints(c);R.migrateSkills(c);});/* t2358u/t2360u old saves; t3335u skills: ranks, active 5, picks */wakeLoaded();migrateMealBuffs(live);/* t2778u */migrateSaltsBoxes(live);ensureVseed();setTimeout(repairJoins,0);/* t3335u: after story.js is loaded (its party plan) */}}
 function hpMul(){return R.DIFF[live.diff].hp;}
+/* t3335u (plan item 8, old-save companion repair): before the here-tab fix a save could get past a tavern without its companion joining
+   (Mira T1, Sorrel T2, Brunn T4; nobody at T3). On load, the highest tavern reached (lastTav, a save made at a tavern, or a save made in
+   zone z which lies past tavern z-1) gets every missed join added once, in order, with the normal join rule (RPG.companionFor and the save's
+   party plan). No scene or line is played. Brunn's save/died version is still decided by the story's own two-of-three rule (brunnVer).
+   A save that already has them gets nobody new (companionFor only matches the next one). */
+function tavReached(){if(!live)return -1;let m=-1;const L=live.lastTav;if(L&&Number.isInteger(L.t))m=Math.max(m,L.t);const a=live.at;
+ if(a&&Number.isInteger(a.x)&&Number.isInteger(a.y)&&a.x>=0&&a.y>=0&&a.x<N&&a.y<N){const t=tavIdx(a.x,a.y);if(t>=0)m=Math.max(m,t);else{const z=+C.zoneOf[a.y*N+a.x]||1;m=Math.max(m,Math.min(3,z-2));}}return m;}
+function repairJoins(){if(!live||!Array.isArray(live.party)||!live.party.length)return [];const got=[],top=tavReached(),plan=h6("plan");
+ for(let t=0;t<=top;t++){const def=R.companionFor(t,live.party,plan);if(def){const c=R.makeCompanion(def,R.partyLevel(live.party));live.party.push(c);got.push(c.name);}}
+ if(got.length){live.joinRepair=(live.joinRepair||[]).concat(got);try{toast(got.join(" and ")+" joined the party.");}catch(e){}}return got;}
 function roomsNow(){const s=[],c=[];for(let i=0;i<C.solvedR.length;i++){if(C.solvedR[i])s.push(i);if(C.clearedR[i])c.push(i);}return {s,c};}
 function placeName(x,y){const t=tavIdx(x,y);if(t>=0)return "Tavern "+(t+1);const k=M.camps.findIndex(c=>c[0]===x&&c[1]===y);return k>=0?"Camp "+(k+1):"the start";}
 // make a save. Only allowed at a camp or tavern (or once, at the very start when the hero is made).
@@ -36,7 +46,7 @@ function doSave(start,slot=activeSlot){if(!Number.isInteger(slot)||slot<0||slot>
  if(!start&&!endOk&&tavIdx(p.x,p.y)<0){s5init();const same=save&&save.at&&save.at.x===p.x&&save.at.y===p.y;if(!same&&!hasTent())return false;/* t2356u: re-saving where the tent is already pitched uses no tent */if(!same){tentUndo={wear:live.tentWear,bags:live.party.map(c=>c.bag.slice())};live.tentWear++;if(live.tentWear>=E.TENT.nights){takeOne("tent");live.tentWear=0;}}}
  // Camp scene gates observe arrival injuries; seen flags enter this save. Saving never rests.
  if(!start&&!endOk&&tavIdx(p.x,p.y)<0)h6("camp",M.camps.findIndex(c=>c[0]===p.x&&c[1]===p.y));
- syncMazeSlots();live.at={x:p.x,y:p.y,f:p.f,name:start?"the start":endOk?"the centre door":placeName(p.x,p.y)};live.rooms=roomsNow();if(S.mazeSnap)live.maze=S.mazeSnap();if(!Array.isArray(live.beasts))live.beasts=[];live.hpv=1;/* t2442u: save made with exact-HP loading */const next=clone(live);
+ live.party.forEach(c=>R.migrateSkills(c));/* t3335u: the save holds ranks, active 5 and picks, so a load is exact */syncMazeSlots();live.at={x:p.x,y:p.y,f:p.f,name:start?"the start":endOk?"the centre door":placeName(p.x,p.y)};live.rooms=roomsNow();if(S.mazeSnap)live.maze=S.mazeSnap();if(!Array.isArray(live.beasts))live.beasts=[];live.hpv=1;/* t2442u: save made with exact-HP loading */const next=clone(live);
  try{localStorage.setItem(SLOT+slot,JSON.stringify(next));localStorage.setItem(ACTIVE,String(slot));localStorage.setItem(SAVE,JSON.stringify(next));}catch(e){/* t2451u all-or-nothing: a failed write uses no tent */if(tentUndo){live.tentWear=tentUndo.wear;live.party.forEach((c,j)=>{if(tentUndo.bags[j])c.bag=tentUndo.bags[j];});}tentUndo=null;toast("Could not save. Storage may be full.");return false;}
  tentUndo=null;activeSlot=slot;save=next;return true;}
 function loadSlot(slot){const o=saveSlots()[slot];if(!o)return false;
@@ -80,7 +90,7 @@ function savePicker(mode,done,cancel,before,opt){const w=page("save-picker");w.a
  /* t3335u item 3: the leave-tavern picker can also leave with no save (no tent, nothing written) */if(opt&&opt.leave){const lb=tapBtn("Leave without saving",opt.leave,"wide");lb.dataset.nosave="1";w.appendChild(lb);}}
 
 // death: everything goes back to the last save
-function restore(){if(!save)return false;campVisit=null;live=clone(save);syncMazeSlots();live.party.forEach(R.clampPoints);/* t2358u old saves */migrateMealBuffs(live);/* t2778u */wakeLoaded();ensureVseed();if(!Array.isArray(live.beasts))live.beasts=[];const r=save.rooms;C.solvedR.fill(0);C.clearedR.fill(0);r.s.forEach(i=>C.solvedR[i]=1);r.c.forEach(i=>C.clearedR[i]=1);S.saveRooms();
+function restore(){if(!save)return false;campVisit=null;live=clone(save);syncMazeSlots();live.party.forEach(c=>{R.clampPoints(c);R.migrateSkills(c);});repairJoins();/* t2358u old saves; t3335u skills and missed joins */migrateMealBuffs(live);/* t2778u */wakeLoaded();ensureVseed();if(!Array.isArray(live.beasts))live.beasts=[];const r=save.rooms;C.solvedR.fill(0);C.clearedR.fill(0);r.s.forEach(i=>C.solvedR[i]=1);r.c.forEach(i=>C.clearedR[i]=1);S.saveRooms();
  if(S.applyMaze)S.applyMaze(save.maze||{x:save.at.x,y:save.at.y,f:save.at.f});else S.teleport(save.at.x,save.at.y,save.at.f);stepsSince=0;}
 // t2404u: while the craft pop-up is open, the toast ("You made ...!") goes where it covers neither the "Tap a box" hints
 // (the pop-up's own hint and the camp lesson box) nor the pop-up's buttons: above the pop-up, else just under it, else at the bottom.
@@ -247,7 +257,7 @@ function partyScreen(){const w=page("party");w.appendChild(head("Party",closeUI)
   const m=el("div","s4hpl");m.appendChild(el("span","s4k","MP"));m.appendChild(bar(c.mp,R.maxMp(c),"mp"));m.appendChild(el("span","s4v",c.mp+"/"+R.maxMp(c)));info.appendChild(m);
   const sl=statLine(c);info.appendChild(el("div","s4sub","STR "+c.stats.str+" · STA "+c.stats.sta+" · CON "+R.conOf(c)+" · MAN "+c.stats.man+" · ATK "+sl.atk+" · DEF "+sl.def));
   gearText(c).forEach(x=>info.appendChild(el("div","s4gear",x)));
-  const flags=[];if(R.pointsEarned(c.lvl)-c.spent>0)flags.push("stat points");if(c.skills.length<R.skillSlots(c.lvl))flags.push("new skill");if(flags.length)info.appendChild(el("div","s4sub glowt",flags.join(" · ")+" ready"));
+  const flags=[];if(R.pointsEarned(c.lvl)-c.spent>0)flags.push("stat points");{const pp=R.picksPending(c);/* t3335u: catch-up and level-up skill picks */if(pp)flags.push(pp+" skill pick"+(pp>1?"s":""));}if(flags.length)info.appendChild(el("div","s4sub glowt",flags.join(" · ")+" ready"));
   card.appendChild(info);card.addEventListener("click",e=>{e.preventDefault();charScreen(i);});g.appendChild(card);});w.appendChild(g);w.appendChild(el("div","s4note dim","Tap a character to open the character sheet."));const cg=tapBtn("Cooking guide",()=>cookbook(partyScreen),"small");cg.dataset.guide="1";w.appendChild(cg);}
 // t2615u: minus on the level-up stat screen, same look as character creation. Floors are the stats when this session began.
 // Points lock when the skills page shows, the character menu closes (any closeUI path), or openUI opens a page outside the character menu (party/equip/stats/move-items/cookbook/skill). After that there is no minus. Back from the sheet to the party list does not lock.
@@ -264,8 +274,39 @@ function statScreen(i){const c=live.party[i];beginStatSess(c);const floor=statSe
   const blocked=c.race==="dwarf"&&k==="man",need=R.cost(c.stats[k]),left=R.pointsEarned(c.lvl)-c.spent,canUp=!blocked&&left>=need;
   const pl=tapBtn("+",()=>{const mh=R.maxHp(c,hpMul()),mm=R.maxMp(c);if(R.raise(c,k))applyStatVitals(c,mh,mm);statScreen(i);},"s4pm"+(canUp?"":" off"));pl.dataset.raise=k;row.appendChild(pl);
   row.appendChild(el("span","s4cost","costs "+need));w.appendChild(row);}}
-function skillScreen(i){lockStats();const c=live.party[i];const w=page("skill");w.appendChild(head(c.name+" - new skill",()=>charScreen(i)));
- R.SKILLS[c.cls].filter(s=>!c.skills.includes(s.id)).forEach(s=>{const b=tapBtn(s.n+"  ("+s.mp+" MP)",()=>{R.learn(c,s.id);charScreen(i);},"wide");b.dataset.lskill=s.id;w.appendChild(b);});}
+/* t3335u item 1: skill picks. Each pick shows 3 cards (1 upgrade + 2 new, RPG.pickOptions fill rule). Taking a card spends the pick;
+   Back keeps it pending. The cards are seeded from the save, so reopening shows the same cards. */
+function pickSeed(){return ((live&&live.seed)>>>0)^0x51ed27;}
+function skName(c,id){const s=R.skillDef(c,id);return s?s.n:id;}
+// skill-icon hook: Graphics' skill-icons.js (window.SOTA_SKILL_ICONS: has(id), svg(id,rank)) when it is loaded; until then a plain letter box
+function skIc(id,rank,name,sm){const sp=el("span","skic"+(sm?" sm":""));sp.dataset.skic=id;const I=window.SOTA_SKILL_ICONS;let svg="";
+ try{if(I&&I.has&&I.has(id))svg=I.svg(id,rank)||"";}catch(e){svg="";}if(svg){sp.innerHTML=svg;sp.classList.add("art");}else sp.textContent=String(name||id).charAt(0).toUpperCase();sp.setAttribute("aria-hidden","true");return sp;}
+function skWhat(o){const t=o.k==="heal"?"Heals 1 ally":o.k==="guard"?(o.hide?"Guards the party and hides you":"Guards the party"):(o.k==="magic"?"Magic, ":"")+(o.all?"hits all foes":"hits 1 foe");return t+(o.k==="guard"?"":" · power "+o.p);}
+function skillScreen(i){lockStats();const c=live.party[i];R.migrateSkills(c);const pend=R.picksPending(c),opts=R.pickOptions(c,pickSeed());const w=page("skill");w.appendChild(head(c.name+" - skill pick",()=>charScreen(i)));
+ w.appendChild(el("div","s4note",pend&&opts.length?"Pick 1. "+pend+" pick"+(pend>1?"s":"")+" ready.":"No skill picks ready."));
+ const g=el("div","skcards");opts.forEach(o=>{const d=R.skillDef(c,o.id),b=el("button","skcard "+(o.kind==="up"?"up":"new"));b.dataset.pickKind=o.kind;b.dataset.pickId=o.id;b.type="button";
+  b.appendChild(skIc(o.id,o.rank,o.n));const tx=el("span","skct");tx.appendChild(el("b","skcn",o.n));tx.appendChild(el("span","skck",o.kind==="up"?"Upgrade to R"+o.rank:"New skill"));
+  tx.appendChild(el("span","skcm","R"+o.rank+" · "+o.mp+" MP"));tx.appendChild(el("span","skcd",skWhat(Object.assign({hide:!!d.hide},o))));b.appendChild(tx);
+  b.addEventListener("click",e=>{e.preventDefault();if(!R.takePick(c,o,pickSeed()))return;toast(o.kind==="up"?c.name+": "+o.n+" is now R"+o.rank+".":c.name+" learned "+o.n+"!");
+   if(R.picksPending(c)>0&&R.pickOptions(c,pickSeed()).length)skillScreen(i);else{skOpen=true;charScreen(i);}});g.appendChild(b);});w.appendChild(g);}
+/* t3335u item 1: Skills tab (Eve: a small paper tab on the Backpack screen; plain CSS until Graphics' art). 5 active slots, then the learned
+   skills not in use with a Use button. Use when 5 are in use asks which one to swap out. Tapping an active slot takes it out (1 always stays). */
+let skOpen=false,skSwap=null;
+function skillsPanel(c,i){R.migrateSkills(c);const act=R.activeOf(c),pend=R.picksPending(c),p=el("div","skpanel");p.id="skpanel";
+ const hd=el("div","skhead");hd.appendChild(el("b","skttl","Skills ("+act.length+" of "+R.LOADOUT+")"));if(pend){const pb=tapBtn(pend+" pick"+(pend>1?"s":"")+" ready",()=>skillScreen(i),"skpicks");pb.dataset.skpicks=pend;hd.appendChild(pb);}p.appendChild(hd);
+ const sw=skSwap&&skSwap.i===i&&c.skills.includes(skSwap.id)?skSwap:null;if(!sw)skSwap=null;
+ if(sw){const n=el("div","sknote","Tap a skill to swap out for "+skName(c,sw.id)+".");n.dataset.skswapnote=sw.id;p.appendChild(n);}
+ const row=el("div","skslots");for(let k=0;k<R.LOADOUT;k++){const id=act[k],s=id&&R.skillDef(c,id),b=el("button","skslot"+(id?"":" empty")+(sw&&id?" swap":""));b.type="button";b.dataset.skslot=k;
+  if(id){b.dataset.sk=id;const r=R.skillRank(c,id);b.appendChild(skIc(id,r,s.n));b.appendChild(el("span","skn",s.n));b.appendChild(el("span","skm","R"+r+" · "+R.skillMp(c,s)+" MP"));b.setAttribute("aria-label",s.n+", rank "+r+", "+R.skillMp(c,s)+" MP");}
+  else b.appendChild(el("span","skn","empty"));
+  b.addEventListener("click",e=>{e.preventDefault();if(!id)return;if(sw){R.setActive(c,sw.id,true,id);skSwap=null;}else R.setActive(c,id,false);charScreen(i);});row.appendChild(b);}p.appendChild(row);
+ const rest=c.skills.filter(id=>R.skillDef(c,id)&&!act.includes(id));
+ if(rest.length){p.appendChild(el("div","sklab","Learned, not in use:"));rest.forEach(id=>{const s=R.skillDef(c,id),r=R.skillRank(c,id),rw=el("div","skrow");rw.dataset.skrow=id;rw.appendChild(skIc(id,r,s.n,1));
+  const nm=el("span","skrn",s.n);rw.appendChild(nm);rw.appendChild(el("span","skrm","R"+r+" · "+R.skillMp(c,s)+" MP"));
+  const u=tapBtn(sw&&sw.id===id?"Cancel":"Use",()=>{if(sw&&sw.id===id){skSwap=null;}else if(R.activeOf(c).length<R.LOADOUT){R.setActive(c,id,true);skSwap=null;}else skSwap={i,id};charScreen(i);},"skuse");u.dataset.skuse=id;rw.appendChild(u);p.appendChild(rw);});}
+ else p.appendChild(el("div","sknote dim",c.skills.length>1?"All learned skills are in use.":"Learn more skills with skill picks (every 3 levels)."));
+ return p;}
+function openSkills(i){skOpen=true;skSwap=null;sheetSel=null;charScreen(i||0);}
 // ---- character sheet: figure with square slots, stats, backpack boxes. Tap item then slot, or slot then item ----
 const SLN={weapon:"Weapon",offhand:"Off-hand",helmet:"Helmet",chest:"Chest",gloves:"Gloves",boots:"Boots",acc1:"Ring",acc2:"Ring"};
 const ICON={weapon:"M8 32 L28 12 M24 8 L32 8 L32 16 M11 25 L15 29",offhand:"M20 6 L32 10 L31 22 Q28 31 20 34 Q12 31 9 22 L8 10 Z",helmet:"M8 26 Q8 8 20 8 Q32 8 32 26 L26 26 L26 20 L14 20 L14 26 Z",chest:"M12 8 L20 12 L28 8 L33 14 L29 18 L29 33 L11 33 L11 18 L7 14 Z",
@@ -401,9 +442,10 @@ function charScreen(i,pick){closeCmp();const c=live.party[i];if(pick)sheetSel={s
  const st=el("div","s4status");[["HP",c.hp+"/"+sl.hp],["MP",c.mp+"/"+R.maxMp(c)],["Level",c.lvl],["XP next",c.lvl>=R.CAP?"max":R.xpNeed(c.lvl)-c.xp],["STR",c.stats.str],["STA",c.stats.sta],["CON",R.conOf(c)],["MAN",c.stats.man],["CRIT",R.critChance(c)?Math.round(R.critChance(c)*100)+"%":"none"],["ATK",sl.atk],["MAG",sl.mag],["DEF",sl.def],["Armor",["","light","medium","any"][R.armorCap(c)]],["Race",R.RACES[c.race].name]].forEach(([k,v])=>{const r=el("div","s4st");r.appendChild(el("span","s4k",k));r.appendChild(el("span","s4v",String(v)));st.appendChild(r);});
  colA.appendChild(st);
  const acts=el("div","s4row");const pts=R.pointsEarned(c.lvl)-c.spent;const fl=statSess.get(c);const above=!!fl&&["str","sta","con","man"].some(k=>c.stats[k]>fl[k]);if(pts>0||above){const b=tapBtn(pts>0?"Spend "+pts+" points":"Change points",()=>statScreen(i),"small");b.dataset.stats=i;acts.appendChild(b);}
- if(c.skills.length<R.skillSlots(c.lvl)){const b=tapBtn("Learn skill",()=>skillScreen(i),"small");b.dataset.learn=i;acts.appendChild(b);}
+ {const pp=R.picksPending(c);/* t3335u: skill picks replace the old learn button */if(pp){const b=tapBtn("Pick skill ("+pp+")",()=>skillScreen(i),"small");b.dataset.learn=i;acts.appendChild(b);}}
  if(c.poison&&c.poison.f>0){const pz=el("div","s4sub","Weapon poisoned: +"+Math.round(c.poison.b*100)+"% damage, "+c.poison.f+" fight"+(c.poison.f>1?"s":"")+" left");pz.dataset.poisoned=c.poison.f;colA.appendChild(pz);}
- colA.appendChild(el("div","s4sub","Skills: "+c.skills.map(id=>R.SKILLS[c.cls].find(s=>s.id===id).n).join(", ")));if(acts.children.length)colA.appendChild(acts);
+ {/* t3335u: paper Skills tab beside the side line (active 5 only); tap opens the panel */const ln=el("div","sktabrow"),tb=tapBtn("Skills",()=>{skOpen=!skOpen;skSwap=null;charScreen(i);},"sktab"+(skOpen?" open":""));tb.dataset.sktab=i;tb.setAttribute("aria-expanded",skOpen?"true":"false");
+  {const pp=R.picksPending(c);if(pp){const dot=el("span","skdot",String(pp));tb.appendChild(dot);}}ln.appendChild(tb);ln.appendChild(el("div","s4sub","Skills: "+R.activeOf(c).map(id=>skName(c,id)).join(", ")));colA.appendChild(ln);if(skOpen)colA.appendChild(skillsPanel(c,i));}if(acts.children.length)colA.appendChild(acts);
  // info line: what is selected, preview, actions
  const info=el("div","s4info");info.id="s4info";
  if(sel&&sel.slot){const s=sel.slot,cur=c.equip[s];info.appendChild(el("div","s4k",SLN[s]+": "+(cur?R.ITEMS[cur].n:"empty")+" - pick a backpack item that fits"));
@@ -479,8 +521,8 @@ function targets(cmd,arg){return F.m.map((m,i)=>m.hp>0?{t:m.n+" · "+m.hp+monTag
 /* t3350u: Mend asks who to heal. A member at full HP with no venom or fire has nothing to heal; a knocked-out member needs a revive item. */
 function healable(j){const m=live.party[j];return !!m&&m.hp>0&&(m.hp<R.maxHp(m,hpMul())||!!(F&&F.venom&&F.venom[j]));}
 function healTargets(id){return live.party.map((m,j)=>({t:m.name+(m.hp<=0?" · knocked out":" · HP "+m.hp+"/"+R.maxHp(m,hpMul())),off:!healable(j),d:{ally:j},fn:()=>doAct("skill",id,0,j)}));}
-function heroMenu(anchor){if(!F||F.over)return;const c=live.party[turnI];const sk=c.skills.map(id=>R.SKILLS[c.cls].find(x=>x.id===id)).filter(Boolean);
- const skItem=s=>s.k==="heal"?{t:s.n+" "+s.mp+"MP",off:c.mp<s.mp||!live.party.some((m,j)=>healable(j)),d:{sk:s.id},kids:()=>healTargets(s.id)}:({t:s.n+" "+s.mp+"MP",off:c.mp<s.mp,d:{sk:s.id},...((s.k==="phys"||s.k==="magic")&&!s.all?{kids:()=>targets("skill",s.id)}:{fn:()=>doAct("skill",s.id,0)})});
+function heroMenu(anchor){if(!F||F.over)return;const c=live.party[turnI];const sk=R.activeOf(c).map(id=>R.SKILLS[c.cls].find(x=>x.id===id)).filter(Boolean);/* t3335u: only the active 5 */const lab=s=>{const r=R.skillRank(c,s.id);return s.n+(r>1?" R"+r:"")+" "+R.skillMp(c,s)+"MP";};
+ const skItem=s=>s.k==="heal"?{t:lab(s),off:c.mp<R.skillMp(c,s)||!live.party.some((m,j)=>healable(j)),d:{sk:s.id},kids:()=>healTargets(s.id)}:({t:lab(s),off:c.mp<R.skillMp(c,s),d:{sk:s.id},...((s.k==="phys"||s.k==="magic")&&!s.all?{kids:()=>targets("skill",s.id)}:{fn:()=>doAct("skill",s.id,0)})});
  const phys=sk.filter(s=>s.k==="phys"||s.k==="guard"),mag=sk.filter(s=>s.k==="magic"||s.k==="heal");
  const items=[{t:"Defend",d:{cmd4:"defend"},fn:()=>doAct("defend",null,0)},{t:"Attack",d:{cmd4:"attack"},kids:()=>targets("attack")}];
  if(phys.length)items.push({t:"Skill",d:{cmd4:"skill"},kids:()=>phys.map(skItem)});
@@ -497,7 +539,7 @@ function drawParty(){const pr=$("fparty");if(!pr)return;const was=pr.dataset.top
 function drawMenu(){drawParty();const mn=$("fmenu");if(!mn)return;mn.innerHTML="";const fw=document.querySelector(".s4fight");if(fw)fw.classList.toggle("over",!!F.over);if(F.over){endFight();return;}const c=live.party[turnI];mn.appendChild(el("div","s4who",c.name+"'s turn - tap the name"));}
 // Presentation events use the engine's actual target indices, never names or a second RNG roll.
 function motionTime(){return Math.max(performance.now(),motionEnd);}
-function doAct(cmd,arg,targ,ally){closeBranch();const c=live.party[turnI],before=F.m.map(m=>m.hp),s=cmd==="skill"&&R.SKILLS[c.cls].find(x=>x.id===arg),valid=s&&c.skills.includes(arg)&&c.mp>=s.mp;
+function doAct(cmd,arg,targ,ally){closeBranch();const c=live.party[turnI],before=F.m.map(m=>m.hp),s=cmd==="skill"&&R.SKILLS[c.cls].find(x=>x.id===arg),valid=s&&R.activeOf(c).includes(arg)&&c.mp>=R.skillMp(c,s);
  const text=F.act(turnI,cmd,arg,targ,ally),t0=motionTime();let animated=false;
  F.m.forEach((m,i)=>{if(m.hp<before[i]){fx.push({i,hero:turnI,t0,dur:850,k:valid?(s.k==="magic"?"magic":"skill"):"hit"});animated=true;}});
  if(valid&&s.k==="heal"){fx.push({ally:true,t0,dur:850,k:"heal"});animated=true;}if(animated)motionEnd=t0+850;
@@ -515,7 +557,7 @@ function pointsLeft(c){return Math.max(0,R.pointsEarned(c.lvl)-c.spent);}
 function pointsReminder(){if(!live)return "";const w=live.party.filter(c=>pointsLeft(c)>0);if(!w.length)return "";
  return w.map(c=>c.name+" has "+pointsLeft(c)+" stat point"+(pointsLeft(c)>1?"s":"")).join(", ")+" to spend. Tap Party to spend them.";}
 function endFight(){const aftermath=live.party.map(c=>({hp:c.hp,maxHp:R.maxHp(c,hpMul())}));const mn=$("fmenu"),how=F.over;closeBranch();const fe=$("fen");if(fe)fe.style.display="none";
- if(how==="win"){const rw=F.rewards((live.seed^fightNo*31)>>>0);live.gold+=rw.gold;const ups=[];live.party.forEach(c=>{if(c.hp>0){const g=R.gainXp(c,rw.xp,hpMul());if(g.length)ups.push(c.name+" reached level "+c.lvl+"! HP and MP fully restored."+(c.skills.length<R.skillSlots(c.lvl)?" New skill ready!":""));}});wakeKO();
+ if(how==="win"){const rw=F.rewards((live.seed^fightNo*31)>>>0);live.gold+=rw.gold;const ups=[];live.party.forEach(c=>{if(c.hp>0){const pp0=R.picksPending(c),g=R.gainXp(c,rw.xp,hpMul());if(g.length)ups.push(c.name+" reached level "+c.lvl+"! HP and MP fully restored."+(R.picksPending(c)>pp0?" Skill pick ready!":""));}});wakeKO();
   const jn=rw.junk.concat(E.drops(F.m[0].zone,(live.seed^fightNo*131)>>>0)).map(id=>{const who=addLoot(id);return {id,t:R.ITEMS[id].n+(who?"":" (no room, left behind)")};});
   mn.appendChild(el("div","s4win","Victory!"));const bossWon=F.m.some(m=>m.boss);const b=tapBtn("Continue",()=>{F=null;closeUI();if(bossWon)h6("bossWon");else h6("fightContinue",aftermath);},"s4go small");b.id="fdone";mn.appendChild(b);
   {const nt=el("div","s4note","+"+rw.xp+" XP   +"+rw.gold+" gold"+(jn.length?"   Found: ":""));/* t2476u: each found item with its icon; same text as before */jn.forEach((x,k)=>{const sp=el("span","s4loot",x.t+(k<jn.length-1?", ":""));sp.dataset.loot=x.id;withIc(sp,x.id);nt.appendChild(sp);});mn.appendChild(nt);}if(ups.length){mn.appendChild(el("div","s4note glowt",ups.join(". ")));lvlPopup(ups);}tickBuffs();ov.dataset.result="win";}
@@ -710,7 +752,7 @@ function seamTav(x,y){return S.seamTavernAt?S.seamTavernAt(x,y):-1;}
 function tavIdx(x,y){const k=seamTav(x,y);return k>=0?k:M.taverns.findIndex(c=>c[0]===x&&c[1]===y);}
 // t2528u-t2539u: bumping or tapping a seam archway = arriving at that tavern (heal, companion, free save), then the tavern screen
 let archPending=false;
-S.onArchBump=t=>{if(!live||ui||hubBlocked()||archPending)return false;s5init();let joined="";{const p=S.state();live.lastTav={t,x:p.x,y:p.y,f:p.f};}/* t2759u rope */clearMealBuffs();/* t2778u */h6("reachedTavern",t);
+S.onArchBump=t=>{if(!live||ui||hubBlocked()||archPending)return false;s5init();repairJoins();/* t3335u: an old save past a skipped join */let joined="";{const p=S.state();live.lastTav={t,x:p.x,y:p.y,f:p.f};}/* t2759u rope */clearMealBuffs();/* t2778u */h6("reachedTavern",t);
  const def=R.companionFor(t,live.party,h6("plan"));if(def){const c=R.makeCompanion(def,R.partyLevel(live.party));live.party.push(c);joined=c.name+" joined the party! ";h6("joined",c,t);}
  /* t3335u item 3: arriving no longer saves; save when leaving (slot picker) */const said=joined+(joined&&pointsReminder()?pointsReminder()+" ":"")+"Welcome to Tavern "+(t+1)+".";if(joined)remind(said);else toast(said);updBtn();
  let scene=!!(S.storyOpen&&S.storyOpen());
@@ -1122,7 +1164,7 @@ S.gearLock={total:GEAR?GEAR.LOCK_ROUNDS:2,rounds:rid=>live&&live.lockFail&&live.
  solvedRound:rid=>{if(live&&live.lockFail&&live.lockFail[rid]>0){live.lockFail[rid]--;if(live.lockFail[rid]<=0)delete live.lockFail[rid];}},
  can:rid=>!!GEAR&&!!live&&!specialWhyNot("g_lockpick",{room:rid}),use:rid=>useSpecial("g_lockpick",{room:rid})};
 // test and debug hooks (no network, no secrets)
-S.rpg={syncMazeSlots,tapMazeSlot,assignMazeSlot,clearMazeSlot,clearMazeSlots,mazeSlotChoices,useMazeSlot,s5:{CAMP_ART,partySeats,occupancyArt,tavernBg,campArt,campMood,campBg,tavernLabels,leaveTavern,leaveShop,campRest,zoneOpen,shopCounts,buyScreen,shopList,sellScreen,tavernScreen,campScreen,cookScreen,eatScreen,eatCooked,cookedChoices,partyMeal,clearMealBuffs,migrateMealBuffs,mealLine,cookbook,tentScreen,cookTry,craftPop,craftTry,craftNeedText,craftIdsText,craftPut,craftClear,craftReset,craftFill,craftChoices,craftBoxes:()=>craftBox.slice(),tutStep:()=>tutStep,tutDraw,drawPix,eatFrom,buy,sell,buyRecipe,buildTent,giveDish,checkSpoil,eatDish,haveN,lvlPopup,updHere,tickBuffs,spareJunk},startBoss:()=>{keepFinalLocks();return startFight([R.makeBoss(live.diff)],"boss");},live:()=>live,save:()=>save,closeUI,savePicker,moveItems,moveItem,campSave,frameScenes,saveSlots,loadSlot,activeSlot:()=>activeSlot,spotName,slotName,lossLoad,offerEndSave,endSaveDue,doSave:()=>doSave(false),restore,startFight:(mons)=>startFight(mons,"test"),fightHere,fight:()=>F,ui:()=>ui,creation,partyScreen,statScreen,skillScreen,equipScreen,bagScreen,fightTimes:()=>ftimes.slice(),
+S.rpg={syncMazeSlots,tapMazeSlot,assignMazeSlot,clearMazeSlot,clearMazeSlots,mazeSlotChoices,useMazeSlot,s5:{CAMP_ART,partySeats,occupancyArt,tavernBg,campArt,campMood,campBg,tavernLabels,leaveTavern,leaveShop,campRest,zoneOpen,shopCounts,buyScreen,shopList,sellScreen,tavernScreen,campScreen,cookScreen,eatScreen,eatCooked,cookedChoices,partyMeal,clearMealBuffs,migrateMealBuffs,mealLine,cookbook,tentScreen,cookTry,craftPop,craftTry,craftNeedText,craftIdsText,craftPut,craftClear,craftReset,craftFill,craftChoices,craftBoxes:()=>craftBox.slice(),tutStep:()=>tutStep,tutDraw,drawPix,eatFrom,buy,sell,buyRecipe,buildTent,giveDish,checkSpoil,eatDish,haveN,lvlPopup,updHere,tickBuffs,spareJunk},startBoss:()=>{keepFinalLocks();return startFight([R.makeBoss(live.diff)],"boss");},live:()=>live,save:()=>save,closeUI,savePicker,moveItems,moveItem,campSave,frameScenes,saveSlots,loadSlot,activeSlot:()=>activeSlot,spotName,slotName,lossLoad,offerEndSave,endSaveDue,doSave:()=>doSave(false),restore,startFight:(mons)=>startFight(mons,"test"),fightHere,fight:()=>F,ui:()=>ui,creation,partyScreen,statScreen,skillScreen,openSkills,repairJoins,tavReached,skillsOpen:()=>skOpen,equipScreen,bagScreen,fightTimes:()=>ftimes.slice(),
  gear:GEAR_API,itemInfo:{quick:itemQuick,desc:itemDesc,compare:equipCompare,openCompare:cmpPanel,closeCompare:closeCmp},setLive:o=>{live=o;syncMazeSlots();},forceEnd:how=>{if(F){F.over=how;drawMenu();}},branch,closeBranch,charScreen,act:(cmd,arg,t)=>doAct(cmd,arg,t),turn:()=>turnI,
  figs:()=>{if(!fcv||!F)return null;const W=fcv.width,H=fcv.height,s=scl(W,H),d=fcv.width/fcv.clientWidth,hh=heroH(W,H);const bx=(l,r,t,b)=>({l:l/d,r:r/d,t:t/d,b:b/d});
   return{w:fcv.clientWidth,h:fcv.clientHeight,s:s/d,mons:F.m.map((m,i)=>{const q=monRect(i,W,H);return bx(q.x-q.w/2,q.x+q.w/2,q.y-q.h-Math.max(10,s*0.1)-Math.max(10,Math.round(s*0.17)),q.y);}),heroes:live.party.map((c,i)=>{const[x,y]=hpos(i,W,H),im=heroArt(c),w=im?hh*im.naturalWidth/im.naturalHeight:hh*0.8;return bx(x-w/2-hh*0.18,x+w/2,y-hh*1.25,y+2);}),bgv:F.bgv,sprites:F.m.map(monKey)};}};

@@ -88,7 +88,10 @@ def t_back_still_leaves_and_save(p):
     pg.reload();pg.wait_for_function('window.SOTA&&SOTA.rpg');T.SPL.pass_splash(pg);T.ev(pg,'SOTA.setAnim(false)');T.past_title(pg);pg.wait_for_timeout(300)
     T.ev(pg,'SOTA.rpg.closeUI();SOTA.rpg.loadSlot(2)');pg.wait_for_timeout(300)
     pos=T.ev(pg,'SOTA.state()');check([pos['x'],pos['y']]==tav,'loading slot 3 did not return to Tavern 1: %r'%pos)
-    check([c['hp'] for c in T.ev(pg,'SOTA.rpg.live().party')]==hp,'HP changed through save/load')
+    # t3335u: tavernScreen(0) is opened directly here (no arrival join), so slot 3 is a solo save on Tavern 1; the old-save
+    # companion repair adds Mira once on load (joinRepair). The saved members' HP must still match exactly.
+    lp=T.ev(pg,'SOTA.rpg.live().party');jr=T.ev(pg,'SOTA.rpg.live().joinRepair||[]')
+    check([c['hp'] for c in lp[:len(hp)]]==hp,'HP changed through save/load');check([c['name'] for c in lp[len(hp):]]==jr,'extra members are not the join repair: %r'%jr)
     shot(pg,'after-load.png')
   finally:b.close()
 def t_ghost_second_click_stays(p):

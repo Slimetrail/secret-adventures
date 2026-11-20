@@ -28,7 +28,7 @@ function fight(party, mons, seed) {
   for (let i = 0; i < party.length && !F.over; i++) {
    const c = party[i]; if (c.hp <= 0) continue;
    const foes = F.m.map((m, j) => [m, j]).filter(x => x[0].hp > 0).sort((a, b) => a[0].hp - b[0].hp), tg = foes.length ? foes[0][1] : 0;
-   const sk = c.skills.map(id => R.SKILLS[c.cls].find(s => s.id === id)).filter(s => s && s.mp <= c.mp);
+   const sk = (R.activeOf?R.activeOf(c):c.skills).map(id => R.SKILLS[c.cls].find(s => s.id === id)).filter(s => s && s.mp <= c.mp);
    const hurt = party.some(p => p.hp > 0 && p.hp < R.maxHp(p, 1) * 0.45), heal = sk.find(s => s.k === "heal");
    const dmg = sk.filter(s => s.k === "phys" || s.k === "magic").sort((a, b) => (b.p * (b.all ? foes.length : 1)) - (a.p * (a.all ? foes.length : 1)))[0];
    if (hurt && heal) F.act(i, "skill", heal.id, tg); else if (dmg && (c.cls === "mage" || c.mp >= dmg.mp * 2)) F.act(i, "skill", dmg.id, tg); else F.act(i, "attack", null, tg);

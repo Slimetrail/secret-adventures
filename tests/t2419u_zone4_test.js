@@ -132,7 +132,7 @@ test('offline: both manifests and the precache list each zone 4 sketch once; pin
  const c={window:{},self:{addEventListener(){}}};vm.runInNewContext(art,c);vm.runInNewContext(sw+';this.shell=SHELL;',c);
  for(const [,f] of Z4){a.equal(c.window.INTRO_ART.filter(p=>p==='journal/monsters/'+f+'.webp').length,1,f);a.equal(c.shell.filter(p=>p==='art-intro/journal/monsters/'+f+'.webp').length,1,f);}
  a.equal(new Set(c.shell).size,c.shell.length,'SHELL has duplicates');
- for(const p of ['content-cap.js?v=8','rules.js?v=28','party.js?v=46','intro.js?v=22','intro-art-data.js?v=6','econ.js?v=21','splash.js?v=1','story.js?v=26','music.js?v=20'])for(const s of [html,sw])a.ok(s.includes(p),p);
+ for(const p of ['content-cap.js?v=8','rules.js?v=29','party.js?v=47','intro.js?v=23','intro-art-data.js?v=6','econ.js?v=21','splash.js?v=1','story.js?v=26','music.js?v=20'])for(const s of [html,sw])a.ok(s.includes(p),p);
  for(const old of ['content-cap.js?v=6"','rules.js?v=21"','party.js?v=30"','intro.js?v=17"','intro-art-data.js?v=5"'])a.ok(!html.includes(old)&&!sw.includes(old),'stale '+old);
  for(const m of html.matchAll(/<script src="([^"]+\?v=\d+)"/g))a.ok(c.shell.includes(m[1]),m[1]);});
 test('save keys unchanged: party slots, legacy party key and maze save are the same names',()=>{const p=read('party.js'),g=read('game.js');
