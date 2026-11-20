@@ -50,7 +50,7 @@ function gearSum(c,key){let t=0;for(const s in c.equip){const it=c.equip[s]&&ITE
 // Old saves have no CON: they get CON = their old STA for free, so max HP and defense stay the same.
 function migrateStats(c){if(c&&c.stats&&c.stats.con==null)c.stats.con=c.stats.sta;return c;}
 function conOf(c){return c.stats.con!=null?c.stats.con:c.stats.sta;}
-const CRIT_MUL=1.75;
+const CRIT_MUL=1.75,HIDE_MUL=2.0;/* t3335u: a hidden rogue (Smoke Veil) lands her next hit as a sure critical at x2.0 */
 function critChance(c){return CLASSES[c.cls].main==="sta"?Math.min(0.30,0.03+0.01*c.stats.sta):0;}
 function maxHp(c,hpMul){return Math.round((24+4*conOf(c)+3*c.stats.str+7*c.lvl+gearSum(c,"hp"))*(hpMul||1));}
 function maxMp(c){return c.race==="dwarf"&&!CLASSES[c.cls].magic?6+2*c.stats.sta+c.lvl:8+2*c.stats.man+2*c.lvl;}
@@ -568,19 +568,25 @@ function hit(pw,def,r){return Math.max(1,Math.round((pw-def*0.5)*(0.85+0.3*r)));
 function Fight(party,mons,diff,seed){this.p=party;this.m=mons;this.d=DIFF[diff]||DIFF.normal;this.r=rng(seed);this.cr=rng((seed^0x3c6ef372)>>>0);this.guard=new Set();this.log=[];this.over=null;this.turn=0;}
 // t2360u: rogue/archer crit roll on its own stream, so every other roll in a seeded fight stays the same
 Fight.prototype.crit=function(c,d){const p=critChance(c);if(p<=0)return [d,false];return this.cr()<p?[Math.round(d*CRIT_MUL),true]:[d,false];};
+/* t3335u: the normal crit roll still runs (the crit RNG stream stays the same); a hidden member's hit is then a sure x2.0 critical */
+Fight.prototype.hitCrit=function(ci,c,d){const x=this.crit(c,d);return this.hidden&&this.hidden.has(ci)?[Math.round(d*HIDE_MUL),true]:x;};
+Fight.prototype.isHidden=function(ci){return !!(this.hidden&&this.hidden.has(ci));};
 Fight.prototype.alive=function(a){return a.filter(x=>x.hp>0);};
-Fight.prototype.act=function(ci,cmd,arg,targ){ // one hero action. returns text
+Fight.prototype.act=function(ci,cmd,arg,targ,ally){ // one hero action. returns text
  const c=this.p[ci],r=this.r;if(this.over||!c||c.hp<=0)return "";let t="";const foes=this.alive(this.m);const tg=foes.includes(this.m[targ])?this.m[targ]:foes[0];
- if(cmd==="attack"){let [dmg,cr]=tg.mech==="iron"?[golemChip(tg,c,r()),false]:this.crit(c,hit(power(c),tg.def,r()));const iron=tg.mech==="iron",ar=iron?0:ARMOR[tg.mech],gd=guarded(this,tg);if(ar)dmg=Math.max(1,Math.round(dmg*ar));if(gd)dmg=Math.max(1,Math.round(dmg*GUARD));tg.hp=Math.max(0,tg.hp-dmg);t=c.name+" hits "+tg.n+" for "+dmg+(cr?". Critical hit!":"")+(ar||iron?". "+MECH_TEXT[tg.mech]:"")+(gd?". "+guardText(this,tg):"");}
+ const wasHid=this.isHidden(ci);
+ if(cmd==="attack"){let [dmg,cr]=tg.mech==="iron"?[golemChip(tg,c,r()),false]:this.hitCrit(ci,c,hit(power(c),tg.def,r()));if(wasHid)this.hidden.delete(ci);const iron=tg.mech==="iron",ar=iron?0:ARMOR[tg.mech],gd=guarded(this,tg);if(ar)dmg=Math.max(1,Math.round(dmg*ar));if(gd)dmg=Math.max(1,Math.round(dmg*GUARD));tg.hp=Math.max(0,tg.hp-dmg);t=c.name+(wasHid?" strikes from hiding and hits ":" hits ")+tg.n+" for "+dmg+(cr?". Critical hit!":"")+(ar||iron?". "+MECH_TEXT[tg.mech]:"")+(gd?". "+guardText(this,tg):"");}
  else if(cmd==="skill"){const s=SKILLS[c.cls].find(x=>x.id===arg);if(!s||!c.skills.includes(arg)||c.mp<s.mp)return this.act(ci,"attack",null,targ);c.mp-=s.mp;
-  if(s.k==="heal"){const w=this.alive(this.p).sort((a,b)=>a.hp/maxHp(a,this.d.hp)-b.hp/maxHp(b,this.d.hp))[0],h=Math.round(magicPower(c)*s.p);w.hp=Math.min(maxHp(w,this.d.hp),w.hp+h);t=c.name+" casts "+s.n+": +"+h+this.cureText(w);}
-  else if(s.k==="guard"){this.p.forEach((x,i)=>this.guard.add(i));t=c.name+" uses "+s.n;}
-  else{const list=s.all?foes:[tg],pw=(s.k==="magic"?magicPower(c):power(c))*s.p;let tot=0,crit=false,back=0,gd=false,gt="";list.forEach(f=>{let d=hit(pw,f.def,r());if(s.k!=="magic"){const x=this.crit(c,d);d=x[0];crit=crit||x[1];if(f.mech==="stone")d=Math.max(1,Math.round(d*STONE_SKILL));}
+  if(s.k==="heal"){/* t3350u: the player picks who Mend heals (ally = party index); with no pick it still heals the living member with the lowest HP share. The message names who was healed and the HP really gained (after the max-HP cap). */
+   const pick=Number.isInteger(ally)&&this.p[ally]&&this.p[ally].hp>0?this.p[ally]:null,w=pick||this.alive(this.p).sort((a,b)=>a.hp/maxHp(a,this.d.hp)-b.hp/maxHp(b,this.d.hp))[0],h=Math.round(magicPower(c)*s.p),was=w.hp;w.hp=Math.min(maxHp(w,this.d.hp),w.hp+h);t=c.name+" casts "+s.n+" on "+(w===c?"self":w.name)+": +"+(w.hp-was)+" HP ("+w.hp+"/"+maxHp(w,this.d.hp)+")"+this.cureText(w);}
+  else if(s.k==="guard"){this.p.forEach((x,i)=>this.guard.add(i));t=c.name+" uses "+s.n;/* t3335u: Smoke Veil also hides the rogue until her next hit */if(s.id==="smoke"&&c.cls==="rogue"){(this.hidden=this.hidden||new Set()).add(ci);t+=". "+c.name+" is hidden";}}
+  else{const list=s.all?foes:[tg],pw=(s.k==="magic"?magicPower(c):power(c))*s.p;let tot=0,crit=false,back=0,gd=false,gt="";list.forEach(f=>{let d=hit(pw,f.def,r());if(s.k!=="magic"){const x=this.hitCrit(ci,c,d);d=x[0];crit=crit||x[1];if(f.mech==="stone")d=Math.max(1,Math.round(d*STONE_SKILL));}
    else if(f.mech==="scales"){back+=Math.round(d*REFLECT_BACK);d=Math.max(1,Math.round(d*REFLECT_KEEP));}
    if(guarded(this,f)){gd=true;gt=guardText(this,f);d=Math.max(1,Math.round(d*GUARD));}if(f.mech==="regrow")f.cut=1;f.hp=Math.max(0,f.hp-d);tot+=d;});
   // t2409u: a reflected spell hurts the caster but never knocks them out on its own
   if(back>0){back=Math.min(back,c.hp-1);if(back>0)c.hp-=back;}
-  t=c.name+" uses "+s.n+" for "+tot+(crit?". Critical hit!":"")+(back>0?". "+MECH_TEXT.reflect+" "+c.name+" takes "+back:"")+(gd?". "+gt:"");}}
+  if(wasHid&&s.k==="phys")this.hidden.delete(ci);
+  t=c.name+(wasHid&&s.k==="phys"?" strikes from hiding with ":" uses ")+s.n+" for "+tot+(crit?". Critical hit!":"")+(back>0?". "+MECH_TEXT.reflect+" "+c.name+" takes "+back:"")+(gd?". "+gt:"");}}
  else if(cmd==="item"){const id=arg,k=c.bag.indexOf(id),it=ITEMS[id];if(it&&it.revive){const tg=this.p[targ];if(k<0||!tg||tg.hp>0)return "";c.bag.splice(k,1);tg.hp=Math.max(1,Math.round(maxHp(tg,this.d.hp)*it.revive));t=c.name+" uses "+it.n+": "+tg.name+" is back up!";}else{const who=this.p[targ!=null&&this.p[targ]&&this.p[targ].hp>0?targ:ci];if(k<0||!it||it.slot!=="use")return "";c.bag.splice(k,1);
   const h=useEffect(who,it,this.d.hp);t=c.name+" uses "+it.n+(it.heal?": +"+h:"")+(it.heal?this.cureText(who):"");}}
  else if(cmd==="defend"){this.guard.add(ci);t=c.name+" defends";}
@@ -641,7 +647,7 @@ function planParty(hero,seed){const races=COMPANIONS.map(d=>companionRace(d,hero
 function companionFor(tIdx,party,plan){const nx=(plan||COMPANIONS)[party.length-1];return nx&&nx.tavern===tIdx?nx:null;}
 function makeCompanion(def,lvl){const c=newChar(def.name,def.race,def.cls,def.alloc,def.skill);c.stats.con=Math.max(c.stats.con,c.stats.sta);/* t2360u: free CON = STA keeps companion HP/DEF as before */while(c.lvl<lvl){c.lvl++;}c.hp=maxHp(c,1);c.mp=maxMp(c);c.companion=true;c.role=def.role;
  const kit={rogue:["dagger","leather"],mage:["staff","robe"],warrior:["sword","cap"],archer:["bow","leather"]}[def.cls];kit.forEach(id=>{c.bag.push(id);if(canEquip(c,id,ITEMS[id].slot))equip(c,id,ITEMS[id].slot);});return c;}
-const RPG={poisonOf,useEffect,clampPoints,migrateStats,conOf,critChance,CRIT_MUL,CAP,START_POINTS,cost,spendCost,CLASSES,RACES,allowed,armorCap,SKILLS,skillSlots,pointsEarned,xpNeed,newChar,raise,lower,maxHp,maxMp,power,magicPower,defense,carryLimit,bagWeight,canCarry,gainXp,learn,
+const RPG={poisonOf,useEffect,clampPoints,migrateStats,conOf,critChance,CRIT_MUL,HIDE_MUL,CAP,START_POINTS,cost,spendCost,CLASSES,RACES,allowed,armorCap,SKILLS,skillSlots,pointsEarned,xpNeed,newChar,raise,lower,maxHp,maxMp,power,magicPower,defense,carryLimit,bagWeight,canCarry,gainXp,learn,
  ITEMS,CHEST_GEAR,CHEST_JEWELS,treasure,SLOTS,canEquip,equip,unequip,MONSTERS,MECH,ARMOR,MECH_TEXT,DIVE,DIVE_LOW,REFLECT_KEEP,REFLECT_BACK,ENRAGE_AT,ENRAGE,GUARD,guarded,enraged,monTag,GAZE,BREATH,REGROW,BURN_PCT,BURN_ROUNDS,GOLEM_FOCUS,GOLEM_RAGE_AT,GOLEM_RAGE,GOLEM_CHIP,GOLEM_HIT,GOLEM_SWEEP,GOLEM_SMASH,golemChip,golemBlow,guardText,golemRage,ZONE_TOUGH,ZONE_MUL,ZONE_MINLVL,ZONE_MAXLVL,ROLES,BOSS,makeBoss,DIFF,partyLevel,overlevelExpMul,centreFactor,monsterLevel,makeMonster,rng,encounter,roomEncounter,loot,hit,Fight,simulate,isSavePoint,COMPANIONS,companionFor,makeCompanion,planParty,companionRace,START_KIT};
 if(typeof module!=="undefined"&&module.exports)module.exports=RPG;else root.RPG=RPG;
 })(typeof window!=="undefined"?window:this);

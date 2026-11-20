@@ -76,7 +76,8 @@ function lossLoad(){const ls=live&&live.story,seed=live?live.seed:null,locks=ls?
 function savePicker(mode,done,cancel,before,opt){const w=page("save-picker");w.appendChild(head(opt&&opt.title?opt.title:mode==="load"?"Load a save":"Choose a save slot",cancel||closeUI));
  if(opt&&opt.title)w.dataset.pick=opt.kind||"end";if(opt&&opt.note){const n=el("div","s4note",opt.note);n.id="s4picknote";w.appendChild(n);}
  const slots=saveSlots();slots.forEach((o,i)=>{const b=tapBtn("Slot "+(i+1)+" · "+(o?(o.party[0].name+" · "+slotName(o.at)):"Empty"),()=>{
-  if(mode==="load"){if(loadSlot(i)&&done)done();}else{/* t2451u: camp Save refills only when a slot is really written */const undo=before?before():null;if(doSave(false,i)){if(done)done();}else if(undo)undo();}},"wide");b.dataset.saveSlot=i;b.disabled=mode==="load"&&!o;w.appendChild(b);});}
+  if(mode==="load"){if(loadSlot(i)&&done)done();}else{/* t2451u: camp Save refills only when a slot is really written */const undo=before?before():null;if(doSave(false,i)){if(done)done();}else if(undo)undo();}},"wide");b.dataset.saveSlot=i;b.disabled=mode==="load"&&!o;w.appendChild(b);});
+ /* t3335u item 3: the leave-tavern picker can also leave with no save (no tent, nothing written) */if(opt&&opt.leave){const lb=tapBtn("Leave without saving",opt.leave,"wide");lb.dataset.nosave="1";w.appendChild(lb);}}
 
 // death: everything goes back to the last save
 function restore(){if(!save)return false;campVisit=null;live=clone(save);syncMazeSlots();live.party.forEach(R.clampPoints);/* t2358u old saves */migrateMealBuffs(live);/* t2778u */wakeLoaded();ensureVseed();if(!Array.isArray(live.beasts))live.beasts=[];const r=save.rooms;C.solvedR.fill(0);C.clearedR.fill(0);r.s.forEach(i=>C.solvedR[i]=1);r.c.forEach(i=>C.clearedR[i]=1);S.saveRooms();
@@ -475,8 +476,11 @@ function nextAlive(){while(turnI<live.party.length&&live.party[turnI].hp<=0)turn
 // t2409u VER 88: a zone 4 status word after the name (shields others / shielded / enraged); zones 1-3 show nothing new
 function monTagText(m){const t=R.monTag?R.monTag(F,m):"";return t?" ("+t+")":"";}
 function targets(cmd,arg){return F.m.map((m,i)=>m.hp>0?{t:m.n+" · "+m.hp+monTagText(m),fn:()=>doAct(cmd,arg,i),d:{tgt:i}}:null).filter(Boolean);}
+/* t3350u: Mend asks who to heal. A member at full HP with no venom or fire has nothing to heal; a knocked-out member needs a revive item. */
+function healable(j){const m=live.party[j];return !!m&&m.hp>0&&(m.hp<R.maxHp(m,hpMul())||!!(F&&F.venom&&F.venom[j]));}
+function healTargets(id){return live.party.map((m,j)=>({t:m.name+(m.hp<=0?" · knocked out":" · HP "+m.hp+"/"+R.maxHp(m,hpMul())),off:!healable(j),d:{ally:j},fn:()=>doAct("skill",id,0,j)}));}
 function heroMenu(anchor){if(!F||F.over)return;const c=live.party[turnI];const sk=c.skills.map(id=>R.SKILLS[c.cls].find(x=>x.id===id)).filter(Boolean);
- const skItem=s=>({t:s.n+" "+s.mp+"MP",off:c.mp<s.mp,d:{sk:s.id},...((s.k==="phys"||s.k==="magic")&&!s.all?{kids:()=>targets("skill",s.id)}:{fn:()=>doAct("skill",s.id,0)})});
+ const skItem=s=>s.k==="heal"?{t:s.n+" "+s.mp+"MP",off:c.mp<s.mp||!live.party.some((m,j)=>healable(j)),d:{sk:s.id},kids:()=>healTargets(s.id)}:({t:s.n+" "+s.mp+"MP",off:c.mp<s.mp,d:{sk:s.id},...((s.k==="phys"||s.k==="magic")&&!s.all?{kids:()=>targets("skill",s.id)}:{fn:()=>doAct("skill",s.id,0)})});
  const phys=sk.filter(s=>s.k==="phys"||s.k==="guard"),mag=sk.filter(s=>s.k==="magic"||s.k==="heal");
  const items=[{t:"Defend",d:{cmd4:"defend"},fn:()=>doAct("defend",null,0)},{t:"Attack",d:{cmd4:"attack"},kids:()=>targets("attack")}];
  if(phys.length)items.push({t:"Skill",d:{cmd4:"skill"},kids:()=>phys.map(skItem)});
@@ -487,14 +491,14 @@ let rotTop=0;
 // fight v4: tabs stack in turn order; the member whose turn it is is the top tab, the one who just acted goes to the bottom
 function turnOrder(){const n=live.party.length;if(F&&!F.over&&live.party[turnI]&&live.party[turnI].hp>0)rotTop=turnI;rotTop=Math.min(rotTop,n-1);return [...Array(n).keys()].map(k=>(rotTop+k)%n);}
 function drawParty(){const pr=$("fparty");if(!pr)return;const was=pr.dataset.top;pr.innerHTML="";const ord=turnOrder();pr.dataset.top=ord[0];if(was!==undefined&&was!==String(ord[0])){pr.classList.remove("rot");void pr.offsetWidth;pr.classList.add("rot");}ord.forEach(i=>{const c=live.party[i];const now=i===turnI&&!F.over&&c.hp>0,r=el("div","s4pr"+(now?" now":"")+(c.hp<=0?" dead":""));const mx=R.maxHp(c,hpMul());
- const nb=el("button","s4nl");nb.dataset.hero=i;nb.disabled=!now;const top=el("span","s4nlt");top.appendChild(el("span","s4arrow",now?"‹":""));top.appendChild(el("span","s4nn",c.name));nb.appendChild(top);
+ const nb=el("button","s4nl");nb.dataset.hero=i;nb.disabled=!now;const top=el("span","s4nlt");top.appendChild(el("span","s4arrow",now?"‹":""));top.appendChild(el("span","s4nn",c.name));/* t3335u: Smoke Veil hide shows on the tab */if(F.isHidden&&F.isHidden(i)){const hd=el("span","s4hid"," · hidden");hd.dataset.hidden=i;top.appendChild(hd);}nb.appendChild(top);
  const bars=el("span","s4bars");bars.appendChild(bar(c.hp,mx,"hp"));bars.appendChild(bar(c.mp,R.maxMp(c),"mp"));nb.appendChild(bars);/* t2432u: labelled HP and MP numbers for every member, under the bars */const vals=el("span","s4vals");vals.appendChild(el("span","s4hpv","HP "+c.hp+"/"+mx));vals.appendChild(el("span","s4mpv","MP "+c.mp+"/"+R.maxMp(c)));nb.appendChild(vals);nb.addEventListener("click",e=>{e.preventDefault();if(now)heroMenu(nb);});r.appendChild(nb);pr.appendChild(r);});
  const en=$("fen");if(en){en.textContent=F.m.filter(m=>m.hp>0).map(m=>m.n+monTagText(m)).join(" · ");}}
 function drawMenu(){drawParty();const mn=$("fmenu");if(!mn)return;mn.innerHTML="";const fw=document.querySelector(".s4fight");if(fw)fw.classList.toggle("over",!!F.over);if(F.over){endFight();return;}const c=live.party[turnI];mn.appendChild(el("div","s4who",c.name+"'s turn - tap the name"));}
 // Presentation events use the engine's actual target indices, never names or a second RNG roll.
 function motionTime(){return Math.max(performance.now(),motionEnd);}
-function doAct(cmd,arg,targ){closeBranch();const c=live.party[turnI],before=F.m.map(m=>m.hp),s=cmd==="skill"&&R.SKILLS[c.cls].find(x=>x.id===arg),valid=s&&c.skills.includes(arg)&&c.mp>=s.mp;
- const text=F.act(turnI,cmd,arg,targ),t0=motionTime();let animated=false;
+function doAct(cmd,arg,targ,ally){closeBranch();const c=live.party[turnI],before=F.m.map(m=>m.hp),s=cmd==="skill"&&R.SKILLS[c.cls].find(x=>x.id===arg),valid=s&&c.skills.includes(arg)&&c.mp>=s.mp;
+ const text=F.act(turnI,cmd,arg,targ,ally),t0=motionTime();let animated=false;
  F.m.forEach((m,i)=>{if(m.hp<before[i]){fx.push({i,hero:turnI,t0,dur:850,k:valid?(s.k==="magic"?"magic":"skill"):"hit"});animated=true;}});
  if(valid&&s.k==="heal"){fx.push({ally:true,t0,dur:850,k:"heal"});animated=true;}if(animated)motionEnd=t0+850;
  say(text);turnI++;nextAlive();if(!F.over&&turnI>=live.party.length){const out=F.monstersTurn(),fight=F;
@@ -646,7 +650,7 @@ S.afterStep=rid=>{if(!live)return;s5init();live.steps++;checkSpoil();updHere();c
  /* t2528u-t2539u: a seam tavern is entered by bumping its archway (S.onArchBump), never by stepping on a cell */
  if(R.isSavePoint(M,p.x,p.y)&&seamTav(p.x,p.y)<0){const t=M.taverns.findIndex(c=>c[0]===p.x&&c[1]===p.y);let joined="";
   if(t>=0){live.lastTav={t,x:p.x,y:p.y,f:p.f};/* t2759u rope */clearMealBuffs();/* t2778u */h6("reachedTavern",t);const def=R.companionFor(t,live.party,h6("plan"));if(def){const c=R.makeCompanion(def,R.partyLevel(live.party));live.party.push(c);joined=c.name+" joined the party! ";h6("joined",c,t);}}
-  /* t2446u: only a tavern saves on arrival; a camp never saves or uses a tent by itself (Save tab on the camp screen) */const ok=t>=0?doSave(false):false,said=joined+(joined&&pointsReminder()?pointsReminder()+" ":"")+(t>=0?(ok?"Game saved at "+placeName(p.x,p.y)+".":"Could not save at "+placeName(p.x,p.y)+"."):"You reached "+placeName(p.x,p.y)+". Rest, cook, craft or save here (saving uses 1 tent).");if(joined)remind(said);else toast(said);/* t2437u QA: the join + points reminder shows after the join scene */updBtn();updHere();
+  /* t3335u item 3: no save on arrival (tavern or camp); a tavern saves only from the leave picker, a camp from its Save tab (1 tent) */const said=joined+(joined&&pointsReminder()?pointsReminder()+" ":"")+(t>=0?"Welcome to "+placeName(p.x,p.y)+".":"You reached "+placeName(p.x,p.y)+". Rest, cook, craft or save here (saving uses 1 tent).");if(joined)remind(said);else toast(said);/* t2437u QA: the join + points reminder shows after the join scene */updBtn();updHere();
   /* t2530u/t2551u: stepping on a camp circle (Safe post) opens the camp tabs; still no auto-save */if(t<0){const k=campIdx(p.x,p.y);if(k>=0&&!ui)campScreen(k);}return;}
  if(S.panelOpen()||(S.storyOpen&&S.storyOpen()))return; // first entry into a room: the room itself decides (see onRoomOpen)
  const hide=window.SOTA_GEAR?window.SOTA_GEAR.hideMode(live.hide):null;if(hide==="pass")return; /* t2759u hide smell pass: no random fights (monster doors fight in onRoomOpen) */
@@ -686,7 +690,7 @@ S.onRoomOpen=id=>{if(!live||localStorage.getItem(DEV_NOFIGHT)==="1")return;const
  else if(r.k==="story")h6("wall",id);};
 // ================= Stage 5: economy, shops, cooking, tent =================
 const E=window.ECON;
-function s5init(){if(!live)return;if(live.steps==null)live.steps=0;live.fresh=live.fresh||{};live.recipes=live.recipes||{};if(live.tentWear==null)live.tentWear=0;}
+function s5init(){if(!live)return;if(live.steps==null)live.steps=0;live.fresh=live.fresh||{};live.recipes=live.recipes||{};if(live.tentWear==null)live.tentWear=0;cleanDishMixes();}
 function haveN(id){return live.party.reduce((t,c)=>t+c.bag.filter(x=>x===id).length,0);}
 function gone(id){const q=live.fresh&&live.fresh[id];if(q&&q.length)q.shift();}
 function takeOne(id){for(let i=live.party.length-1;i>=0;i--){const c=live.party[i],k=c.bag.lastIndexOf(id);if(k>=0){c.bag.splice(k,1);gone(id);return c;}}return null;}
@@ -708,7 +712,7 @@ function tavIdx(x,y){const k=seamTav(x,y);return k>=0?k:M.taverns.findIndex(c=>c
 let archPending=false;
 S.onArchBump=t=>{if(!live||ui||hubBlocked()||archPending)return false;s5init();let joined="";{const p=S.state();live.lastTav={t,x:p.x,y:p.y,f:p.f};}/* t2759u rope */clearMealBuffs();/* t2778u */h6("reachedTavern",t);
  const def=R.companionFor(t,live.party,h6("plan"));if(def){const c=R.makeCompanion(def,R.partyLevel(live.party));live.party.push(c);joined=c.name+" joined the party! ";h6("joined",c,t);}
- const ok=doSave(false),said=joined+(joined&&pointsReminder()?pointsReminder()+" ":"")+(ok?"Game saved at Tavern "+(t+1)+".":"Could not save at Tavern "+(t+1)+".");if(joined)remind(said);else toast(said);updBtn();
+ /* t3335u item 3: arriving no longer saves; save when leaving (slot picker) */const said=joined+(joined&&pointsReminder()?pointsReminder()+" ":"")+"Welcome to Tavern "+(t+1)+".";if(joined)remind(said);else toast(said);updBtn();
  let scene=!!(S.storyOpen&&S.storyOpen());
  archPending=true;const open=()=>{if(S.storyOpen&&S.storyOpen()){scene=true;setTimeout(open,200);return;}archPending=false;
   /* t2437u: after a join scene, leave the reminder on the maze (same as a live step-in). The here tab opens the tavern (heal + first-visit talk). With no scene, the bump still opens the tavern immediately. */
@@ -760,7 +764,7 @@ function buildTent(withJunk){if(!tentNeed().every(x=>x.have>=x.n)){toast("Missin
 // ---- the place tab: small "‹ Tavern 2" / "‹ Camp 3" tab while standing there ----
 const here=el("button","ink s5here");here.id="s5here";document.body.appendChild(here);
 function updHere(){const p=S.state&&S.state();let t=-1,k=-1;if(live&&!ui&&p&&!(S.mapOpen&&S.mapOpen())&&!(S.puzzleOpen&&S.puzzleOpen())){t=tavIdx(p.x,p.y);k=t<0?campIdx(p.x,p.y):-1;/* here tab on both cells in front of a seam archway, and on every maze tavern cell */}const on=t>=0||k>=0;here.style.display=on?"block":"none";if(on){here.textContent="‹ "+(t>=0?"Tavern "+(t+1):"Camp "+(k+1));here.dataset.t=t;here.dataset.k=k;}}
-here.addEventListener("click",e=>{e.preventDefault();if(ui)return;const t=+here.dataset.t,k=+here.dataset.k;if(t>=0)tavernScreen(t);else if(k>=0)campScreen(k);});
+here.addEventListener("click",e=>{e.preventDefault();if(ui)return;const t=+here.dataset.t,k=+here.dataset.k;/* t3335u item 8: the here tab is the same arrival as a bump (join, meal reset, then the tavern) */if(t>=0)S.onArchBump(t);else if(k>=0)campScreen(k);});
 setInterval(updHere,400);
 // side tabs on a page: each opens a slide tree to its left
 function sideTabs(w,list){const box=el("div","s5tabs");list.forEach(([label,kids,fn,key])=>{const b=el("button","s4bi s5tab",(kids?"‹ ":"")+label);b.dataset.tab=key;b.addEventListener("click",e=>{e.preventDefault();e.stopPropagation();if(fn){fn();return;}slideTree.at=b;slideTree(kids(),0);slideTree.at=null;});box.appendChild(b);});w.appendChild(box);return box;}
@@ -791,12 +795,12 @@ function leaveTavern(t,z){if(hubBlocked())return false;if(!zoneOpen(z)){
  if(S.rpg.s6&&S.rpg.s6.play)S.rpg.s6.play("wait-for-update",[["N","calm",WAIT_UPDATE]],{bg:tavernBg(t)});return false;}
  if(S.seamExit&&S.seams&&S.seams().some(s=>s.t===t)){/* t2565u: pick a slot, save there (taverns never use a tent), land on that side facing away. Cancel = stay, nothing moves */
   const before=()=>{const snap=S.mazeSnap?S.mazeSnap():null;S.seamExit(t,z);return ()=>{if(snap&&S.applyMaze)S.applyMaze(snap);};};
-  savePicker("save",closeUI,()=>tavernScreen(t,false),before);return true;}
- savePicker("save",closeUI,()=>tavernScreen(t,false));return true;}
+  savePicker("save",closeUI,()=>tavernScreen(t,false),before,{leave:()=>{before();closeUI();}});return true;}
+ savePicker("save",closeUI,()=>tavernScreen(t,false),null,{leave:closeUI});return true;}
 function tavernScreen(t,arrival=true){s5init();campVisit=null;const w=page("tavern");w.classList.add("s5scene","s5hub");w.style.backgroundImage='url("'+tavernBg(t)+'")';w.appendChild(head("Tavern "+(t+1)));
  const nav=el("div","s5hubnav");tavernLabels(t).forEach((label,i)=>{const b=tapBtn(label,()=>{if(hubBlocked()||hubGhostClick())return;if(i===1)buyScreen(t);else leaveTavern(t,i===0?t+1:t+2);},"small");b.dataset.hub=i;nav.appendChild(b);});w.appendChild(nav);
  if(arrival){live.party.forEach(c=>{c.hp=R.maxHp(c,hpMul());c.mp=R.maxMp(c);});h6("ownerVisit",t);h6("tavern",t);}}
-function leaveShop(t){savePicker("save",()=>tavernScreen(t,false),()=>buyScreen(t,false));}
+/* t3335u item 3: leaving the shop goes straight back to the tavern (no save picker) */function leaveShop(t){tavernScreen(t,false);}
 // t2445u/t2452u/t2453u/t2454u scene framing. Story pictures end at the top of the dialogue box (--s6top).
 // t2522u/t2655u: in a tavern owner's shop the tabs sit in a bottom grid so the owner's background art shows and no tab covers
 // the face. The owner's face and upper body (OWNER_BODY, fractions of the 528x516 art) are centred in the free area under the
@@ -922,17 +926,24 @@ function craftPut(id){if(!craftable(id)||craftLeft(id)<=0)return -1;const i=craf
 function craftClear(i){if(i>=0&&i<craftBox.length)craftBox[i]=null;}
 function craftReset(){craftBox=[null,null,null,null];craftAt=null;craftPicking=false;}
 function craftFill(ids){if(ids.length>E.CRAFT_BOXES)return false;const need=E.countOf(ids);if(!Object.keys(need).every(id=>haveN(id)>=need[id]))return false;craftReset();ids.forEach((id,i)=>craftBox[i]=id);return true;}
+/* t3335u item 4: only ingredients (i_*) and a known dish set (order free, E.cook sorts) */
+function craftDish(ids){return ids.length&&ids.every(id=>typeof id==="string"&&id.startsWith("i_"))?E.cook(ids.map(id=>id.slice(2))):null;}
+/* t3335u item 4: an old save may list a dish set as a failed or odd craft mix; drop those so the warning and the odd list stay true */
+function cleanDishMixes(){["failedMixes","oddMixes"].forEach(k=>{const m=live[k];if(!m)return;Object.keys(m).forEach(key=>{if(craftDish(key.split("+")))delete m[key];});});}
 function craftTry(ids){s5init();ids=(ids||[]).filter(Boolean);const need=E.countOf(ids);
  if(ids.length<2||ids.length>E.CRAFT_BOXES||!ids.every(craftable))return {err:"count"};
  if(!Object.keys(need).every(id=>haveN(id)>=need[id]))return {err:"missing"};
- const cr=E.craftMatch(ids);if(cr&&!live.party.some(c=>R.canCarry(c,cr.out)))return {err:"heavy"};
+ const cr=E.craftMatch(ids),dish=craftDish(ids);if(cr&&!live.party.some(c=>R.canCarry(c,cr.out)))return {err:"heavy"};
+ if(dish&&!live.party.some(c=>R.canCarry(c,"d_"+dish.id)))return {err:"heavy"};
  ids.forEach(id=>takeOne(id));live.crafts=live.crafts||{};live.failedMixes=live.failedMixes||{};live.oddMixes=live.oddMixes||{};const key=E.mixKey(ids);
  if(cr){if(cr.out.startsWith("d_"))giveDish(cr.out);else addLoot(cr.out);const learnt=!live.crafts[cr.id];if(learnt)live.crafts[cr.id]="earned";return {craft:cr,kind:cr.id,item:cr.out,learnt};}
+ /* t3335u item 4: a cooking recipe's ingredients in the Craft boxes (any order) make that dish, the same as Cook; it is saved in the cookbook */
+ if(dish){if(campVisit){campVisit.cooked=true;campVisit.meal=dish;}giveDish("d_"+dish.id);const learnt=!live.recipes[dish.id];if(learnt)live.recipes[dish.id]="earned";return {craft:{id:dish.id,n:dish.n,out:"d_"+dish.id,dish:true},dish,kind:"ration",item:"d_"+dish.id,learnt};}
  const kind=E.craftFail(ids);if(kind==="useless"){live.failedMixes[key]=ids.slice().sort();return {fail:kind,kind,item:null};}
  const item=E.FAIL_ITEM[kind],who=addLoot(item);live.oddMixes[key]={ids:ids.slice().sort(),kind};return {fail:kind,kind,item,lost:!who};}
 function craftIdsText(ids){return ids.map(id=>R.ITEMS[id]?R.ITEMS[id].n:id).join(" + ");}
 function craftNeedText(cr){return craftIdsText(E.needList(cr.need));}
-function craftMsg(r){if(r.craft)return "You made "+r.craft.n+"!"+(r.learnt?" Recipe saved in your journal.":"");
+function craftMsg(r){if(r.craft)return "You made "+r.craft.n+"!"+(r.learnt?(r.dish?" Recipe saved in your cookbook.":" Recipe saved in your journal."):"");
  if(r.item)return "Something odd came out: "+R.ITEMS[r.item].n+". "+E.badText(r.item)+"."+(r.lost?" No room in any bag, so it was left behind.":"");
  return "Nothing useful came out. The mix is saved under Failed recipes.";}
 // 8-bit picture of the result: square pixels on a small canvas (pixel art like the fight sprites; no painted art)
@@ -1093,7 +1104,7 @@ function useSpecial(id,opt){const why=specialWhyNot(id,opt);if(why){toast(why);r
  const g=GEAR.ITEMS[id],h=live.party[0],p=GEAR.chance(GEAR.statOf(h,id)),pass=specialRoll()<p,route=id==="g_crystal"&&pass?crystalRoute():null,tg=id==="g_rope"?ropeTarget():null;
  takeOne(id);if(g.use!=="lockpick")closeUI();let msg="";
  if(id==="g_hide"){live.hide={mode:pass?"pass":"fail",left:GEAR.HIDE_MS};msg=pass?"Hide smell worked! No wandering monsters for 5 minutes. Monster doors still fight.":"Hide smell went wrong! Monsters smell you and come 3 times as often for 5 minutes.";}
- else if(id==="g_rope"){if(pass){S.teleport(tg.x,tg.y,tg.f);/* counts as walking in: heal, companion, save, tavern screen */if(S.onArchBump)S.onArchBump(tg.t);msg="The rope worked! You are at Tavern "+(tg.t+1)+".";}
+ else if(id==="g_rope"){if(pass){S.teleport(tg.x,tg.y,tg.f);/* counts as walking in: heal, companion, tavern screen (t3335u item 3: no save on arrival) */if(S.onArchBump)S.onArchBump(tg.t);msg="The rope worked! You are at Tavern "+(tg.t+1)+".";}
   else{S.teleport(M.entrance[0],M.entrance[1],0);msg="The rope snapped! You are back at the very first square.";}}
  else if(id==="g_crystal"){if(pass){live.crystal={to:route.to,kind:route.kind,path:route.path.slice()};msg="The crystal ball shows the way to the nearest "+(route.kind||"place")+" you have not found. Look at the map.";}
   else{const z=zoneHere();if(S.wipeZone)S.wipeZone(z);if(live.crystal&&+C.zoneOf[live.crystal.to]===z)delete live.crystal;msg="The crystal ball cracked! Your map of Zone "+z+" is gone. Walk it again to draw it.";}}

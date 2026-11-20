@@ -147,7 +147,7 @@ test("approved journal sketches and occupancy files were not rewritten",()=>{
  a.equal(crypto.createHash("sha256").update(fs.readFileSync(path.join(root,"art6/camp/camp-eating-human.webp"))).digest("hex"),"4b040f7d0130e0e4bf1e674448c8b7b8f40df443c8bb117aa0e5f552060b407e");
  a.equal(crypto.createHash("sha256").update(fs.readFileSync(path.join(root,"art-intro/sickdad/sickdad-cat.webp"))).digest("hex"),"30932b97843dbf94b568b11d306372fcbe54ae863a03f040c96186daa5ab61ca");
 });
-test("Inventory tab shows bag, gold, worn gear, and both open buttons",()=>{
+test("Inventory tab shows bag, gold, worn gear, and Open backpack (t3335u item 2: no Open equipment)",()=>{
  const pg=pageOf("inventory",{gold:12,party:[{name:"Ann",bag:["potion"],equip:{weapon:"sword",offhand:null}}],beasts:[]});
  const texts=all(pg,"div").map(n=>n.textContent);
  const buttons=all(pg,"button").map(n=>n.textContent);
@@ -156,7 +156,7 @@ test("Inventory tab shows bag, gold, worn gear, and both open buttons",()=>{
  a.ok(texts.includes("Ann — weapon: sword"));
  a.ok(texts.includes("Gold: 12"));
  a.ok(buttons.includes("Open backpack"));
- a.ok(buttons.includes("Open equipment"));
+ a.ok(!buttons.includes("Open equipment"),"t3335u item 2 removed Open equipment");
 });
 
 test("fight menu shows Skill for physical and class skills, not only Spells",()=>{

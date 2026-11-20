@@ -20,7 +20,10 @@ test("zones 1-4 hallway and room fights are identical to live VER 102 (same seed
  const L=liveRules();if(!L){a.fail("git show 48ca418:rules.js failed");}
  let n=0;for(let z=1;z<=4;z++)for(let s=0;s<60;s++){const lvl=[0,6,16,26,36][z],seed=(z*1000+s*7919)>>>0;
   for(const room of [false,true]){const mk=RR=>(room?RR.roomEncounter:RR.encounter)(z,lvl,(s%5)/5,"normal",seed,party(RR,lvl));
-   const x=play(R,party(R,lvl),mk(R),seed),y=play(L,party(L,lvl),mk(L),seed);a.deepEqual(x,y,`zone ${z} seed ${seed} room ${room}`);n++;}}
+   /* t3335u: the Smoke Veil hide (sure x2 crit on the next hit) and the Mend message (names who, real HP gained) are new on purpose.
+      With the hide switched off and Mend lines cut to "casts Mend", every fight must still match live exactly. */
+   const P=R.Fight.prototype,keep=P.hitCrit;P.hitCrit=function(ci,c,d){return this.crit(c,d);};let x;try{x=play(R,party(R,lvl),mk(R),seed);}finally{P.hitCrit=keep;}
+   const y=play(L,party(L,lvl),mk(L),seed),cutM=o=>({...o,log:o.log.replace(/casts Mend[^\n]*/g,"casts Mend").replace(/\. \w+ is hidden/g,"").replace(/ strikes from hiding with /g," uses ").replace(/ strikes from hiding and hits /g," hits ")});a.deepEqual(cutM(x),cutM(y),`zone ${z} seed ${seed} room ${room}`);n++;}}
  a.equal(n,480);
 });
 test("zone 5 kinds carry one mechanic each; zone 4 table unchanged",()=>{
@@ -82,7 +85,7 @@ test("attack-only rarely beats the Golem (t2732u: about 5% at L50, tests/t2732u_
 });
 test("content cap is zones 1-5 and pins advance together (VER 105)",()=>{
  const c={window:{}};vm.runInNewContext(read("content-cap.js"),c);a.equal(c.window.SOTA_CONTENT_CAP.DEFAULT.maxZone,5);
- const sw=read("sw.js"),html=read("index.html");a.match(sw,/^const VER="109",/);
- for(const p of ["content-cap.js?v=8","rules.js?v=27","party.js?v=45","game.js?v=26","story.js?v=26"])for(const s of [sw,html])a.ok(s.includes(p),p);
+ const sw=read("sw.js"),html=read("index.html");a.match(sw,/^const VER="110",/);
+ for(const p of ["content-cap.js?v=8","rules.js?v=28","party.js?v=46","game.js?v=26","story.js?v=26"])for(const s of [sw,html])a.ok(s.includes(p),p);
  a.ok(read("party.js").includes('const WAIT_UPDATE="Please wait for update to continue.";'));
 });

@@ -69,8 +69,8 @@ test('old save holding plain lockpick and rope loads, and they can be sold',()=>
 
 test('VER 109 pins: econ v21, party v45; wait text and locked files unchanged',()=>{
  const sw=read('sw.js'),html=read('index.html');
- a.match(sw,/^const VER="109",CACHE="sota-s1-v"\+VER/);
- for(const p of ['econ.js?v=21','party.js?v=45'])for(const s of [sw,html])a.ok(s.includes(p),p);
+ a.match(sw,/^const VER="110",CACHE="sota-s1-v"\+VER/);
+ for(const p of ['econ.js?v=21','party.js?v=46'])for(const s of [sw,html])a.ok(s.includes(p),p);
  for(const p of ['econ.js?v=20','party.js?v=44'])for(const s of [sw,html])a.ok(!s.includes(p),'stale '+p);
  a.ok(read('game.js').includes('d.textContent="Please wait for update to continue.";'));
 });

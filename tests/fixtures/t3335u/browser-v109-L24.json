@@ -1,0 +1,190 @@
+{
+ "v": 1,
+ "party": [
+  {
+   "name": "Tess",
+   "race": "elf",
+   "cls": "mage",
+   "lvl": 24,
+   "xp": 0,
+   "stats": {
+    "str": 5,
+    "sta": 6,
+    "con": 5,
+    "man": 36
+   },
+   "spent": 102,
+   "skills": [
+    "bolt",
+    "frost",
+    "mend",
+    "storm",
+    "nova",
+    "rift"
+   ],
+   "equip": {
+    "weapon": "staff",
+    "offhand": null,
+    "helmet": null,
+    "chest": "robe",
+    "gloves": null,
+    "boots": null,
+    "acc1": null,
+    "acc2": null
+   },
+   "bag": [
+    "potion",
+    "potion",
+    "potion",
+    "ether",
+    "ether",
+    "p_hide",
+    "p_hide",
+    "p_hide",
+    "p_silk",
+    "p_silk",
+    "p_silk",
+    "i_bread",
+    "i_butter",
+    "tent",
+    "x_stink"
+   ],
+   "hp": 218,
+   "mp": 126
+  },
+  {
+   "name": "Mira",
+   "race": "cat",
+   "cls": "rogue",
+   "lvl": 24,
+   "xp": 0,
+   "stats": {
+    "str": 2,
+    "sta": 36,
+    "con": 12,
+    "man": 5
+   },
+   "spent": 99,
+   "skills": [
+    "stab",
+    "poison",
+    "smoke",
+    "flurry",
+    "shadow",
+    "assassin"
+   ],
+   "equip": {
+    "weapon": "dagger",
+    "offhand": null,
+    "helmet": null,
+    "chest": null,
+    "gloves": null,
+    "boots": null,
+    "acc1": null,
+    "acc2": null
+   },
+   "bag": [
+    "leather"
+   ],
+   "hp": 237,
+   "mp": 64,
+   "companion": true,
+   "role": "quirky"
+  },
+  {
+   "name": "Sorrel",
+   "race": "elf",
+   "cls": "mage",
+   "lvl": 24,
+   "xp": 0,
+   "stats": {
+    "str": 5,
+    "sta": 5,
+    "con": 5,
+    "man": 36
+   },
+   "spent": 101,
+   "skills": [
+    "bolt",
+    "frost",
+    "mend",
+    "storm",
+    "nova",
+    "rift"
+   ],
+   "equip": {
+    "weapon": "staff",
+    "offhand": null,
+    "helmet": null,
+    "chest": "robe",
+    "gloves": null,
+    "boots": null,
+    "acc1": null,
+    "acc2": null
+   },
+   "bag": [],
+   "hp": 218,
+   "mp": 126,
+   "companion": true,
+   "role": "scholar"
+  }
+ ],
+ "gold": 321,
+ "diff": "normal",
+ "seed": 350100701,
+ "vseed": 1451739594,
+ "vpools": {},
+ "vpick": {},
+ "steps": 0,
+ "fresh": {},
+ "recipes": {
+  "toast": "earned"
+ },
+ "tentWear": 0,
+ "beasts": [],
+ "mazeSlots": [
+  null,
+  null,
+  null,
+  null
+ ],
+ "at": {
+  "x": 14,
+  "y": 49,
+  "f": 0,
+  "name": "Tavern 1"
+ },
+ "rooms": {
+  "s": [],
+  "c": []
+ },
+ "maze": {
+  "x": 14,
+  "y": 49,
+  "f": 0,
+  "v": "0000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000800000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000010000000000000000",
+  "t": {
+   "s": 3199,
+   "m": ""
+  }
+ },
+ "hpv": 1,
+ "campTut": "done",
+ "crafts": {},
+ "failedMixes": {
+  "i_herbs+i_water": [
+   "i_herbs",
+   "i_water"
+  ]
+ },
+ "oddMixes": {
+  "i_roots+i_salt+i_water": {
+   "ids": [
+    "i_roots",
+    "i_salt",
+    "i_water"
+   ],
+   "kind": "stink"
+  }
+ }
+}

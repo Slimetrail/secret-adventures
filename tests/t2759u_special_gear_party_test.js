@@ -70,10 +70,10 @@ test('hide smell timer: 5 minutes of maze time; paused while a screen is open; k
  for(let k=0;k<239;k++)h2.r.special.tick(1000);a.equal(h2.r.live().hide,undefined,'worn off');
  a.equal(h.r.special.use('g_hide').ok,false,'none left in the bag');});
 
-test('rope: the last tavern reached is remembered; a pass goes there and arrives (save); a fail goes to the first square and keeps everything',()=>{
+test('rope: the last tavern reached is remembered; a pass goes there and arrives (t3335u: no save, the tavern opens); a fail goes to the first square and keeps everything',()=>{
  const h=harness(null,'warrior',30);at(h,46,48,3);h.S.onArchBump(3);h.r.closeUI();a.deepEqual(plain(h.r.live().lastTav),{t:3,x:46,y:48,f:3});
  give(h,'g_rope');give(h,'g_rope');at(h,43,17);h.r.special.setRoll(()=>0);let r=h.r.special.use('g_rope');a.equal(r.pass,true);
- a.deepEqual([h.pos.x,h.pos.y,h.pos.f],[46,48,3]);a.equal(h.r.save().at.name,'Tavern 4','arriving saved there');
+ a.deepEqual([h.pos.x,h.pos.y,h.pos.f],[46,48,3]);a.equal(h.r.save(),null,'t3335u item 3: arriving (rope too) no longer saves');a.equal(h.r.ui(),'tavern','the rope lands in the tavern');
  const L=h.r.live(),before=plain({lvl:L.party[0].lvl,gold:L.gold,save:h.storage.get('sota.party.slot0')});at(h,43,17);h.r.closeUI();
  h.r.special.setRoll(()=>0.99);r=h.r.special.use('g_rope');a.equal(r.pass,false);a.deepEqual([h.pos.x,h.pos.y,h.pos.f],[0,64,0],'the very first square');
  a.deepEqual(plain({lvl:L.party[0].lvl,gold:L.gold,save:h.storage.get('sota.party.slot0')}),before,'level, gold and the save slot are kept');a.equal(bagHas(h,'g_rope'),0);});
