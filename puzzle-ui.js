@@ -19,7 +19,11 @@ let cur=null,openFlag=false;const kept=new Map(),gens=new Map();const ft=[];
 const GL=()=>S.gearLock||null,rounds=id=>{const g=GL();return g&&g.rounds?g.rounds(id)|0:0;},gk=id=>{const L=rounds(id);return L>0?id+":"+L:id;};
 function gen(id){const k=gk(id);if(!gens.has(k)){const r=M.rooms[id],L=rounds(id);gens.set(k,L>0?P.make(r.p,r.z,((r.id+1)*9973+17*r.z+104729*L)>>>0):P.forRoom(r));}return gens.get(k);}
 function layout(){const land=innerWidth>innerHeight;el.classList.toggle("land",land);
- const aw=land?innerWidth-300:innerWidth-24,ah=land?innerHeight-20:innerHeight-250;return{aw,ah,land};}
+ const aw=land?innerWidth-300:innerWidth-24,ah=land?innerHeight-20:innerHeight-296;/* t3335u title fix: in portrait the title has its own row under the buttons (46 px) */return{aw,ah,land};}
+// t3335u title fix: each " · " part stays on one line (the break falls between parts, never inside "Double (1 of 2)")
+function keepParts(){const t=ttl.textContent||"";if(typeof document==="undefined"||!document.createElement||!ttl.replaceChildren||t.indexOf(" \u00B7 ")<0)return;const n=[];t.split(" \u00B7 ").forEach((x,i)=>{if(i)n.push(document.createTextNode(" \u00B7 "));const sp=document.createElement("span");sp.style.whiteSpace="nowrap";sp.textContent=x;n.push(sp);});ttl.replaceChildren(...n);}
+// t3335u title fix: the whole title always shows (no ellipsis): it wraps to at most 2 lines, shrinking from 21 px (19 px landscape) to 16 px if needed
+function fitTitle(){if(!ttl||!ttl.style||typeof ttl.scrollHeight!=="number")return;keepParts();const max=el.classList.contains("land")?19:21;let f=max;ttl.style.fontSize=f+"px";while(f>16&&ttl.scrollHeight>Math.ceil(2*1.2*f)+2){f--;ttl.style.fontSize=f+"px";}ttl.dataset.fs=f;}
 function cellSize(n,extra){const L=layout();return Math.max(44,Math.floor(Math.min(L.aw/(n+extra),L.ah/(n+extra))));}
 const svg=(w,h,inner)=>`<svg viewBox="0 0 ${w} ${h}" width="${w}" height="${h}" style="position:absolute;left:0;top:0;pointer-events:none">${inner}</svg>`;
 function btn(cls,attrs,html,style){return `<button class="pz ${cls}" ${attrs} style="${style||""}">${html}</button>`;}
@@ -79,7 +83,7 @@ board.addEventListener("pointerdown",e=>{const b=e.target.closest("button");if(!
 function open(id,cmd){const g=gen(id);const ks=kept.get(gk(id));/* t2768u: a kept state that does not fit this puzzle (e.g. old lever presses) starts fresh */if(ks&&!P.fits(g.pz,ks))kept.delete(gk(id));
  cur={id,cmd,pz:g.pz,s:ks&&P.fits(g.pz,ks)?ks:P.clone(g.s),start:g.s};sel=cur.pz.t===3?0:-1;sudokuCell=-1;openFlag=true;el.classList.add("open");
  ttl.textContent=(cur.pz.t===2?(cur.pz.mode==="pipes"?"Pipe connections":"Sudoku"):P.NAMES[cur.pz.t])+" \u00B7 Zone "+cur.pz.zone;info.textContent=cur.pz.t===2?(cur.pz.mode==="pipes"?INS_PIPES:INS_SUDOKU):INS[cur.pz.t];
- const L=rounds(id);if(L>0)ttl.textContent+=" \u00B7 Double ("+(GL().total-L+1)+" of "+GL().total+")";el.dataset.double=L;lockBtn();render();}
+ const L=rounds(id);if(L>0)ttl.textContent+=" \u00B7 Double ("+(GL().total-L+1)+" of "+GL().total+")";el.dataset.double=L;lockBtn();render();fitTitle();}
 // t2759u Rogue's lockpick on this door: only a rogue hero carrying one, on a normal (not doubled, not solved) room door. Never the boss door
 // (the boss locks are story.js FINAL_LOCK puzzles, not room puzzles, so they never open this screen).
 let lockB=null;function lockBtn(){const g=GL(),ok=!!(cur&&g&&g.can&&g.can(cur.id)&&!P.solved(cur.pz,cur.s));
@@ -94,7 +98,7 @@ tap("preset",()=>{if(cur&&!P.solved(cur.pz,cur.s)){cur.s=P.clone(cur.start);kept
 tap("penter",()=>{if(!cur)return;const id=cur.id;close();if(S.enterDoor)S.enterDoor(id);});
 window.addEventListener("keydown",e=>{if(!openFlag)return;if(e.key==="Escape"){e.preventDefault();close();}
  else if(cur&&cur.pz.t===2&&cur.pz.mode==="sudoku"&&sudokuCell>=0&&(/^[1-9]$/.test(e.key)||["Backspace","Delete"].includes(e.key))){e.preventDefault();e.stopPropagation();move([sudokuCell,/^[1-9]$/.test(e.key)?+e.key:0]);}else if(cur&&cur.pz.t===3&&sel>=0&&/^Arrow/.test(e.key)){e.preventDefault();e.stopPropagation();move([sel,/Left|Up/.test(e.key)?-1:1]);}},true);
-window.addEventListener("resize",()=>{if(openFlag)render();});
+window.addEventListener("resize",()=>{if(openFlag){render();fitTitle();}});
 const css=document.createElement("style");css.textContent=`
 #puz.content2{overflow:auto;touch-action:pan-y}
 .ppipe,.pscell{position:absolute;box-sizing:border-box;border-radius:2px}

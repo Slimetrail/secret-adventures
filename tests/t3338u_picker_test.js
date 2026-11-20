@@ -84,9 +84,9 @@ test("fight gaps: low-hp in about 1 of 3 fights (gap 2-4), win line every 3-5 wi
  const src=read("talk-picker.js");a.match(src,/F\.m\.some\(m=>m\.boss\)\)return r;/);a.match(src,/afterDue\(s\)\)return r;/);a.match(src,/ev\.warn\)return false/);a.match(src,/fightState\.low\|\|!fightState\.lowOk/);});
 test("wiring: index order, sw SHELL, pins, VER 110, hooks in party.js / game.js / story.js, fixture not shipped, Mend r9 icons",()=>{
  const h=read("index.html"),sw=read("sw.js");a.match(sw,/^const VER="110",/);
- const srcs=[...h.matchAll(/<script src="([^"]+)"/g)].map(m=>m[1]);const zb=srcs.indexOf("zone4-banter.js?v=2");a.equal(srcs[srcs.length-1],"talk-picker.js?v=2");a.ok(zb>=0&&srcs.slice(zb+1).every(s=>/^(t3338u-talks-b\d+|talk-picker)\.js\?v=\d+$/.test(s)));
+ const srcs=[...h.matchAll(/<script src="([^"]+)"/g)].map(m=>m[1]);const zb=srcs.indexOf("zone4-banter.js?v=2");a.equal(srcs[srcs.length-1],"talk-picker.js?v=3");a.ok(zb>=0&&srcs.slice(zb+1).every(s=>/^(t3338u-talks-b\d+|talk-picker)\.js\?v=\d+$/.test(s)));
  a.ok(srcs.indexOf("portraits-data.js?v=1")>=0&&srcs.indexOf("portraits-data.js?v=1")<srcs.indexOf("story.js?v=27"));
- for(const f of ["portraits-data.js?v=1","talk-picker.js?v=2","story.js?v=27","game.js?v=27","party.js?v=49","skill-icons.js?v=2"]){a.ok(sw.includes('"'+f+'"'),"sw "+f);a.ok(h.includes('"'+f+'"'),"html "+f);}
+ for(const f of ["portraits-data.js?v=1","talk-picker.js?v=3","story.js?v=27","game.js?v=27","party.js?v=49","skill-icons.js?v=2"]){a.ok(sw.includes('"'+f+'"'),"sw "+f);a.ok(h.includes('"'+f+'"'),"html "+f);}
  a.ok(!/t3338u-talks-test|fixtures\//.test(h+sw),"the test fixture is not shipped");
  const batches=fs.readdirSync(root).filter(f=>/^t3338u-talks-b\d+\.js$/.test(f));for(const b of batches){a.ok(h.includes(b+"?v="));a.ok(sw.includes(b+"?v="));}
  const loaded=batches.map(b=>CK.load(path.join(root,b))).flatMap(r=>r.batches||[]);a.equal(T.validate(loaded,rooms).errors.length,0,"shipped batches pass the validator");

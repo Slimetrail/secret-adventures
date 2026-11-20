@@ -30,14 +30,17 @@ function subsetMixes(mk){const a=mk==="hero"?[]:mk.split("+"),out=[];for(let m=(
 // ---------- validator (shared by tools/check-t3338u-talks.js and the game) ----------
 // rooms: {id:[pieceIndex,"art stem"]} (story.js ROOM_ART); zoneOf: stem -> zone
 function zoneOfStem(stem){const m=/^zone([1-5])-/.exec(stem||"");return m?+m[1]:null;}
+const TEST_ID=/^TEST[0-9]{2}-[A-Za-z0-9+_-]+$/;
 function validate(batches,rooms,opt){opt=opt||{};const errors=[],warnings=[],talks=[],ids=new Set(),info=[];
  (Array.isArray(batches)?batches:[]).forEach((b,bi)=>{const bn=b&&b.batch?String(b.batch):"#"+bi;
   if(!b||b.version!==1||b.brief!=="t3338u"||!Array.isArray(b.talks)){errors.push({batch:bn,id:null,why:"batch must be {version:1,brief:\"t3338u\",batch,talks:[...]}"});return;}
+  // t3335u (Eve): a test-only batch must use TEST<NN>- ids (exactly two digits) so it can never clash with a real batch; checked even when the batch is skipped
+  if(b.test===true)b.talks.forEach((t,i)=>{const id=t&&t.id!=null?String(t.id):bn+"#"+i;if(!TEST_ID.test(id))errors.push({batch:bn,id,why:"test batch ids must start TEST<NN>- (exactly two digits)"});});
   if(b.test===true&&!opt.allowTest){info.push({batch:bn,n:b.talks.length,test:true,skipped:true});return;}
   info.push({batch:bn,n:b.talks.length,test:b.test===true});
   b.talks.forEach((t,i)=>{const id=t&&t.id!=null?String(t.id):bn+"#"+i,bad=w=>errors.push({batch:bn,id,why:w}),warn=w=>warnings.push({batch:bn,id,why:w});let ok=true;const no=w=>{bad(w);ok=false;};
    if(!t||typeof t!=="object")return no("not an object");
-   if(ids.has(id))no("duplicate id");if(!(b.test===true?/^TEST[0-9]+-[A-Za-z0-9+_-]+$/:/^T38-[A-Za-z0-9+_-]+$/).test(id))warn(b.test===true?"test batch ids must start TEST<NN>- so they never clash with a real batch":"id does not follow T38-<slot>-<room|tavern|zone>-<mix>-NN");
+   if(ids.has(id))no("duplicate id");if(b.test!==true&&!/^T38-[A-Za-z0-9+_-]+$/.test(id))warn("id does not follow T38-<slot>-<room|tavern|zone>-<mix>-NN");
    if(!SLOTS.includes(t.slot))no("slot must be one of "+SLOTS.join(", "));
    if(!MIXES.includes(t.mix))no("mix must be one of "+MIXES.join(" | ")+" (sorted names)");
    const hasA=t.mix==="brunn+mira+sorrel";
