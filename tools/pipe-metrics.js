@@ -3,6 +3,7 @@
 // Measures every generated puzzle with a solver that enumerates answers (capped at 50):
 //   minTaps  fewest tile taps from the start to an answer (a tap turns a tile 90 degrees clockwise)
 //   solutions number of answers; guesses = branch points the solver needs after plain neighbour logic; deadEnds = branches that failed
+//   straights share of straight pieces (avg, and the worst puzzle: the cap is 45% per tier, DIFF.pipes.maxStraight)
 //   fixed    share of tiles fixed by plain neighbour logic alone (lower = harder); capTiles / teeTiles = dead-end and branch pieces
 // VER 109 is measured with ITS rules (tiles coloured by pipe, a pipe must fill its colour); now = pipes v2 (puzzles.js pipeMetrics).
 "use strict";
@@ -27,7 +28,7 @@ const now=[],old=[];for(let t=1;t<=7;t++)now.push(row((t,sd)=>P.make("pipes",2,s
 if(oldPath){const O=require(oldPath);for(let t=1;t<=7;t++)old.push(row((t,sd)=>O.make("pipes",2,sd,t),(pz,s)=>v109Metrics(O,pz,s),t));}
 if(json){console.log(JSON.stringify({seeds:N,now,old}));process.exit(0);}
 const f1=x=>x.toFixed(1),pct=(a,b)=>b?((a-b)/b*100>=0?"+":"")+((a-b)/b*100).toFixed(0)+"%":"n/a",ba=(o,nw,fmt)=>o?`${fmt(o)} → ${fmt(nw)}`:fmt(nw);
-console.log(`| row | grid | pipes / outlets | rocks | fewest taps, avg (lowest) | change | answers | solver guesses, avg (lowest) | dead ends, avg | tiles fixed by plain logic | end-cap / tee pieces, avg | straights | gen ms avg / max |`);
-console.log(`|---|---|---|---|---|---|---|---|---|---|---|---|---|`);
+console.log(`| row | grid | pipes / outlets | rocks | fewest taps, avg (lowest) | change | answers | solver guesses, avg (lowest) | dead ends, avg | tiles fixed by plain logic | end-cap / tee pieces, avg | straights | straights, worst puzzle | gen ms avg / max |`);
+console.log(`|---|---|---|---|---|---|---|---|---|---|---|---|---|---|`);
 for(let i=0;i<now.length;i++){const a=now[i],b=old[i];const A=a.avg,B=b&&b.avg;
- console.log(`| ${a.label} | ${b?b.avg.n+"x"+b.avg.n+" → ":""}${A.n}x${A.n} | ${b?`${B.pipes}/${B.outlets} → `:""}${A.pipes}/${f1(A.outlets)} | ${b?"0 → ":""}${f1(A.rocks)} | ${b?`${f1(B.minTaps)} (${b.min.minTaps}) → `:""}${f1(A.minTaps)} (${a.min.minTaps}) | ${b?pct(A.minTaps,B.minTaps):""} | ${b?`${f1(B.solutions)} → `:""}${f1(A.solutions)} (max ${a.max.solutions}) | ${b?`${f1(B.guesses)} → `:""}${f1(A.guesses)} (${a.min.guesses}) | ${b?`${f1(B.deadEnds)} → `:""}${f1(A.deadEnds)} | ${b?`${(100*B.fixed).toFixed(0)}% → `:""}${(100*A.fixed).toFixed(0)}% | ${b?`${f1(B.capTiles)}/${f1(B.teeTiles)} → `:""}${f1(A.capTiles)}/${f1(A.teeTiles)} | ${b?`${(100*B.straight).toFixed(0)}% → `:""}${(100*A.straight).toFixed(0)}% | ${b?`${f1(b.genMs)}/${b.genMsMax} → `:""}${f1(a.genMs)}/${a.genMsMax} |`);}
+ console.log(`| ${a.label} | ${b?b.avg.n+"x"+b.avg.n+" → ":""}${A.n}x${A.n} | ${b?`${B.pipes}/${B.outlets} → `:""}${A.pipes}/${f1(A.outlets)} | ${b?"0 → ":""}${f1(A.rocks)} | ${b?`${f1(B.minTaps)} (${b.min.minTaps}) → `:""}${f1(A.minTaps)} (${a.min.minTaps}) | ${b?pct(A.minTaps,B.minTaps):""} | ${b?`${f1(B.solutions)} → `:""}${f1(A.solutions)} (max ${a.max.solutions}) | ${b?`${f1(B.guesses)} → `:""}${f1(A.guesses)} (${a.min.guesses}) | ${b?`${f1(B.deadEnds)} → `:""}${f1(A.deadEnds)} | ${b?`${(100*B.fixed).toFixed(0)}% → `:""}${(100*A.fixed).toFixed(0)}% | ${b?`${f1(B.capTiles)}/${f1(B.teeTiles)} → `:""}${f1(A.capTiles)}/${f1(A.teeTiles)} | ${b?`${(100*B.straight).toFixed(0)}% → `:""}${(100*A.straight).toFixed(0)}% | ${b?`${(100*b.max.straight).toFixed(1)}% → `:""}${(100*a.max.straight).toFixed(1)}% | ${b?`${f1(b.genMs)}/${b.genMsMax} → `:""}${f1(a.genMs)}/${a.genMsMax} |`);}

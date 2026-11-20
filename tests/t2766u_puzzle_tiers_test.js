@@ -29,7 +29,7 @@ function check(type,z,seed){const t=TIER(z),zone=zoneFor(type,z),t0=Date.now(),g
 test('the tier table: zone z uses tier z+1 (the shift), boss uses tier 7; table rows are the same length',()=>{
  a.deepEqual(P.ZONE_TIER,[0,2,3,4,5,6]);a.equal(P.BOSS_TIER,7);for(const z of ZONES)a.equal(P.tierOf(z),z+1);
  for(const [k,row] of Object.entries(P.DIFF))for(const [f,v] of Object.entries(row))a.equal(v.length,P.TIERS+1,k+'.'+f);
- a.equal(P.NAMES[1],'Lights Out');for(const r of M.rooms){const g=P.forRoom(r);a.equal(g.pz.tier,r.z+1);a.equal(g.pz.zone,r.z);a.equal(g.pz.t,r.p,'type slot unchanged');if(r.p===2)a.equal(g.pz.mode,r.z<=2?'pipes':'sudoku','pipes zones 1-2, Sudoku 3-5 kept');}});
+ a.equal(P.NAMES[1],'Lights Out');for(const r of M.rooms){const g=P.forRoom(r);a.equal(g.pz.tier,r.p===2?P.roomTier(r):r.z+1);a.equal(g.pz.zone,r.z);a.equal(g.pz.t,r.p,'type slot unchanged');if(r.p===2)a.equal(g.pz.mode,r.z<=2||P.PIPE_ROOMS[r.id]!=null?'pipes':'sudoku','pipes zones 1-2 + the t3335u C spread in 3-5, Sudoku in the other slot-2 rooms');}});
 test('settings strictly increase per type z1<z2<z3<z4<z5<boss (the guaranteed floor of each type)',()=>{
  const F=[t=>P.DIFF.mirror.minFlip[t],t=>P.DIFF.lights.minPress[t],t=>t<=3?Math.round(100*(1-P.DIFF.pipes.maxFixed[t])):81-P.DIFF.sudoku.clues[t]+100,t=>P.DIFF.block.minMoves[t],t=>P.DIFF.tile.n[t]*1000+P.DIFF.tile.minDist[t]];
  for(let type=0;type<5;type++){const v=STEPS.map(z=>F[type](TIER(z)));for(let i=1;i<v.length;i++)a.ok(v[i]>v[i-1],`type ${type}: ${STEPS[i-1]}=${v[i-1]} !< ${STEPS[i]}=${v[i]}`);}
@@ -40,8 +40,8 @@ for(let type=0;type<5;type++)test(`type ${type} (${P.NAMES[type]}): many seeds a
  const per=type===3?BSEEDS:SEEDS;const mean={};for(const z of STEPS){let sum=0;for(let k=0;k<per;k++)sum+=check(type,z,(9000+k*7919+(z==='boss'?99:z)*131)>>>0);mean[z]=sum/per;}
  for(let i=1;i<STEPS.length;i++){a.ok(mean[STEPS[i]]>mean[STEPS[i-1]],`type ${type} mean ${STEPS[i-1]} ${mean[STEPS[i-1]]} !< ${STEPS[i]} ${mean[STEPS[i]]}`);}});
 test('every real room seed (85 rooms, normal + both doubled-door rounds) and the three boss seeds: solvable, floor met, fast',()=>{
- let worst=0;for(const r of M.rooms)for(const L of [0,1,2]){const seed=L?((r.id+1)*9973+17*r.z+104729*L)>>>0:(r.id+1)*9973+17*r.z,t0=Date.now(),g=P.make(r.p,r.z,seed),ms=Date.now()-t0;worst=Math.max(worst,ms);
-  if(!L)a.deepEqual(JSON.stringify(g),JSON.stringify(P.forRoom(r)),'forRoom same seed');const mv=SV.solve(g.pz,g.s);a.ok(mv,'room '+r.id+' L'+L);let s=g.s;for(const m of mv)s=P.apply(g.pz,s,m);a.ok(P.solved(g.pz,s));a.ok(!P.solved(g.pz,g.s));}
+ let worst=0;for(const r of M.rooms)for(const L of [0,1,2]){const seed=L?((r.id+1)*9973+17*r.z+104729*L)>>>0:(r.id+1)*9973+17*r.z,t0=Date.now(),g=P.forRoom(r,L),ms=Date.now()-t0;/* t3335u C: forRoom(room, round) */worst=Math.max(worst,ms);
+  if(!(r.p===2&&P.roomMode(r)==='pipes'&&r.z>=3))a.deepEqual(JSON.stringify(g),JSON.stringify(r.p===2?P.make(P.roomMode(r),r.z,seed):P.make(r.p,r.z,seed)),'forRoom same seed');const mv=SV.solve(g.pz,g.s);a.ok(mv,'room '+r.id+' L'+L);let s=g.s;for(const m of mv)s=P.apply(g.pz,s,m);a.ok(P.solved(g.pz,s));a.ok(!P.solved(g.pz,g.s));}
  const boss=[[1,713507],[4,731117],[3,731119]].map(([t,sd])=>{const t0=Date.now(),g=P.make(t,5,sd,P.BOSS_TIER),ms=Date.now()-t0;const mv=SV.solve(g.pz,g.s);let s=g.s;for(const m of mv)s=P.apply(g.pz,s,m);a.ok(P.solved(g.pz,s));return{t,ms,min:t===1?P.lightsSolve(g.pz.n,g.s.g).length:t===3?P.bfsBlocks(g.pz,g.s,2000000).length:null,n:g.pz.n};});
  a.equal(boss[0].n,5);a.ok(boss[0].min>=14,'boss Lights Out 5x5 needs 14+ presses');a.equal(boss[1].n,5);a.ok(boss[2].min>=28,'boss blocks 28+ moves');
  console.log('# room gen worst ms',worst,'boss',JSON.stringify(boss));a.ok(worst<2000,'room generation worst case '+worst+'ms');for(const b of boss)a.ok(b.ms<1000);});
@@ -63,7 +63,7 @@ function puzzleUi(w=412,h=915){const ids={};for(const k of ['puz','pboard','pinf
  const c={addEventListener(){},document,innerWidth:w,innerHeight:h,performance:{now:()=>1},console};c.window=c;vm.createContext(c);vm.runInContext(read('maze-data.js'),c);
  const left={},log=[];c.window.SOTA={markSolved:id=>log.push(['solved',id]),enterDoor:id=>log.push(['enter',id]),gearLock:{total:2,rounds:id=>left[id]|0,solvedRound:id=>{left[id]--;},can:()=>false,use:()=>null}};
  for(const f of ['puzzles.js','puzzle-ui.js'])vm.runInContext(read(f),c);return {c,ids,left,log,S:c.window.SOTA,P:c.window.PUZ};}
-function solveOpen(u,room){const L=u.left[room.id]|0,g=L>0?P.make(room.p,room.z,((room.id+1)*9973+17*room.z+104729*L)>>>0):P.forRoom(room);a.equal(g.pz.tier,room.z+1);
+function solveOpen(u,room){const L=u.left[room.id]|0,g=P.forRoom(room,L);a.equal(g.pz.tier,room.p===2?P.roomTier(room):room.z+1);
  const mv=SV.solve(g.pz,g.s);a.ok(mv);const ev=b=>u.ids.pboard.events.pointerdown[0]({target:{closest:()=>b},preventDefault(){}});
  const L0=u.left[room.id]|0,n0=u.log.length;/* a move list can pass through a solved state early; stop when the round ends */
  for(const m of mv){if((u.left[room.id]|0)!==L0||u.log.length!==n0)break;if(g.pz.t===3){ev({dataset:{blk:String(m[0])}});ev({dataset:{dir:String(m[1])}});}else if(g.pz.t===2&&g.pz.mode==='sudoku'){ev({dataset:{cell:String(m[0])}});ev({dataset:{value:String(m[1])}});}else ev({dataset:{mv:String(m)}});}return g;}
@@ -92,8 +92,8 @@ test('old saves load: same save keys, half-solved boss door keeps its solved loc
  const st=read('story.js');a.ok(st.includes('const FINAL_LOCK=window.PUZ.make(1,5,713507,window.PUZ.BOSS_TIER);'));a.ok(st.includes('FINAL_LOCK2=window.PUZ.make(4,5,731117,window.PUZ.BOSS_TIER),FINAL_LOCK3=window.PUZ.make(3,5,731119,window.PUZ.BOSS_TIER);'));
  a.ok(st.indexOf('if(!s.finalLock){box();')<st.indexOf('else if(!s.finalLock2){'));});
 test('VER 107 pins; locked files and the wait text unchanged; story.js changed only in the boss lock puzzle settings',()=>{
- const sw=read('sw.js'),html=read('index.html');a.match(sw,/^const VER="110",/);for(const p of ['puzzles.js?v=19','puzzle-ui.js?v=21','story.js?v=27'])/* t3335u phase 5: pipes v2 */for(const s of [sw,html])a.equal(s.split(p).length-1,1,p);
- for(const p of ['puzzles.js?v=16','puzzles.js?v=17','puzzles.js?v=18','puzzle-ui.js?v=18','puzzle-ui.js?v=19','puzzle-ui.js?v=20','story.js?v=25'])for(const s of [sw,html])a.ok(!s.includes(p),p);
+ const sw=read('sw.js'),html=read('index.html');a.match(sw,/^const VER="110",/);for(const p of ['puzzles.js?v=20','puzzle-ui.js?v=22','story.js?v=27'])/* t3335u phase 5: pipes v2 */for(const s of [sw,html])a.equal(s.split(p).length-1,1,p);
+ for(const p of ['puzzles.js?v=16','puzzles.js?v=17','puzzles.js?v=18','puzzle-ui.js?v=18','puzzle-ui.js?v=19','puzzle-ui.js?v=20','puzzle-ui.js?v=21','puzzles.js?v=19','story.js?v=25'])for(const s of [sw,html])a.ok(!s.includes(p),p);
  a.ok(read('game.js').includes('d.textContent="Please wait for update to continue.";'));const cp=require('node:child_process');let base=null;try{base=cp.execSync('git rev-parse --verify -q e2ad309^{commit}',{cwd:root}).toString().trim();}catch(e){}
  if(base){for(const f of ['story-data.js','art6/seam/tints.json','econ-held-crafts.js'])a.ok(cp.execSync('git show e2ad309:'+f,{cwd:root,maxBuffer:1<<26}).equals(fs.readFileSync(path.join(root,f))),f);
   const cut=t=>{const i=t.indexOf('// Centre lock'),j=t.indexOf(' btns([["‹ Open the door"');a.ok(i>0&&j>i);return t.slice(0,i)+t.slice(j);};

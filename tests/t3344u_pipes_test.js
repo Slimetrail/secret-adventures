@@ -32,7 +32,7 @@ test('measured means rise strictly from tier to tier: solver guesses and fewest 
  console.log('# pipes v2 means '+JSON.stringify(means));});
 test('the 4 real pipe rooms (zones 1-2) and both doubled-door rounds: same puzzle every time, one answer, fast; zones 3-5 keep Sudoku',()=>{
  const rooms=M.rooms.filter(r=>r.p===2);a.deepEqual(rooms.filter(r=>r.z<=2).map(r=>r.id),[3,6,9,17]);
- for(const r of rooms){const g=P.forRoom(r);a.equal(g.pz.mode,r.z<=2?'pipes':'sudoku');if(r.z>2)continue;
+ for(const r of rooms){const g=P.forRoom(r);a.equal(g.pz.mode,P.roomMode(r));/* t3335u C: pipes also in the z3-5 spread */if(r.z>2)continue;
   for(const L of [0,1,2]){const seed=L?((r.id+1)*9973+17*r.z+104729*L)>>>0:(r.id+1)*9973+17*r.z,t0=Date.now(),h=P.make(r.p,r.z,seed),ms=Date.now()-t0;a.ok(ms<2000);
    a.equal(JSON.stringify(h),JSON.stringify(P.make(r.p,r.z,seed)),'repeatable');a.equal(h.pz.tier,r.z+1);a.equal(P.pipeMetrics(h.pz,h.s,2).solutions,1);}}});
 test('rules: no leaks, a rock never takes an opening, pipes may not join, every tile must join a pipe; moves never change the input',()=>{

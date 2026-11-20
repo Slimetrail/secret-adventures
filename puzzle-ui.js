@@ -17,7 +17,7 @@ let cur=null,openFlag=false;const kept=new Map(),gens=new Map();const ft=[];
 // t2759u: a failed Rogue's lockpick doubles the door: TWO new puzzles (same type and zone) must be solved one after the other.
 // rounds(id) = puzzles still to solve on a doubled door (0 = a normal door). Each round has its own puzzle and its own kept state.
 const GL=()=>S.gearLock||null,rounds=id=>{const g=GL();return g&&g.rounds?g.rounds(id)|0:0;},gk=id=>{const L=rounds(id);return L>0?id+":"+L:id;};
-function gen(id){const k=gk(id);if(!gens.has(k)){const r=M.rooms[id],L=rounds(id);gens.set(k,L>0?P.make(r.p,r.z,((r.id+1)*9973+17*r.z+104729*L)>>>0):P.forRoom(r));}return gens.get(k);}
+function gen(id){const k=gk(id);if(!gens.has(k)){const r=M.rooms[id],L=rounds(id);gens.set(k,P.forRoom(r,L));/* t3335u C: forRoom picks pipes or Sudoku per room, also for a doubled round */}return gens.get(k);}
 function layout(){const land=innerWidth>innerHeight;el.classList.toggle("land",land);
  const aw=land?innerWidth-300:innerWidth-24,ah=land?innerHeight-20:innerHeight-296;/* t3335u title fix: in portrait the title has its own row under the buttons (46 px) */return{aw,ah,land};}
 // t3335u title fix: each " · " part stays on one line (the break falls between parts, never inside "Double (1 of 2)")

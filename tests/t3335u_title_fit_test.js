@@ -13,7 +13,7 @@ test("fitTitle shrinks a long title and stops at 16 px (fake element)",()=>{cons
  const mk=(chars,land)=>{const st={},ttl={style:st,dataset:{},get scrollHeight(){const f=parseFloat(st.fontSize),perLine=Math.floor(336/(f*0.5));return Math.ceil(chars/perLine)*Math.ceil(f*1.2);}};
   const el={classList:{contains:c=>c==="land"&&land}};new Function("ttl","el",src+";fitTitle();")(ttl,el);return parseFloat(st.fontSize);};
  a.equal(mk(20,false),21);a.equal(mk(20,true),19);const f=mk(80,false);a.ok(f<21&&f>=16,"shrinks "+f);a.equal(mk(400,false),16);});
-test("pins: puzzle-ui.js v21 in index.html and sw.js, VER 110",()=>{const h=R("index.html"),w=R("sw.js");a.match(h,/puzzle-ui\.js\?v=21"/);a.match(w,/"puzzle-ui\.js\?v=21"/);a.match(w,/^const VER="110",/);a.doesNotMatch(h+w,/puzzle-ui\.js\?v=20"/);});
+test("pins: puzzle-ui.js v21 or later (v22 since t3335u commit C) in index.html and sw.js, VER 110",()=>{const h=R("index.html"),w=R("sw.js");const v=+/puzzle-ui\.js\?v=(\d+)"/.exec(h)[1];a.ok(v>=21);a.ok(w.includes('"puzzle-ui.js?v='+v+'"'));a.match(w,/^const VER="110",/);a.doesNotMatch(h+w,/puzzle-ui\.js\?v=20"/);});
 test("keepParts: each \u00B7 part becomes one nowrap span, the text stays the same",()=>{const s=R("puzzle-ui.js");const src=/function keepParts\(\)\{[^\n]*\}/.exec(s)[0];
  const nodes=[];const ttl={textContent:"Pipe connections \u00B7 Zone 2 \u00B7 Double (1 of 2)",replaceChildren(...n){nodes.push(...n);this.textContent=n.map(x=>x.textContent).join("");}};
  const document={createElement:()=>({style:{},textContent:""}),createTextNode:t=>({textContent:t})};

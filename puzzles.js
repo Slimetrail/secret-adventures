@@ -123,7 +123,7 @@ function pipeBuild(z,r){const D=DIFF.pipes,n=D.n[z],N=n*n,rock=new Array(N).fill
  if(rock.filter(Boolean).length>D.rocks[z]+1)return null;return {n,rock,mask,ends};}
 function genPipes(z,r){/* z = tier */const D=DIFF.pipes;
  for(let tries=1;tries<=4000;tries++){const b=pipeBuild(z,r);if(!b)continue;const shape=b.mask.map((m,i)=>b.rock[i]?0:pipeCanon(m)),pz={t:2,mode:'pipes',v:2,n:b.n,count:b.ends.length,shape,rock:b.rock,ends:b.ends};
-  const tiles=shape.filter((m,i)=>!b.rock[i]);if(tiles.filter(m=>m===5).length>D.maxStraight*tiles.length)continue;
+  const tiles=shape.filter((m,i)=>!b.rock[i]);if(tiles.filter(m=>m===5).length>D.maxStraight[z]*tiles.length)continue;/* t3335u (Eve): per-tier cap; the list times a number was NaN, so the cap never ran */
   const st=pipeSearch(pz,2,D.maxGuess[z]-1);if(st.over||st.sols.length!==1||st.guesses<D.minGuess[z]||st.fixed>D.maxFixed[z])continue;const sol=st.sols[0];
   // every tile starts wrong; then the fewest taps is moved into the tier's band by turning 4-way tiles one step past (3 taps) or one short (1 tap)
   const a=sol.map((m,i)=>{if(b.rock[i])return 0;const o=pipeRotations(m).filter(v=>v!==m);return o.length?o[ri(r,o.length)]:m;}),taps=()=>a.reduce((t,m,i)=>t+pipeTaps(m,sol[i]),0);
@@ -148,7 +148,7 @@ function genSudoku(z,r){/* z = tier */const n=DIFF.sudoku.n[z],bh=DIFF.sudoku.bh
  if(!best||left<best.left)best={pz,left};}
  const pz=best.pz,s={a:pz.given.slice(),wrong:0};if(!solveSudoku(pz,s)||sudokuValid(pz,s.a,true))throw new Error('Sudoku generation verification failed');return {pz,s};}
 // the pipes/Sudoku choice stays by ZONE (zones 1-2 pipes, 3-5 Sudoku); the settings come from the tier
-function genContent(t,r,zone){return zone<=2?genPipes(t,r):genSudoku(t,r);}
+function genContent(t,r,zone){return zone<=2?genPipes(t,r):genSudoku(t,r);}/* make(2,...) without a room (no caller in the game now; rooms go through forRoom/roomMode) */
 // ---- 3 moving blocks (slide the gold key block out to the right) ----
 function occ(pz,s){const n=pz.n,o=new Int8Array(n*n).fill(-1);pz.blk.forEach((b,i)=>{const[x,y]=s.q[i];for(let k=0;k<b.len;k++)o[(b.h?y:y+k)*n+(b.h?x+k:x)]=i;});return o;}
 function blockMoves(pz,s){const n=pz.n,o=occ(pz,s),out=[];pz.blk.forEach((b,i)=>{const[x,y]=s.q[i];
@@ -198,7 +198,15 @@ function make(type,zone,seed,tier){const t=tier||tierOf(zone),r=rng(seed);const 
 // t2768u: a kept state from before this change (old lever shape {p:[...]}) or any state that does not fit the puzzle is not used; the caller starts fresh.
 function fits(pz,s){if(!s||typeof s!=="object")return false;if(pz.t===0)return Array.isArray(s.o)&&s.o.length===pz.mir.length;if(pz.t===1)return lightsOk(pz,s);
  if(pz.t===2){if(pz.mode!=="pipes")return Array.isArray(s.a)&&s.a.length===pz.n*pz.n;/* t3335u phase 5: a kept pipe state must be v2 tile turns of this board */const ds=pz.v===2?pipeDomains(pz):null;return !!ds&&Array.isArray(s.a)&&s.a.length===pz.shape.length&&s.a.every((m,i)=>pz.rock[i]?m===0:pipeRotations(pz.shape[i]).includes(m));}if(pz.t===3)return Array.isArray(s.q)&&s.q.length===pz.blk.length;return Array.isArray(s.a)&&s.a.length===pz.n*pz.n;}
-function forRoom(room){return make(room.p,room.z,(room.id+1)*9973+17*room.z);}
+// t3335u COMMIT C (Jeremy, 5:35 AM ET "Add pipe puzzles to zones 3 to 5 too"): in zones 3-5 some slot-2 rooms are pipes, the rest stay Sudoku.
+// Spread: about one in three slot-2 rooms per zone, never the first Sudoku room a player meets in a zone; the boss row (the slot-2 rooms
+// next to the boss door, within 7 cells of the centre) gets the boss tier. Value: 0 = the zone's tier, 1 = BOSS_TIER.
+// Pipes: z1 t2, z2 t3, z3 t4 (room 26), z4 t5 (42, 54), z5 t6 (61), boss row t7 (77, 84). Sudoku stays in 25, 34, 40, 49, 57, 68, 69, 82.
+const PIPE_ROOMS={26:0,42:0,54:0,61:0,77:1,84:1};
+function roomMode(room){return room.p!==2?null:(room.z<=2||PIPE_ROOMS[room.id]!=null)?"pipes":"sudoku";}
+function roomTier(room){return roomMode(room)==="pipes"&&PIPE_ROOMS[room.id]===1?BOSS_TIER:tierOf(room.z);}
+// L = doubled-door round (t2759u Rogue's lockpick): a fresh seed per round, the same type and tier
+function forRoom(room,L){const seed=((room.id+1)*9973+17*room.z+(L>0?104729*L:0))>>>0,m=roomMode(room);return m?make(m,room.z,seed,roomTier(room)):make(room.p,room.z,seed);}
 function clone(s){return JSON.parse(JSON.stringify(s));}
 // apply one move; returns the new state (input not changed). Moves: 0 mirror k, 1 Lights Out tile i, 2 pipe tile index or Sudoku [cell, value], 3 [block, dir], 4 tile position
 function apply(pz,s,mv){s=clone(s);
@@ -214,6 +222,6 @@ function solved(pz,s){if(pz.t===0)return trace(pz,s).exit===pz.tgt;if(pz.t===1)r
 function paramsTier(t){const D=DIFF;return{mirror:`${D.mirror.n[t]}x${D.mirror.n[t]}, ${D.mirror.m[t]} mirrors, beam uses ${D.mirror.hit[t]}+, ${D.mirror.minFlip[t]}+ turns`,lights:`${D.lights.n[t]}x${D.lights.n[t]} Lights Out, ${D.lights.minPress[t]}+ presses`,
  pipes:`${D.pipes.n[t]}x${D.pipes.n[t]}, ${D.pipes.count[t]} pipes${D.pipes.tees[t]?", "+D.pipes.tees[t]+" with 3 outlets":""}, ${D.pipes.rocks[t]} rock${D.pipes.rocks[t]>1?"s":""}, ${D.pipes.minRot[t]}+ turns`,sudoku:`${D.sudoku.n[t]}x${D.sudoku.n[t]} Sudoku, ${D.sudoku.clues[t]} or fewer clues`,block:`${D.block.n[t]}x${D.block.n[t]}, ${D.block.b[t]} blocks, ${D.block.minMoves[t]}+ moves`,tile:`${D.tile.n[t]}x${D.tile.n[t]}, ${D.tile.minDist[t]}+ slides`};}
 function params(z){return paramsTier(tierOf(z));}
-const P={rng,make,forRoom,apply,solved,fits,trace,lightsMask,lightsPress,lightsSolve,mirrorWithin,tileMan,occ,farBlocks,blockMoves,bfsBlocks,solvePipes,pipeSearch,pipeMetrics,pipeDomains,pipeNetOk,pipeTaps,pipeRotations,solveSudoku,sudokuSearch,sudokuValid,pipesSolved,rotPipe,tileNb,minPress,DIFF,ZONE_TIER,BOSS_TIER,TIERS,tierOf,NAMES,params,paramsTier,clone};
+const P={rng,make,forRoom,roomMode,roomTier,PIPE_ROOMS,apply,solved,fits,trace,lightsMask,lightsPress,lightsSolve,mirrorWithin,tileMan,occ,farBlocks,blockMoves,bfsBlocks,solvePipes,pipeSearch,pipeMetrics,pipeDomains,pipeNetOk,pipeTaps,pipeRotations,solveSudoku,sudokuSearch,sudokuValid,pipesSolved,rotPipe,tileNb,minPress,DIFF,ZONE_TIER,BOSS_TIER,TIERS,tierOf,NAMES,params,paramsTier,clone};
 if(typeof module!=="undefined"&&module.exports)module.exports=P;else root.PUZ=P;
 })(this);

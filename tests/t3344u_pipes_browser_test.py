@@ -4,6 +4,8 @@
  zone 3, zone 5 and boss rows: the game has no pipe rooms there (zones 3-5 use Sudoku in that slot; the boss door is Lights Out,
    sliding tiles and blocks). Their pipe rows (tiers 4, 6, 7) are shown on the real puzzle screen through a TEST-ONLY hook
    (PUZ.forRoom swapped in the page for one room), to prove they fit and are tappable.
+   (t3335u commit C: zones 3-5 and the boss row now DO have pipe rooms (26, 42, 54, 61, 77, 84); the real walk-in path for those is
+   tested in tests/t3335u_pipes_z35_browser_test.py. These hook rows are kept as an extra fit check.)
  FINAL_LOCK: the real boss door lock screen, unchanged (Lights Out).
  old save: a VER 109 room save (sota.rooms with room 3 solved) loads; room 3 stays solved; room 6 opens a fresh v2 board.
 Every screenshot waits for the toast to go and checks overflow past 360 px and clipped buttons.
