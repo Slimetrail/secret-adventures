@@ -146,7 +146,7 @@ test('pick screen: 3 cards from the Backpack, taking one spends the pick and ret
 test('level-up popup says "Skill pick ready!" only when a pick was reached',()=>{
  const p=read('party.js');a.ok(p.includes('R.picksPending(c)>pp0?" Skill pick ready!":""'));a.ok(!p.includes('New skill ready'));a.ok(!p.includes('"Learn skill"'));});
 test('VER 110 with rules.js v30 (t3335u phase 3), party.js v48, intro.js v23 pinned in index.html and sw.js',()=>{
- const sw=read('sw.js'),html=read('index.html');a.match(sw,/^const VER="110",/);for(const p of ['rules.js?v=30','party.js?v=49','intro.js?v=23'])for(const s of [sw,html])a.ok(s.includes(p),p);});
+ const sw=read('sw.js'),html=read('index.html');a.match(sw,/^const VER="110",/);for(const p of ['rules.js?v=30','party.js?v=50','intro.js?v=23'])for(const s of [sw,html])a.ok(s.includes(p),p);});
 
 // ---- old-save companion repair (plan item 8; Eve's add-on) ----
 const MZ=(()=>{const c={window:{}};vm.createContext(c);vm.runInContext(read('maze-data.js'),c);return c.window.MAZE;})();

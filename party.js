@@ -770,9 +770,13 @@ function seamTav(x,y){return S.seamTavernAt?S.seamTavernAt(x,y):-1;}
 // the click of any press that started while a talk was open.
 // The same goes for a maze press (arrow button or archway tap) that opens a screen on pointerdown, e.g. backing into an archway: its click
 // must not land on the tavern's Zone 1 button that now sits under the finger.
-{let downInTalk=false,downNoUi=false,downArmed=false;if(typeof document!=="undefined"&&document.addEventListener){
- document.addEventListener("pointerdown",()=>{downArmed=true;downInTalk=!!(S.storyOpen&&S.storyOpen());downNoUi=!ui;},true);
- document.addEventListener("click",e=>{if(!downArmed)return;downArmed=false;const opened=downNoUi&&!!ui,was=downInTalk||opened;downInTalk=downNoUi=false;if(!was)return;const t=e.target;if(t&&t.closest&&t.closest("#s6d"))return;e.preventDefault();e.stopImmediatePropagation();},true);}}
+{let downInTalk=false,downNoUi=false,downArmed=false,downOnTalk=false;if(typeof document!=="undefined"&&document.addEventListener){
+ document.addEventListener("pointerdown",e=>{downArmed=true;downInTalk=!!(S.storyOpen&&S.storyOpen());downNoUi=!ui;const t=e&&e.target;downOnTalk=!!(t&&t.closest&&t.closest("#s6d"));},true);
+ document.addEventListener("click",e=>{if(!downArmed)return;downArmed=false;const opened=downNoUi&&!!ui,was=downInTalk||opened,onTalk=downOnTalk;downInTalk=downNoUi=downOnTalk=false;if(!was)return;const t=e.target;if(t&&t.closest&&t.closest("#s6d"))return;
+  /* t3335u E (playtest FIX 1): in the shop the talk box only catches taps on itself (the rest of #s6d lets taps through), so a press that
+     did not start on the box changed nothing under the finger: its click is a real tap on an item or a tab and must not be swallowed */
+  if(!onTalk&&document.documentElement.classList.contains("s5shop-open"))return;
+  e.preventDefault();e.stopImmediatePropagation();},true);}}
 function tavIdx(x,y){const k=seamTav(x,y);return k>=0?k:M.taverns.findIndex(c=>c[0]===x&&c[1]===y);}
 // t2528u-t2539u: bumping or tapping a seam archway = arriving at that tavern (heal, companion, free save), then the tavern screen
 let archPending=false;
@@ -850,6 +854,14 @@ const tavernLabels=t=>["Zone "+(t+1),"Shop","Zone "+(t+2)];
 function zoneOpen(z){const cap=S.contentCap;if(cap&&cap.isZoneOpen)return cap.isZoneOpen(z);
  return z<=(window.SOTA_CONTENT_CAP?window.SOTA_CONTENT_CAP.DEFAULT.maxZone:5);}
 function hubBlocked(){return !!(S.storyOpen&&S.storyOpen());}
+/* t3335u E (playtest FIX 1): in the shop ONE tap on the talk box closes the whole talk (story.js is a locked file: it still goes one line
+   per tap and ignores taps while a line types). The box hides at once; the talk is then run to its end at speed 0 by the box's own taps. */
+const SHOP_TALK={busy:false,speed:24};
+function endShopTalk(doc,s6,later){if(SHOP_TALK.busy||!s6||!s6.open())return false;SHOP_TALK.busy=true;const root=doc.documentElement,box=doc.getElementById("s6d");root.classList.add("s6shop-closing");s6.setSpeed(0);let n=0;
+ const step=()=>{if(!s6.open()||n++>400){s6.setSpeed(SHOP_TALK.speed);root.classList.remove("s6shop-closing");SHOP_TALK.busy=false;return;}const l=s6.line();if(l&&!l.typing&&box)box.dispatchEvent(new PointerEvent("pointerdown",{bubbles:true,cancelable:true}));later(step,16);};step();return true;}
+if(typeof document!=="undefined"&&document.addEventListener&&typeof PointerEvent==="function")document.addEventListener("pointerdown",e=>{if(!document.documentElement.classList.contains("s5shop-open"))return;const t=e.target;
+ if(!t||!t.closest||!t.closest("#s6d .s6box")||t.closest(".s6btns button"))return;e.preventDefault();e.stopPropagation();endShopTalk(document,S.rpg&&S.rpg.s6,setTimeout);},true);
+
 /* t2517u/t2564u: the tap that ends a talk or cut scene closes the dialogue box on pointerdown, then the browser's click from that same tap
    lands on the tavern button now under the finger (Zone 1 / Shop / Zone 2) and left the tavern. Remember whether each tap started while a
    scene was open, and let the tavern buttons ignore every click until 1500 ms have passed, or until a new pointerdown/touchstart begins
@@ -876,7 +888,7 @@ const OWNER_FACE=[[.36,.02,.72,.36],[.38,.01,.64,.32],[.38,.01,.64,.34],[.38,.03
 const OWNER_BODY=OWNER_FACE.map(f=>[Math.max(0,f[0]-.14),f[1],Math.min(1,f[2]+.14),Math.min(.68,f[3]+.30)]);
 function frameScenes(){const d=$("s6d"),root=document.documentElement,W=innerWidth,H=innerHeight;
  if(d){const b=d.querySelector(".s6box");if(b){const dr=d.getBoundingClientRect(),br=b.getBoundingClientRect();if(br.height)d.style.setProperty("--s6top",Math.max(60,Math.round(br.top-dr.top-6))+"px");}}
- const w=ov.querySelector(".s5shop");if(!w||ui===null){frameLast=null;return null;}
+ const w=ov.querySelector(".s5shop");if(!w||ui===null){frameLast=null;root.classList.remove("s5shop-sub");return null;}
  const t=Math.max(0,Math.min(3,+(w.dataset.owner||0))),tb=w.querySelector(".s5tabs"),hd=w.querySelector(".s4head"),gd=w.querySelector(".s5gold");
  const gb=gd&&gd.getBoundingClientRect().width?gd.getBoundingClientRect().bottom:0,top0=Math.max(hd?hd.getBoundingClientRect().bottom:50,gb)+8;
  const tr=tb&&tb.getBoundingClientRect(),tabTop=tr&&tr.height?tr.top:H;if(tr&&tr.height)root.style.setProperty("--s5tabsH",Math.round(H-tr.top)+"px");
@@ -884,8 +896,10 @@ function frameScenes(){const d=$("s6d"),root=document.documentElement,W=innerWid
  let inset=null;if(dlg&&d.classList.contains("hasbg")){const iw=Math.round(land?Math.min(W*.3,320):Math.min(W*.42,200)),ar=frameScenes.ar||387/720,ih=Math.round(iw*ar),dr=d.getBoundingClientRect();
   inset={l:8,t:top0,r:8+iw,b:top0+ih};d.style.setProperty("--shopInsetX",(8-dr.left)+"px");d.style.setProperty("--shopInsetY",(top0-dr.top)+"px");d.style.setProperty("--shopInsetW",iw+"px");d.style.setProperty("--shopInsetH",ih+"px");}
  const x0=land&&inset?inset.r+8:8,x1=W-8,y0=(!land&&inset?inset.b:top0)+8;let y1;
- if(sub){const band=Math.round(Math.max(150,Math.min(land?H*.5:H*.36,360)));y1=y0+band;w.style.setProperty("--ownBand",Math.max(0,Math.round(y1+8-gb))+"px");}
- else{w.style.setProperty("--ownBand","0px");y1=Math.max(y0+60,Math.min(tabTop,boxTop)-8);}
+ if(sub){const band=Math.round(Math.max(150,Math.min(land?H*.5:H*.36,360)));y1=y0+band;w.style.setProperty("--ownBand",Math.max(0,Math.round(y1+8-gb))+"px");
+  /* t3335u E (playtest FIX 1): a talk in a shop list (Food, Recipes, Craft, Sell) sits inside the owner band above the list, never over it */
+  root.classList.add("s5shop-sub");root.style.setProperty("--shopTalkB",Math.max(8,Math.round(H-y1))+"px");root.style.setProperty("--shopTalkH",Math.max(80,Math.round(y1-y0))+"px");}
+ else{root.classList.remove("s5shop-sub");w.style.setProperty("--ownBand","0px");y1=Math.max(y0+60,Math.min(tabTop,boxTop)-8);}
  const f=OWNER_FACE[t],g=OWNER_BODY[t],gw=g[2]-g[0],gh=(g[3]-g[1])*OWNER_AR;
  const S=Math.min(Math.max(120,Math.min((x1-x0)/gw,(y1-y0)/gh)),land?H*1.1:W);/* never wider than the screen in portrait */
  const left=Math.round((x0+x1)/2-(g[0]+g[2])/2*S),top=Math.round(y0+Math.max(0,(y1-y0-gh*S)/2)-g[1]*S*OWNER_AR);
@@ -1095,6 +1109,9 @@ html.s6open #s4.tavern .s5hubnav{visibility:hidden;pointer-events:none}
 html.s5shop-open #s6d{right:0;overflow:hidden;clip-path:inset(0);background:transparent;pointer-events:none}
 html.s5shop-open #s6d .s6box{left:8px;right:8px;bottom:calc(12px + env(safe-area-inset-bottom));max-height:40vh;overflow-y:auto;pointer-events:auto}
 html.s5shop-open:has(#s4 .s5shop .s5tabs) #s6d .s6box{bottom:calc(var(--s5tabsH,118px) + 8px)}/* t2522u: the talk sits above the bottom tabs */
+html.s5shop-open.s5shop-sub:not(:has(#s4 .s5shop .s5tabs)) #s6d .s6box{bottom:var(--shopTalkB,40vh);max-height:var(--shopTalkH,30vh)}/* t3335u E: shop lists: the talk stays in the owner band above the list */
+html.s5shop-open.s5shop-sub:not(:has(#s4 .s5shop .s5tabs)) #s6d .s6pf{display:none}
+html.s6shop-closing #s6d .s6box{visibility:hidden}
 .s5camp .s5craftb{position:fixed;top:calc(10px + env(safe-area-inset-top));left:50%;transform:translateX(-50%);z-index:6;min-height:44px;min-width:92px;margin:0}
 #s4 .s5craftpop{top:9%;width:min(360px,92vw);max-height:84vh;overflow-y:auto;z-index:40}
 html:has(.s5craftpop) #s4toast{top:auto;bottom:calc(12px + env(safe-area-inset-bottom))}/* t2404u: "You made ...!" no longer covers the Tap a box hint */
