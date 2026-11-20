@@ -62,7 +62,7 @@ test('fill rule: fewer than 2 new -> extra upgrades; nothing to upgrade -> extra
 test('the upgrade card comes from the active 5 first; cards are the same when reopened and differ only with the seed',()=>{
  const c=ch('rogue',30,['stab','poison','smoke','flurry','shadow','assassin']);R.migrateSkills(c);c.ranks.assassin=1;
  for(let s=1;s<=50;s++){const o=R.pickOptions(c,s);a.ok(c.active.includes(o[0].id),'upgrade not from the active 5 at seed '+s);a.deepEqual(R.pickOptions(c,s),o);}
- c.active.forEach(id=>c.ranks[id]=3);a.equal(R.pickOptions(c,9)[0].id,'assassin','then the rest');
+ c.active.forEach(id=>c.ranks[id]=3);a.equal(R.pickOptions(c,9)[0].id,c.skills.find(id=>!c.active.includes(id)),'then the rest');/* t3335u phase 3: strongest 5 active, so Smoke Veil is the one left out */
  const seen=new Set();for(let s=1;s<=40;s++)seen.add(R.pickOptions(ch('mage',3,['bolt']),s).map(x=>x.id).sort().join());a.equal(seen.size,1,'L3 mage: frost+mend are the only new -> same set of cards');
  const many=new Set();for(let s=1;s<=40;s++){const c2=ch('mage',30,['bolt','frost','mend','storm','nova']);c2.pk=4;many.add(R.pickOptions(c2,s)[0].id);}a.ok(many.size>1,'seed changes the upgrade pick');});
 test('taking cards: only offered cards work; a new skill joins the active list while it has room; 17 picks reach L50 and every pick had 3 cards',()=>{
@@ -72,20 +72,22 @@ test('taking cards: only offered cards work; a new skill joins the active list w
   a.equal(n,17);a.equal(R.picksTaken(c),17);a.ok(R.activeOf(c).length<=5);a.ok(c.active.every(id=>c.skills.includes(id)));
   if(pol==='new'){a.equal(c.skills.length,16,cls+': taking new every time learns all 16 by L50');}}
  const c=ch('warrior',15,['cleave','bash','rally','rage','quake']);R.migrateSkills(c);c.pk=4;const o=R.pickOptions(c,1);const nw=o.find(x=>x.kind==='new');R.takePick(c,nw,1);
- a.equal(c.active.length,5);a.ok(!c.active.includes(nw.id),'6th skill is learned but not active');a.ok(c.skills.includes(nw.id));});
+ a.equal(c.active.length,5);a.ok(c.skills.includes(nw.id));/* t3335u phase 3: Sunder (2.6) is clearly better (>=1.25x) than the weakest active damage skill, Shield Bash (1.4), so it replaces it */a.ok(c.active.includes(nw.id),'clearly better new skill is auto-slotted');a.ok(!c.active.includes('bash'));a.ok(c.active.includes('rally'),'a guard is never auto-replaced');
+ const d=ch('warrior',18,['cleave','bash','rally','rage','quake','titan']);R.migrateSkills(d);a.deepEqual(plain(d.active),['titan','rage','quake','cleave','bash']);d.pk=5;
+ d.lvl=21;d.pk=6;const ob=R.pickOptions(d,3).find(x=>x.id==='bulwark');if(ob){const tk=R.takePick(d,ob,3);a.equal(tk,true,'a guard never pushes out a damage skill when full');a.ok(!d.active.includes('bulwark'));}});
 
 // ---- loadout cap of 5 ----
 test('loadout: at most 5 active per member, swap when full, 1 always stays, members independent',()=>{
- const all=R.SKILLS.archer.map(s=>s.id),c=ch('archer',50,all),d=ch('archer',50,all);R.migrateSkills(c);R.migrateSkills(d);
- a.deepEqual(c.active,all.slice(0,5));a.equal(R.setActive(c,'comet',true),false,'6th refused without a swap');a.equal(c.active.length,5);
- a.ok(R.setActive(c,'comet',true,'volley'));a.deepEqual(c.active,['aimed','comet','pin','hawk','rain']);a.deepEqual(d.active,all.slice(0,5),'other member unchanged');
- for(const id of ['aimed','comet','pin','hawk'])a.ok(R.setActive(c,id,false));a.equal(R.setActive(c,'rain',false),false,'last one stays');a.deepEqual(c.active,['rain']);
+ const all=R.SKILLS.archer.map(s=>s.id),c=ch('archer',50,all),d=ch('archer',50,all);R.migrateSkills(c);R.migrateSkills(d);const top=['comet','sunshot','huntmark','star','meteor'];/* t3335u phase 3: strongest 5 (power x rank) */
+ a.deepEqual(plain(c.active),top);a.equal(R.setActive(c,'aimed',true),false,'6th refused without a swap');a.equal(c.active.length,5);
+ a.ok(R.setActive(c,'aimed',true,'sunshot'));a.deepEqual(plain(c.active),['comet','aimed','huntmark','star','meteor']);a.deepEqual(plain(d.active),top,'other member unchanged');
+ for(const id of ['comet','aimed','huntmark','star'])a.ok(R.setActive(c,id,false));a.equal(R.setActive(c,'meteor',false),false,'last one stays');a.deepEqual(plain(c.active),['meteor']);
  for(const id of all)R.setActive(c,id,true);a.equal(c.active.length,5);a.equal(R.setActive(c,'bogus',true),false);
  c.active=all.slice();a.equal(R.activeOf(c).length,5,'a hand-edited save with 16 active still fights with 5');});
 test('fights use only the active 5: a learned but inactive skill falls back to Attack (no MP), simulate never uses it',()=>{
  const c=ch('warrior',50,R.SKILLS.warrior.map(s=>s.id));R.migrateSkills(c);c.mp=200;const m=R.encounter(1,50,.2,'normal',2).map(x=>Object.assign(x,{hp:99999,maxhp:99999}));
- const F=new R.Fight([c],m,'normal',2);const t=F.act(0,'skill','worldbreaker',0);a.match(t,/ hits /);a.equal(c.mp,200);
- const t2=F.act(0,'skill','quake',0);a.match(t2,/uses Ground Slam/);a.equal(c.mp,192);
+ const F=new R.Fight([c],m,'normal',2);a.ok(!c.active.includes('cleave'),'strongest 5 leave Cleave out');const t=F.act(0,'skill','cleave',0);a.match(t,/ hits /);a.equal(c.mp,200);
+ const wb=R.SKILLS.warrior.find(s=>s.id==='worldbreaker');const t2=F.act(0,'skill','worldbreaker',0);a.match(t2,/uses Worldbreaker/);a.equal(c.mp,200-wb.mp);
  const used=new Set();const P=R.Fight.prototype,keep=P.act;P.act=function(ci,cmd,arg,...r){if(cmd==='skill')used.add(arg);return keep.call(this,ci,cmd,arg,...r);};
  try{for(let s=1;s<=20;s++){const x=ch('warrior',50,R.SKILLS.warrior.map(s=>s.id));x.active=['titan','rally'];x.mp=60;R.simulate([x],R.encounter(5,50,.2,'normal',s),'normal',s,30);}}finally{P.act=keep;}
  a.deepEqual([...used].sort(),['titan']);});
@@ -104,10 +106,10 @@ test('old sims still work: learn() follows the old skillSlots count below L50 an
 const fx=n=>JSON.parse(read('tests/fixtures/t3335u/browser-v109-'+n+'.json'));
 function migrated(o){const h=harness({'sota.party.slot0':JSON.stringify(o),'sota.party':JSON.stringify(o),'sota.party.active':'0'});return h;}
 test('migration L12 (VER 109 save, 5 skills): all kept, active = all 5, rank 1, no catch-up picks',()=>{
- const o=fx('L12'),h=migrated(o),L=h.r.live();L.party.forEach((c,k)=>{a.deepEqual(plain(c.skills),o.party[k].skills);a.deepEqual(plain(c.active),o.party[k].skills.slice(0,5));
+ const o=fx('L12'),h=migrated(o),L=h.r.live();L.party.forEach((c,k)=>{a.deepEqual(plain(c.skills),o.party[k].skills);a.deepEqual(plain(c.active).sort(),o.party[k].skills.slice(0,5).sort());/* t3335u phase 3: all 5 (strongest first) */
   a.ok(c.skills.every(id=>c.ranks[id]===1));a.equal(h.R.picksPending(c),0);});});
 test('migration L24 (VER 109 save, 6 skills): 6th stays learned (not active), 3 catch-up picks each, shown on the party list',()=>{
- const o=fx('L24'),h=migrated(o),L=h.r.live();L.party.forEach((c,k)=>{a.deepEqual(plain(c.skills),o.party[k].skills);a.deepEqual(plain(c.active),o.party[k].skills.slice(0,5));a.equal(h.R.picksPending(c),3);});
+ const o=fx('L24'),h=migrated(o),L=h.r.live();L.party.forEach((c,k)=>{a.deepEqual(plain(c.skills),o.party[k].skills);a.equal(c.active.length,5);a.equal(c.active.filter(id=>!c.skills.includes(id)).length,0);a.equal(h.R.picksPending(c),3);});/* t3335u phase 3: which 5 = the strongest-5 test below */
  h.r.partyScreen();a.equal(cls(h,'div','glowt').filter(e=>/3 skill picks ready/.test(e.textContent)).length,3);});
 test('migration fake L30 with 6 skills gives 5 catch-up picks; L1 gives 0; L50 with 6 gives 12; L17 with 6 gives 0',()=>{
  const o=fx('L24');const c0=o.party[0];const mk=(lvl,skills)=>{const x=plain(o);x.party=[Object.assign(plain(c0),{lvl,skills})];delete x.party[0].pk;return migrated(x);};
@@ -127,7 +129,7 @@ test('fight menu lists only the active 5 with rank MP; an inactive learned skill
 test('Skills tab on the Backpack screen: 5 slots (empty ones dashed), unused rows with Use, swap asks which to swap out',()=>{
  const h=harness(undefined,'warrior'),L=h.r.live(),c=L.party[0];c.lvl=12;c.skills=['cleave','bash','rally'];h.R.migrateSkills(c);
  h.r.bagScreen(0);a.ok(q(h,'[data-sktab]'),'no Skills tab');a.ok(!q(h,'#skpanel'));h.click(q(h,'[data-sktab]'));a.ok(q(h,'#skpanel'),'tab did not open the panel');
- a.equal(qa(h,'[data-skslot]').length,5);a.equal(cls(h,'[data-skslot]','empty').length,2);a.match(txt(q(h,'[data-skslot="1"]')),/Shield Bash.*R1 · 2 MP/);a.match(q(h,'.skttl').textContent,/Skills \(3 of 5\)/);
+ a.equal(qa(h,'[data-skslot]').length,5);a.equal(cls(h,'[data-skslot]','empty').length,2);a.match(txt(q(h,'[data-skslot="1"]')),/Shield Bash.*R1.*2\u00a0MP/);/* t3335u phase 3: Graphics' two-line rank block */a.match(q(h,'.skttl').textContent,/Skills \(3 of 5\)/);
  a.ok(q(h,'[data-skic="cleave"]'),'icon hook missing');a.equal(q(h,'[data-skic="cleave"]').textContent,'C','placeholder letter until skill-icons.js');
  c.skills.push('rage','quake','titan');c.ranks.rage=c.ranks.quake=c.ranks.titan=1;c.active.push('rage','quake');h.r.bagScreen(0);a.ok(q(h,'#skpanel'),'panel stays open on the sheet');h.click(q(h,'[data-sktab]'));a.ok(!q(h,'#skpanel'),'tab closes it');h.r.openSkills(0);
  a.equal(cls(h,'[data-skslot]','empty').length,0);a.ok(q(h,'[data-skrow="titan"]'));h.click(q(h,'[data-skuse="titan"]'));a.ok(q(h,'[data-skswapnote="titan"]'),'no swap prompt');
@@ -143,8 +145,8 @@ test('pick screen: 3 cards from the Backpack, taking one spends the pick and ret
  a.ok(read('intro.js').includes('S.rpg.openSkills(0)')&&read('intro.js').includes('go("Skills"'));h.r.closeUI();h.r.openSkills(0);a.ok(q(h,'#skpanel'));});
 test('level-up popup says "Skill pick ready!" only when a pick was reached',()=>{
  const p=read('party.js');a.ok(p.includes('R.picksPending(c)>pp0?" Skill pick ready!":""'));a.ok(!p.includes('New skill ready'));a.ok(!p.includes('"Learn skill"'));});
-test('VER 110 with rules.js v29, party.js v47, intro.js v23 pinned in index.html and sw.js',()=>{
- const sw=read('sw.js'),html=read('index.html');a.match(sw,/^const VER="110",/);for(const p of ['rules.js?v=29','party.js?v=47','intro.js?v=23'])for(const s of [sw,html])a.ok(s.includes(p),p);});
+test('VER 110 with rules.js v30 (t3335u phase 3), party.js v48, intro.js v23 pinned in index.html and sw.js',()=>{
+ const sw=read('sw.js'),html=read('index.html');a.match(sw,/^const VER="110",/);for(const p of ['rules.js?v=30','party.js?v=48','intro.js?v=23'])for(const s of [sw,html])a.ok(s.includes(p),p);});
 
 // ---- old-save companion repair (plan item 8; Eve's add-on) ----
 const MZ=(()=>{const c={window:{}};vm.createContext(c);vm.runInContext(read('maze-data.js'),c);return c.window.MAZE;})();
@@ -168,3 +170,52 @@ test('companion repair runs on load (loadSlot/restore) and before a tavern bump;
  const o=soloSave({x:18,y:24,f:1,name:'Tavern 2'});const h=migrated({});h.storage.set('sota.party.slot1',JSON.stringify(o));a.ok(h.r.loadSlot(1));a.deepEqual(names(h),['Tess','Mira','Sorrel'],'T2 save: Mira and Sorrel');
  const p=read('party.js');a.ok(p.includes('setTimeout(repairJoins,0)'));a.ok(p.includes('s5init();repairJoins();'));
  const b=migrated(soloSave({x:0,y:64,f:0,name:'the start'},{lastTav:{t:0,x:14,y:49,f:0}}));Object.assign(b.pos,{x:19,y:24,f:3});b.S.onArchBump(1);a.deepEqual(names(b),['Tess','Mira','Sorrel'],'bump at T2 repairs Mira, then Sorrel joins as normal');});
+
+// ---- t3335u phase 3 (Eve's check of 3f579b9): strongest 5 on load, one-time note ----
+test('phase 3: L24 fixture loads with the STRONGEST 5 active: Tess and Sorrel keep Crystal Rift (and Mend), Mira keeps Final Cut',()=>{
+ const o=fx('L24'),h=migrated(o),L=h.r.live(),by=n=>L.party.find(c=>c.name===n);
+ for(const n of ['Tess','Sorrel']){const c=by(n);a.deepEqual(plain(c.active),['mend','nova','rift','bolt','frost'],n);a.ok(c.skills.includes('storm'),'Void Storm (1.4, weakest) stays learned');a.equal(c.slotv,1);}
+ const m=by('Mira');a.deepEqual(plain(m.active),['assassin','shadow','stab','poison','flurry']);a.ok(m.active.includes('assassin'),'Final Cut kept');a.ok(m.skills.includes('smoke'));
+ h.r.partyScreen();});
+test('phase 3: strongest = power x rank; the best heal is kept for a healer; guards come last; a ranked-up skill can win a slot',()=>{
+ const m=ch('mage',24,['bolt','frost','mend','storm','nova','rift']);a.deepEqual(R.strongest5(m),['mend','nova','rift','bolt','frost']);
+ m.ranks={storm:3};a.ok(Math.abs(R.skillScore(m,'storm')-1.4*1.4)<1e-9);a.deepEqual(R.strongest5(m),['mend','nova','rift','storm','bolt'],'Void Storm R3 (1.96) beats Arcane Bolt (1.8)');
+ const h=ch('mage',33,['bolt','mend','renew','greatmend','nova','fallstar','flame']);a.deepEqual(R.strongest5(h),['greatmend','fallstar','nova','flame','bolt'],'one heal (the best), the rest damage');
+ const w=ch('warrior',6,['cleave','bash','rally']);a.deepEqual(R.strongest5(w),['cleave','bash','rally'],'guards fill only spare slots');
+ const r=ch('rogue',24,['stab','smoke','assassin']);a.equal(R.skillScore(r,'smoke'),0);a.deepEqual(R.strongest5(r),['assassin','stab','smoke']);});
+test('phase 3: new picks auto-slot: room -> in; full -> replaces the weakest damage skill only when >=1.25x; a heal replaces a heal; guards never push out',()=>{
+ const c=ch('mage',27,['bolt','frost','mend','storm','nova']);R.migrateSkills(c);c.pk=4;
+ const a1=R.autoSlot(c,'x');a.equal(a1,null,'unknown id');
+ c.skills.push('fallstar');c.ranks.fallstar=1;a.deepEqual(plain(R.autoSlot(c,'fallstar')),{in:'fallstar',out:'storm'});
+ c.ranks.frost=2;c.ranks.bolt=2;c.skills.push('chain');c.ranks.chain=1;a.equal(R.autoSlot(c,'chain'),null,'Chain Lightning 2.0 vs weakest Frost Shard R2 1.92: 1.25x not reached');
+ c.skills.push('renew');c.ranks.renew=1;a.deepEqual(plain(R.autoSlot(c,'renew')),{in:'renew',out:'mend'},'Renewal 2.4 >= 1.25 x Mend 1.6');
+ c.skills.push('ward');c.ranks.ward=1;a.equal(R.autoSlot(c,'ward'),null);a.equal(c.active.length,5);
+ const s=ch('mage',3,['bolt']);R.migrateSkills(s);s.skills.push('frost');a.deepEqual(plain(R.autoSlot(s,'frost')),{in:'frost',out:null});});
+test('phase 3: one-time note on load: "swap skills in the Skills tab"; not again after it was shown and saved; not for saves with 5 or fewer skills',()=>{
+ const h=migrated(fx('L24'));h.r.repairJoins();const t=h.document.getElementById('s4toast').textContent;a.match(t,/Swap skills any time in the Skills tab/);a.equal(h.r.live().skNote,1);
+ h.document.getElementById('s4toast').textContent='';h.r.repairJoins();a.equal(h.document.getElementById('s4toast').textContent,'','shown once');
+ a.equal(h.r.doSave(),true);const again=harness(Object.fromEntries(h.storage));again.r.repairJoins();a.doesNotMatch(again.document.getElementById('s4toast').textContent||'',/Skills tab/);
+ const h12=migrated(fx('L12'));h12.r.repairJoins();a.doesNotMatch(h12.document.getElementById('s4toast').textContent||'',/Skills tab/);a.equal(h12.r.live().skNote,undefined);});
+test('phase 3: the pick toast says where the new skill went',()=>{
+ const src=read('party.js');a.match(src,/" It replaces "\+od\.n\+" in the 5\."/);a.match(src,/" Swap it in from the Skills tab\."/);});
+
+// ---- t3335u phase 3: Graphics' skill icons + Skills tab art ----
+const root=path.join(__dirname,'..');
+test('phase 3: skill-icons.js, skills-tab.css and the 4 tab/paper WebP files are loaded and in the sw.js SHELL; VER stays 110',()=>{
+ const sw=read('sw.js'),html=read('index.html');a.match(sw,/^const VER="110",/);
+ for(const f of ['skill-icons.js?v=1','skills-tab.css?v=1','art-skills/paper-tile@2x.webp','art-skills/paper-tile@3x.webp','art-skills/tab-skills@2x.webp','art-skills/tab-skills@3x.webp'])a.ok(sw.includes('"'+f+'"'),f);
+ a.match(html,/<script src="item-icons\.js\?v=4"><\/script><script src="skill-icons\.js\?v=1"><\/script>/);a.match(html,/<link rel="stylesheet" href="skills-tab\.css\?v=1">/);
+ for(const f of ['skill-icons.js','skills-tab.css','art-skills/paper-tile@2x.webp','art-skills/paper-tile@3x.webp','art-skills/tab-skills@2x.webp','art-skills/tab-skills@3x.webp'])a.ok(fs.existsSync(path.join(root,f)),f);
+ const css=read('skills-tab.css').replace(/\/\*[\s\S]*?\*\//g,'');a.match(css,/\.skic\{[^}]*image-rendering:pixelated/);a.match(css,/--sk-icon: 32px;/);a.match(css,/--sk-icon-sm: 16px;/);a.doesNotMatch(css,/break-all|overflow-wrap:\s*anywhere/);a.match(css,/hyphens:manual/);});
+test('phase 3: every one of the 64 skills has an icon at ranks 1-3 (SOTA_SKILL_ICONS API); the game draws it in slots, rows and pick cards; a missing file falls back to the letter',()=>{
+ const I=require(path.join(root,'skill-icons.js'));for(const cls of Object.keys(R.SKILLS))for(const s of R.SKILLS[cls])for(const r of [1,2,3]){a.ok(I.has(s.id),s.id);a.match(I.svg(s.id,r),/^<svg class="sic-svg"/);}
+ const h=harness(undefined,'warrior');h.c.SOTA_SKILL_ICONS=I;if(h.c.window)h.c.window.SOTA_SKILL_ICONS=I;const c=h.r.live().party[0];c.lvl=12;c.skills=['cleave','bash','rally','rage','quake','titan'];c.slotv=1;h.R.migrateSkills(c);c.ranks.titan=2;h.r.openSkills(0);
+ const ics=cls(h,'span','skic'),ic=ics[0];a.ok(ic,'slot icon');a.equal(ic.dataset.skic,c.active[0]);a.equal(ic.textContent,'','no letter when the art is loaded');a.ok(/art/.test(ic.className),'art class');a.equal(c.active[0],'titan');a.match(ic.innerHTML,/data-icon-id="titan2"/);
+ const rw=ics.find(e=>/\bsm\b/.test(e.className));a.ok(rw&&!c.active.includes(rw.dataset.skic),'16 px row icon');
+ const h2=harness(undefined,'warrior');const c2=h2.r.live().party[0];c2.lvl=3;c2.skills=['cleave'];h2.R.migrateSkills(c2);h2.r.openSkills(0);a.equal(q(h2,'[data-skic="cleave"]').textContent,'C','letter fallback without the file');});
+test('phase 3: soft-hyphen names (Graphics table, 21 words) in the slots; learned rows keep one line "R1 · N MP"',()=>{
+ const src=read('party.js');for(const w of ['Back|stab','World|break|er','Earth|split|ter','Heart|seek|er','War|lord\'s','Co|los|sus','Re|new|al','Shad|ow'])a.ok(src.includes('"'+w+'"'),w);
+ const m=(src.match(/const SK_SHY=\{([^}]*)\}/)||[])[1]||'';a.equal((m.match(/":"/g)||[]).length,21);
+ const h=harness(undefined,'warrior'),c=h.r.live().party[0];c.lvl=50;c.skills=R.SKILLS.warrior.map(s=>s.id);c.slotv=1;h.R.migrateSkills(c);c.active=['worldbreaker','earth','warlord','colossus','whirl'];h.r.openSkills(0);
+ const nm=cls(h,'span','skname');a.equal(nm[0].textContent,'World\u00adbreak\u00ader');a.equal(nm[2].textContent,'War\u00adlord\'s Wrath');
+ a.equal(cls(h,'span','skrk-r')[0].textContent,'R1');a.match(cls(h,'span','skrk-mp')[0].textContent,/^\d+\u00a0MP$/);a.match(txt(q(h,'[data-skrow="cleave"]')),/R1 · 3 MP/);});

@@ -12,7 +12,7 @@ const clone=o=>JSON.parse(JSON.stringify(o));
 function tapBtn(label,fn,cls){const b=el("button","ink s4b"+(cls?" "+cls:""),label);b.addEventListener("click",e=>{e.preventDefault();fn();});return b;}
 // ---------- state ----------
 // live: what you have now. save: the active slot snapshot used for death restore.
-let save=null,live=null,ui=null,stepsSince=99,fightNo=0,roll=null;
+let save=null,live=null,ui=null,stepsSince=99,fightNo=0,roll=null;let skDue=false;/* t3335u phase 3: one-time Skills note due after a load */
 // t2670u/t2675u: per-save dialogue value (separate from the combat seed). New game = fresh value; old saves get one once on load, then saved.
 function freshVseed(){try{const a=new Uint32Array(1);(window.crypto||{}).getRandomValues(a);if(a[0])return a[0];}catch(e){}return ((Math.random()*4294967295)>>>0)||1;}
 function ensureVseed(){if(!live||(live.vseed>>>0))return false;live.vseed=freshVseed();if(!live.vpools||typeof live.vpools!=="object")live.vpools={};if(!live.vpick||typeof live.vpick!=="object")live.vpick={};
@@ -26,7 +26,7 @@ function saveSlots(){const slots=Array.from({length:4},(_,i)=>readSave(SLOT+i));
  if(!slots.some(Boolean)){const old=readSave(SAVE);if(old){slots[0]=old;try{localStorage.setItem(SLOT+0,JSON.stringify(old));}catch(e){}}}return slots;}
 {const slots=saveSlots();let i=0;try{i=Number(localStorage.getItem(ACTIVE)||0);}catch(e){}
  activeSlot=Number.isInteger(i)&&i>=0&&i<4&&slots[i]?i:Math.max(0,slots.findIndex(Boolean));
- if(slots[activeSlot]){save=slots[activeSlot];live=clone(save);live.party.forEach(c=>{R.clampPoints(c);R.migrateSkills(c);});/* t2358u/t2360u old saves; t3335u skills: ranks, active 5, picks */wakeLoaded();migrateMealBuffs(live);/* t2778u */migrateSaltsBoxes(live);ensureVseed();setTimeout(repairJoins,0);/* t3335u: after story.js is loaded (its party plan) */}}
+ if(slots[activeSlot]){save=slots[activeSlot];live=clone(save);skDue=live.party.some(skNoteDue);live.party.forEach(c=>{R.clampPoints(c);R.migrateSkills(c);});/* t2358u/t2360u old saves; t3335u skills: ranks, active 5, picks */wakeLoaded();migrateMealBuffs(live);/* t2778u */migrateSaltsBoxes(live);ensureVseed();setTimeout(repairJoins,0);/* t3335u: after story.js is loaded (its party plan) */}}
 function hpMul(){return R.DIFF[live.diff].hp;}
 /* t3335u (plan item 8, old-save companion repair): before the here-tab fix a save could get past a tavern without its companion joining
    (Mira T1, Sorrel T2, Brunn T4; nobody at T3). On load, the highest tavern reached (lastTav, a save made at a tavern, or a save made in
@@ -35,7 +35,12 @@ function hpMul(){return R.DIFF[live.diff].hp;}
    A save that already has them gets nobody new (companionFor only matches the next one). */
 function tavReached(){if(!live)return -1;let m=-1;const L=live.lastTav;if(L&&Number.isInteger(L.t))m=Math.max(m,L.t);const a=live.at;
  if(a&&Number.isInteger(a.x)&&Number.isInteger(a.y)&&a.x>=0&&a.y>=0&&a.x<N&&a.y<N){const t=tavIdx(a.x,a.y);if(t>=0)m=Math.max(m,t);else{const z=+C.zoneOf[a.y*N+a.x]||1;m=Math.max(m,Math.min(3,z-2));}}return m;}
-function repairJoins(){if(!live||!Array.isArray(live.party)||!live.party.length)return [];const got=[],top=tavReached(),plan=h6("plan");
+/* t3335u phase 3 (Eve): an old save whose loadout was never set (no slotv) and that knows more than 5 skills gets the strongest 5 on load
+   and a one-time note (live.skNote, kept in the save) that skills can be swapped in the Skills tab. Shown with the join repair's toast. */
+function skNoteDue(c){return !!(c&&c.slotv!==1&&Array.isArray(c.skills)&&c.skills.length>R.LOADOUT);}
+const SK_NOTE="Your 5 strongest skills are set for fights. Swap skills any time in the Skills tab (Backpack).";
+function repairJoins(){const due=skDue&&live&&!live.skNote;skDue=false;if(due){live.skNote=1;}const got0=repairJoins0();if(due&&!got0.length){try{toast.ms=4500;toast(SK_NOTE);}catch(e){}}else if(due){try{toast.ms=4500;toast(got0.join(" and ")+" joined the party. "+SK_NOTE);}catch(e){}}return got0;}
+function repairJoins0(){if(!live||!Array.isArray(live.party)||!live.party.length)return [];const got=[],top=tavReached(),plan=h6("plan");
  for(let t=0;t<=top;t++){const def=R.companionFor(t,live.party,plan);if(def){const c=R.makeCompanion(def,R.partyLevel(live.party));live.party.push(c);got.push(c.name);}}
  if(got.length){live.joinRepair=(live.joinRepair||[]).concat(got);try{toast(got.join(" and ")+" joined the party.");}catch(e){}}return got;}
 function roomsNow(){const s=[],c=[];for(let i=0;i<C.solvedR.length;i++){if(C.solvedR[i])s.push(i);if(C.clearedR[i])c.push(i);}return {s,c};}
@@ -90,7 +95,7 @@ function savePicker(mode,done,cancel,before,opt){const w=page("save-picker");w.a
  /* t3335u item 3: the leave-tavern picker can also leave with no save (no tent, nothing written) */if(opt&&opt.leave){const lb=tapBtn("Leave without saving",opt.leave,"wide");lb.dataset.nosave="1";w.appendChild(lb);}}
 
 // death: everything goes back to the last save
-function restore(){if(!save)return false;campVisit=null;live=clone(save);syncMazeSlots();live.party.forEach(c=>{R.clampPoints(c);R.migrateSkills(c);});repairJoins();/* t2358u old saves; t3335u skills and missed joins */migrateMealBuffs(live);/* t2778u */wakeLoaded();ensureVseed();if(!Array.isArray(live.beasts))live.beasts=[];const r=save.rooms;C.solvedR.fill(0);C.clearedR.fill(0);r.s.forEach(i=>C.solvedR[i]=1);r.c.forEach(i=>C.clearedR[i]=1);S.saveRooms();
+function restore(){if(!save)return false;campVisit=null;live=clone(save);syncMazeSlots();skDue=live.party.some(skNoteDue);live.party.forEach(c=>{R.clampPoints(c);R.migrateSkills(c);});repairJoins();/* t2358u old saves; t3335u skills and missed joins */migrateMealBuffs(live);/* t2778u */wakeLoaded();ensureVseed();if(!Array.isArray(live.beasts))live.beasts=[];const r=save.rooms;C.solvedR.fill(0);C.clearedR.fill(0);r.s.forEach(i=>C.solvedR[i]=1);r.c.forEach(i=>C.clearedR[i]=1);S.saveRooms();
  if(S.applyMaze)S.applyMaze(save.maze||{x:save.at.x,y:save.at.y,f:save.at.f});else S.teleport(save.at.x,save.at.y,save.at.f);stepsSince=0;}
 // t2404u: while the craft pop-up is open, the toast ("You made ...!") goes where it covers neither the "Tap a box" hints
 // (the pop-up's own hint and the camp lesson box) nor the pop-up's buttons: above the pop-up, else just under it, else at the bottom.
@@ -170,7 +175,7 @@ function branch(anchor,items,level,owner,fight){level=level||0;if(level===0){clo
   br.insertAdjacentHTML("beforeend",'<svg class="s4brl"></svg>');document.body.appendChild(br);if(brBox){const P=brBox.r,bk=el("div","s4brbk");bk.style.cssText="left:"+P.left+"px;top:"+P.top+"px;width:"+P.width+"px;height:"+P.height+"px";bk.addEventListener("click",()=>closeBranch());br.insertBefore(bk,br.firstChild);}}
  [...br.querySelectorAll(".s4bcol")].filter(c=>+c.dataset.lv>=level).forEach(c=>c.remove());[...br.querySelectorAll("path")].filter(p=>+p.dataset.lv>=level).forEach(p=>p.remove());
  const col=el("div","s4bcol");col.dataset.lv=level;br.appendChild(col);
- items.forEach(it=>{const b=el("button","s4bi"+(it.off?" off":""),it.t);if(it.d){for(const k in it.d)b.dataset[k]=it.d[k];if(it.d.item||it.d.sell)withIc(b,it.d.item||it.d.sell);/* t2476u */}if(it.kids)b.classList.add("more");
+ items.forEach(it=>{const b=el("button","s4bi"+(it.off?" off":""),it.t);if(it.d){for(const k in it.d)b.dataset[k]=it.d[k];if(it.d.item||it.d.sell)withIc(b,it.d.item||it.d.sell);/* t2476u */if(it.d.sk&&it.skr)skMenuIc(b,it.d.sk,it.skr);/* t3335u phase 3 */}if(it.kids)b.classList.add("more");
   b.addEventListener("click",e=>{e.preventDefault();e.stopPropagation();if(it.off)return;[...col.children].forEach(x=>x.classList.remove("open"));
    if(it.kids){b.classList.add("open");const k=typeof it.kids==="function"?it.kids():it.kids;branch(b,k.length?k:[{t:"(none)",off:true}],level+1);}else{closeBranch();it.fn();}});col.appendChild(b);});
  // place: to the right of the anchor, or flip left near the edge; centre on the anchor, keep inside the screen (flip up near the bottom)
@@ -209,7 +214,7 @@ function slideTree(items,level){if(level===0){closeBranch();br=el("div","s4br sl
  const done=()=>col.classList.remove("sliding");col.addEventListener("animationend",done);setTimeout(done,450);
  if(level>0){const bk=el("button","s4bi back","‹ Back");bk.dataset.back=level;bk.addEventListener("click",e=>{e.preventDefault();e.stopPropagation();
    [...sl.querySelectorAll(".s4bcol")].forEach(c=>{const lv=+c.dataset.lv;if(lv>=level)c.remove();else if(lv===level-1){c.style.display="";c.querySelectorAll(".open").forEach(x=>x.classList.remove("open"));}else if(lv>=level-2)c.style.display="";});});col.appendChild(bk);}
- items.forEach(it=>{const b=el("button","s4bi"+(it.off?" off":""),it.t);if(it.d){for(const k in it.d)b.dataset[k]=it.d[k];if(it.d.item||it.d.sell)withIc(b,it.d.item||it.d.sell);/* t2476u */}if(it.kids)b.classList.add("more");
+ items.forEach(it=>{const b=el("button","s4bi"+(it.off?" off":""),it.t);if(it.d){for(const k in it.d)b.dataset[k]=it.d[k];if(it.d.item||it.d.sell)withIc(b,it.d.item||it.d.sell);/* t2476u */if(it.d.sk&&it.skr)skMenuIc(b,it.d.sk,it.skr);/* t3335u phase 3 */}if(it.kids)b.classList.add("more");
   b.addEventListener("click",e=>{e.preventDefault();e.stopPropagation();if(it.off)return;[...col.children].forEach(x=>x.classList.remove("open"));
    if(it.kids){b.classList.add("open");const k=typeof it.kids==="function"?it.kids():it.kids;slideTree(k.length?k:[{t:"(none)",off:true}],level+1);}else{closeBranch();it.fn();}});col.appendChild(b);});
  // too wide for the screen: hide the oldest columns (Back brings them back)
@@ -279,31 +284,45 @@ function statScreen(i){const c=live.party[i];beginStatSess(c);const floor=statSe
 function pickSeed(){return ((live&&live.seed)>>>0)^0x51ed27;}
 function skName(c,id){const s=R.skillDef(c,id);return s?s.n:id;}
 // skill-icon hook: Graphics' skill-icons.js (window.SOTA_SKILL_ICONS: has(id), svg(id,rank)) when it is loaded; until then a plain letter box
+/* fight menu: the 16 px skill icon before the label, only when the art is loaded (no letter box there) */
+function skMenuIc(b,id,r){const I=window.SOTA_SKILL_ICONS;try{if(I&&I.has&&I.has(id)){b.insertBefore(skIc(id,r,"",1),b.firstChild);b.classList.add("skmi");}}catch(e){}}
 function skIc(id,rank,name,sm){const sp=el("span","skic"+(sm?" sm":""));sp.dataset.skic=id;const I=window.SOTA_SKILL_ICONS;let svg="";
- try{if(I&&I.has&&I.has(id))svg=I.svg(id,rank)||"";}catch(e){svg="";}if(svg){sp.innerHTML=svg;sp.classList.add("art");}else sp.textContent=String(name||id).charAt(0).toUpperCase();sp.setAttribute("aria-hidden","true");return sp;}
+ try{if(I&&I.has&&I.has(id))svg=I.svg(id,rank)||"";}catch(e){svg="";}if(svg){sp.innerHTML=svg;sp.classList.add("art");}else{sp.textContent=String(name||id).charAt(0).toUpperCase();sp.classList.add("letter");}sp.setAttribute("aria-hidden","true");return sp;}
 function skWhat(o){const t=o.k==="heal"?"Heals 1 ally":o.k==="guard"?(o.hide?"Guards the party and hides you":"Guards the party"):(o.k==="magic"?"Magic, ":"")+(o.all?"hits all foes":"hits 1 foe");return t+(o.k==="guard"?"":" · power "+o.p);}
 function skillScreen(i){lockStats();const c=live.party[i];R.migrateSkills(c);const pend=R.picksPending(c),opts=R.pickOptions(c,pickSeed());const w=page("skill");w.appendChild(head(c.name+" - skill pick",()=>charScreen(i)));
  w.appendChild(el("div","s4note",pend&&opts.length?"Pick 1. "+pend+" pick"+(pend>1?"s":"")+" ready.":"No skill picks ready."));
  const g=el("div","skcards");opts.forEach(o=>{const d=R.skillDef(c,o.id),b=el("button","skcard "+(o.kind==="up"?"up":"new"));b.dataset.pickKind=o.kind;b.dataset.pickId=o.id;b.type="button";
   b.appendChild(skIc(o.id,o.rank,o.n));const tx=el("span","skct");tx.appendChild(el("b","skcn",o.n));tx.appendChild(el("span","skck",o.kind==="up"?"Upgrade to R"+o.rank:"New skill"));
   tx.appendChild(el("span","skcm","R"+o.rank+" · "+o.mp+" MP"));tx.appendChild(el("span","skcd",skWhat(Object.assign({hide:!!d.hide},o))));b.appendChild(tx);
-  b.addEventListener("click",e=>{e.preventDefault();if(!R.takePick(c,o,pickSeed()))return;toast(o.kind==="up"?c.name+": "+o.n+" is now R"+o.rank+".":c.name+" learned "+o.n+"!");
+  b.addEventListener("click",e=>{e.preventDefault();const tk=R.takePick(c,o,pickSeed());if(!tk)return;const sl=tk&&tk.slot,od=sl&&sl.out&&R.skillDef(c,sl.out);toast(o.kind==="up"?c.name+": "+o.n+" is now R"+o.rank+".":c.name+" learned "+o.n+"!"+(sl?(od?" It replaces "+od.n+" in the 5.":" It is in the 5."):" Swap it in from the Skills tab."));
    if(R.picksPending(c)>0&&R.pickOptions(c,pickSeed()).length)skillScreen(i);else{skOpen=true;charScreen(i);}});g.appendChild(b);});w.appendChild(g);}
 /* t3335u item 1: Skills tab (Eve: a small paper tab on the Backpack screen; plain CSS until Graphics' art). 5 active slots, then the learned
    skills not in use with a Use button. Use when 5 are in use asks which one to swap out. Tapping an active slot takes it out (1 always stays). */
 let skOpen=false,skSwap=null;
-function skillsPanel(c,i){R.migrateSkills(c);const act=R.activeOf(c),pend=R.picksPending(c),p=el("div","skpanel");p.id="skpanel";
+/* t3335u phase 3: slot names use Graphics' soft-hyphen table (handoff-final/skills-tab/tools/shy.py, 21 words; U+00AD), so a long word breaks
+   only at a syllable with a visible hyphen, never mid-word elsewhere (CSS: overflow-wrap normal, hyphens manual). Fallback for other fonts: if a
+   piece still sticks out or the name passes 3 lines, the name is shrunk 0.5 px at a time (13 px down to 10 px) and marked data-fit. */
+const SK_SHY={"Backstab":"Back|stab","Berserk":"Ber|serk","Blizzard":"Bliz|zard","Bulwark":"Bul|wark","Colossus":"Co|los|sus","Crusher":"Crush|er",
+ "Earthsplitter":"Earth|split|ter","Heartseeker":"Heart|seek|er","Hunter's":"Hunt|er's","Lightning":"Light|ning","Longshot":"Long|shot",
+ "Maelstrom":"Mael|strom","Nightfall":"Night|fall","Piercing":"Pierc|ing","Pinning":"Pin|ning","Renewal":"Re|new|al","Shadow":"Shad|ow",
+ "Tempest":"Tem|pest","Warlord's":"War|lord's","Whirlwind":"Whirl|wind","Worldbreaker":"World|break|er"};
+function skShy(n){return String(n).split(" ").map(w=>(SK_SHY[w]||w).replace(/\|/g,"\u00ad")).join(" ");}
+function sknWidest(n){const t=n.firstChild;if(!t||!document.createRange)return n.scrollWidth;let w=0,i=0;for(const x of String(t.textContent).split(/[ \u00ad]/)){let pw=0;for(let k=i;k<i+x.length;k++){const r=document.createRange();r.setStart(t,k);r.setEnd(t,k+1);const q=r.getClientRects();if(q.length)pw+=q[q.length-1].width;}w=Math.max(w,pw);i+=x.length+1;}return w;}/* per character, last box: after a soft-hyphen break the first char also reports the hyphen box on the line above */
+function fitSkn(root){if(!root||!root.querySelectorAll)return;root.querySelectorAll(".skslot .skname").forEach(n=>{if(!(n.clientWidth>0))return;let f=13;n.style.fontSize="";
+ while(f>10&&(sknWidest(n)>n.clientWidth||n.scrollWidth>n.clientWidth||n.scrollHeight>n.clientHeight+0.5)){f-=0.5;n.style.fontSize=f+"px";}if(f<13)n.dataset.fit=String(f);else delete n.dataset.fit;});}
+function skillsPanel(c,i){R.migrateSkills(c);const act=R.activeOf(c),pend=R.picksPending(c),p=el("div","skpanel");p.id="skpanel";try{(window.requestAnimationFrame||setTimeout)(()=>fitSkn(p));}catch(e){}
  const hd=el("div","skhead");hd.appendChild(el("b","skttl","Skills ("+act.length+" of "+R.LOADOUT+")"));if(pend){const pb=tapBtn(pend+" pick"+(pend>1?"s":"")+" ready",()=>skillScreen(i),"skpicks");pb.dataset.skpicks=pend;hd.appendChild(pb);}p.appendChild(hd);
  const sw=skSwap&&skSwap.i===i&&c.skills.includes(skSwap.id)?skSwap:null;if(!sw)skSwap=null;
  if(sw){const n=el("div","sknote","Tap a skill to swap out for "+skName(c,sw.id)+".");n.dataset.skswapnote=sw.id;p.appendChild(n);}
  const row=el("div","skslots");for(let k=0;k<R.LOADOUT;k++){const id=act[k],s=id&&R.skillDef(c,id),b=el("button","skslot"+(id?"":" empty")+(sw&&id?" swap":""));b.type="button";b.dataset.skslot=k;
-  if(id){b.dataset.sk=id;const r=R.skillRank(c,id);b.appendChild(skIc(id,r,s.n));b.appendChild(el("span","skn",s.n));b.appendChild(el("span","skm","R"+r+" · "+R.skillMp(c,s)+" MP"));b.setAttribute("aria-label",s.n+", rank "+r+", "+R.skillMp(c,s)+" MP");}
-  else b.appendChild(el("span","skn","empty"));
+  if(id){b.dataset.sk=id;const r=R.skillRank(c,id),mp=R.skillMp(c,s);b.appendChild(skIc(id,r,s.n));const nm=el("span","skname skn",skShy(s.n));nm.lang="en";b.appendChild(nm);
+   /* Graphics rank block: always two lines, "R2" over "5 MP" (no dot); red when current MP is below the cost */const rk=el("span","skrk skm"+(c.mp<mp?" low":""));rk.appendChild(el("span","skrk-r","R"+r));rk.appendChild(el("span","skrk-mp",mp+"\u00a0MP"));b.appendChild(rk);b.setAttribute("aria-label",s.n+", rank "+r+", "+mp+" MP");}
+  else b.appendChild(el("span","skempty skn","empty"));
   b.addEventListener("click",e=>{e.preventDefault();if(!id)return;if(sw){R.setActive(c,sw.id,true,id);skSwap=null;}else R.setActive(c,id,false);charScreen(i);});row.appendChild(b);}p.appendChild(row);
  const rest=c.skills.filter(id=>R.skillDef(c,id)&&!act.includes(id));
- if(rest.length){p.appendChild(el("div","sklab","Learned, not in use:"));rest.forEach(id=>{const s=R.skillDef(c,id),r=R.skillRank(c,id),rw=el("div","skrow");rw.dataset.skrow=id;rw.appendChild(skIc(id,r,s.n,1));
+ if(rest.length){p.appendChild(el("div","sklab","Learned, not in use:"));const rows=el("div","skrows");p.appendChild(rows);rest.forEach(id=>{const s=R.skillDef(c,id),r=R.skillRank(c,id),rw=el("div","skrow");rw.dataset.skrow=id;rw.appendChild(skIc(id,r,s.n,1));
   const nm=el("span","skrn",s.n);rw.appendChild(nm);rw.appendChild(el("span","skrm","R"+r+" · "+R.skillMp(c,s)+" MP"));
-  const u=tapBtn(sw&&sw.id===id?"Cancel":"Use",()=>{if(sw&&sw.id===id){skSwap=null;}else if(R.activeOf(c).length<R.LOADOUT){R.setActive(c,id,true);skSwap=null;}else skSwap={i,id};charScreen(i);},"skuse");u.dataset.skuse=id;rw.appendChild(u);p.appendChild(rw);});}
+  const u=tapBtn(sw&&sw.id===id?"Cancel":"Use",()=>{if(sw&&sw.id===id){skSwap=null;}else if(R.activeOf(c).length<R.LOADOUT){R.setActive(c,id,true);skSwap=null;}else skSwap={i,id};charScreen(i);},"skuse");u.dataset.skuse=id;rw.appendChild(u);rows.appendChild(rw);});}
  else p.appendChild(el("div","sknote dim",c.skills.length>1?"All learned skills are in use.":"Learn more skills with skill picks (every 3 levels)."));
  return p;}
 function openSkills(i){skOpen=true;skSwap=null;sheetSel=null;charScreen(i||0);}
@@ -444,8 +463,8 @@ function charScreen(i,pick){closeCmp();const c=live.party[i];if(pick)sheetSel={s
  const acts=el("div","s4row");const pts=R.pointsEarned(c.lvl)-c.spent;const fl=statSess.get(c);const above=!!fl&&["str","sta","con","man"].some(k=>c.stats[k]>fl[k]);if(pts>0||above){const b=tapBtn(pts>0?"Spend "+pts+" points":"Change points",()=>statScreen(i),"small");b.dataset.stats=i;acts.appendChild(b);}
  {const pp=R.picksPending(c);/* t3335u: skill picks replace the old learn button */if(pp){const b=tapBtn("Pick skill ("+pp+")",()=>skillScreen(i),"small");b.dataset.learn=i;acts.appendChild(b);}}
  if(c.poison&&c.poison.f>0){const pz=el("div","s4sub","Weapon poisoned: +"+Math.round(c.poison.b*100)+"% damage, "+c.poison.f+" fight"+(c.poison.f>1?"s":"")+" left");pz.dataset.poisoned=c.poison.f;colA.appendChild(pz);}
- {/* t3335u: paper Skills tab beside the side line (active 5 only); tap opens the panel */const ln=el("div","sktabrow"),tb=tapBtn("Skills",()=>{skOpen=!skOpen;skSwap=null;charScreen(i);},"sktab"+(skOpen?" open":""));tb.dataset.sktab=i;tb.setAttribute("aria-expanded",skOpen?"true":"false");
-  {const pp=R.picksPending(c);if(pp){const dot=el("span","skdot",String(pp));tb.appendChild(dot);}}ln.appendChild(tb);ln.appendChild(el("div","s4sub","Skills: "+R.activeOf(c).map(id=>skName(c,id)).join(", ")));colA.appendChild(ln);if(skOpen)colA.appendChild(skillsPanel(c,i));}if(acts.children.length)colA.appendChild(acts);
+ {/* t3335u: paper Skills tab beside the side line (active 5 only); tap opens the panel */const wr=el("div","skwrap"),ln=el("div","sktabrow"),pp0=R.picksPending(c),tb=el("button","sktab"+(skOpen?" open":"")+(pp0?" picks":""));tb.type="button";tb.appendChild(el("span","sktabl","Skills"));tb.addEventListener("click",e=>{e.preventDefault();skOpen=!skOpen;skSwap=null;charScreen(i);});tb.dataset.sktab=i;tb.setAttribute("aria-expanded",skOpen?"true":"false");
+  {const pp=R.picksPending(c);if(pp){const dot=el("span","skdot",String(pp));tb.appendChild(dot);}}ln.appendChild(tb);ln.appendChild(el("div","s4sub","Skills: "+R.activeOf(c).map(id=>skName(c,id)).join(", ")));wr.appendChild(ln);if(skOpen)wr.appendChild(skillsPanel(c,i));colA.appendChild(wr);}if(acts.children.length)colA.appendChild(acts);
  // info line: what is selected, preview, actions
  const info=el("div","s4info");info.id="s4info";
  if(sel&&sel.slot){const s=sel.slot,cur=c.equip[s];info.appendChild(el("div","s4k",SLN[s]+": "+(cur?R.ITEMS[cur].n:"empty")+" - pick a backpack item that fits"));
@@ -522,7 +541,7 @@ function targets(cmd,arg){return F.m.map((m,i)=>m.hp>0?{t:m.n+" · "+m.hp+monTag
 function healable(j){const m=live.party[j];return !!m&&m.hp>0&&(m.hp<R.maxHp(m,hpMul())||!!(F&&F.venom&&F.venom[j]));}
 function healTargets(id){return live.party.map((m,j)=>({t:m.name+(m.hp<=0?" · knocked out":" · HP "+m.hp+"/"+R.maxHp(m,hpMul())),off:!healable(j),d:{ally:j},fn:()=>doAct("skill",id,0,j)}));}
 function heroMenu(anchor){if(!F||F.over)return;const c=live.party[turnI];const sk=R.activeOf(c).map(id=>R.SKILLS[c.cls].find(x=>x.id===id)).filter(Boolean);/* t3335u: only the active 5 */const lab=s=>{const r=R.skillRank(c,s.id);return s.n+(r>1?" R"+r:"")+" "+R.skillMp(c,s)+"MP";};
- const skItem=s=>s.k==="heal"?{t:lab(s),off:c.mp<R.skillMp(c,s)||!live.party.some((m,j)=>healable(j)),d:{sk:s.id},kids:()=>healTargets(s.id)}:({t:lab(s),off:c.mp<R.skillMp(c,s),d:{sk:s.id},...((s.k==="phys"||s.k==="magic")&&!s.all?{kids:()=>targets("skill",s.id)}:{fn:()=>doAct("skill",s.id,0)})});
+ const skItem=s=>s.k==="heal"?{t:lab(s),skr:R.skillRank(c,s.id),off:c.mp<R.skillMp(c,s)||!live.party.some((m,j)=>healable(j)),d:{sk:s.id},kids:()=>healTargets(s.id)}:({t:lab(s),skr:R.skillRank(c,s.id),off:c.mp<R.skillMp(c,s),d:{sk:s.id},...((s.k==="phys"||s.k==="magic")&&!s.all?{kids:()=>targets("skill",s.id)}:{fn:()=>doAct("skill",s.id,0)})});
  const phys=sk.filter(s=>s.k==="phys"||s.k==="guard"),mag=sk.filter(s=>s.k==="magic"||s.k==="heal");
  const items=[{t:"Defend",d:{cmd4:"defend"},fn:()=>doAct("defend",null,0)},{t:"Attack",d:{cmd4:"attack"},kids:()=>targets("attack")}];
  if(phys.length)items.push({t:"Skill",d:{cmd4:"skill"},kids:()=>phys.map(skItem)});

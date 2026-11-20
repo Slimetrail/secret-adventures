@@ -22,7 +22,7 @@ test("zones 1-4 hallway and room fights are identical to live VER 102 (same seed
   for(const room of [false,true]){const mk=RR=>(room?RR.roomEncounter:RR.encounter)(z,lvl,(s%5)/5,"normal",seed,party(RR,lvl));
    /* t3335u: the Smoke Veil hide (sure x2 crit on the next hit) and the Mend message (names who, real HP gained) are new on purpose.
       With the hide switched off and Mend lines cut to "casts Mend", every fight must still match live exactly. */
-   const P=R.Fight.prototype,keep=P.hitCrit;P.hitCrit=function(ci,c,d){return this.crit(c,d);};let x;try{x=play(R,party(R,lvl),mk(R),seed);}finally{P.hitCrit=keep;}
+   /* t3335u phase 3: class combos switched off too (Fight.combo) */const P=R.Fight.prototype,keep=P.hitCrit,keepC=P.combo;P.hitCrit=function(ci,c,d){return this.crit(c,d);};P.combo=function(){return {k:0,f:1,crit:0,dmg:0,mdmg:0,mcrit:0};};let x;try{x=play(R,party(R,lvl),mk(R),seed);}finally{P.hitCrit=keep;P.combo=keepC;}
    const y=play(L,party(L,lvl),mk(L),seed),cutM=o=>({...o,log:o.log.replace(/casts Mend[^\n]*/g,"casts Mend").replace(/\. \w+ is hidden/g,"").replace(/ strikes from hiding with /g," uses ").replace(/ strikes from hiding and hits /g," hits ")});a.deepEqual(cutM(x),cutM(y),`zone ${z} seed ${seed} room ${room}`);n++;}}
  a.equal(n,480);
 });
@@ -86,6 +86,6 @@ test("attack-only rarely beats the Golem (t2732u: about 5% at L50, tests/t2732u_
 test("content cap is zones 1-5 and pins advance together (VER 105)",()=>{
  const c={window:{}};vm.runInNewContext(read("content-cap.js"),c);a.equal(c.window.SOTA_CONTENT_CAP.DEFAULT.maxZone,5);
  const sw=read("sw.js"),html=read("index.html");a.match(sw,/^const VER="110",/);
- for(const p of ["content-cap.js?v=8","rules.js?v=29","party.js?v=47","game.js?v=26","story.js?v=26"])for(const s of [sw,html])a.ok(s.includes(p),p);
+ for(const p of ["content-cap.js?v=8","rules.js?v=30","party.js?v=48","game.js?v=26","story.js?v=26"])for(const s of [sw,html])a.ok(s.includes(p),p);
  a.ok(read("party.js").includes('const WAIT_UPDATE="Please wait for update to continue.";'));
 });

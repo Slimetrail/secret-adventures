@@ -1,0 +1,115 @@
+/* SA t3335u phase 3: Skills tab. Graphics' reference CSS (handoff-final/skills-tab/skills-tab.css, SUMS ac978293) wired by Game Builder.
+   Changes from the reference, all marked "GB:": art paths are art-skills/...; .skname wraps only at spaces and soft hyphens (overflow-wrap:normal,
+   never mid-word; the reference had overflow-wrap:anywhere); game-sheet overrides at the end (the .ink/.s4b button look, fight menu icons,
+   pick cards, swap state, learned-row "Use"/"Cancel" width). Icons come from skill-icons.js (SOTA_SKILL_ICONS); r8 is a drop-in file swap. */
+/* SA t3335u Skills tab: REFERENCE CSS from Graphics (Game Builder assembles and owns the final code).
+   Every size and colour lives in the one :root block below. Art: art/tab-skills@2x|@3x.webp, art/paper-tile@2x|@3x.webp (original, painted from code).
+   Target phone (Phone Tech G4, sha 3d229f17): 360 CSS wide at DPR 3.0. Page content 336 = 360 - 2x12 (.s4page padding).
+   Panel border sits INSIDE the 6 px panel padding, so the slot row is exactly 324 = 5 x 60 + 4 x 6 at 360 (grid repeat(5,minmax(52px,1fr)), gap 6; 66 px slots at 390). */
+:root{
+  --sk-font: Georgia, serif;          /* same stack as the Backpack sheet */
+  --sk-touch: 44px;                   /* minimum tap size (G4 item 1) */
+  --sk-tab-w: 112px;  --sk-tab-h: 44px;  --sk-tab-label: 15px;  --sk-tab-gap: 8px;   /* tab, and its gap to the side line */
+  --sk-panel-pad: 6px;  --sk-panel-border: 1px;  --sk-panel-radius: 8px;
+  --sk-gap: 6px;                      /* between slots, and between any two tap targets (G4: 6 or more) */
+  --sk-slot-min: 52px;                /* never narrower than this (G4 item 5) */
+  --sk-slot-radius: 6px;  --sk-slot-pad-t: 4px;  --sk-slot-pad-x: 1px;  --sk-slot-pad-b: 5px;
+  --sk-icon: 32px;                    /* 16 px art at 2x = 96 device px at DPR 3 = 6 per art px */
+  --sk-icon-sm: 16px;                 /* learned rows and the side line, 1x */
+  --sk-text: 13px;  --sk-line: 15px;  /* slot name and the rank/MP line (G4: 13, 13 minimum) */
+  --sk-title: 15px;  --sk-small: 13px;  --sk-small-line: 14px;   /* 'New' ribbon: 13 px text on a 14 px line, so the ribbon is 16 px tall */
+  --sk-new-w: 38px;        /* fixed 'New' ribbon width, so its left edge lands on whole device px (text-sized width gave x.1875) */
+  --sk-row-h: 44px;                   /* learned-not-in-use rows (GB builds them) */
+  --sk-tile: 128px;                   /* paper tile shown size: 384 device px at DPR 3, 256 at DPR 2 */
+  --sk-dot: 20px;
+  --sk-tab-focus-x: 12px;  --sk-tab-focus-t: 8px;  --sk-tab-focus-b: 6px;  --sk-focus-w: 2px;   /* tab focus ring sits inside the slanted face */
+  /* colours */
+  --sk-ink: #2b1a0e;  --sk-ink-soft: #5a3a20;  --sk-edge: #5c3a1e;  --sk-focus: #6c3b12;  --sk-low: #8a2a1a;
+  --sk-slot-veil: rgba(255,246,224,.38);   --sk-sel-veil: rgba(255,214,120,.42);
+  --sk-empty-line: rgba(43,26,14,.6);      --sk-empty-ink: rgba(43,26,14,.72);
+  --sk-gold: #ffe08a;  --sk-shadow: rgba(0,0,0,.55);
+}
+/* wrapper: tab row and panel touch (no page gap between them) */
+.skwrap{display:flex;flex-direction:column;font-family:var(--sk-font)}
+.skpanel,.sktab{color:var(--sk-ink)}
+.sktabrow{display:flex;align-items:flex-end;gap:var(--sk-tab-gap)}
+.sktabrow .s4sub{flex:1;min-width:0;padding-bottom:6px}                 /* the existing side line, unchanged */
+/* the folder tab: painted art, real text label */
+.sktab{position:relative;z-index:2;flex:none;width:var(--sk-tab-w);height:var(--sk-tab-h);min-height:var(--sk-touch);padding:6px 0 0;border:0;
+  background:image-set(url(art-skills/tab-skills@2x.webp) 2x,url(art-skills/tab-skills@3x.webp) 3x) 0 0/var(--sk-tab-w) var(--sk-tab-h) no-repeat;
+  color:var(--sk-ink);font:700 var(--sk-tab-label)/1 var(--sk-font);display:flex;align-items:center;justify-content:center;gap:6px;
+  filter:drop-shadow(0 2px 1px var(--sk-shadow));-webkit-tap-highlight-color:transparent;cursor:pointer}
+.sktab:not(.open){box-shadow:inset 0 -1px 0 var(--sk-edge)}                /* closed: cut edge along the bottom too */
+.sktab.open{filter:none;margin-bottom:calc(-1 * var(--sk-panel-border))}  /* open: tab joins the panel, no line between */
+.sktab.picks{filter:drop-shadow(0 2px 1px var(--sk-shadow))}   /* level-up: picks pending; the gold dot alone shows it (no glow) */
+.sktab:active{transform:translateY(1px);filter:brightness(.93)}
+.sktab:focus-visible{outline:none}
+.sktab:focus-visible::after{content:"";position:absolute;left:var(--sk-tab-focus-x);right:var(--sk-tab-focus-x);top:var(--sk-tab-focus-t);bottom:var(--sk-tab-focus-b);
+  border:var(--sk-focus-w) solid var(--sk-focus);border-radius:4px;pointer-events:none}   /* follows the face, not the box corners */
+/* picks dot (count) on the tab and in the panel title */
+.skdot{display:inline-flex;align-items:center;justify-content:center;min-width:var(--sk-dot);height:var(--sk-dot);padding:0 5px;box-sizing:border-box;
+  border-radius:calc(var(--sk-dot) / 2);background:var(--sk-gold);border:1px solid var(--sk-edge);color:var(--sk-ink);font:700 var(--sk-text)/1 var(--sk-font)}
+/* the paper panel */
+.skpanel{position:relative;z-index:1;box-sizing:border-box;width:100%;padding:calc(var(--sk-panel-pad) - var(--sk-panel-border));
+  border:var(--sk-panel-border) solid var(--sk-edge);border-radius:0 var(--sk-panel-radius) var(--sk-panel-radius) var(--sk-panel-radius);
+  background:image-set(url(art-skills/paper-tile@2x.webp) 2x,url(art-skills/paper-tile@3x.webp) 3x) 0 0/var(--sk-tile) var(--sk-tile) repeat;
+  box-shadow:0 2px 8px var(--sk-shadow)}
+.skpanel[hidden]{display:none}
+.skhead{display:flex;align-items:center;gap:8px;min-height:28px;padding:0 4px 4px}
+.skhead b{font:700 var(--sk-title)/1.2 var(--sk-font)}
+.skcount{font:var(--sk-text)/var(--sk-line) var(--sk-font);color:var(--sk-ink-soft)}
+.skpicks{margin-left:auto;display:flex;align-items:center;gap:5px;font:700 var(--sk-text)/var(--sk-line) var(--sk-font)}
+/* the 5 active slots: one row, never 3+2 */
+.skslots{display:grid;grid-template-columns:repeat(5,minmax(var(--sk-slot-min),1fr));gap:var(--sk-gap)}
+.skslot{position:relative;box-sizing:border-box;min-width:0;min-height:var(--sk-touch);display:flex;flex-direction:column;align-items:center;gap:2px;
+  padding:var(--sk-slot-pad-t) var(--sk-slot-pad-x) var(--sk-slot-pad-b);border:1px solid rgba(92,58,30,.6);border-radius:var(--sk-slot-radius);
+  background:linear-gradient(var(--sk-slot-veil),var(--sk-slot-veil));color:var(--sk-ink);font:var(--sk-text)/var(--sk-line) var(--sk-font);text-align:center;
+  -webkit-tap-highlight-color:transparent;cursor:pointer}
+.skic{display:block;flex:none;width:var(--sk-icon);height:var(--sk-icon);line-height:0;image-rendering:pixelated}
+.skic svg{display:block;width:100%;height:100%;shape-rendering:crispEdges}
+.skic.sm{width:var(--sk-icon-sm);height:var(--sk-icon-sm)}
+.skname{max-width:100%;width:100%;hyphens:manual;overflow-wrap:normal;word-break:normal;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:3;overflow:hidden}
+.skrk{color:var(--sk-ink-soft);margin-top:auto;display:flex;flex-direction:column;align-items:center;white-space:nowrap}   /* rank block: ALWAYS two lines, "R2" over "5&nbsp;MP", no dot, never wraps (replaces the one-line "R2 · 5 MP") */
+.skrk-r,.skrk-mp{display:block;white-space:nowrap}
+.skrk.low{color:var(--sk-low);font-weight:700}                            /* current MP below this rank's cost (info only outside fights) */
+.skslot.empty{background:none;border:1px dashed var(--sk-empty-line);justify-content:center}
+.skslot.empty .skempty{color:var(--sk-empty-ink)}
+.skslot.sel{border:2px solid var(--sk-focus);padding:calc(var(--sk-slot-pad-t) - 1px) 0 calc(var(--sk-slot-pad-b) - 1px);
+  background:linear-gradient(var(--sk-sel-veil),var(--sk-sel-veil));box-shadow:0 0 0 1px var(--sk-gold)}   /* tapped, waiting for a swap */
+.skslot:active{transform:translateY(1px);filter:brightness(.93)}
+.skslot:focus-visible{outline:var(--sk-focus-w) solid var(--sk-focus);outline-offset:-4px}
+.sknew{position:absolute;top:-13px;right:2px;width:var(--sk-new-w);box-sizing:border-box;text-align:center;padding:1px 0;border-radius:3px;background:var(--sk-ink);color:#f6e6c4;font:700 var(--sk-small)/var(--sk-small-line) var(--sk-font)}   /* sits above the icon (icon top is 5 px into the slot: 1 border + 4 pad), never over the art */
+/* learned, not in use: ROW SPEC ONLY (Game Builder builds these from the 16 px icons) */
+.skrows{display:flex;flex-direction:column;gap:var(--sk-gap);margin-top:8px}
+.skrow{display:grid;grid-template-columns:var(--sk-icon-sm) 1fr auto var(--sk-touch);align-items:center;gap:8px;min-height:var(--sk-row-h);padding:0 0 0 8px;
+  border-top:1px solid rgba(92,58,30,.35);font:var(--sk-text)/var(--sk-line) var(--sk-font);color:var(--sk-ink)}
+.skrow .skuse{min-width:var(--sk-touch);min-height:var(--sk-touch);border:1px solid var(--sk-edge);border-radius:6px;background:linear-gradient(var(--sk-slot-veil),var(--sk-slot-veil));
+  color:var(--sk-ink);font:700 var(--sk-text)/1 var(--sk-font)}
+
+/* ---- GB: game wiring (after the reference) ---- */
+.skwrap{gap:0;min-width:0}
+.sktabrow{min-width:0}
+button.sktab{margin:0;-webkit-appearance:none;appearance:none;background-color:transparent;border-radius:0}
+.skdot{position:static}
+.skpanel{display:flex;flex-direction:column;gap:6px;min-width:0}
+.skhead{justify-content:space-between}
+.skhead .skttl{font:700 var(--sk-title)/1.2 var(--sk-font)}
+.s4b.skpicks{margin-left:auto;min-height:var(--sk-touch);padding:0 10px;font:700 var(--sk-text)/1 var(--sk-font)}
+.skslot{min-height:var(--sk-touch);font-family:var(--sk-font)}
+.skslot.swap{box-shadow:inset 0 0 0 2px var(--sk-focus),0 0 0 1px var(--sk-gold);background:linear-gradient(var(--sk-sel-veil),var(--sk-sel-veil))}
+.skic.letter{display:flex;align-items:center;justify-content:center;box-sizing:border-box;border:1px solid rgba(57,35,22,.5);border-radius:4px;font:700 16px/1 var(--sk-font);color:var(--sk-ink);line-height:1}
+.skic.sm.letter{font-size:11px}
+.ink .skic svg,.skic svg{width:100%;height:100%;margin:0}
+.sklab{font:var(--sk-text)/var(--sk-line) var(--sk-font);margin-top:2px;color:var(--sk-ink)}
+.skrows{margin-top:0}
+.skrow{grid-template-columns:var(--sk-icon-sm) minmax(0,1fr) auto minmax(var(--sk-touch),auto)}
+.skrn{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.skrm{white-space:nowrap;color:var(--sk-ink-soft)}
+.s4b.skuse{min-width:var(--sk-touch);min-height:var(--sk-touch);padding:0 8px;border-radius:6px;font:700 var(--sk-text)/1 var(--sk-font)}
+.sknote{font:var(--sk-text)/var(--sk-line) var(--sk-font);color:var(--sk-ink)}
+/* fight menu: 16 px icon before the skill name (whole CSS px, pixelated) */
+.s4br .skic.sm{display:inline-block;vertical-align:-3px;margin-right:3px}
+.s4br .s4bi.skmi,.s4br.slide .s4bi.skmi{padding:0 6px}   /* GB: room for the icon so the skill column still fits at 360 */
+/* pick cards (level-up): the 32 px icon */
+.skcard .skic{flex:none}
+.skslot .skname{padding-bottom:1px}   /* GB: Noto Serif at 13/15 inks 1px below the last line box; keep that pixel visible instead of shrinking the name */

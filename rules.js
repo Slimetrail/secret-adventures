@@ -41,11 +41,26 @@ function skillRank(c,id){const r=c.ranks&&c.ranks[id];return r>=1&&r<=MAX_RANK?r
 function rankMp(s,r){return Math.ceil(s.mp*(1+0.4*((r||1)-1))-1e-9);}
 function rankPow(s,r){return s.p*(1+0.2*((r||1)-1));}
 function skillMp(c,s){return rankMp(s,skillRank(c,s.id));}
-function activeOf(c){const sk=c.skills||[];if(Array.isArray(c.active)){const a=[];c.active.forEach(id=>{if(sk.includes(id)&&skillDef(c,id)&&!a.includes(id)&&a.length<LOADOUT)a.push(id);});return a;}return sk.filter(id=>skillDef(c,id)).slice(0,LOADOUT);}
-// old saves (load and restore): keep every learned id, rank 1 where missing, active = first 5 learned, pk from the learned count
+/* t3335u phase 3 (Eve): "strongest 5". A skill's strength = power x rank (rankPow: p x (1+0.2(rank-1))) for damage skills and heals;
+   guard skills (Rally, Smoke Veil, Bulwark, Vanish, Eagle Stance, Arcane Ward) have no power and count 0. Loadout: the best heal first if the
+   member knows one (only mages do), then damage skills strongest first (ties: learned first), then other heals, then guards. */
+const CLEARLY_BETTER=1.25;
+function skillScore(c,id){const s=skillDef(c,id);return !s||s.k==="guard"?0:rankPow(s,skillRank(c,id));}
+function strongest5(c){const sk=(c.skills||[]).filter((id,i,a)=>skillDef(c,id)&&a.indexOf(id)===i),by=k=>sk.filter(id=>skillDef(c,id).k===k||(k==="dmg"&&/^(phys|magic)$/.test(skillDef(c,id).k)));
+ const ord=a=>a.map((id,i)=>[id,i]).sort((x,y)=>skillScore(c,y[0])-skillScore(c,x[0])||x[1]-y[1]).map(x=>x[0]);
+ const heals=ord(by("heal")),out=heals.slice(0,1).concat(ord(by("dmg")),heals.slice(1),by("guard"));return out.slice(0,LOADOUT);}
+function activeOf(c){const sk=c.skills||[];if(Array.isArray(c.active)){const a=[];c.active.forEach(id=>{if(sk.includes(id)&&skillDef(c,id)&&!a.includes(id)&&a.length<LOADOUT)a.push(id);});return a;}return strongest5(c);}
+/* a newly learned skill: joins the active 5 while there is room; when full, a damage skill replaces the weakest active damage skill and a heal
+   the weakest active heal, only when it is clearly better (strength >= 1.25x). Guards only fill room. Returns {in, out} or null. */
+function autoSlot(c,id){if(!Array.isArray(c.active)||c.active.includes(id))return null;const s=skillDef(c,id);if(!s)return null;
+ if(c.active.length<LOADOUT){c.active.push(id);return {in:id,out:null};}if(s.k==="guard")return null;
+ const same=c.active.filter(x=>{const d=skillDef(c,x);return d&&(s.k==="heal"?d.k==="heal":/^(phys|magic)$/.test(d.k));});if(!same.length)return null;
+ const weak=same.slice().sort((a,b)=>skillScore(c,a)-skillScore(c,b))[0];if(skillScore(c,id)<CLEARLY_BETTER*skillScore(c,weak))return null;
+ c.active[c.active.indexOf(weak)]=id;return {in:id,out:weak};}
+// old saves (load and restore): keep every learned id, rank 1 where missing, active = the strongest 5 (once, slotv 1), pk from the learned count
 function migrateSkills(c){if(!c||!Array.isArray(c.skills))return c;const seen=[];c.skills.forEach(id=>{if(!seen.includes(id))seen.push(id);});/* nothing learned is deleted (duplicates only) */c.skills=seen;
  if(!c.ranks||typeof c.ranks!=="object")c.ranks={};c.skills.forEach(id=>{const r=c.ranks[id];if(skillDef(c,id)&&!(r>=1&&r<=MAX_RANK))c.ranks[id]=1;});Object.keys(c.ranks).forEach(id=>{if(!c.skills.includes(id))delete c.ranks[id];});
- c.active=activeOf(c);if(!c.active.length&&c.skills.length)c.active=[c.skills[0]];if(c.pk==null)c.pk=Math.max(0,c.skills.length-1);return c;}
+ if(c.slotv!==1){c.active=strongest5(c);c.slotv=1;}else c.active=activeOf(c);if(!c.active.length&&c.skills.length)c.active=[c.skills[0]];if(c.pk==null)c.pk=Math.max(0,c.skills.length-1);return c;}
 function seedOf(c,seed){let h=(seed>>>0)^0x9e3779b9;const k=c.name+"|"+c.cls+"|"+picksTaken(c);for(let i=0;i<k.length;i++)h=Math.imul(h^k.charCodeAt(i),16777619)>>>0;return h>>>0;}
 function shuffle(a,r){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(r()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;}
 /* 3 cards: 1 upgrade + 2 new. Upgrade = a learned skill below rank 3, from the active 5 first, then the rest (seeded, so reopening shows the same cards).
@@ -59,9 +74,9 @@ function pickOptions(c,seed){if(picksPending(c)<=0)return [];const r=rng(seedOf(
  if(u.length)out.push({kind:"up",id:u.shift()});else if(n.length)out.push({kind:"new",id:n.shift()});
  while(out.length<3&&(n.length||u.length)){if(n.length&&out.filter(o=>o.kind==="new").length<2+(ups.length?0:1))out.push({kind:"new",id:n.shift()});else if(u.length)out.push({kind:"up",id:u.shift()});else out.push({kind:"new",id:n.shift()});}
  return out.map(o=>{const s=skillDef(c,o.id),to=o.kind==="up"?skillRank(c,o.id)+1:1;return {kind:o.kind,id:o.id,n:s.n,k:s.k,rank:to,mp:rankMp(s,to),p:+rankPow(s,to).toFixed(3),all:!!s.all,lv:s.lv};});}
-// take one card: spends a pick. A new skill joins the active list while it has room.
+// take one card: spends a pick. A new skill is auto-slotted (autoSlot); returns {slot:{in,out}} when the active 5 changed, else true.
 function takePick(c,opt,seed){if(!opt||picksPending(c)<=0)return false;const ok=pickOptions(c,seed).some(o=>o.kind===opt.kind&&o.id===opt.id);if(!ok)return false;
- migrateSkills(c);if(opt.kind==="up"){c.ranks[opt.id]=Math.min(MAX_RANK,skillRank(c,opt.id)+1);}else{c.skills.push(opt.id);c.ranks[opt.id]=1;if(c.active.length<LOADOUT)c.active.push(opt.id);}c.pk=picksTaken(c)+1;return true;}
+ migrateSkills(c);let sl=null;if(opt.kind==="up"){c.ranks[opt.id]=Math.min(MAX_RANK,skillRank(c,opt.id)+1);}else{c.skills.push(opt.id);c.ranks[opt.id]=1;sl=autoSlot(c,opt.id);}c.pk=picksTaken(c)+1;return sl?{slot:sl}:true;}
 // loadout: put id in (swapping out `out` when 5 are in use) or take it out (at least 1 stays)
 function setActive(c,id,on,out){migrateSkills(c);if(!c.skills.includes(id))return false;const a=c.active;
  if(on){if(a.includes(id))return true;if(a.length<LOADOUT){a.push(id);return true;}const k=a.indexOf(out);if(k<0)return false;a[k]=id;return true;}
@@ -92,6 +107,14 @@ function migrateStats(c){if(c&&c.stats&&c.stats.con==null)c.stats.con=c.stats.st
 function conOf(c){return c.stats.con!=null?c.stats.con:c.stats.sta;}
 const CRIT_MUL=1.75,HIDE_MUL=2.0;/* t3335u: a hidden rogue (Smoke Veil) lands her next hit as a sure critical at x2.0 */
 function critChance(c){return CLASSES[c.cls].main==="sta"?Math.min(0.30,0.03+0.01*c.stats.sta):0;}
+/* t3335u phase 3 (brief item 5, plan G6): class stat combos. Both stats of the pair must be "high": H(L)=5+0.35*L. Strength k=0 below H,
+   0.5 at H, 1.0 at 1.5*H (straight line between). The effect is scaled by the difficulty (DIFF.combo): Story (Easy) x1.5, Normal x1, Hard x0.5.
+   Values at k=1 on Normal: warrior +10 pts crit chance (x1.75); archer +12% physical damage; rogue +15% physical damage (her hide crit
+   is unchanged); mage +12% magic damage and +8 pts spell crit chance at x1.5. Never reaches the Golem's plain-Attack chip (iron skin). */
+const COMBO={warrior:{pair:["str","sta"],crit:0.10},archer:{pair:["sta","str"],dmg:0.12},rogue:{pair:["sta","str"],dmg:0.15},mage:{pair:["man","sta"],mdmg:0.12,mcrit:0.08}},MCRIT_MUL=1.5;
+function comboH(l){return 5+0.35*l;}
+function comboK(c){const d=c&&COMBO[c.cls];if(!d||!c.stats)return 0;const m=Math.min(c.stats[d.pair[0]]||0,c.stats[d.pair[1]]||0),h=comboH(c.lvl||1);return m<h?0:Math.min(1,0.5+0.5*(m-h)/(0.5*h));}
+function comboOf(c,diff){const d=c&&COMBO[c.cls],f=(DIFF[diff]||(diff&&diff.combo!=null?diff:DIFF.normal)).combo,k=comboK(c)*f;return {k:comboK(c),f,crit:(d&&d.crit||0)*k,dmg:(d&&d.dmg||0)*k,mdmg:(d&&d.mdmg||0)*k,mcrit:(d&&d.mcrit||0)*k};}
 function maxHp(c,hpMul){return Math.round((24+4*conOf(c)+3*c.stats.str+7*c.lvl+gearSum(c,"hp"))*(hpMul||1));}
 function maxMp(c){return c.race==="dwarf"&&!CLASSES[c.cls].magic?6+2*c.stats.sta+c.lvl:8+2*c.stats.man+2*c.lvl;}
 function buffOf(c,k){const b=c.buff;return b&&(b.meal||b.f>0)&&b[k]?b[k]/100:0;}/* t2778u: a meal buff has no fight count */
@@ -115,7 +138,7 @@ function useEffect(who,it,hpMul){const mh=maxHp(who,hpMul),mm=maxMp(who);let h=0
  if(it.mp)who.mp=Math.min(mm,who.mp+Math.round(mm*it.mp));
  if(it.buff)who.buff={str:it.buff.str||0,sta:it.buff.sta||0,f:it.buff.f||1,n:it.n};
  if(!it.heal&&!it.mp&&!it.buff)who.mp=mm;return h;}
-function learn(c,id){/* t3335u: needs a pending pick and the unlock level (same count as the old skillSlots rule below L50) */if(picksPending(c)<=0)return false;const s=SKILLS[c.cls].find(x=>x.id===id);if(!s||c.skills.includes(id)||s.lv>c.lvl)return false;const pk=picksTaken(c);c.skills.push(id);c.pk=pk+1;if(c.ranks)c.ranks[id]=1;if(Array.isArray(c.active)&&c.active.length<LOADOUT)c.active.push(id);return true;}
+function learn(c,id){/* t3335u: needs a pending pick and the unlock level (same count as the old skillSlots rule below L50) */if(picksPending(c)<=0)return false;const s=SKILLS[c.cls].find(x=>x.id===id);if(!s||c.skills.includes(id)||s.lv>c.lvl)return false;const pk=picksTaken(c);c.skills.push(id);c.pk=pk+1;if(c.ranks)c.ranks[id]=1;autoSlot(c,id);return true;}
 // items: slot, w weight (kg), a armor class 1-3, t weapon type, stats; junk has v value; potions use
 const ITEMS={
  potion:{n:"Healing potion",slot:"use",w:0/* t2734u: potions weigh nothing (was 0.5) */,heal:0.45,v:8},ether:{n:"Mana potion",slot:"use",w:0/* t2734u (was 0.5) */,mana:0.5,v:10},salts:{n:"Smelling salts",slot:"use",w:0.2,revive:0.25,battle:true,v:12}/* t2398u/t2399u: in battle only, 25% max HP */,
@@ -568,7 +591,7 @@ function guarded(F,m){return !SHIELDS[m.mech]&&F.m.some(o=>o!==m&&o.hp>0&&SHIELD
 function guardText(F,m){return F.m.some(o=>o!==m&&o.hp>0&&o.mech==="shell")?MECH_TEXT.guarded:MECH_TEXT.veiled;}
 // Jeremy t2732u: iron skin. A plain Attack on the Golem only knocks a chip off its iron: a small share of its max HP (+-15%), the same
 // for every level-50 hero whatever their power (less below level 50: x level/50), and it never crits. Skills and spells hit as before. Attack-only is ~5% at L50 for every party mix.
-function golemChip(m,c,r){return Math.max(1,Math.round(m.max*GOLEM_CHIP*Math.min(1,c.lvl/50)*(0.85+0.3*r)));}
+function golemChip(m,c,r,dm){return Math.max(1,Math.round(m.max*GOLEM_CHIP*(dm==null?1:dm)*Math.min(1,c.lvl/50)*(0.85+0.3*r)));}
 // Jeremy t2732u: crushing blows. Each Golem blow takes a share of the target's max HP (+-15%), whatever their DEF or race:
 // a plain hit GOLEM_HIT, the warned sweep GOLEM_SWEEP on everyone, the smash on the member its eye locked on GOLEM_SMASH (an
 // undefended smash nearly knocks anyone out). Enraged blows x GOLEM_RAGE. Defend halves a blow, as before.
@@ -581,7 +604,9 @@ function monTag(F,m){if(!m||m.hp<=0)return "";if(SHIELDS[m.mech]&&F.m.some(o=>o!
 // Jeremy t1968u: toughest fight. Near-max level-50 party wins with ease; a not-maxed party needs Defend on the wind-up, heals and focus. (was hp 23000, atk 255, def 145)
 const BOSS={n:"Iron Golem",role:"crystal sentinel",hp:21000,atk:230,def:600,boss:true};
 function makeBoss(diff){const d=DIFF[diff]||DIFF.normal;return Object.assign({},BOSS,{zone:5,kind:7,lvl:50,max:BOSS.hp,atk:BOSS.atk*d.matk,mech:"iron"});}
-const DIFF={story:{hp:2,matk:0.5,name:"Story"},normal:{hp:1,matk:1,name:"Normal"},hard:{hp:1,matk:1.5,name:"Hard"}};
+/* t3335u phase 3: combo = class-combo scale (Easy more, Hard less); golemChip = the Golem plain-Attack chip x GOLEM_CHIP, tuned so an
+   attack-only L50 party wins about 5% on every difficulty (briefs/t3335u/p3-logs/boss-table.md) */
+const DIFF={story:{hp:2,matk:0.5,name:"Story",combo:1.5,golemChip:0.3458},normal:{hp:1,matk:1,name:"Normal",combo:1,golemChip:1},hard:{hp:1,matk:1.5,name:"Hard",combo:0.5,golemChip:1.13}};
 function partyLevel(party){return Math.round(party.reduce((t,c)=>t+c.lvl,0)/party.length);}
 // centre factor: 0 at the edge of the maze, 1 at the centre (cell distance from centre / half size)
 function centreFactor(x,y,n){const h=(n-1)/2;return Math.max(0,1-Math.max(Math.abs(x-h),Math.abs(y-h))/h);}
@@ -607,7 +632,11 @@ function hit(pw,def,r){return Math.max(1,Math.round((pw-def*0.5)*(0.85+0.3*r)));
 // --- fight engine (used by the screen and by tests) ---
 function Fight(party,mons,diff,seed){this.p=party;this.m=mons;this.d=DIFF[diff]||DIFF.normal;this.r=rng(seed);this.cr=rng((seed^0x3c6ef372)>>>0);this.guard=new Set();this.log=[];this.over=null;this.turn=0;}
 // t2360u: rogue/archer crit roll on its own stream, so every other roll in a seeded fight stays the same
-Fight.prototype.crit=function(c,d){const p=critChance(c);if(p<=0)return [d,false];return this.cr()<p?[Math.round(d*CRIT_MUL),true]:[d,false];};
+Fight.prototype.combo=function(c){return comboOf(c,this.d);};/* t3335u phase 3 (tests may switch it off by replacing this method) */
+Fight.prototype.crit=function(c,d){const p=critChance(c)+this.combo(c).crit;if(p<=0)return [d,false];return this.cr()<p?[Math.round(d*CRIT_MUL),true]:[d,false];};
+/* t3335u phase 3: physical damage from the combo, and the mage spell crit (own crit stream; no roll when the chance is 0) */
+Fight.prototype.physMul=function(c){const b=this.combo(c).dmg;return b>0?1+b:1;};
+Fight.prototype.spell=function(c,d){const b=this.combo(c);if(b.mdmg>0)d=Math.max(1,Math.round(d*(1+b.mdmg)));if(b.mcrit>0&&this.cr()<b.mcrit)return [Math.round(d*MCRIT_MUL),true];return [d,false];};
 /* t3335u: the normal crit roll still runs (the crit RNG stream stays the same); a hidden member's hit is then a sure x2.0 critical */
 Fight.prototype.hitCrit=function(ci,c,d){const x=this.crit(c,d);return this.hidden&&this.hidden.has(ci)?[Math.round(d*HIDE_MUL),true]:x;};
 Fight.prototype.isHidden=function(ci){return !!(this.hidden&&this.hidden.has(ci));};
@@ -615,12 +644,12 @@ Fight.prototype.alive=function(a){return a.filter(x=>x.hp>0);};
 Fight.prototype.act=function(ci,cmd,arg,targ,ally){ // one hero action. returns text
  const c=this.p[ci],r=this.r;if(this.over||!c||c.hp<=0)return "";let t="";const foes=this.alive(this.m);const tg=foes.includes(this.m[targ])?this.m[targ]:foes[0];
  const wasHid=this.isHidden(ci);
- if(cmd==="attack"){let [dmg,cr]=tg.mech==="iron"?[golemChip(tg,c,r()),false]:this.hitCrit(ci,c,hit(power(c),tg.def,r()));if(wasHid)this.hidden.delete(ci);const iron=tg.mech==="iron",ar=iron?0:ARMOR[tg.mech],gd=guarded(this,tg);if(ar)dmg=Math.max(1,Math.round(dmg*ar));if(gd)dmg=Math.max(1,Math.round(dmg*GUARD));tg.hp=Math.max(0,tg.hp-dmg);t=c.name+(wasHid?" strikes from hiding and hits ":" hits ")+tg.n+" for "+dmg+(cr?". Critical hit!":"")+(ar||iron?". "+MECH_TEXT[tg.mech]:"")+(gd?". "+guardText(this,tg):"");}
+ if(cmd==="attack"){let [dmg,cr]=tg.mech==="iron"?[golemChip(tg,c,r(),this.d.golemChip),false]:this.hitCrit(ci,c,hit(power(c)*this.physMul(c),tg.def,r()));if(wasHid)this.hidden.delete(ci);const iron=tg.mech==="iron",ar=iron?0:ARMOR[tg.mech],gd=guarded(this,tg);if(ar)dmg=Math.max(1,Math.round(dmg*ar));if(gd)dmg=Math.max(1,Math.round(dmg*GUARD));tg.hp=Math.max(0,tg.hp-dmg);t=c.name+(wasHid?" strikes from hiding and hits ":" hits ")+tg.n+" for "+dmg+(cr?". Critical hit!":"")+(ar||iron?". "+MECH_TEXT[tg.mech]:"")+(gd?". "+guardText(this,tg):"");}
  else if(cmd==="skill"){const s=SKILLS[c.cls].find(x=>x.id===arg);/* t3335u: only the active 5; MP and power by rank */if(!s||!activeOf(c).includes(arg)||c.mp<skillMp(c,s))return this.act(ci,"attack",null,targ);c.mp-=skillMp(c,s);const sp=rankPow(s,skillRank(c,s.id));
   if(s.k==="heal"){/* t3350u: the player picks who Mend heals (ally = party index); with no pick it still heals the living member with the lowest HP share. The message names who was healed and the HP really gained (after the max-HP cap). */
    const pick=Number.isInteger(ally)&&this.p[ally]&&this.p[ally].hp>0?this.p[ally]:null,w=pick||this.alive(this.p).sort((a,b)=>a.hp/maxHp(a,this.d.hp)-b.hp/maxHp(b,this.d.hp))[0],h=Math.round(magicPower(c)*sp),was=w.hp;w.hp=Math.min(maxHp(w,this.d.hp),w.hp+h);t=c.name+" casts "+s.n+" on "+(w===c?"self":w.name)+": +"+(w.hp-was)+" HP ("+w.hp+"/"+maxHp(w,this.d.hp)+")"+this.cureText(w);}
   else if(s.k==="guard"){this.p.forEach((x,i)=>this.guard.add(i));t=c.name+" uses "+s.n;/* t3335u: Smoke Veil and Vanish (hide:1) also hide the rogue until her next hit */if(s.hide&&c.cls==="rogue"){(this.hidden=this.hidden||new Set()).add(ci);t+=". "+c.name+" is hidden";}}
-  else{const list=s.all?foes:[tg],pw=(s.k==="magic"?magicPower(c):power(c))*sp;let tot=0,crit=false,back=0,gd=false,gt="";list.forEach(f=>{let d=hit(pw,f.def,r());if(s.k!=="magic"){const x=this.hitCrit(ci,c,d);d=x[0];crit=crit||x[1];if(f.mech==="stone")d=Math.max(1,Math.round(d*STONE_SKILL));}
+  else{const list=s.all?foes:[tg],pw=(s.k==="magic"?magicPower(c):power(c))*sp;let tot=0,crit=false,back=0,gd=false,gt="";list.forEach(f=>{let d=hit(s.k==="magic"?pw:pw*this.physMul(c),f.def,r());if(s.k==="magic"){const x=this.spell(c,d);d=x[0];crit=crit||x[1];}if(s.k!=="magic"){const x=this.hitCrit(ci,c,d);d=x[0];crit=crit||x[1];if(f.mech==="stone")d=Math.max(1,Math.round(d*STONE_SKILL));}
    else if(f.mech==="scales"){back+=Math.round(d*REFLECT_BACK);d=Math.max(1,Math.round(d*REFLECT_KEEP));}
    if(guarded(this,f)){gd=true;gt=guardText(this,f);d=Math.max(1,Math.round(d*GUARD));}if(f.mech==="regrow")f.cut=1;f.hp=Math.max(0,f.hp-d);tot+=d;});
   // t2409u: a reflected spell hurts the caster but never knocks them out on its own
@@ -687,7 +716,7 @@ function planParty(hero,seed){const races=COMPANIONS.map(d=>companionRace(d,hero
 function companionFor(tIdx,party,plan){const nx=(plan||COMPANIONS)[party.length-1];return nx&&nx.tavern===tIdx?nx:null;}
 function makeCompanion(def,lvl){const c=newChar(def.name,def.race,def.cls,def.alloc,def.skill);c.stats.con=Math.max(c.stats.con,c.stats.sta);/* t2360u: free CON = STA keeps companion HP/DEF as before */while(c.lvl<lvl){c.lvl++;}c.hp=maxHp(c,1);c.mp=maxMp(c);c.companion=true;c.role=def.role;
  const kit={rogue:["dagger","leather"],mage:["staff","robe"],warrior:["sword","cap"],archer:["bow","leather"]}[def.cls];kit.forEach(id=>{c.bag.push(id);if(canEquip(c,id,ITEMS[id].slot))equip(c,id,ITEMS[id].slot);});return c;}
-const RPG={LOADOUT,MAX_RANK,picksReached,picksTaken,picksPending,skillDef,skillRank,rankMp,rankPow,skillMp,activeOf,migrateSkills,pickOptions,takePick,setActive,poisonOf,useEffect,clampPoints,migrateStats,conOf,critChance,CRIT_MUL,HIDE_MUL,CAP,START_POINTS,cost,spendCost,CLASSES,RACES,allowed,armorCap,SKILLS,skillSlots,pointsEarned,xpNeed,newChar,raise,lower,maxHp,maxMp,power,magicPower,defense,carryLimit,bagWeight,canCarry,gainXp,learn,
+const RPG={CLEARLY_BETTER,skillScore,strongest5,autoSlot,COMBO,MCRIT_MUL,comboH,comboK,comboOf,LOADOUT,MAX_RANK,picksReached,picksTaken,picksPending,skillDef,skillRank,rankMp,rankPow,skillMp,activeOf,migrateSkills,pickOptions,takePick,setActive,poisonOf,useEffect,clampPoints,migrateStats,conOf,critChance,CRIT_MUL,HIDE_MUL,CAP,START_POINTS,cost,spendCost,CLASSES,RACES,allowed,armorCap,SKILLS,skillSlots,pointsEarned,xpNeed,newChar,raise,lower,maxHp,maxMp,power,magicPower,defense,carryLimit,bagWeight,canCarry,gainXp,learn,
  ITEMS,CHEST_GEAR,CHEST_JEWELS,treasure,SLOTS,canEquip,equip,unequip,MONSTERS,MECH,ARMOR,MECH_TEXT,DIVE,DIVE_LOW,REFLECT_KEEP,REFLECT_BACK,ENRAGE_AT,ENRAGE,GUARD,guarded,enraged,monTag,GAZE,BREATH,REGROW,BURN_PCT,BURN_ROUNDS,GOLEM_FOCUS,GOLEM_RAGE_AT,GOLEM_RAGE,GOLEM_CHIP,GOLEM_HIT,GOLEM_SWEEP,GOLEM_SMASH,golemChip,golemBlow,guardText,golemRage,ZONE_TOUGH,ZONE_MUL,ZONE_MINLVL,ZONE_MAXLVL,ROLES,BOSS,makeBoss,DIFF,partyLevel,overlevelExpMul,centreFactor,monsterLevel,makeMonster,rng,encounter,roomEncounter,loot,hit,Fight,simulate,isSavePoint,COMPANIONS,companionFor,makeCompanion,planParty,companionRace,START_KIT};
 if(typeof module!=="undefined"&&module.exports)module.exports=RPG;else root.RPG=RPG;
 })(typeof window!=="undefined"?window:this);

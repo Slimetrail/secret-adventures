@@ -24,7 +24,7 @@ test("iron skin: a plain Attack chips the same share of max HP for every L50 her
  const c=S.party(S.mixes()[0])[0];c.lvl=40;a.equal(R.golemChip(g,c,0.5),Math.round(g.max*R.GOLEM_CHIP*0.8));
 });
 test("skills and spells still hit the Golem as before (power vs DEF 600, no chip)",()=>{
- const p=S.party(S.mixes()[0]),c=p[0],s=R.SKILLS[c.cls].find(x=>x.k==="phys"&&c.skills.includes(x.id));a.ok(s);
+ const p=S.party(S.mixes()[0]),c=p[0],s=R.SKILLS[c.cls].find(x=>x.k==="phys"&&R.activeOf(c).includes(x.id));a.ok(s);/* t3335u: a skill in the active 5 (an inactive one falls back to Attack) */
  const g=R.makeBoss("normal"),F=new R.Fight(p,[g],"normal",5);c.mp=999;F.act(0,"skill",s.id,0);const d=g.max-g.hp,base=R.power(c)*s.p-300;
  a.ok(d>=Math.max(1,Math.round(base*0.85))&&d<=Math.round(base*1.15*2.01),"skill "+d+" base "+base);
 });

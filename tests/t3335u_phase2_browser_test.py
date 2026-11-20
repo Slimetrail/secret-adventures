@@ -25,6 +25,11 @@ def run(name,f,p):
 def noover(pg,n):
   o=ev(pg,OVER);o['clip']=ev(pg,CLIP);print('OVERFLOW-CHECK',n,json.dumps(o),flush=True);T.check(o['W']==360 and o['dpr']==3,f'viewport {o}');T.check(o['sw']<=360 and not o['out'],f'{n}: overflow {o}');T.check(not o['clip'],f'{n}: clipped {o["clip"]}')
 def shot(pg,n):
+  # t3335u phase 3 (Eve): screenshots only after the toast (save / join / skills note) is gone
+  for _ in range(60):
+    if ev(pg,'!document.querySelector("#s4toast.on")'):break
+    pg.wait_for_timeout(200)
+  T.check(ev(pg,'!document.querySelector("#s4toast.on")'),f'{n}: toast still showing');pg.wait_for_timeout(250)
   noover(pg,n)
   if SHOTS:os.makedirs(SHOTS,exist_ok=True);pg.screenshot(path=os.path.join(SHOTS,n))
 def ctx(p):
@@ -38,7 +43,9 @@ def old_save(p):
 def t_old_save_party(p):
   b,pg,o=old_save(p)
   L=ev(pg,'SOTA.rpg.live().party.map(c=>({s:c.skills,a:RPG.activeOf(c),p:RPG.picksPending(c)}))')
-  for k,c in enumerate(L):T.check(c['s']==o['party'][k]['skills'],f'skills changed {c}');T.check(c['a']==o['party'][k]['skills'][:5],f'active {c}');T.check(c['p']==3,f'picks {c}')
+  want={'mage':['mend','nova','rift','bolt','frost'],'rogue':['assassin','shadow','stab','poison','flurry']}  # t3335u phase 3: strongest 5
+  for k,c in enumerate(L):T.check(c['s']==o['party'][k]['skills'],f'skills changed {c}');T.check(c['a']==want[o['party'][k]['cls']],f'active {c}');T.check(c['p']==3,f'picks {c}')
+  T.check('Skills tab' in ev(pg,'document.getElementById("s4toast").textContent||""'),'no one-time Skills note on load')
   ev(pg,'SOTA.rpg.partyScreen()');pg.wait_for_timeout(300)
   n=ev(pg,'[...document.querySelectorAll("#s4 .glowt")].filter(e=>/3 skill picks ready/.test(e.textContent)).length');T.check(n==3,f'party list picks shown {n}')
   shot(pg,'party-list-picks.png');b.close()
@@ -49,12 +56,20 @@ def t_skills_tab(p):
   T.check(ev(pg,'document.querySelectorAll("#skpanel [data-skslot]").length')==5,'not 5 slots')
   w=ev(pg,'[...document.querySelectorAll("#skpanel [data-skslot]")].map(e=>Math.round(e.getBoundingClientRect().width))');T.check(min(w)>=52,f'slot widths {w}')
   h=ev(pg,'[...document.querySelectorAll("#skpanel [data-skslot],#skpanel .skuse,[data-sktab]")].map(e=>Math.round(e.getBoundingClientRect().height))');T.check(min(h)>=44,f'tap heights {h}')
-  fs=ev(pg,'[...document.querySelectorAll("#skpanel .skn,#skpanel .skm")].map(e=>parseFloat(getComputedStyle(e).fontSize))');T.check(min(fs)>=12 and max(fs)<=13,f'label sizes {fs}')
-  T.check(ev(pg,'!!document.querySelector("#skpanel [data-skrow=rift]")'),'rift not in the unused list')
+  fs=ev(pg,'[...document.querySelectorAll("#skpanel .skn:not([data-fit]),#skpanel .skm")].map(e=>parseFloat(getComputedStyle(e).fontSize))');T.check(min(fs)>=12 and max(fs)<=13,f'label sizes {fs}')
+  T.check(ev(pg,'!!document.querySelector("#skpanel [data-skrow=storm]")'),'storm (the weakest) not in the unused list')
+  # t3335u phase 3: Graphics icons (whole CSS px, pixelated, real svg art, no letters) and the painted tab
+  ic=ev(pg,'[...document.querySelectorAll("#skpanel .skic")].map(e=>{const r=e.getBoundingClientRect(),cs=getComputedStyle(e);return {w:r.width,h:r.height,ir:cs.imageRendering,svg:!!e.querySelector("svg.sic-svg"),t:e.textContent,sm:e.classList.contains("sm")}})')
+  T.check(ic and all(x['svg'] and x['t']=='' and x['ir']=='pixelated' for x in ic),f'icons not art/pixelated {ic[:3]}')
+  T.check(all((x['w'],x['h'])==((16,16) if x['sm'] else (32,32)) for x in ic),f'icon sizes not whole 32/16 px {[(x["w"],x["h"]) for x in ic]}')
+  tb=ev(pg,'(()=>{const t=document.querySelector("[data-sktab]"),r=t.getBoundingClientRect();return {w:r.width,h:r.height,bg:getComputedStyle(t).backgroundImage}})()')
+  T.check(tb['w']==112 and tb['h']==44 and 'tab-skills' in tb['bg'],f'tab art {tb}')
+  T.check('paper-tile' in ev(pg,'getComputedStyle(document.getElementById("skpanel")).backgroundImage'),'panel paper art missing')
+  sw=ev(pg,'[...document.querySelectorAll("#skpanel [data-skslot]")].map(e=>e.getBoundingClientRect().width)');T.check(all(abs(w-60)<0.01 for w in sw),f'slots not 60 px at 360: {sw}')
   ev(pg,'document.getElementById("skpanel").scrollIntoView({block:"start"})');pg.wait_for_timeout(200);shot(pg,'skills-tab.png')
-  tap(pg,'[data-skuse=rift]');T.check(ev(pg,'!!document.querySelector("[data-skswapnote=rift]")'),'no swap prompt');noover(pg,'skills-tab-swap')
-  tap(pg,'[data-skslot="1"]');a=ev(pg,'RPG.activeOf(SOTA.rpg.live().party[0])');T.check(a==['bolt','rift','mend','storm','nova'],f'swap result {a}')
-  T.check(ev(pg,'!!document.querySelector("#skpanel [data-skrow=frost]")'),'frost not moved to the unused list');b.close()
+  tap(pg,'[data-skuse=storm]');T.check(ev(pg,'!!document.querySelector("[data-skswapnote=storm]")'),'no swap prompt');noover(pg,'skills-tab-swap')
+  tap(pg,'[data-skslot="1"]');a=ev(pg,'RPG.activeOf(SOTA.rpg.live().party[0])');T.check(a==['mend','storm','rift','bolt','frost'],f'swap result {a}')
+  T.check(ev(pg,'!!document.querySelector("#skpanel [data-skrow=nova]")'),'nova not moved to the unused list');b.close()
 
 def t_pick(p):
   b,pg,o=old_save(p);ev(pg,'SOTA.rpg.bagScreen(1)');pg.wait_for_timeout(300);tap(pg,'[data-learn="1"]');T.check(ui(pg)=='skill',f'pick screen not open {ui(pg)}')
@@ -69,13 +84,42 @@ def t_full(p):
   ev(pg,'SOTA.rpg.openSkills(0)');pg.wait_for_timeout(300);T.check(ev(pg,'document.querySelectorAll("#skpanel [data-skrow]").length')==11,'not 11 unused rows')
   hs=ev(pg,'[...document.querySelectorAll("#skpanel [data-skrow]")].map(e=>Math.round(e.getBoundingClientRect().height))');T.check(min(hs)>=44,f'row heights {hs}')
   ev(pg,'document.getElementById("skpanel").scrollIntoView({block:"start"})');pg.wait_for_timeout(200);shot(pg,'skills-tab-full-L50.png')
-  m=ev(pg,'document.querySelector("[data-skslot=\\"0\\"] .skm").textContent');T.check(m=='R3 · 6 MP',f'rank text {m}')
+  m=ev(pg,'[document.querySelector("[data-skslot=\\"0\\"] .skrk-r").textContent,document.querySelector("[data-skslot=\\"0\\"] .skrk-mp").textContent]');T.check(m==['R3','6\u00a0MP'],f'rank block {m}')
+  ln=ev(pg,'[...document.querySelectorAll("#skpanel .skrk")].map(e=>Math.round(e.getBoundingClientRect().height/parseFloat(getComputedStyle(e).lineHeight)))');T.check(all(x==2 for x in ln),f'rank block not 2 lines {ln}')
   # fight menu: only the active 5, rank MP
   ev(pg,'(()=>{const m=RPG.encounter(1,1,.2,"normal",1)[0];m.atk=0.0001;m.hp=m.maxhp=99999;SOTA.rpg.startFight([m]);})()');pg.wait_for_timeout(500)
   tap(pg,'#fparty button.s4nl:not([disabled])');tap(pg,'[data-cmd4=skill]')
   sk=ev(pg,'[...document.querySelectorAll("#s4br [data-sk]")].map(b=>b.textContent.trim())');T.check(len(sk)==5,f'fight skills {sk}')
   T.check(sk[0].startswith('Cleave R3 6MP') and any(x.startswith('Titan Strike R2 17MP') for x in sk) and not any('Rally' in x for x in sk),f'fight menu {sk}')
+  fi=ev(pg,'[...document.querySelectorAll("#s4br [data-sk] .skic")].map(e=>[e.getBoundingClientRect().width,e.getBoundingClientRect().height,!!e.querySelector("svg")])');T.check(len(fi)==5 and all(x==[16,16,True] for x in fi),f'fight menu icons {fi}')
   shot(pg,'fight-menu.png');b.close()
+
+# t3335u phase 3 (Eve): every one of the 64 names in a slot wraps only at spaces (no word split over lines, nothing cut), shrunk if needed
+NAMECHK='''(()=>{const out=[];for(const n of document.querySelectorAll("#skpanel .skslot .skname")){const t=n.textContent,tn=n.firstChild,nr=n.getBoundingClientRect();
+ if(n.scrollWidth>n.clientWidth+0.5||n.scrollHeight>n.clientHeight+0.5)out.push({t,bad:"cut",sw:n.scrollWidth,cw:n.clientWidth,sh:n.scrollHeight,ch:n.clientHeight});
+ let i=0;for(const w of t.split(/[ \u00ad]/)){const rs=[];for(let k=i;k<i+w.length;k++){const r=document.createRange();r.setStart(tn,k);r.setEnd(tn,k+1);const q=[...r.getClientRects()];if(q.length)rs.push(q[q.length-1]);}/* per character, last box: after a soft-hyphen break the next char also reports the hyphen box on the line above (Graphics' LINES_JS rule) */const tops=new Set(rs.map(x=>Math.round(x.top)));
+  if(tops.size>1)out.push({t,bad:"split inside a syllable piece: "+w});rs.forEach(x=>{if(x.right>nr.right+0.5||x.left<nr.left-0.5)out.push({t,bad:"piece sticks out: "+w});});i+=w.length+1;}
+ out.push({t:t.replace(/\u00ad/g,""),ok:1,fs:parseFloat(getComputedStyle(n).fontSize),lines:Math.round(n.scrollHeight/(parseFloat(getComputedStyle(n).lineHeight)||14))});}return out;})()'''
+def t_all_names(p):
+  for font in ['game','noto']:all_names(p,font)
+def all_names(p,font):
+  # game: the sheet's own stack (Georgia, serif; Gelasio on this box). noto: forced Noto Serif, Android's serif fallback (Graphics' mock font)
+  b,c=ctx(p);pg=T.fresh(c,{'sota.dev.nostory':'1'});T.full_create(pg,'Brannocsson','human','warrior');seen={};bad=[]
+  if font=='noto':ev(pg,'(()=>{const s=document.createElement("style");s.textContent=":root{--sk-font:\\"Noto Serif\\",serif}";document.head.appendChild(s);})()')
+  for cls in ['warrior','rogue','archer','mage']:
+    ids=ev(pg,f'RPG.SKILLS.{cls}.map(s=>s.id)')
+    for g in range(0,16,5):
+      grp=ids[g:g+5] if len(ids[g:g+5])==5 else ids[-5:]
+      ev(pg,'([cls,grp])=>{const L=SOTA.rpg.live(),c=L.party[0];c.cls=cls;c.lvl=50;c.skills=RPG.SKILLS[cls].map(s=>s.id);c.slotv=1;RPG.migrateSkills(c);c.active=grp.slice();c.mp=RPG.maxMp(c);}',[cls,grp])
+      ev(pg,'SOTA.rpg.openSkills(0)');pg.wait_for_timeout(250)
+      for r in ev(pg,NAMECHK):
+        if r.get('ok'):seen[r['t']]=r
+        else:bad.append(r)
+      ev(pg,'document.getElementById("skpanel").scrollIntoView({block:"start"})');shot(pg,f'names-{font}-{cls}-{g//5+1}.png')
+      if cls=='warrior' and g==15 and font=='game':shot(pg,'skills-tab-long-names.png')
+  small=sorted([(v['fs'],k) for k,v in seen.items() if v['fs']<12])
+  print('NAMES-CHECK',font,json.dumps({'names':len(seen),'bad':bad[:10],'shrunk':small,'minfs':min(v['fs'] for v in seen.values())}),flush=True)
+  T.check(len(seen)==64,f'only {len(seen)} names checked');T.check(not bad,f'names broken: {bad[:6]}');b.close()
 
 def t_journal_button(p):
   b,pg,o=old_save(p);ev(pg,'(()=>{const L=SOTA.rpg.live();L.party.forEach(c=>{for(let k=0;k<6;k++)c.bag.push("potion","ether","p_hide","p_silk");});})()')
@@ -92,6 +136,6 @@ def t_repair_on_load(p):
 
 with sync_playwright() as p:
   for n,f in [('old L24 save: skills kept, 5 active, 3 picks on the party list',t_old_save_party),('Skills tab: 5 slots, sizes, swap',t_skills_tab),
-              ('pick screen: 3 cards, take one',t_pick),('L50 full list + fight menu = active 5',t_full),('journal Skills button + long bag: buttons not cut',t_journal_button),('old save past T1 without Mira: Mira added once on load',t_repair_on_load)]:run(n,f,p)
+              ('pick screen: 3 cards, take one',t_pick),('L50 full list + fight menu = active 5',t_full),('all 64 skill names wrap at spaces only (360x780@3)',t_all_names),('journal Skills button + long bag: buttons not cut',t_journal_button),('old save past T1 without Mira: Mira added once on load',t_repair_on_load)]:run(n,f,p)
   run('no page errors',lambda p:T.check(not T.ERRS,f'errors {T.ERRS[:5]}'),p)
 print(f'T3335U-P2: {passed} passed, {failed} failed');print('T3335U_P2_EXIT:'+('0' if failed==0 else '1'));sys.exit(0 if failed==0 else 1)
