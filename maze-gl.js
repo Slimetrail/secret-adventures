@@ -80,11 +80,14 @@ void main(){
   vec4 albS = texture(uAlbedo, uvw);
   vec3 nMap = texture(uNormal, uvw).xyz * 2.0 - 1.0;
   vec4 rma = texture(uRma, uvw);
-  vec3 albedo = albS.rgb * vTint;
+  // WO-SA-CAMP-SIGN-ORIENT: camp lantern glass marks itself with a negative blue tint (no other
+  // geometry uses vTint.b < 0); it renders as a warm self-lit amber core with no texture detail.
+  bool lanternGlass = vTint.b < 0.0;
+  vec3 albedo = lanternGlass ? vec3(1.0, 0.74, 0.32) : albS.rgb * vTint;
   float ao = albS.a;
   float rough = clamp(rma.r, 0.12, 0.98);
   float metal = rma.g;
-  float emis = rma.b;
+  float emis = lanternGlass ? 1.0 : rma.b;
 
   vec3 N0 = normalize(vNorm);
   vec3 T = normalize(vTan - N0 * dot(vTan, N0));
@@ -545,12 +548,67 @@ function buildWorld(d){
     }
     // Glowing ember bed (uses Zone 4 lava/ember high-emissive layer with warm tint)
     b.box(cx-0.14,0.01,cz-0.14,cx+0.14,0.055,cz+0.14,3,[1.4,0.7,0.3]);
-    // 3D Wooden Safe Signpost beside hearth
-    const px=bx+0.82,pz=by+0.80;
-    b.box(px-0.035,0,pz-0.035,px+0.035,0.68,pz+0.035,21,[1,0.95,0.88]);
-    b.box(px-0.14,0.50,pz-0.02,px+0.06,0.60,pz+0.02,21,[1.1,1.0,0.9]);
-    // Warm hanging lantern box on post
-    b.box(px-0.11,0.41,pz-0.03,px-0.05,0.49,pz+0.03,15,[1.3,1.05,0.6]);
+    // WO-SA-CAMP-SIGN-ORIENT: approach-aware 3D wooden Safe signpost + wrought-iron camp lantern.
+    // Open corridor sides of this camp block (same isOpen rule as the walls: solid/door/arch excluded).
+    const oN=isOpen(bx,by-1),oS=isOpen(bx,by+1),oE=isOpen(bx+1,by),oW=isOpen(bx-1,by);
+    const axZ=oN||oS, axX=oE||oW; // axes the sign boards must face (broad face square to the approach)
+    // Stand the post in a back corner: prefer a corner whose two touching sides are both walls, so the
+    // post, boards and lantern never sit in a corridor mouth or on the corridor centre line.
+    const corners=[[1,1],[1,-1],[-1,1],[-1,-1]]; // [sx,sz]; sz -1 = north
+    let best=corners[0],bestScore=-1;
+    for(const c of corners){
+      const sideX=c[0]>0?!oE:!oW, sideZ=c[1]>0?!oS:!oN;
+      const score=(sideX?1:0)+(sideZ?1:0);
+      if(score>bestScore){bestScore=score;best=c;}
+    }
+    const sx=best[0],sz=best[1];
+    const px=cx+sx*0.31,pz=cz+sz*0.31; // 0.19 from the cell edge: clear of plinths/pilasters (<=0.075)
+    const WOOD=21,POST_T=[1,0.95,0.88],BOARD_T=[1.12,1.02,0.9],RIM_T=[0.9,0.8,0.68],IRON=[0.30,0.29,0.28],GLASS=[1.0,0.72,-1.0];
+    // Post + iron foot collar
+    b.box(px-0.035,0,pz-0.035,px+0.035,0.74,pz+0.035,WOOD,POST_T);
+    b.box(px-0.048,0,pz-0.048,px+0.048,0.05,pz+0.048,WOOD,IRON);
+    b.box(px-0.045,0.725,pz-0.045,px+0.045,0.765,pz+0.045,WOOD,IRON); // iron cap
+    // Boards run from the post inward toward the hearth (never toward a wall). Each board is a box, so
+    // both broad faces are real faces: opposite approaches (double-sided) both see a sign face.
+    const boards=[];
+    if(axZ||!axX)boards.push("Z"); // faces +/-Z: seen by players approaching from N or S
+    if(axX)boards.push("X");      // faces +/-X: seen by players approaching from E or W
+    const two=boards.length===2;
+    let lowY=0.50;
+    boards.forEach((ax,bi)=>{
+      const yT=two?(bi===0?0.70:0.52):0.64, yB=yT-0.13; lowY=Math.min(lowY,yB);
+      if(ax==="Z"){
+        const e0=px-sx*0.27,e1=px+sx*0.045,x0=Math.min(e0,e1),x1=Math.max(e0,e1);
+        b.box(x0,yB,pz-0.016,x1,yT,pz+0.016,WOOD,BOARD_T);
+        // darker timber rim strips top + bottom so the plank reads as a framed signboard on both faces
+        b.box(x0,yT-0.018,pz-0.020,x1,yT,pz+0.020,WOOD,RIM_T);
+        b.box(x0,yB,pz-0.020,x1,yB+0.018,pz+0.020,WOOD,RIM_T);
+        // iron bracket straps where the board meets the post
+        b.box(px-0.012,yB+0.02,pz-0.022,px+0.012,yT-0.02,pz+0.022,WOOD,IRON);
+      }else{
+        const e0=pz-sz*0.27,e1=pz+sz*0.045,z0=Math.min(e0,e1),z1=Math.max(e0,e1);
+        b.box(px-0.016,yB,z0,px+0.016,yT,z1,WOOD,BOARD_T);
+        b.box(px-0.020,yT-0.018,z0,px+0.020,yT,z1,WOOD,RIM_T);
+        b.box(px-0.020,yB,z0,px+0.020,yB+0.018,z1,WOOD,RIM_T);
+        b.box(px-0.022,yB+0.02,pz-0.012,px+0.022,yT-0.02,pz+0.012,WOOD,IRON);
+      }
+    });
+    // Wrought-iron camp lantern hanging from the inner tip of the lowest board.
+    // GLASS tint.b < 0 is the lantern-glass marker handled in FS_PBR (warm self-lit amber core);
+    // layer stays timber (21) so no door texture (layer 15 = door_z1) is ever sampled.
+    const la=boards[0];
+    const lx=la==="Z"?px-sx*0.21:px, lz=la==="Z"?pz:pz-sz*0.21;
+    const hookTop=lowY, capTop=lowY-0.075;
+    b.box(lx-0.007,capTop+0.018,lz-0.007,lx+0.007,hookTop,lz+0.007,WOOD,IRON);        // hanging link
+    b.box(lx-0.020,capTop+0.012,lz-0.020,lx+0.020,capTop+0.024,lz+0.020,WOOD,IRON);  // cap crown
+    b.box(lx-0.040,capTop-0.012,lz-0.040,lx+0.040,capTop+0.012,lz+0.040,WOOD,IRON);  // pitched cap
+    b.box(lx-0.030,capTop-0.088,lz-0.030,lx+0.030,capTop-0.012,lz+0.030,WOOD,GLASS); // glowing glass core
+    for(const c of [[-1,-1],[1,-1],[-1,1],[1,1]]){ // four iron corner bars around the glass
+      const qx=lx+c[0]*0.030,qz=lz+c[1]*0.030;
+      b.box(qx-0.006,capTop-0.090,qz-0.006,qx+0.006,capTop-0.010,qz+0.006,WOOD,IRON);
+    }
+    b.box(lx-0.038,capTop-0.104,lz-0.038,lx+0.038,capTop-0.088,lz+0.038,WOOD,IRON);  // base
+    b.box(lx-0.008,capTop-0.122,lz-0.008,lx+0.008,capTop-0.104,lz+0.008,WOOD,IRON);  // bottom finial
 
     // Two crossed animated campfire flame quads
     const base=flameV.length/6,ph=i*1.73;

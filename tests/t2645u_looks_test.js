@@ -27,7 +27,7 @@ function png(file){const b=fs.readFileSync(path.join(root,file));let p=8,w,h,bd,
 const hex=(d,i)=>((1<<24)|(d[i]<<16)|(d[i+1]<<8)|d[i+2]).toString(16).slice(1);
 
 test("VER 100, party.js?v=50 and item-icons.js?v=4 pinned; the offline cache lists nothing from art6/gear",()=>{
- a.match(sw,/^const VER="110",/);for(const s of [html,sw]){a.ok(s.includes("party.js?v=50"));a.ok(s.includes("item-icons.js?v=4"));a.ok(!s.includes("item-icons.js?v=3"));a.ok(!s.includes("party.js?v=37"));}
+ a.match(sw,/^const VER="112",/);for(const s of [html,sw]){a.ok(s.includes("party.js?v=50"));a.ok(s.includes("item-icons.js?v=4"));a.ok(!s.includes("item-icons.js?v=3"));a.ok(!s.includes("party.js?v=37"));}
  a.equal(sw.includes("art6/gear"),false);a.equal(html.includes("art6/gear"),false);
 });
 test("per-piece layering and the gearImg repaint path are gone; nothing in party.js points at art6/gear or arm-* files",()=>{
@@ -49,7 +49,7 @@ test("look = chest material: robe/cloth, vest/leather, plate/metal for every che
  const C=looks(),R=C.R;let n=0;
  for(const [id,it] of Object.entries(R.ITEMS)){if(it.slot!=="chest")continue;n++;const k=C.SOTA_ICONS._dev.kind(id,it),want={robe:"cloth",vest:"leather",plate:"metal"}[k];
   a.equal(C.L.gearMaterial(id),want,id);a.equal(C.L.gearMaterial(id),{1:"cloth",2:"leather",3:"metal"}[it.a],id+" armour class");}
- a.equal(n,131);
+ a.equal(n,135);/* WO-SA2 rebalance: +4 shop vests s1_vest..s4_vest (was 131) */
  for(const [chest,want] of [["robe","cloth"],["leather","leather"],["plate","metal"],[null,"cloth"],["w_leather","leather"],["relic3_plate","metal"],["z5_glow_robe","cloth"]])
   a.equal(C.L.gearLookOf({equip:{chest}}),want,String(chest));
  a.equal(C.L.gearLookOf({equip:{}}),"cloth");a.equal(C.L.gearLookOf({}),"cloth");a.equal(C.L.gearLookOf(null),"cloth");

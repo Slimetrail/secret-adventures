@@ -64,10 +64,10 @@ test('Tavern 4 shop opens with owner 4 art; Tavern 3 still sells moonleaf (Taver
  h.r.s5.shopList(3,'food');a.match(q(h,'.s4page').style.backgroundImage,/owner-4\.webp/);for(const id of ['potion','ether','salts','i_moonleaf'])a.ok(q(h,'[data-buy='+id+']'),'Tavern 4 no '+id);
  h.r.s5.shopList(2,'food');a.ok(q(h,'[data-buy=i_moonleaf]'),'Tavern 3 moonleaf');h.r.s5.shopList(1,'food');a.equal(q(h,'[data-buy=i_moonleaf]'),null);
  a.ok(X.stock(2).ing.includes('i_moonleaf'));});
-test('zone 4 encounters use the 7 zone 4 monsters with installed pixel sprites; levels 30-40; Brunn joins at Tavern 4',()=>{const seen=new Set(),files=read('party.js');
+test('zone 4 encounters use the 10 zone 4 monsters with installed pixel sprites; levels 30-40; Brunn joins at Tavern 4',()=>{const seen=new Set(),files=read('party.js');
  for(let s=1;s<400;s++)for(const m of R.encounter(4,30,0,'normal',s*7919,null)){seen.add(m.n);a.equal(m.zone,4);a.ok(m.lvl>=30&&m.lvl<=40);a.ok(m.mech,'no mechanic on '+m.n);}
  a.deepEqual([...seen].sort(),plain(R.MONSTERS[4]).sort());
- for(const [nm,key] of Z4){a.ok(files.includes('"'+nm+'":"'+key+'"'),'no sprite key for '+nm);const p=path.join(__dirname,'..','art6','fight',key+'.png');a.ok(fs.existsSync(p),key);a.equal(fs.readFileSync(p).slice(1,4).toString(),'PNG');}
+ for(const [nm,key] of Z4.concat([["Lamia","z4-lamia"],["Ember hellhound","z4-hellhound"],["Bronze cyclops","z4-cyclops"]])){a.ok(files.includes('"'+nm+'":"'+key+'"'),'no sprite key for '+nm);const p=path.join(__dirname,'..','art6','fight',key+'.png');a.ok(fs.existsSync(p),key);a.equal(fs.readFileSync(p).slice(1,4).toString(),'PNG');}
  const h=hero('warrior',30),plan=R.planParty(h,1),party=[h,{},{}];a.equal(R.companionFor(3,party,plan).name,'Brunn');a.equal(R.companionFor(2,[h,{}],plan),null);});
 test('zone 1-3 monsters are unchanged: no mechanic, same stats as before (zone 3 ZONE_TOUGH kept)',()=>{
  for(let z=1;z<=3;z++)for(let k=0;k<7;k++){const m=R.makeMonster(z,k,z*10,0,'normal');a.equal('mech' in m,false,m.n);}

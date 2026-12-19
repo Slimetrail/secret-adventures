@@ -6,18 +6,23 @@ const TALKS=[
   "lines": [
    [
     "Q",
-    "calm",
-    "The fire just chased me down. One shift of wind, and now I've got a face full of smoke."
+    "shock",
+    "The fire just chased me down! One puff of wind and I've got a face full of smoke."
+   ],
+   [
+    "S",
+    "tired",
+    "The draft turned. You sat low. Smoke goes where you sit."
+   ],
+   [
+    "Q",
+    "laugh",
+    "So it picked me. Out of everyone here. I'm honored. My eyes disagree."
    ],
    [
     "S",
     "calm",
-    "A turned draft pulls the column sideways. A low sit sits in the path the smoke takes once the air changes."
-   ],
-   [
-    "Q",
-    "calm",
-    "The draft found me after I was already settled. My eyes get the whole column now, and I can still taste it."
+    "Move upwind, {Q}. Be honored over there."
    ]
   ],
   "context": "camp",
@@ -25,30 +30,30 @@ const TALKS=[
    "Q",
    "S"
   ],
-  "gate": "unobserved-C61"
+  "gate": null
  },
  {
   "id": "C62",
   "lines": [
    [
     "Q",
-    "calm",
-    "This cake of mud thinks it lives on my boot now. I'm knocking the flakes off before they travel everywhere."
+    "tired",
+    "This mud won't come off my boot. Come on, you stubborn crust, let go!"
    ],
    [
     "A",
-    "calm",
-    "Dried mud on a boot and you turn the scraping into a ceremony. Grooming dirt mid-sit is a fuss I have no patience for."
+    "angry",
+    "Quit scraping that stick right next to my pack. Dirt's flying everywhere."
    ],
    [
     "Q",
-    "calm",
-    "A ceremony would have more steps. The dried mud caked on, and it's coming off."
+    "laugh",
+    "Relax, I'm aiming away from you! Mostly. Okay, now I'm aiming away."
    ],
    [
     "A",
-    "calm",
-    "Knock the cake off the boot. I wanted the scraping finished, not a comparison to a ceremony."
+    "tired",
+    "Do it downwind of the bedrolls."
    ]
   ],
   "context": "camp",
@@ -56,30 +61,30 @@ const TALKS=[
    "Q",
    "A"
   ],
-  "gate": "unobserved-C62"
+  "gate": null
  },
  {
   "id": "C63",
   "lines": [
    [
     "S",
-    "calm",
-    "Dew has beaded on the metal left out overnight. Cool iron gathers that film, and the moisture will sit against the surface if it is ignored."
+    "thinking",
+    "Dew settled on the iron left by the stones. It will pit if nobody wipes it."
    ],
    [
     "A",
-    "calm",
-    "Wet steel, and suddenly I am the one who should have wiped it. I was not the one who left that metal in the night air."
+    "angry",
+    "Wasn't me who left it out. Hand the rag to whoever dropped it."
    ],
    [
     "S",
     "calm",
-    "The beads remain whether or not you left the metal out. A film like that can pit iron if it stays on the surface."
+    "Rust does not care who dropped it. A dry cloth takes ten seconds."
    ],
    [
     "A",
-    "calm",
-    "Hand the cloth to the person who set the metal down. I am not on rag duty for leftover kit."
+    "tired",
+    "Toss the rag here, then. Faster than listening to you."
    ]
   ],
   "context": "camp",
@@ -87,30 +92,30 @@ const TALKS=[
    "S",
    "A"
   ],
-  "gate": "unobserved-C63"
+  "gate": null
  },
  {
   "id": "C64",
   "lines": [
    [
     "S",
-    "calm",
-    "That cloth you hung to dry has drifted too close. The edge is starting to scorch."
+    "shock",
+    "Your drying cloak drifted toward the coals. The hem is starting to smoke."
    ],
    [
     "Q",
-    "calm",
-    "My laundry tried to join the fire! I asked it to dry, not to throw itself at the flames."
+    "scared",
+    "Whoa, hey! My laundry's trying to jump in the fire! Don't burn my cloak!"
    ],
    [
     "S",
     "calm",
-    "Cloth hung in rising heat creeps inward as it dries and lightens. The line slacks toward the fire once the weight leaves it."
+    "Light cloth swings inward as it dries. Tie the line higher next time."
    ],
    [
     "Q",
-    "calm",
-    "I hung it to get the damp out. It treated the heat like a suggestion to creep closer."
+    "laugh",
+    "Saved it! Barely. Guess I'm smelling like toasted wool all week."
    ]
   ],
   "context": "camp",
@@ -118,30 +123,30 @@ const TALKS=[
    "S",
    "Q"
   ],
-  "gate": "unobserved-C64"
+  "gate": null
  },
  {
   "id": "C65",
   "lines": [
    [
     "Q",
-    "calm",
-    "This clasp will not stay shut. I keep reseating it, and it walks itself open again."
+    "angry",
+    "This cloak pin won't stay shut! I latch it, breathe once, and pop."
    ],
    [
     "A",
-    "calm",
-    "A wrap that will not stay closed and you sit there tending the pin. That is vanity dressed up as care."
+    "tired",
+    "You've been clicking that pin for five minutes. Bend the tongue or toss it."
    ],
    [
     "Q",
-    "calm",
-    "The wrap pulls and the pin slips its seat. I'm closing it again so the wrap does its job, not because I care how the clasp looks."
+    "happy",
+    "Ooh, bending it might work. Look at you, giving actual advice!"
    ],
    [
     "A",
-    "calm",
-    "Get the pin seated and leave it. I have no time left this evening for a clasp."
+    "angry",
+    "Just stop the clicking."
    ]
   ],
   "context": "camp",
@@ -149,25 +154,25 @@ const TALKS=[
    "Q",
    "A"
   ],
-  "gate": "unobserved-C65"
+  "gate": null
  },
  {
   "id": "C66",
   "lines": [
    [
     "Q",
-    "calm",
-    "My seat keeps answering back. I shift my weight, and one end tips like it has somewhere else to be."
+    "shock",
+    "Whoa! This log tips every time I lean back. It's trying to dump me!"
    ],
    [
     "S",
     "calm",
-    "One end has no bite on the ground. Shifting weight pries that end up, and the other end dips."
+    "The far end sits off the dirt. Move six inches left."
    ],
    [
     "Q",
-    "calm",
-    "That unsettled end and I are having a disagreement. I move, it lifts, and I get the whole argument again."
+    "laugh",
+    "Now it's steady. Look at me, winning a fight against a dead tree."
    ]
   ],
   "context": "camp",
@@ -175,25 +180,25 @@ const TALKS=[
    "Q",
    "S"
   ],
-  "gate": "unobserved-C66"
+  "gate": null
  },
  {
   "id": "A61",
   "lines": [
    [
     "Q",
-    "calm",
-    "My jaw is still clenched from the fight. Everything else sat down, and this hinge never got the message."
+    "tired",
+    "My jaw's still locked tight from that room. Everything else relaxed except my face."
    ],
    [
     "S",
     "calm",
-    "A held clench keeps the muscles shortened. The joint stays set after the hitting ends, until that brace lets go."
+    "You braced through the whole fight. Drop your shoulders and unclench."
    ],
    [
     "Q",
-    "calm",
-    "The brace is still on duty, then. I'm working the hinge, and it still feels like it is waiting for another blow."
+    "happy",
+    "Ah, much better. Didn't even notice I was still ready to bite something."
    ]
   ],
   "context": "after-fight",
@@ -201,61 +206,62 @@ const TALKS=[
    "Q",
    "S"
   ],
-  "gate": "unobserved-A61"
+  "gate": null
  },
  {
   "id": "A62",
   "lines": [
    [
     "Q",
-    "calm",
-    "My belt climbed during the scramble. I'm straightening it before it cuts any higher."
+    "tired",
+    "My belt climbed halfway up my ribs in that fight. Hang on, I'm fixing it."
    ],
    [
     "A",
-    "calm",
-    "You finished a fight and immediately started arranging a belt. As if the last work that mattered was how neat the strap looks."
+    "angry",
+    "We're still in the hall and you're primping your strap."
    ],
    [
     "Q",
-    "calm",
-    "The scramble rode the belt higher as I stayed upright. I'm sliding it down so it stops cutting in."
+    "angry",
+    "It's digging into my ribs, {A}! I'd like to breathe before the next door."
    ],
    [
-    "A",
+    "S",
     "calm",
-    "Set the buckle. Neatening a belt now will not impress me."
+    "A twisted belt snags a draw, {A}. Let her square it."
    ]
   ],
   "context": "after-fight",
   "speakers": [
    "Q",
+   "S",
    "A"
   ],
-  "gate": "unobserved-A62"
+  "gate": null
  },
  {
   "id": "A63",
   "lines": [
    [
     "S",
-    "calm",
-    "Dirt is heaped where feet scuffed during the clash. Dragging steps shove grit into a ridge that was flat before."
+    "thinking",
+    "Our boots kicked loose gravel right across the threshold."
    ],
    [
     "A",
-    "calm",
-    "You pointed at a ridge of dirt and made it my next job. I am not taking a rake to grit the scramble piled."
+    "angry",
+    "I fought in it. I'm not sweeping it."
    ],
    [
     "S",
     "calm",
-    "The heap is still there. What the scramble piled will stay in that line until something flattens it."
+    "No one asked you to sweep. Watch your footing if we retreat this way."
    ],
    [
     "A",
     "calm",
-    "Leave the grit where the feet put it. I am not flattening dirt after a fight."
+    "Fair. I'll remember."
    ]
   ],
   "context": "after-fight",
@@ -263,30 +269,30 @@ const TALKS=[
    "S",
    "A"
   ],
-  "gate": "unobserved-A63"
+  "gate": null
  },
  {
   "id": "A64",
   "lines": [
    [
     "Q",
-    "calm",
-    "My forearm found the wall the hard way. It is one long sting where I grazed the stone."
+    "sad",
+    "Ow... scraped my forearm right along the stonework. That's gonna sting all day."
    ],
    [
     "S",
     "calm",
-    "A long graze pulls when the arm bends. The hurt lives in that scraped strip of skin, not in anything opened underneath."
+    "Shallow graze. The skin is intact underneath, though it will pull when you bend."
    ],
    [
     "Q",
-    "calm",
-    "I collected a sting I never meant to keep. I'll give this arm a quieter job than reaching for a while."
+    "happy",
+    "Glad it's shallow. I'll just give this arm light duty for a bit."
    ],
    [
     "S",
-    "calm",
-    "Each bend will ask that strip again. The protest stays in the scraped skin."
+    "tired",
+    "Keep dirt out of it and it will quiet down."
    ]
   ],
   "context": "after-fight",
@@ -294,30 +300,30 @@ const TALKS=[
    "Q",
    "S"
   ],
-  "gate": "unobserved-A64"
+  "gate": null
  },
  {
   "id": "A65",
   "lines": [
    [
     "Q",
-    "calm",
-    "My ankle took a wrong turn in the scramble. I'm turning it back through the path it missed."
+    "tired",
+    "Rolled my ankle on a loose stone back there. Testing it out... yeah, it'll hold."
    ],
    [
     "A",
     "calm",
-    "You walked away from the fight on that ankle. Now you keep rolling it like I should supervise the turn."
+    "Don't hide a limp. Tell me now if it won't hold weight."
    ],
    [
     "Q",
-    "calm",
-    "The scramble pulled it off its path. I'm checking that the joint still follows when I ask it to turn."
+    "happy",
+    "It'll hold, promise! Just needed a second to stop grumbling."
    ],
    [
     "A",
-    "calm",
-    "Stop rotating it for my benefit. I did not stay through a fight to be shown a twist."
+    "sad",
+    "Good. Bad ankles get people killed down here."
    ]
   ],
   "context": "after-fight",
@@ -325,30 +331,30 @@ const TALKS=[
    "Q",
    "A"
   ],
-  "gate": "unobserved-A65"
+  "gate": null
  },
  {
   "id": "A66",
   "lines": [
    [
     "S",
-    "calm",
-    "A slat was knocked during the fight and left a seam. A thin stripe of light is still using that gap."
+    "thinking",
+    "A board knocked loose on that partition. Light is leaking right through the crack."
    ],
    [
     "A",
-    "calm",
-    "You want that stripe gone, take it up with the slat. I am not climbing over there to press a board back into its seat."
+    "tired",
+    "Leave it. I'm not playing carpenter in a dungeon."
    ],
    [
     "S",
     "calm",
-    "Until the slat sits again, air and light will keep using that seam. The gap does not close on its own."
+    "If light gets in, eyes can look through. Keep your back off that wall."
    ],
    [
     "A",
     "calm",
-    "Leave the seam. I finished fighting. Plugging that stripe is not a chore I am taking up."
+    "Point taken. Stay clear of the seam."
    ]
   ],
   "context": "after-fight",
@@ -356,30 +362,30 @@ const TALKS=[
    "S",
    "A"
   ],
-  "gate": "unobserved-A66"
+  "gate": null
  },
  {
   "id": "T58",
   "lines": [
    [
     "Q",
-    "calm",
-    "This bench just pinched me. Something in the board caught the back of my leg and will not let go."
+    "shock",
+    "Ow! This bench just bit the back of my leg!"
    ],
    [
     "S",
     "calm",
-    "The board has raised a sliver. Sitting still holds that catch against the same place."
+    "Raised grain on the plank. Lift straight up instead of sliding."
    ],
    [
     "Q",
-    "calm",
-    "I only meant to sit. Now a raised bit of bench has claimed a piece of my stocking."
+    "sad",
+    "Too late, it's already snagged my good stocking. I'm gonna miss this pair!"
    ],
    [
     "S",
-    "calm",
-    "Lifted grain snags and stays. As long as you hold that seat, the catch remains on that same spot."
+    "tired",
+    "Slide over one seat. The next board is planed smooth."
    ]
   ],
   "context": "tavern",
@@ -387,30 +393,30 @@ const TALKS=[
    "Q",
    "S"
   ],
-  "gate": "unobserved-T58"
+  "gate": null
  },
  {
   "id": "T59",
   "lines": [
    [
     "Q",
-    "calm",
-    "My own cup shed on me. I only lifted it, and a few drops caught my hand."
+    "sad",
+    "Aw, my cup dribbled on my knuckles and I didn't even tilt it!"
    ],
    [
     "A",
-    "calm",
-    "You lifted your own cup and painted your hand with it. Now you want sympathy for a few drops you spilled."
+    "tired",
+    "Fill it less next time. Wipe it and move on."
    ],
    [
     "Q",
-    "calm",
-    "The rim shed when the cup left the table. A few drops escaped the lift. That is not me pouring a mess on purpose."
+    "laugh",
+    "Easy for you to say, your mug's got a lip like a bucket. Mine's got attitude."
    ],
    [
     "A",
     "calm",
-    "Wipe your hand. Those drops you spilled are not a loss I mean to share."
+    "Here. Use a rag before the table gets sticky."
    ]
   ],
   "context": "tavern",
@@ -418,30 +424,30 @@ const TALKS=[
    "Q",
    "A"
   ],
-  "gate": "unobserved-T59"
+  "gate": null
  },
  {
   "id": "T60",
   "lines": [
    [
     "S",
-    "calm",
-    "The floorboard under this bench creaks each time someone shifts. The plank has lifted, and the same loose board answers whenever weight moves over it."
+    "tired",
+    "The plank under this bench groans every time anyone breathes."
    ],
    [
     "A",
-    "calm",
-    "A creak is not a duty. Every shift that plank makes is not a summons I have to answer."
+    "angry",
+    "It's an old tavern. Floors creak. Ignore it."
    ],
    [
     "S",
     "calm",
-    "The same plank will complain at the next shift. A lifted board repeats that sound as long as it stays loose."
+    "I am ignoring it. That does not stop it from answering every shift."
    ],
    [
     "A",
-    "calm",
-    "Keep the complaint with the plank. I did not agree to quiet this floor."
+    "tired",
+    "Drink faster, then. You'll notice it less."
    ]
   ],
   "context": "tavern",
@@ -449,25 +455,25 @@ const TALKS=[
    "S",
    "A"
   ],
-  "gate": "unobserved-T60"
+  "gate": null
  },
  {
   "id": "T61",
   "lines": [
    [
     "Q",
-    "calm",
-    "This bit of cord keeps going around my finger. I stayed in the seat. The cord is doing the traveling for me."
+    "happy",
+    "Look, I've wound this bit of cord around my finger six times. Still waiting."
    ],
    [
     "S",
     "calm",
-    "The circling stays in your fingers. The finish of the work stays at the station."
+    "Your finger is turning pale. Unwind it."
    ],
    [
     "Q",
-    "calm",
-    "The finish can stay where it is. I'm not sending a bit of cord over there to argue with it."
+    "laugh",
+    "Oops, good catch. Guess I'll find a safer way to be bored."
    ]
   ],
   "context": "craft-wait",
@@ -482,23 +488,23 @@ const TALKS=[
   "lines": [
    [
     "Q",
-    "calm",
-    "I almost let a yawn out. Sitting still this long watered my eyes before I could hide it."
+    "tired",
+    "I tried to swallow a yawn and now my eyes are watering. Don't look at me."
    ],
    [
     "A",
     "calm",
-    "You tried to hide a yawn and only halfway managed it. The long sit leaked out through your eyes anyway."
+    "You're sitting here crying over a bench wait."
    ],
    [
     "Q",
-    "calm",
-    "The yawn came up from the long sit. I tried to swallow it. My eyes watered anyway, and that was not me sending a request across the table."
+    "laugh",
+    "I'm not crying! It's a trapped yawn! They escape out the eyes, everybody knows that."
    ],
    [
     "A",
-    "calm",
-    "Swallow the next yawn whole. Do not bring the leftover water to this table."
+    "tired",
+    "Just yawn like a normal person."
    ]
   ],
   "context": "craft-wait",
@@ -513,23 +519,23 @@ const TALKS=[
   "lines": [
    [
     "S",
-    "calm",
-    "They fetched another tool and never looked over. They are still preparing or continuing the work, not handing it over."
+    "thinking",
+    "They just reached for a fresh file. We are not next."
    ],
    [
     "A",
-    "calm",
-    "Their hands found another tool, and you delivered a verdict that this table is still not next."
+    "angry",
+    "Good. Means they aren't rushing our gear."
    ],
    [
     "S",
     "calm",
-    "A new tool taken up means they remain in prep or continuation. Nothing has been handed to this table."
+    "True. Sloppy edge work costs more than ten minutes on a bench."
    ],
    [
     "A",
     "calm",
-    "A swapped tool does not get to tell this table it has been passed over. That swap is not their answer to this bench."
+    "Now you're talking sense."
    ]
   ],
   "context": "craft-wait",

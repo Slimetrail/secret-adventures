@@ -27,10 +27,10 @@ test("zones 1-4 hallway and room fights are identical to live VER 102 (same seed
  a.equal(n,480);
 });
 test("zone 5 kinds carry one mechanic each; zone 4 table unchanged",()=>{
- a.deepEqual(R.MECH[4],["charge","dive","scales","stone","venom","warcry","shell"]);
- a.deepEqual(R.MECH[5],["gaze","breath","regrow","dive","hide","burn","veil"]);
- a.deepEqual(R.MONSTERS[5],["Basilisk","Dragon","Hydra","Wyvern","Chimera","Salamander","Shadow drake"]);
- for(let k=0;k<7;k++){const m=R.makeMonster(5,k,45,0.5,"normal");a.equal(m.mech,R.MECH[5][k]);a.equal(m.zone,5);}
+ a.deepEqual(R.MECH[4],["charge","dive","scales","stone","venom","warcry","shell","scales","venom","stone"]);
+ a.deepEqual(R.MECH[5],["gaze","breath","regrow","dive","hide","burn","veil","burn","gaze","hide"]);
+ a.deepEqual(R.MONSTERS[5],["Basilisk","Dragon","Hydra","Wyvern","Chimera","Salamander","Shadow drake","Ash phoenix","Gorgon","Grave behemoth"]);
+ for(let k=0;k<10;k++){const m=R.makeMonster(5,k,45,0.5,"normal");a.equal(m.kind,k);a.equal(m.mech,R.MECH[5][k]);a.equal(m.zone,5);}
  a.equal(R.ARMOR.hide,.5);a.equal(R.ARMOR.iron,.5);
 });
 const P=()=>party(R,48);

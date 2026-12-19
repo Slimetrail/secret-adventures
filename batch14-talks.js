@@ -22,7 +22,7 @@ const TALKS=[
    ],
    [
     "S",
-    "calm",
+    "thinking",
     "The air this deep holds damp. Four of the parties I came in with stopped lighting fires past this point. They hoped the dark would overlook them."
    ],
    [
@@ -53,23 +53,13 @@ const TALKS=[
   "place": "PLACE: secret-adventures / z4-banter-02 / dialogue / text / Z4B02",
   "lines": [
    [
-    "H",
-    "calm",
-    "I can't sleep. Every camp, home feels a day farther off."
-   ],
-   [
     "Q",
-    "calm",
-    "Then stay up with me. I'm awful at sleeping too. I count monsters, and they never jump the fence."
-   ],
-   [
-    "H",
-    "happy",
-    "That's the worst way to count anything."
+    "tired",
+    "Still awake? Good. I'm awful at sleeping too. I count monsters, and they never jump the fence."
    ],
    [
     "S",
-    "calm",
+    "thinking",
     "Counting is sound. Rest is also sound. At present the two of you are managing neither."
    ],
    [
@@ -96,7 +86,7 @@ const TALKS=[
    ],
    [
     "S",
-    "calm",
+    "thinking",
     "We have food for six more days, and none of us is bleeding."
    ],
    [
@@ -133,7 +123,7 @@ const TALKS=[
    ],
    [
     "S",
-    "calm",
+    "sad",
     "They are heavier at this depth. A party I traveled with lost its shield-bearer to one of those, at roughly this point."
    ],
    [
@@ -148,7 +138,7 @@ const TALKS=[
    ],
    [
     "Q",
-    "happy",
+    "laugh",
     "Staring is a medical skill. Ask anyone I've stared at."
    ]
   ]
@@ -164,23 +154,13 @@ const TALKS=[
   "place": "PLACE: secret-adventures / z4-banter-05 / dialogue / text / Z4B05",
   "lines": [
    [
-    "H",
-    "shock",
-    "Mira, you went down. You didn't get up for a long time."
-   ],
-   [
     "Q",
-    "calm",
-    "I got up eventually. That counts. I'm calling it a very dramatic nap."
-   ],
-   [
-    "H",
-    "calm",
-    "It didn't feel like a nap from where I was standing."
+    "tired",
+    "Hey, quit staring. I got up eventually. That counts. I'm calling it a very dramatic nap."
    ],
    [
     "S",
-    "calm",
+    "thinking",
     "She was down for less time than you think. Fear stretches the count. Even so, the next one should be shorter."
    ],
    [
@@ -202,7 +182,7 @@ const TALKS=[
   "lines": [
    [
     "S",
-    "calm",
+    "thinking",
     "We fight better than we did two taverns ago. Whether better is enough down here remains open."
    ],
    [
@@ -211,14 +191,9 @@ const TALKS=[
     "Open's good. Open means maybe. I love maybe."
    ],
    [
-    "H",
-    "calm",
-    "I'd like a little more than maybe before the next one."
-   ],
-   [
     "Q",
     "calm",
-    "Then we earn it. One fight at a time. You're doing great, by the way. Somebody should say it."
+    "And if you want more than maybe, we earn it. One fight at a time. You're doing great, by the way. Somebody should say it."
    ]
   ]
  },
@@ -239,7 +214,7 @@ const TALKS=[
    ],
    [
     "S",
-    "calm",
+    "sad",
     "One this close to the deep end. People who camp here count who comes back. They have stopped expecting many."
    ],
    [
@@ -265,23 +240,18 @@ const TALKS=[
   "place": "PLACE: secret-adventures / z4-banter-08 / dialogue / text / Z4B08",
   "lines": [
    [
-    "H",
-    "calm",
-    "I keep counting the coin. Half of this was supposed to go home."
-   ],
-   [
     "Q",
     "calm",
-    "Then we'll find more. Deeper's where the good stuff is, right? Also I'm hungry, which is unrelated."
+    "Quit counting the coin. We'll find more. Deeper's where the good stuff is, right? Also I'm hungry, which is unrelated."
    ],
    [
     "S",
-    "calm",
+    "thinking",
     "Related, in fact. Food keeps us standing, and standing is what carries coin home."
    ],
    [
     "Q",
-    "happy",
+    "laugh",
     "She agreed with me. Out loud. Somebody mark the date."
    ]
   ]
@@ -298,7 +268,7 @@ const TALKS=[
   "lines": [
    [
     "S",
-    "calm",
+    "sad",
     "This wall has a name cut into it. I watched him carve it, the night before we went on."
    ],
    [
@@ -312,13 +282,8 @@ const TALKS=[
     "No. We can still use it. It is the only cover in this hall."
    ],
    [
-    "H",
-    "calm",
-    "Only if you want to. Nobody needs to be brave about a wall."
-   ],
-   [
     "Q",
-    "happy",
+    "calm",
     "I'll keep my elbows off his name. That's the deal, wall."
    ]
   ]
@@ -340,7 +305,7 @@ const TALKS=[
    ],
    [
     "S",
-    "calm",
+    "thinking",
     "Spikes catch on straps and doorframes. Of the armor I have seen fail down here, most failed at a joint someone had decorated."
    ],
    [
@@ -371,29 +336,19 @@ const TALKS=[
   "place": "PLACE: secret-adventures / z4-banter-11 / dialogue / text / Z4B11",
   "lines": [
    [
-    "H",
-    "calm",
-    "Before we sleep... do either of you ever think we should've turned back?"
-   ],
-   [
     "Q",
-    "calm",
-    "Every morning, for about a breath. Then I remember turning back is boring."
+    "tired",
+    "Do I ever think we should've turned back? Every morning, for about a breath. Then I remember turning back is boring."
    ],
    [
     "S",
-    "calm",
+    "thinking",
     "Turning back from here is also a long walk past everything we have already angered. Forward is not safer. It is shorter."
-   ],
-   [
-    "H",
-    "calm",
-    "Shorter. I'll take that. Thanks for being honest, both of you."
    ],
    [
     "Q",
     "happy",
-    "Honest and charming. She handles the honest part."
+    "Shorter, honest, and charming. She handles the honest part."
    ]
   ]
  },
@@ -414,7 +369,7 @@ const TALKS=[
    ],
    [
     "S",
-    "calm",
+    "tired",
     "It was. Then you stopped, and the quiet in this place was worse. Continue."
    ],
    [
@@ -456,12 +411,12 @@ const TALKS=[
    ],
    [
     "A",
-    "calm",
+    "tired",
     "Watching the dark. You'd miss a monster if it walked up and gave its name."
    ],
    [
     "Q",
-    "calm",
+    "happy",
     "Then it's lucky I've got you to growl at it first. Eat, grumpy. Burnt's still food."
    ]
   ]
@@ -483,12 +438,12 @@ const TALKS=[
    ],
    [
     "S",
-    "calm",
+    "thinking",
     "Parties that skipped rest at this depth moved faster. For about two rooms. I walked with three of them."
    ],
    [
     "A",
-    "calm",
+    "angry",
     "And you still sleep fine. Must be nice, keeping the dead like a ledger."
    ],
    [
@@ -553,18 +508,18 @@ const TALKS=[
     "It was a real one! It just turned out to be a very small real one."
    ],
    [
-    "H",
+    "S",
     "calm",
-    "Brunn, she went toward it so it wouldn't reach us. Mira, next time wake one of us first."
+    "She went toward it so it would not reach the camp. Still, next time wake someone first."
    ],
    [
     "Q",
-    "calm",
+    "happy",
     "Fine. Deal. I'll wake him. Loudly."
    ],
    [
     "S",
-    "calm",
+    "tired",
     "Wake me instead. I would like to sleep through at least one of these."
    ]
   ]
@@ -591,7 +546,7 @@ const TALKS=[
    ],
    [
     "A",
-    "calm",
+    "tired",
     "I didn't ask for that."
    ],
    [
@@ -613,7 +568,7 @@ const TALKS=[
   "lines": [
    [
     "A",
-    "happy",
+    "calm",
     "That's more like it. Something down here finally hits back properly."
    ],
    [
@@ -678,7 +633,7 @@ const TALKS=[
   "lines": [
    [
     "Q",
-    "calm",
+    "shock",
     "Hold still. Your strap's cut through. One more hit and that plate's on the floor."
    ],
    [
@@ -693,7 +648,7 @@ const TALKS=[
    ],
    [
     "A",
-    "calm",
+    "tired",
     "Still you. Tie it tight, then."
    ],
    [
@@ -715,7 +670,7 @@ const TALKS=[
   "lines": [
    [
     "A",
-    "happy",
+    "calm",
     "Decent ale. First decent thing I've found in this maze."
    ],
    [
@@ -762,7 +717,7 @@ const TALKS=[
    ],
    [
     "A",
-    "calm",
+    "tired",
     "One round. Then you stop making noise."
    ]
   ]
@@ -785,7 +740,7 @@ const TALKS=[
    ],
    [
     "S",
-    "calm",
+    "tired",
     "The room needs sleep, and fewer people pretending tomorrow is ordinary."
    ],
    [
@@ -817,18 +772,13 @@ const TALKS=[
   "place": "PLACE: secret-adventures / z4-banter-24 / dialogue / text / Z4B24",
   "lines": [
    [
-    "H",
-    "calm",
-    "Brunn. Thank you for coming with us. Nobody else here would."
-   ],
-   [
     "A",
     "angry",
-    "I didn't come for you. Don't make it something warm."
+    "Quit looking grateful. I didn't come for you. Don't make it something warm."
    ],
    [
     "Q",
-    "calm",
+    "happy",
     "He means 'you're welcome.' He just says it like a rock falling."
    ],
    [
@@ -838,7 +788,7 @@ const TALKS=[
    ],
    [
     "S",
-    "calm",
+    "thinking",
     "The tavern was sending no one. Whatever his reasons, he is a fourth pair of hands. That is the useful fact."
    ]
   ]
@@ -870,7 +820,7 @@ const TALKS=[
    ],
    [
     "A",
-    "calm",
+    "tired",
     "My head's quiet. It's yours that never shuts up."
    ],
    [
@@ -892,7 +842,7 @@ const TALKS=[
   "lines": [
    [
     "S",
-    "calm",
+    "thinking",
     "The smith has reworked that seam twice. She does not trust it yet."
    ],
    [
@@ -907,7 +857,7 @@ const TALKS=[
    ],
    [
     "A",
-    "calm",
+    "tired",
     "Fine. Let her take her time. I'm not watching."
    ]
   ]

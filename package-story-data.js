@@ -6,23 +6,23 @@
    "lines": [
     [
      "H",
-     "calm",
-     "Whoever made this was starting to lose his grip. Gives me a nasty feeling."
+     "scared",
+     "Whoever painted this was losing his grip. Gives me a nasty feeling."
+    ],
+    [
+     "H",
+     "thinking",
+     "Still put the work in, though. Hardly what I'd picture for going mad."
     ],
     [
      "H",
      "calm",
-     "Still put some effort in. I'd hoped losing your mind came with fewer chores."
+     "Doubt he left it for me."
     ],
     [
      "H",
-     "calm",
-     "No reason to think he was doing one for me, though."
-    ],
-    [
-     "H",
-     "calm",
-     "Probably just a man going mad, with a wall handy. Wish that made it easier to look at."
+     "tired",
+     "Just some man with a wall handy. Wish that made it easier to look at."
     ]
    ]
   },
@@ -31,18 +31,18 @@
    "lines": [
     [
      "H",
-     "calm",
-     "Something was going wrong in this man's head. I almost feel it when I look."
+     "scared",
+     "Something went wrong in his head. You can feel it."
     ],
     [
      "Q",
-     "calm",
-     "Oh, don't give it all your attention. This wall's taking itself terribly seriously. It'll want us to bow next."
+     "laugh",
+     "Oh, don't give it all your attention! This wall's taking itself terribly seriously. It'll want us to bow next."
     ],
     [
      "H",
      "calm",
-     "I think I'll disappoint it. A quick look's enough of that feeling."
+     "Not bowing. Let's go."
     ]
    ]
   },
@@ -51,23 +51,23 @@
    "lines": [
     [
      "S",
-     "calm",
+     "tired",
      "I have been through this room before. It felt wrong then. I would have preferred to pass it."
     ],
     [
      "H",
      "calm",
-     "Sorry. Being brought back here must be wearing thin."
+     "Sorry. Didn't know you'd seen it."
     ],
     [
      "S",
      "calm",
-     "Especially when it is every bit as unpleasant on return."
+     "It is every bit as unpleasant on return."
     ],
     [
      "H",
      "calm",
-     "And I've brought you in for another dose. We can leave."
+     "We can leave."
     ]
    ]
   },
@@ -76,18 +76,18 @@
    "lines": [
     [
      "A",
-     "calm",
-     "Keep gawking. Perhaps you'll turn a madman's scratch into something worth our time."
+     "angry",
+     "Keep gawking. Maybe a madman's scratch turns useful if you stare hard enough."
     ],
     [
      "H",
      "calm",
-     "I'm only looking. I wasn't expecting a performance, or saying it matters."
+     "Just looking. I'm done."
     ],
     [
      "A",
-     "calm",
-     "Then you've got even less excuse for keeping us here."
+     "tired",
+     "Good. Move."
     ]
    ]
   },
@@ -96,23 +96,23 @@
    "lines": [
     [
      "A",
-     "calm",
-     "A stranger lost his wits and you stop for him. My people are dead. You've picked an easy misery to care about."
+     "angry",
+     "A stranger lost his wits and you stop for him. My people are dead."
     ],
     [
      "H",
-     "calm",
-     "I care about what happened to them. This wall isn't going to help with that."
+     "sad",
+     "I know. This wall won't help them."
     ],
     [
      "A",
-     "calm",
-     "Help? Their hurt is somewhere you can't stand here and stare at."
+     "sad",
+     "Nothing in here will. Their hurt isn't painted on stone."
     ],
     [
      "H",
      "calm",
-     "You're right. I'll stop treating this pause like it costs you nothing."
+     "Right. Let's keep walking."
     ]
    ]
   },
@@ -121,18 +121,18 @@
    "lines": [
     [
      "H",
-     "calm",
-     "Feels as if he kept fighting and wore a little more of himself away each time."
+     "thinking",
+     "Looks like he kept fighting until he wore himself down to scraps."
+    ],
+    [
+     "H",
+     "tired",
+     "Expensive habit, if a wall can take that much out of you."
     ],
     [
      "H",
      "calm",
-     "Expensive habit, if a wall can get this much of you."
-    ],
-    [
-     "H",
-     "calm",
-     "Listen to me, trying to get advice out of a madman's scribbling. He probably couldn't make sense of it himself."
+     "No sense looking for advice in a madman's scrawl. Move on."
     ]
    ]
   },
@@ -141,23 +141,23 @@
    "lines": [
     [
      "H",
-     "calm",
-     "I get the feeling he kept fighting until he barely knew who he was anymore."
+     "sad",
+     "Kept fighting till he forgot who he was."
     ],
     [
      "Q",
-     "calm",
+     "happy",
      "Someone should've tapped the fight on the shoulder. 'Excuse me, you've had your turn. He's going home now.'"
     ],
     [
      "H",
-     "calm",
-     "I wish it were that easy to get someone out of it."
+     "tired",
+     "If only it worked like that."
     ],
     [
      "Q",
-     "calm",
-     "I'd start polite. Then I'd get very annoying. Hard to keep fighting with me tugging you away."
+     "laugh",
+     "I'd start polite. Then I'd get very annoying. Hard to keep fighting with me tugging your sleeve!"
     ]
    ]
   },
@@ -166,18 +166,18 @@
    "lines": [
     [
      "S",
-     "calm",
-     "This is unchanged since my last visit. We have spent the walk back for exactly the same result."
+     "tired",
+     "Unchanged since my last visit. We walked all this way for the exact same wall."
     ],
     [
      "H",
      "calm",
-     "Of course that would grate. You'd already given this room your time."
+     "Waste of a trip, then."
     ],
     [
      "S",
      "calm",
-     "Twice now. Nothing here warranted the second visit."
+     "Twice now. Nothing here warranted a second look."
     ]
    ]
   },
@@ -186,23 +186,23 @@
    "lines": [
     [
      "A",
-     "calm",
-     "A madman fouls a wall and gets a halt out of you. Easy to please, aren't you."
+     "angry",
+     "A madman fouls a wall and gets a halt out of you. Easy to please."
     ],
     [
      "H",
      "calm",
-     "Pleased? It troubles me. I stopped for myself, not because it deserved it."
+     "Caught me off guard. That's all."
     ],
     [
      "A",
-     "calm",
-     "You picked a wretched bit of nothing to occupy yourself with."
+     "tired",
+     "Wretched bit of nothing to stop for."
     ],
     [
      "H",
      "calm",
-     "It caught me off guard. That's the whole reason for the stop."
+     "Fair. Moving."
     ]
    ]
   },
@@ -211,18 +211,18 @@
    "lines": [
     [
      "A",
-     "calm",
-     "Very generous with your time for this lunatic. The dead get none of it."
+     "angry",
+     "Generous with your time for a lunatic. The dead get none of it."
     ],
     [
      "H",
-     "calm",
-     "I can't give them any more time. Looking here won't bring them back. I know that."
+     "sad",
+     "Looking here won't bring them back. I know."
     ],
     [
      "A",
-     "calm",
-     "Yet this gets your courtesy. Keep it. It's worthless to them."
+     "sad",
+     "Save your courtesy. It's worthless to them."
     ]
    ]
   },
@@ -231,23 +231,23 @@
    "lines": [
     [
      "H",
-     "calm",
-     "Whoever did this seems far gone. Hard to think of him having much of himself left."
+     "scared",
+     "Whoever did this was far gone. Hardly any of him left."
+    ],
+    [
+     "H",
+     "thinking",
+     "Like fighting was the only thought still rattling around in his skull."
+    ],
+    [
+     "H",
+     "tired",
+     "Walking all this way just to leave your last clear thought on stone. Bad place to put it."
     ],
     [
      "H",
      "calm",
-     "As though fighting was all he could think about. Even when he wasn't doing it."
-    ],
-    [
-     "H",
-     "calm",
-     "Imagine walking all this way just to leave your last sensible thought on a wall. Bad place to put it down."
-    ],
-    [
-     "H",
-     "calm",
-     "I'm guessing at a madman's thoughts. Better remember that's all I'm doing."
+     "Guessing at a madman's head. Better stop."
     ]
    ]
   },
@@ -256,18 +256,18 @@
    "lines": [
     [
      "H",
-     "calm",
-     "This feels worse than madness. As if there was hardly anyone left to be frightened by it."
+     "scared",
+     "Worse than madness. Like nobody was left inside to be scared."
     ],
     [
      "Q",
-     "calm",
-     "Maybe his hand stayed behind after the rest of him had had enough. Oh, I'd hate chasing mine back through here."
+     "laugh",
+     "Maybe his hand stayed behind after the rest of him walked out! Oh, I'd hate chasing mine back through here."
     ],
     [
      "H",
      "calm",
-     "I'd rather chase yours than think about him staying here like that. Thanks for the distraction."
+     "Rather chase yours than think about that."
     ]
    ]
   },
@@ -276,23 +276,23 @@
    "lines": [
     [
      "S",
-     "calm",
-     "I survived this stretch once. Being brought to its far end again has taught me nothing new."
+     "tired",
+     "I survived this stretch once. Walking to its far end again has taught me nothing new."
     ],
     [
      "H",
      "calm",
-     "I wasn't thinking how it would feel to have to walk it again."
+     "Sorry. Didn't think."
     ],
     [
      "S",
      "calm",
-     "Having survived it makes me familiar with it. Not willing to repeat it."
+     "Having survived a room makes me familiar with it. It does not make me eager to repeat it."
     ],
     [
      "H",
      "calm",
-     "I took that familiarity for willingness. That was unfair."
+     "Got it. We're out."
     ]
    ]
   },
@@ -301,18 +301,18 @@
    "lines": [
     [
      "A",
-     "calm",
+     "angry",
      "There's your audience, wall. One fool who thinks coming farther made you worth watching."
     ],
     [
      "H",
      "calm",
-     "You're getting no review from me. It stays ugly with or without an audience."
+     "It's ugly either way."
     ],
     [
      "A",
-     "calm",
-     "You can enjoy the ugliness alone. I'm sick of this view."
+     "tired",
+     "Enjoy it alone. I'm sick of this view."
     ]
    ]
   },
@@ -321,23 +321,23 @@
    "lines": [
     [
      "A",
-     "calm",
-     "We walk back for some stranger's leftovers. My companions were the ones worth coming back for."
+     "sad",
+     "We walk back for some stranger's leftovers. My people were the ones worth coming back for."
     ],
     [
      "H",
-     "calm",
-     "They were. Finding this instead must feel like an insult."
+     "sad",
+     "They were."
     ],
     [
      "A",
-     "calm",
+     "angry",
      "And now we're giving it words. Every one of them wasted."
     ],
     [
      "H",
      "calm",
-     "I'll leave it there. You shouldn't have to hear me make more of it."
+     "I'll drop it."
     ]
    ]
   },
@@ -346,23 +346,23 @@
    "lines": [
     [
      "H",
-     "calm",
-     "He sounds past choosing a way. Every direction's let him down."
+     "sad",
+     "Past choosing a way. Every turn let him down."
     ],
     [
      "H",
-     "calm",
+     "scared",
      "Must be awful when even turning around feels like falling for the same trick."
     ],
     [
      "H",
-     "calm",
-     "Not much chance he meant to guide anybody else, feeling like that."
+     "thinking",
+     "Doubt he meant to guide anybody, feeling like that."
     ],
     [
      "H",
-     "calm",
-     "Maybe being lost had started eating at him. That's an unpleasant maybe."
+     "tired",
+     "Being lost ate him alive. Keep moving."
     ]
    ]
   },
@@ -371,23 +371,23 @@
    "lines": [
     [
      "Q",
-     "calm",
+     "happy",
      "Oh, he's had a proper falling-out with the hallways. Won't trust a single one. They must be terrible listeners."
     ],
     [
      "H",
-     "calm",
-     "Sounds lonely, when the hallways are all you've got left to argue with."
+     "sad",
+     "Lonely, when hallways are all you've got left to argue with."
     ],
     [
      "Q",
-     "calm",
+     "thinking",
      "Mm. You'd want one to give in eventually. Just to be polite."
     ],
     [
      "H",
-     "calm",
-     "And every turn must start feeling like another refusal. Hope would have a hard time surviving that."
+     "tired",
+     "Every turn another no. Let's not stay."
     ]
    ]
   },
@@ -396,23 +396,23 @@
    "lines": [
     [
      "S",
-     "calm",
-     "I recognize this room. The same conviction that every direction is hopeless. An oppressive place to be brought back to."
+     "tired",
+     "I recognize this room. The same conviction that every direction is hopeless. An oppressive place to revisit."
     ],
     [
      "H",
      "calm",
-     "You knew exactly where we were, and I kept us here anyway."
+     "We don't have to linger."
     ],
     [
      "S",
      "calm",
-     "Yes. I recognized the despair at once. Familiarity has made it particularly tiresome."
+     "I recognized the despair at once. Familiarity has made it tiresome."
     ],
     [
      "H",
      "calm",
-     "I'll give you room. You look as if you'd rather not have me hovering too."
+     "Lead on, then."
     ]
    ]
   },
@@ -421,18 +421,18 @@
    "lines": [
     [
      "A",
-     "calm",
-     "Some wretch despairs of ever finding his way. And you settle in to enjoy it."
+     "angry",
+     "Some wretch despairs of finding his way, and you settle in to watch."
     ],
     [
      "H",
      "calm",
-     "Enjoy it? I'm troubled by him. A glance isn't a tribute, either."
+     "Just a glance."
     ],
     [
      "A",
-     "calm",
-     "Troubled. How absorbing for you. I've had my fill of his misery."
+     "tired",
+     "I've had my fill of his misery. Move."
     ]
    ]
   },
@@ -441,23 +441,23 @@
    "lines": [
     [
      "A",
-     "calm",
-     "Forget the people I came back without. We've found a stranger feeling hopeless. Much easier for you to dwell on."
+     "angry",
+     "Forget the people I came back without. We found a stranger feeling hopeless instead."
     ],
     [
      "H",
-     "calm",
-     "They're not forgotten. You shouldn't have to fight for that against a wall."
+     "sad",
+     "They're not forgotten."
     ],
     [
      "A",
-     "calm",
-     "Then quit weighing his panic against the gap in my party. He was lost. Mine are dead."
+     "sad",
+     "Quit weighing his panic against the gap in my party. He was lost. Mine are dead."
     ],
     [
      "H",
      "calm",
-     "I wasn't comparing his panic to your loss. But I hear how it sounded."
+     "I wasn't. Let's go."
     ]
    ]
   },
@@ -466,18 +466,18 @@
    "lines": [
     [
      "H",
-     "calm",
-     "Feels like he couldn't even say where he was standing anymore."
+     "thinking",
+     "Couldn't even tell where he was standing anymore."
     ],
     [
      "H",
-     "calm",
-     "Bad enough to lose your way. Losing 'here' as well seems excessive."
+     "scared",
+     "Bad enough to lose your way. Losing 'here' too is worse."
     ],
     [
      "H",
-     "calm",
-     "Except he'd have to live inside that feeling. I doubt he was thinking about anyone finding this."
+     "tired",
+     "He had to live inside that. Doubt he cared who found it."
     ]
    ]
   },
@@ -486,23 +486,23 @@
    "lines": [
     [
      "Q",
-     "calm",
+     "happy",
      "I think he's misplaced the room. That's awkward. Usually it's just a glove."
     ],
     [
      "H",
      "calm",
-     "I'd take the missing glove. Imagine standing somewhere and having no idea what somewhere means."
+     "I'd take the glove."
     ],
     [
      "Q",
-     "calm",
+     "laugh",
      "You could introduce yourself to a corner. Get acquainted. Oh, but then you'd have to remember which corner."
     ],
     [
      "H",
-     "calm",
-     "That's the part that gets me. Nothing staying familiar long enough to help."
+     "thinking",
+     "Nothing here stays put long enough to help."
     ]
    ]
   },
@@ -511,18 +511,18 @@
    "lines": [
     [
      "S",
-     "calm",
+     "tired",
      "Another party brought me through this man's disorientation once. I object to spending my feet on it twice."
     ],
     [
      "H",
      "calm",
-     "Fair. You sound tired of being led into somebody else's confusion."
+     "Fair. Moving on."
     ],
     [
      "S",
      "calm",
-     "Precisely. He had lost his sense of place. I recall that quite distinctly."
+     "He had lost his sense of place. I recall that quite distinctly."
     ]
    ]
   },
@@ -531,23 +531,23 @@
    "lines": [
     [
      "A",
-     "calm",
-     "He can't work out where he is. Naturally, we should root ourselves here beside his stupidity."
+     "angry",
+     "He can't work out where he is. So naturally we root ourselves beside his stupidity."
     ],
     [
      "H",
      "calm",
-     "The room hasn't earned our time. I'm not trying to sell you on it."
+     "Not selling you on it."
     ],
     [
      "A",
-     "calm",
-     "Good. His confusion is dull enough without you dressing it up."
+     "tired",
+     "Good. His confusion's dull enough."
     ],
     [
      "H",
      "calm",
-     "Then you won't get a grand explanation. It unsettled me; that's all I had."
+     "Let's walk."
     ]
    ]
   },
@@ -556,18 +556,18 @@
    "lines": [
     [
      "A",
-     "calm",
-     "A fool who can't place himself. Is this what I get instead of the companions I can't go back for?"
+     "sad",
+     "A fool who can't place himself. That's what I get instead of the people I can't go back for."
     ],
     [
      "H",
-     "calm",
-     "No. You lost people you knew. Finding a stranger's confusion must feel brutally small beside that."
+     "sad",
+     "No. This is nothing beside them."
     ],
     [
      "A",
-     "calm",
-     "Small enough to pass over. They had names. He can keep his bewilderment."
+     "angry",
+     "They had names. He can keep his bewilderment."
     ]
    ]
   },
@@ -576,23 +576,23 @@
    "lines": [
     [
      "H",
-     "calm",
-     "He seems to have tried leaving himself directions. Couldn't quite hold on to what he meant."
+     "thinking",
+     "Tried leaving himself directions. Couldn't hold on to what he meant."
     ],
     [
      "H",
-     "calm",
-     "Perhaps he came back and doubted his own advice."
+     "scared",
+     "Came back and doubted his own notes, maybe."
     ],
     [
      "H",
-     "calm",
-     "Unfortunate guide to be stuck with. Can't even sack him."
+     "tired",
+     "Awful guide to be stuck with. Can't even fire him."
     ],
     [
      "H",
-     "calm",
-     "Poor man. Struggling to keep himself straight, not showing me around."
+     "sad",
+     "Poor man. Just trying to keep himself straight."
     ]
    ]
   },
@@ -601,18 +601,18 @@
    "lines": [
     [
      "Q",
-     "calm",
+     "happy",
      "He tried leaving himself reminders, then got suspicious of the fellow leaving them. Oh dear. Awkward when it's you."
     ],
     [
      "H",
-     "calm",
-     "It is. If he couldn't trust his own directions, the effort must have frightened him more."
+     "scared",
+     "Worse if he couldn't trust his own hand."
     ],
     [
      "Q",
-     "calm",
-     "I'd want to tell him he meant well. Though he'd probably want that in writing. No, wait. That starts it again."
+     "laugh",
+     "I'd want to tell him he meant well. Though he'd probably want that in writing—no, wait, that starts it all over again!"
     ]
    ]
   },
@@ -621,13 +621,13 @@
    "lines": [
     [
      "S",
-     "calm",
+     "tired",
      "I remember his attempt to leave directions. It was confused on my previous visit. It remains confused."
     ],
     [
      "H",
      "calm",
-     "And now you're watching me puzzle over an effort you've already sat through."
+     "Already sat through this one, huh."
     ],
     [
      "S",
@@ -637,7 +637,7 @@
     [
      "H",
      "calm",
-     "You were ahead of me before we stopped. I'll catch up without crowding you."
+     "I'll catch up."
     ]
    ]
   },
@@ -646,18 +646,18 @@
    "lines": [
     [
      "A",
-     "calm",
-     "His own directions defeated him. What a fine guide you've brought me to study."
+     "angry",
+     "His own directions defeated him. Fine guide you brought me to study."
     ],
     [
      "H",
      "calm",
-     "You can put away the praise. I haven't built a plan around them."
+     "Not building a plan on it."
     ],
     [
      "A",
-     "calm",
-     "A plan would at least be something to tear apart. This is just tedious."
+     "tired",
+     "A plan I could at least tear apart. This is just tedious."
     ]
    ]
   },
@@ -666,23 +666,23 @@
    "lines": [
     [
      "A",
-     "calm",
+     "sad",
      "Go on. Watch him fail to mark a way. My people could have used a way home."
     ],
     [
      "H",
      "calm",
-     "I wish they'd had one. I wouldn't pretend this could have served them."
+     "I wish they'd had one."
     ],
     [
      "A",
-     "calm",
+     "sad",
      "Pretend all you like. I ran. That's the part you won't rub out here."
     ],
     [
      "H",
      "calm",
-     "You ran, and you're still carrying it. I'm not standing here to judge you for surviving."
+     "I'm not judging you for it."
     ]
    ]
   },
@@ -691,23 +691,23 @@
    "lines": [
     [
      "H",
-     "calm",
-     "Maybe he was imagining himself free. Still lost, but tired of being there even in his head."
+     "sad",
+     "Picturing himself free. Still lost, just tired of being here even in his head."
     ],
     [
      "H",
-     "calm",
-     "Wanting an exit badly enough to picture it doesn't give you one."
+     "tired",
+     "Wanting an exit doesn't make one."
     ],
     [
      "H",
-     "calm",
-     "Though I suppose the mind gets impatient and starts making its own arrangements."
+     "thinking",
+     "The mind gets impatient and draws its own doors."
     ],
     [
      "H",
-     "calm",
-     "His feet would still be stuck here. That's what makes the thought so uncomfortable."
+     "scared",
+     "Feet still stuck on the stone, though."
     ]
    ]
   },
@@ -716,23 +716,23 @@
    "lines": [
     [
      "Q",
-     "calm",
+     "happy",
      "Oh. He's daydreaming himself out. His feet haven't been invited yet."
     ],
     [
      "H",
-     "calm",
-     "That almost sounds pleasant. Until he has to stop imagining it."
+     "sad",
+     "Nice, till he had to stop."
     ],
     [
      "Q",
-     "calm",
-     "I'd try to keep the dream going. Add a door that holds itself open. Very well-mannered door."
+     "laugh",
+     "I'd keep the dream going! Add a door that holds itself open. Very well-mannered door."
     ],
     [
      "H",
-     "calm",
-     "And waking up still lost would be worse. I hope he could stop himself before that."
+     "tired",
+     "Waking up still lost would hurt worse."
     ]
    ]
   },
@@ -741,23 +741,23 @@
    "lines": [
     [
      "S",
-     "calm",
+     "tired",
      "This far in, the same suggestion of escape. I passed it before. On return it is still only a suggestion."
     ],
     [
      "H",
      "calm",
-     "An unpleasant thing to be led back toward, when you've already felt the letdown."
+     "Cheap trick of a wall."
     ],
     [
      "S",
      "calm",
-     "Which is why I keep my distance from the invitation. An imagined departure is a particularly cheap lure."
+     "Precisely. An imagined departure is a cheap lure. I keep my distance."
     ],
     [
      "H",
      "calm",
-     "I'll stay beside you, then. You look ready to bite if I lean toward it."
+     "Right behind you."
     ]
    ]
   },
@@ -766,18 +766,18 @@
    "lines": [
     [
      "A",
-     "calm",
+     "angry",
      "A trapped fool dreams up an escape. There's your hope. Try walking through it."
     ],
     [
      "H",
      "calm",
-     "Keep that challenge. I wasn't offering either of us an exit, or hope to go with it."
+     "Nobody's offering an exit."
     ],
     [
      "A",
-     "calm",
-     "Then we're left with his little fantasy. I've seen enough."
+     "tired",
+     "Just his little fantasy, then. Seen enough."
     ]
    ]
   },
@@ -786,23 +786,23 @@
    "lines": [
     [
      "A",
-     "calm",
-     "He gets to dream about escaping. My whole party died in here. Makes his little dream hard to stomach."
+     "angry",
+     "He gets to dream about escaping. My whole party died in here. Hard to stomach."
     ],
     [
      "H",
-     "calm",
-     "I can understand that. An escape in his head gives your people nothing."
+     "sad",
+     "His dream gives them nothing."
     ],
     [
      "A",
-     "calm",
-     "And you won't count it as theirs. They didn't get out."
+     "sad",
+     "And don't count it as theirs. They didn't get out."
     ],
     [
      "H",
      "calm",
-     "No. I'll keep that separate. I won't borrow his dream for them."
+     "I won't."
     ]
    ]
   },
@@ -811,23 +811,23 @@
    "lines": [
     [
      "H",
-     "calm",
-     "The break has let something loose. Something fully grown into trouble."
+     "scared",
+     "The break let something loose. Fully grown into trouble."
+    ],
+    [
+     "H",
+     "tired",
+     "Shows up ready for work. More prepared than I am."
+    ],
+    [
+     "H",
+     "thinking",
+     "Panic won't wait for me to catch up."
     ],
     [
      "H",
      "calm",
-     "Apparently danger arrives ready for work. More prepared than I am."
-    ],
-    [
-     "H",
-     "calm",
-     "Panic doesn't arrange itself into steps just because I've arrived."
-    ],
-    [
-     "H",
-     "calm",
-     "Better keep that doubt. I've understood very little beyond 'already out.'"
+     "All I know for sure is it's already out. Keep moving."
     ]
    ]
   },
@@ -836,23 +836,23 @@
    "lines": [
     [
      "Q",
-     "calm",
-     "Oh, the crystal's made company. Awful company. Skipped the awkward introductions, too."
+     "shock",
+     "Oh, the crystal's made company. Awful company. Skipped the awkward introductions, too!"
     ],
     [
      "H",
-     "calm",
-     "I'd rather have had the awkward part. This feels well past meeting it politely."
+     "scared",
+     "I'd have taken the awkward part."
     ],
     [
      "Q",
-     "calm",
-     "Mm. Straight to pretending we haven't noticed each other, then. I'm excellent at that. Usually with chores."
+     "laugh",
+     "Straight to pretending we haven't noticed each other, then! I'm great at that. Usually with chores."
     ],
     [
      "H",
-     "calm",
-     "I wish this felt like something we could quietly avoid."
+     "tired",
+     "Doubt this one lets us walk past."
     ]
    ]
   },
@@ -861,23 +861,23 @@
    "lines": [
     [
      "S",
-     "calm",
-     "Interesting. The crystal is leaking creatures, not merely loose energy. They have completed their emergence."
+     "happy",
+     "Interesting. The crystal is leaking creatures. Fully formed ones."
     ],
     [
      "H",
-     "calm",
-     "Completed. You sound absorbed by the part that makes me want to step back."
+     "scared",
+     "Fully formed. You sound pleased. I'd like to step back."
     ],
     [
      "S",
-     "calm",
-     "It establishes that the breach has been active long enough to produce a developed threat. That merits attention."
+     "thinking",
+     "The breach has been open long enough to finish them. That merits a closer look."
     ],
     [
      "H",
      "calm",
-     "All right. I'll try to listen without mistaking your interest for good news."
+     "Look, then. I'll stand back here."
     ]
    ]
   },
@@ -886,23 +886,23 @@
    "lines": [
     [
      "S",
-     "calm",
-     "A leak with creatures already free of it. Yet we missed the earlier rooms; I cannot account for the transition. Irritating."
+     "thinking",
+     "A leak with creatures already free of it. Yet we skipped the earlier rooms; I have no bridge to how this started. Irritating."
     ],
     [
      "H",
      "calm",
-     "It must be hard to get curious about this and keep running into what we skipped."
+     "Missing pieces."
     ],
     [
      "S",
-     "calm",
-     "Curiosity is abundant. Evidence connecting this to the preceding account is not."
+     "tired",
+     "Curiosity is abundant. Evidence connecting this to the earlier rooms is not."
     ],
     [
      "H",
      "calm",
-     "Then I'll leave that part open, however badly I want an answer."
+     "Leave it open, then."
     ]
    ]
   },
@@ -911,18 +911,18 @@
    "lines": [
     [
      "A",
-     "calm",
-     "A leak that has finished breeding trouble. Naturally you plant yourself before the drawing. Easily detained, aren't you."
+     "angry",
+     "A leak that finished breeding trouble. And here you plant yourself in front of the drawing."
     ],
     [
      "H",
      "calm",
-     "You mistook my hesitation for admiration. I expected no entertainment here."
+     "Not admiring it. Just looking."
     ],
     [
      "A",
-     "calm",
-     "Admiration would be pathetic. Lingering without even that is worse."
+     "tired",
+     "Lingering without even admiring it is worse. Move."
     ]
    ]
   },
@@ -931,23 +931,23 @@
    "lines": [
     [
      "A",
-     "calm",
-     "Here. Have a stranger's leak instead of my dead companions. See how well it fills the places beside me."
+     "angry",
+     "Here. A stranger's leak instead of my dead companions. See how well it fills the space beside me."
     ],
     [
      "H",
-     "calm",
-     "It can't. And I hate that stopping here made it sound as if I thought it could."
+     "sad",
+     "It can't."
     ],
     [
      "A",
-     "calm",
-     "They were people. This finished horror on a wall isn't the absence I wake up with."
+     "sad",
+     "They were people. Some finished horror on a wall isn't what I wake up missing."
     ],
     [
      "H",
      "calm",
-     "That absence belongs to them. I won't put this in their place."
+     "I know. Let's go."
     ]
    ]
   },
@@ -956,18 +956,18 @@
    "lines": [
     [
      "H",
-     "calm",
-     "This danger hasn't finished becoming anything yet."
+     "thinking",
+     "This one hasn't finished becoming anything yet."
     ],
     [
      "H",
-     "calm",
-     "I'd like that to be reassuring. 'Undecided about how to kill me' isn't much of an improvement."
+     "scared",
+     "Undecided about how to kill me. Hardly reassuring."
     ],
     [
      "H",
-     "calm",
-     "Whatever it becomes, the crystal is still letting it loose. That's enough to be uneasy about."
+     "tired",
+     "Crystal's still letting it loose either way. Enough to keep my hand near my weapon."
     ]
    ]
   },
@@ -976,23 +976,23 @@
    "lines": [
     [
      "Q",
-     "calm",
-     "We've interrupted trouble while it's thinking. Rude of us. Oh, it hasn't settled on itself yet."
+     "happy",
+     "We've interrupted trouble while it's thinking! Rude of us. Oh, it hasn't settled on a shape yet."
     ],
     [
      "H",
-     "calm",
-     "I hope we haven't hurried it. Unfinished is frightening enough."
+     "scared",
+     "Hope we didn't hurry it."
     ],
     [
      "Q",
-     "calm",
-     "Then we ought to tiptoe. Give it ages to make up its mind. Years, if it's fussy."
+     "laugh",
+     "Tiptoe, then! Give it ages to make up its mind. Years, if it's fussy."
     ],
     [
      "H",
      "calm",
-     "I'd gladly give it years. I just wouldn't trust it to wait."
+     "I wouldn't trust it to wait."
     ]
    ]
   },
@@ -1001,17 +1001,17 @@
    "lines": [
     [
      "S",
-     "calm",
-     "These forms are still emerging. The leak appears to assemble them as it releases them."
+     "happy",
+     "These forms are still emerging. The leak appears to assemble them as it releases them. Remarkable."
     ],
     [
      "H",
-     "calm",
-     "You're following how it works. I keep wondering how soon something unfinished can hurt us."
+     "scared",
+     "How soon can something unfinished hurt us?"
     ],
     [
      "S",
-     "calm",
+     "thinking",
      "Before completion, potentially. That is precisely why the intermediate stages warrant study."
     ]
    ]
@@ -1021,18 +1021,18 @@
    "lines": [
     [
      "S",
-     "calm",
-     "Formation in progress. A useful distinction, but the rooms we omitted might tell me what changed. An unfinished argument as well as an unfinished threat."
+     "thinking",
+     "Formation in progress. Useful, though the rooms we skipped would tell me what changed before this stage."
     ],
     [
      "H",
      "calm",
-     "That sounds maddening. Especially when the tempting answer would just be a guess."
+     "Nothing to guess from."
     ],
     [
      "S",
-     "calm",
-     "Yes. More scrutiny of this stage cannot supply its missing premise. I will keep the conclusion provisional."
+     "tired",
+     "Staring harder here will not supply the missing rooms. My conclusion stays provisional."
     ]
    ]
   },
@@ -1041,23 +1041,23 @@
    "lines": [
     [
      "A",
-     "calm",
-     "It hasn't even finished becoming a menace, and you're giving it your time. Have some standards."
+     "angry",
+     "Hasn't even finished becoming a menace, and you give it your time. Have some standards."
     ],
     [
      "H",
      "calm",
-     "The stop was mine. I'm not pleading the wall's merits."
+     "My stop. Won't take long."
     ],
     [
      "A",
-     "calm",
-     "Then drag your attention away. Half-made trouble makes a miserable attraction."
+     "tired",
+     "Drag your eyes off it. Half-made trouble makes a miserable sight."
     ],
     [
      "H",
      "calm",
-     "There's no attraction to defend. You've got my attention now."
+     "Done. Moving."
     ]
    ]
   },
@@ -1066,17 +1066,17 @@
    "lines": [
     [
      "A",
-     "calm",
-     "Don't get fond of those unfinished things. My companions aren't growing back on this wall."
+     "angry",
+     "Don't get fond of those half-formed things. My people aren't growing back on this wall."
     ],
     [
      "H",
-     "calm",
-     "I wouldn't turn this into a remembrance of them. You knew people, not something I can find here."
+     "sad",
+     "I wouldn't put them next to this."
     ],
     [
      "A",
-     "calm",
+     "sad",
      "People I left behind. Dead people. Let this keep its own ugliness."
     ]
    ]
@@ -1086,23 +1086,23 @@
    "lines": [
     [
      "H",
-     "calm",
-     "Forms are coming from the break. Not merely finding their way to it."
+     "shock",
+     "They're coming out of the break itself."
+    ],
+    [
+     "H",
+     "scared",
+     "The wound's making the trouble. I'd hoped it only drew it in."
+    ],
+    [
+     "H",
+     "thinking",
+     "Doubt a cracked stone gets to pick what spills through."
     ],
     [
      "H",
      "calm",
-     "So the wound is producing the trouble. I'd been hoping it only attracted it."
-    ],
-    [
-     "H",
-     "calm",
-     "A fairly helpless sort of generosity. I doubt it gets to refuse what comes through."
-    ],
-    [
-     "H",
-     "calm",
-     "Still, a leak is all I can call it. The rest would be guessing."
+     "A leak. That's all I can call it for sure."
     ]
    ]
   },
@@ -1111,18 +1111,18 @@
    "lines": [
     [
      "Q",
-     "calm",
-     "The crystal can't keep anything to itself. Out it all comes. Terrible at secrets."
+     "happy",
+     "The crystal can't keep anything to itself. Out it all comes. Terrible at secrets!"
     ],
     [
      "H",
-     "calm",
-     "I'd prefer secrets to whatever it's giving away. Your version nearly sounds friendly."
+     "tired",
+     "I'd take secrets over whatever's spilling out."
     ],
     [
      "Q",
-     "calm",
-     "Oh, no. Very unwanted gifts. The sort you leave behind when you move."
+     "laugh",
+     "Oh, no—very unwanted gifts! The sort you leave behind when you move house."
     ]
    ]
   },
@@ -1131,23 +1131,23 @@
    "lines": [
     [
      "S",
-     "calm",
-     "There is the point of emergence. The break itself is producing the forms. That narrows the question considerably."
+     "happy",
+     "There is the point of emergence. The breach itself produces the forms. That narrows the question considerably."
     ],
     [
      "H",
-     "calm",
-     "You sound pleased to have something precise. I'm finding the precision rather unpleasant."
+     "scared",
+     "You sound pleased. I'm mostly unsettled."
     ],
     [
      "S",
-     "calm",
-     "Understandably. What appears farther out seems to issue from this breach. We can locate a source without approving of it."
+     "thinking",
+     "Understandably. What hunts farther out issues from this crack. We can locate a source without approving of it."
     ],
     [
      "H",
      "calm",
-     "I'll settle for knowing where the fear belongs. Not what the whole place means."
+     "Fair enough. At least we know where it starts."
     ]
    ]
   },
@@ -1156,23 +1156,23 @@
    "lines": [
     [
      "S",
-     "calm",
-     "The forms issue directly from the breach. A clear relationship, and still no way to align it with the earlier rooms we passed over."
+     "thinking",
+     "The forms issue directly from the breach. Clear enough—and still no way to line it up with the earlier rooms we passed over."
     ],
     [
      "H",
      "calm",
-     "That must be particularly annoying. A firm answer right where you need a connection."
+     "Firm answer, missing link."
     ],
     [
      "S",
-     "calm",
-     "Exactly. Identifying a source settles location. The missing sequence concerns how we reached this state."
+     "tired",
+     "Exactly. A source tells me where. It does not tell me how we arrived here."
     ],
     [
      "H",
      "calm",
-     "And I've been wanting one answer to do both jobs. I'll stop pressing it that far."
+     "One thing at a time."
     ]
    ]
   },
@@ -1181,18 +1181,18 @@
    "lines": [
     [
      "A",
-     "calm",
-     "Trouble pours out of a break. Riveting. Shall we rot here while you appreciate the delivery?"
+     "angry",
+     "Trouble pours out of a crack. Riveting. Shall we rot here while you admire the delivery?"
     ],
     [
      "H",
      "calm",
-     "No appreciation required, from either of us. This isn't advice I'm building a plan on."
+     "No. We're moving."
     ],
     [
      "A",
-     "calm",
-     "Good. I was beginning to think you'd chosen the wall for its company."
+     "tired",
+     "Good. Thought you'd picked the wall for company."
     ]
    ]
   },
@@ -1201,23 +1201,23 @@
    "lines": [
     [
      "A",
-     "calm",
-     "Keep watching things crawl out. Perhaps you can mistake it for my party coming back."
+     "angry",
+     "Keep watching things crawl out. Maybe you can mistake one for my party coming back."
     ],
     [
      "H",
-     "calm",
-     "I couldn't mistake this for their return. You intended that to sting, and it did."
+     "sad",
+     "I wouldn't."
     ],
     [
      "A",
-     "calm",
-     "The wall can't put them on their feet. I walked away; they never will."
+     "sad",
+     "The wall can't put them on their feet. I walked away. They never will."
     ],
     [
      "H",
      "calm",
-     "I'm sorry they're gone. Not sorry you lived. There's no bargain here that undoes either."
+     "I'm sorry they're gone. Glad you lived."
     ]
    ]
   },
@@ -1226,18 +1226,18 @@
    "lines": [
     [
      "H",
-     "calm",
-     "This seems nearer the beginning of the leak. Before it had much shape at all."
+     "thinking",
+     "Nearer the start of the leak. Barely has a shape yet."
     ],
     [
      "H",
-     "calm",
-     "An early start at being terrible. No reason to feel lucky about catching it young."
+     "scared",
+     "Catching it young doesn't make me feel lucky."
     ],
     [
      "H",
-     "calm",
-     "It's still escaping. Hasn't learned to be anything yet, but it has managed that."
+     "tired",
+     "Still escaping. Hasn't learned what it is, and it's already loose."
     ]
    ]
   },
@@ -1246,23 +1246,23 @@
    "lines": [
     [
      "Q",
-     "calm",
-     "Oh. Trouble before its first rehearsal. It showed up early and forgot what part it was playing."
+     "happy",
+     "Oh! Trouble before its first rehearsal. Showed up early and forgot its lines."
     ],
     [
      "H",
-     "calm",
-     "You make it sound clumsy. I'm still afraid of what it could do by accident."
+     "scared",
+     "Still worried what it breaks by accident."
     ],
     [
      "Q",
-     "calm",
-     "Clumsy can be dreadful. I once knocked over an entire supper before I'd even sat down."
+     "laugh",
+     "Clumsy can be dreadful! I once knocked over a whole supper before I'd even sat down."
     ],
     [
      "H",
      "calm",
-     "I'd rather not be this leak's supper. Rehearsed or otherwise."
+     "Let's not be this thing's supper."
     ]
    ]
   },
@@ -1271,23 +1271,23 @@
    "lines": [
     [
      "S",
-     "calm",
-     "An earlier phase of the same release. Less organized, but already beyond containment. A useful distinction."
+     "happy",
+     "An earlier phase of the same release. Less organized, yet already past containment. A useful distinction."
     ],
     [
      "H",
-     "calm",
-     "Useful, yes. Though I was hoping less organized meant we could worry less."
+     "tired",
+     "Hoped less organized meant less to worry about."
     ],
     [
      "S",
-     "calm",
-     "The progression appears reversed as we go deeper. We are approaching an earlier condition, not a quieter one."
+     "thinking",
+     "The sequence runs backward as we go deeper. We are approaching an earlier stage, and a rougher one."
     ],
     [
      "H",
      "calm",
-     "Then my relief was a bit premature. I'll keep up with what you're actually finding."
+     "Right. Keep leading."
     ]
    ]
   },
@@ -1296,18 +1296,18 @@
    "lines": [
     [
      "S",
-     "calm",
-     "This may precede the more developed leak. But without the earlier rooms, I have no continuous account against which to place it. A promising fragment, poorly anchored."
+     "thinking",
+     "This likely precedes the developed leak. Without the earlier rooms, though, it floats with no anchor. Frustrating."
     ],
     [
      "H",
      "calm",
-     "I can hear how much you'd like to fix its place. I won't choose one just to make it fit."
+     "Don't force it to fit."
     ],
     [
      "S",
      "calm",
-     "Restraint is appropriate. Relative age gives us an ordering clue; the omitted material still leaves the account incomplete."
+     "Restraint is appropriate. Relative age gives an order; the missing rooms keep the sequence open."
     ]
    ]
   },
@@ -1316,23 +1316,23 @@
    "lines": [
     [
      "A",
-     "calm",
-     "Less of a shape to it. Is that what passes for subtlety when you're desperate to admire a wall?"
+     "angry",
+     "Less of a shape to it. Is that what passes for subtlety when you're desperate to stare at stone?"
     ],
     [
      "H",
      "calm",
-     "Subtlety hadn't occurred to me. Neither had admiring it."
+     "Nothing subtle about it."
     ],
     [
      "A",
-     "calm",
-     "Then abandon the connoisseur's stare. An earlier mess is no finer a sight."
+     "tired",
+     "Drop the stare, then. An earlier mess is still a mess."
     ],
     [
      "H",
      "calm",
-     "Fair. I'm staring because I'm uneasy, not because the work is fine."
+     "Fair. Let's go."
     ]
    ]
   },
@@ -1341,17 +1341,17 @@
    "lines": [
     [
      "A",
-     "calm",
-     "Thin little beginning of a leak. Go on, find something gentle in it. My team died all the same."
+     "angry",
+     "Thin little start of a leak. Go on, find something gentle in it. My team died all the same."
     ],
     [
      "H",
-     "calm",
-     "There isn't a gentler account of their deaths here. I wouldn't try to give you one."
+     "sad",
+     "Nothing gentle here."
     ],
     [
      "A",
-     "calm",
+     "sad",
      "Keep it that way. 'Earlier' is a miserable excuse for mercy."
     ]
    ]
@@ -1361,23 +1361,23 @@
    "lines": [
     [
      "H",
-     "calm",
-     "The wound itself, then. Before anything that escaped from it."
+     "shock",
+     "The wound itself. Before anything crawled out of it."
+    ],
+    [
+     "H",
+     "thinking",
+     "One answer, with plenty of questions still around it."
+    ],
+    [
+     "H",
+     "scared",
+     "Odd how quiet the start of all this looks."
     ],
     [
      "H",
      "calm",
-     "Finding that hardly explains all the passages I walked through. One answer, with plenty left around it."
-    ],
-    [
-     "H",
-     "calm",
-     "Odd how quiet the source of so much trouble can seem. Almost bad manners."
-    ],
-    [
-     "H",
-     "calm",
-     "No, quiet doesn't promise anything. It's a broken crystal. I'll hold on to that much."
+     "Quiet means nothing. It's a broken crystal. Move on."
     ]
    ]
   },
@@ -1386,23 +1386,23 @@
    "lines": [
     [
      "Q",
-     "calm",
-     "Ah. Trouble's home address. This must be where it starts before it goes bothering everyone else."
+     "happy",
+     "Ah! Trouble's home address. Right where it starts before going off to bother everyone else."
     ],
     [
      "H",
-     "calm",
-     "I'd hoped reaching the source would feel better than this. Less like knocking at a door I dread."
+     "scared",
+     "Feels like knocking on a door I'd rather leave shut."
     ],
     [
      "Q",
-     "calm",
-     "We needn't knock. Trouble's clearly a dreadful host. Lets everything wander off without it."
+     "laugh",
+     "No need to knock! Trouble's a dreadful host—lets everything wander out without it."
     ],
     [
      "H",
-     "calm",
-     "And we're left standing at the break. Knowing where it starts hasn't made me comfortable."
+     "tired",
+     "Knowing where it starts doesn't make it easier."
     ]
    ]
   },
@@ -1411,23 +1411,23 @@
    "lines": [
     [
      "S",
-     "calm",
-     "This is the breach toward which the other rooms point. Their movement leads back to this wound."
+     "happy",
+     "There it is. The breach every other room points back to. Everything leads to this wound."
     ],
     [
      "H",
-     "calm",
-     "You've found the connection. I wish you sounded less certain of it."
+     "scared",
+     "Wish you sounded less sure."
     ],
     [
      "S",
-     "calm",
-     "Uncertainty would be preferable, not more accurate. A continuing release here would account for people dying farther out."
+     "thinking",
+     "Doubt would be kinder, and less accurate. A steady release here would explain the deaths farther out."
     ],
     [
      "H",
-     "calm",
-     "Then that certainty matters. Even if there's far more here we haven't worked out."
+     "sad",
+     "Then we needed to see it."
     ]
    ]
   },
@@ -1436,23 +1436,23 @@
    "lines": [
     [
      "S",
-     "calm",
-     "The breach, at last. But our omission of the earlier art remains intolerable: a starting point with its context stripped away."
+     "angry",
+     "The breach, at last. Passing over the earlier art remains intolerable—a starting point stripped of its context."
     ],
     [
      "H",
      "calm",
-     "You expected reaching it to help, and now the missing part feels sharper."
+     "Still helps to know the source."
     ],
     [
      "S",
-     "calm",
-     "It helps identify the wound. Explaining its place in the account requires the sequence we neglected."
+     "thinking",
+     "It identifies the wound. Explaining how it opened requires the sequence we missed."
     ],
     [
      "H",
      "calm",
-     "I'll resist calling this the whole answer, then. Tempting as that would be."
+     "Won't call it the whole answer, then."
     ]
    ]
   },
@@ -1461,18 +1461,18 @@
    "lines": [
     [
      "A",
-     "calm",
-     "Back before the same break. Did you expect it to reward a second audience?"
+     "angry",
+     "Back at the same break. Expecting a reward for a second look?"
     ],
     [
      "H",
      "calm",
-     "No reward. Coming back hasn't turned it into an exhibition."
+     "No reward."
     ],
     [
      "A",
-     "calm",
-     "Then unfasten yourself from the view. You've paid it enough attention for several fools."
+     "tired",
+     "Then pull yourself off the view. You've stared enough for three fools."
     ]
    ]
   },
@@ -1481,23 +1481,23 @@
    "lines": [
     [
      "A",
-     "calm",
-     "So there's the wound. My companions are still dead, and I'm still the one who ran. Fine explanation you've found."
+     "sad",
+     "So there's the wound. My people are still dead, and I'm still the one who ran."
     ],
     [
      "H",
-     "calm",
-     "A source can't repair that loss. Nor would I use it to condemn you for getting away."
+     "sad",
+     "A source can't fix that. Nobody's blaming you for living."
     ],
     [
      "A",
-     "calm",
-     "Then leave my party out of this stranger's account. They had lives beyond his broken crystal."
+     "angry",
+     "Leave my party out of this stranger's wall. They had lives beyond his broken crystal."
     ],
     [
      "H",
      "calm",
-     "They did. You knew those lives; I won't let what I've found speak over them."
+     "They did. Let's move."
     ]
    ]
   },
@@ -1506,23 +1506,23 @@
    "lines": [
     [
      "H",
-     "calm",
-     "A rite around a crystal. I think this could work."
+     "thinking",
+     "A rite around a crystal. Looks like it might actually work."
+    ],
+    [
+     "H",
+     "scared",
+     "Might. Careful with that word."
     ],
     [
      "H",
      "calm",
-     "Could. I shouldn't turn that into everyone being safe."
+     "Whoever stood here took a real swing at it."
     ],
     [
      "H",
-     "calm",
-     "My arriving here isn't part of the attempt. The attempt has its own weight."
-    ],
-    [
-     "H",
-     "calm",
-     "For now, there's a chance. A chance worth taking seriously."
+     "thinking",
+     "A real chance, then. Worth remembering."
     ]
    ]
   },
@@ -1531,23 +1531,23 @@
    "lines": [
     [
      "Q",
-     "calm",
-     "This rite might manage it. Oh, I want to cheer it on. Quietly, though."
+     "happy",
+     "Hey, this rite might actually pull it off! Kinda makes me wanna cheer—quietly, though."
     ],
     [
      "H",
-     "calm",
-     "I'd welcome a good beginning too. I just can't relax into it."
+     "thinking",
+     "Good start. Hard to relax into it."
     ],
     [
      "Q",
      "calm",
-     "No, don't relax. Just let the hope sit beside you a moment. It needn't take up much room."
+     "Oh, don't relax! Just let it feel good for two seconds before the maze ruins it."
     ],
     [
      "H",
      "calm",
-     "There's room for that. Even with so much still at risk."
+     "Two seconds. Then we move."
     ]
    ]
   },
@@ -1556,23 +1556,23 @@
    "lines": [
     [
      "S",
-     "calm",
-     "People attempted a rite around the crystal. The initial conditions appear favorable. That is worth examining."
+     "happy",
+     "People attempted a rite around the crystal. The opening conditions look favorable. Worth examining."
     ],
     [
      "H",
-     "calm",
-     "Then the attempt had a real chance, rather than hope alone."
+     "thinking",
+     "Had a real shot, then."
     ],
     [
      "S",
-     "calm",
-     "A chance, yes. Establishing the conditions for success does not establish an outcome."
+     "thinking",
+     "A real shot, yes. Favorable conditions still prove nothing about the finish."
     ],
     [
      "H",
      "calm",
-     "Still, it matters that those people weren't hoping for something impossible."
+     "At least it wasn't impossible."
     ]
    ]
   },
@@ -1581,23 +1581,23 @@
    "lines": [
     [
      "S",
-     "calm",
-     "A potentially workable rite. Irritating to encounter it without the preceding zone's account; the attempt has no introduction."
+     "thinking",
+     "A workable rite—dropped straight in front of us with the previous zone unread. No introduction at all. Irritating."
     ],
     [
      "H",
      "calm",
-     "You're trying to understand a beginning we've arrived at halfway through."
+     "Halfway into the story."
     ],
     [
      "S",
-     "calm",
-     "Precisely. The method invites examination. Its relationship to the omitted material remains unsupported."
+     "tired",
+     "Precisely. The method invites study, and the rooms that should have led here are missing."
     ],
     [
      "H",
      "calm",
-     "We have something worth understanding, with part of its meaning still out of reach."
+     "Take what we can from it."
     ]
    ]
   },
@@ -1606,18 +1606,18 @@
    "lines": [
     [
      "A",
-     "calm",
-     "The world's in danger, and you stop for a promise on a wall. How cheaply your urgency wears out."
+     "angry",
+     "World's in danger, and you stop for a promise on stone. Cheap urgency."
     ],
     [
      "H",
      "calm",
-     "My urgency hasn't gone. I'm looking at a chance, not celebrating a rescue."
+     "Just looking. Won't take long."
     ],
     [
      "A",
-     "calm",
-     "Then give that chance less of your life. We've actual danger to get through."
+     "tired",
+     "Give it less of your life. We've real danger ahead."
     ]
    ]
   },
@@ -1626,23 +1626,23 @@
    "lines": [
     [
      "A",
-     "calm",
-     "A stranger's hopeful rite. What a generous offering for the companions I couldn't bring back. Keep it."
+     "angry",
+     "A stranger's hopeful rite. What a gift for the people I couldn't bring back. Keep it."
     ],
     [
      "H",
-     "calm",
-     "That was a cruel invitation. I wouldn't ask you to accept this as comfort."
+     "sad",
+     "Wasn't offering it as comfort."
     ],
     [
      "A",
-     "calm",
-     "Comfort? The empty places beside me haven't grown any smaller."
+     "sad",
+     "Good. The empty places beside me haven't shrunk."
     ],
     [
      "H",
      "calm",
-     "No. Your companions' absence deserves more than an answer from this wall."
+     "I know. Let's walk."
     ]
    ]
   },
@@ -1651,18 +1651,18 @@
    "lines": [
     [
      "H",
-     "calm",
-     "The rite seems to have reached its full strength. Enough to hold, perhaps."
+     "happy",
+     "Full strength. Looks like it might hold."
+    ],
+    [
+     "H",
+     "thinking",
+     "Strength makes an attempt look finished when it isn't."
     ],
     [
      "H",
      "calm",
-     "Perhaps is doing too much for me there. Strength can make an attempt look finished."
-    ],
-    [
-     "H",
-     "calm",
-     "I need to remember that. This is the most it could manage, not a victory I can claim."
+     "Keep that straight. Best it could do, nothing promised."
     ]
    ]
   },
@@ -1671,23 +1671,23 @@
    "lines": [
     [
      "Q",
-     "calm",
-     "It's working. Properly working, I think. I'd hate to spoil this bit by chattering."
+     "happy",
+     "Ooh, it's working! Properly working. I'd almost hate to spoil it by talking."
     ],
     [
      "H",
      "calm",
-     "You can be quiet. We don't have to call it safe to let the moment stand."
+     "You can take a breath."
     ],
     [
      "Q",
-     "calm",
-     "Good. I usually fill the quiet before anyone asks. This one can stay."
+     "laugh",
+     "Don't get used to it—I usually fill the quiet before anyone blinks. This bit can have a second."
     ],
     [
      "H",
      "calm",
-     "I'll be quiet with you. There's enough uncertainty without rushing past the hope."
+     "Take the second. Then we go."
     ]
    ]
   },
@@ -1696,18 +1696,18 @@
    "lines": [
     [
      "S",
-     "calm",
-     "The same rite at maximum effectiveness. Interesting: the work appears capable of sustaining itself here."
+     "happy",
+     "The same rite at full output. Interesting—the work appears to sustain itself here."
     ],
     [
      "H",
-     "calm",
-     "Capable for this moment. I'd be afraid to trust that strength to last."
+     "scared",
+     "Hard to trust it to last."
     ],
     [
      "S",
-     "calm",
-     "A reasonable distinction. Peak performance supplies no proof of a successful conclusion."
+     "thinking",
+     "Sensible. Peak output supplies no proof of how it ends."
     ]
    ]
   },
@@ -1716,18 +1716,18 @@
    "lines": [
     [
      "S",
-     "calm",
-     "Apparent maximum strength. Yet we lack the zone preceding this work. I dislike treating an isolated height as a completed development."
+     "thinking",
+     "Maximum output—with the zone before it completely skipped. I dislike judging a peak with no climb beneath it."
     ],
     [
      "H",
      "calm",
-     "You want to know what this strength answers before you put any trust in it."
+     "Need to know what it answered."
     ],
     [
      "S",
-     "calm",
-     "Yes. The peak is plain enough. What it answers still depends on a zone we never reached."
+     "tired",
+     "Yes. The height is plain enough. What called it forth sits in rooms we passed by."
     ]
    ]
   },
@@ -1736,23 +1736,18 @@
    "lines": [
     [
      "A",
-     "calm",
-     "Ah, the rite at its finest. Must we lose more time because the display has improved?"
+     "angry",
+     "Ah, the rite at its finest. Must we burn more time because the picture got brighter?"
     ],
     [
      "H",
      "calm",
-     "The strength of it caught me. A better spectacle wasn't what I wanted from this stop."
+     "Caught my eye. I'm done."
     ],
     [
      "A",
-     "calm",
-     "And while you're caught, the rest of the world can rot. An ugly bargain for a view."
-    ],
-    [
-     "H",
-     "calm",
-     "It's no bargain I'd accept. I'll move on; the wall needs no defense from me."
+     "tired",
+     "While you gawk, the world rots. Ugly trade for a view."
     ]
    ]
   },
@@ -1761,18 +1756,18 @@
    "lines": [
     [
      "A",
-     "calm",
-     "Look how strong the rite is. Go on, enjoy that. My companions aren't getting their strength back."
+     "angry",
+     "Look how strong it is. Go on, enjoy that. My people aren't getting their strength back."
     ],
     [
      "H",
-     "calm",
-     "Their lives aren't in this display. I understand why praise would feel obscene."
+     "sad",
+     "I'm not praising it."
     ],
     [
      "A",
-     "calm",
-     "Save your praise, then. I want my companions whole, not someone else's triumph."
+     "sad",
+     "Save it anyway. I want my team whole, nobody else's triumph."
     ]
    ]
   },
@@ -1781,23 +1776,23 @@
    "lines": [
     [
      "H",
-     "calm",
-     "Something within the rite has slipped. I don't like how small a warning can be."
+     "scared",
+     "Something inside the rite slipped. Small warning—those are the worst kind."
     ],
     [
      "H",
-     "calm",
-     "Small or not, the attempt isn't fully controlled anymore."
+     "thinking",
+     "Small or big, they've lost full control."
     ],
     [
      "H",
-     "calm",
-     "And that changes what I can hope for. I can't trust the promise untouched."
+     "sad",
+     "So much for trusting the bright part."
     ],
     [
      "H",
-     "calm",
-     "A warning, then. I needn't know the entire course of a disaster to dread its first turn."
+     "tired",
+     "Don't need to see the wreck to dread the first crack."
     ]
    ]
   },
@@ -1806,18 +1801,18 @@
    "lines": [
     [
      "Q",
-     "calm",
-     "Oh. The rite's missed a step. A small one, maybe. I don't want to wave it along."
+     "shock",
+     "Oh—it missed a step! Tiny one, maybe, but I don't like the look of it."
     ],
     [
      "H",
-     "calm",
-     "Neither do I. Something slight can still take the certainty out of everything."
+     "scared",
+     "Takes the certainty right out of it."
     ],
     [
      "Q",
-     "calm",
-     "Yes. I'd like to coax the hope back into place. It won't sit where I put it."
+     "sad",
+     "Yeah. Kinda want to nudge it back on track, and it won't budge."
     ]
    ]
   },
@@ -1826,23 +1821,23 @@
    "lines": [
     [
      "S",
-     "calm",
-     "A fault within an apparently viable rite. This is the first evidence that the process is deviating."
+     "thinking",
+     "A fault inside a viable rite. First clear sign the process is drifting."
     ],
     [
      "H",
-     "calm",
-     "So the promise was real, and this is a real reason to doubt it."
+     "sad",
+     "So the promise was real—and so is the slip."
     ],
     [
      "S",
      "calm",
-     "Correct. The fault does not erase that promise; it shows that control is already imperfect."
+     "Correct. The fault leaves the promise intact and proves control is already imperfect."
     ],
     [
      "H",
-     "calm",
-     "That's worse than finding no chance at all. There was something here to lose."
+     "tired",
+     "Worse than having nothing to lose."
     ]
    ]
   },
@@ -1851,23 +1846,18 @@
    "lines": [
     [
      "S",
-     "calm",
-     "An internal deviation. We missed the preceding zone, so I have no proper basis for measuring this turn. An inconvenient omission."
+     "thinking",
+     "An internal drift. Without the zone before this, I have no baseline to measure how far it shifted."
     ],
     [
      "H",
      "calm",
-     "You can recognize trouble without knowing how much of a change it represents."
+     "Still looks like trouble."
     ],
     [
      "S",
-     "calm",
-     "Exactly. Recognition is straightforward. Locating the fault within the absent sequence is not."
-    ],
-    [
-     "H",
-     "calm",
-     "Then the warning matters, even while its full weight is uncertain."
+     "tired",
+     "Trouble is obvious. Measuring its scale without the missing rooms is impossible."
     ]
    ]
   },
@@ -1876,18 +1866,18 @@
    "lines": [
     [
      "A",
-     "calm",
-     "A rite takes a wrong turn, and suddenly you need a lesson at the wall. Pathetic use of a crisis."
+     "angry",
+     "A rite takes a wrong turn, so now we need a lesson at the wall. Pathetic."
     ],
     [
      "H",
      "calm",
-     "You're angry at the delay. I haven't offered this mistake as something we ought to study."
+     "Not holding a lesson."
     ],
     [
      "A",
-     "calm",
-     "Then end the delay. We can ill afford your taste for other people's mistakes."
+     "tired",
+     "End the delay, then. We can't afford your taste for other people's mistakes."
     ]
    ]
   },
@@ -1896,23 +1886,23 @@
    "lines": [
     [
      "A",
-     "calm",
-     "Don't look so stricken over a rite slipping. That isn't the moment my party was killed."
+     "angry",
+     "Quit looking stricken over a rite slipping. That's nothing like the moment my party died."
     ],
     [
      "H",
-     "calm",
-     "You've reason to hate that substitution. Your companions' deaths aren't being told here."
+     "sad",
+     "I know. Their deaths aren't on this wall."
     ],
     [
      "A",
-     "calm",
-     "Then keep the deaths separate. I won't have a stranger's misfortune dressed up as mine."
+     "sad",
+     "Keep them separate. I won't have a stranger's bad luck dressed up as mine."
     ],
     [
      "H",
      "calm",
-     "I understand the boundary. This account has no right to speak for your party."
+     "I won't mix them."
     ]
    ]
   },
@@ -1921,18 +1911,18 @@
    "lines": [
     [
      "H",
-     "calm",
-     "The rite is becoming something dark. More than an attempt going badly."
+     "scared",
+     "The rite's turning dark. Worse than just failing."
+    ],
+    [
+     "H",
+     "sad",
+     "All that hope turning back on itself."
     ],
     [
      "H",
      "calm",
-     "The hope in it is being turned against itself. That's what troubles me."
-    ],
-    [
-     "H",
-     "calm",
-     "And trouble is enough. I shouldn't make a riddle out of something this grave."
+     "Bad enough as it is. Don't make a riddle out of it."
     ]
    ]
   },
@@ -1941,23 +1931,23 @@
    "lines": [
     [
      "Q",
-     "calm",
-     "The rite's turning unkind. Like it's forgotten how to mean well. Oh, that's a horrible thought."
+     "scared",
+     "Ugh, it's turning mean. Like it forgot how to help. Hate that."
     ],
     [
      "H",
-     "calm",
-     "It is. The same effort could hurt instead of help."
+     "sad",
+     "Same work, hurting instead."
     ],
     [
      "Q",
-     "calm",
-     "Then I can't coax it into behaving. I was just about to try, in my head."
+     "sad",
+     "Can't even talk it down in my head. Was about to try, too."
     ],
     [
      "H",
-     "calm",
-     "I wish kindness were enough to answer it. This deserves more care than that."
+     "tired",
+     "Kindness won't touch this."
     ]
    ]
   },
@@ -1966,23 +1956,23 @@
    "lines": [
     [
      "S",
-     "calm",
-     "The attempt is now opposing itself. That reversal is more significant than a simple loss of control."
+     "shock",
+     "The rite is opposing itself. That reversal is far more serious than simple failure."
     ],
     [
      "H",
-     "calm",
-     "Because the effort could make the very thing it wanted worse?"
+     "scared",
+     "Making the problem worse?"
     ],
     [
      "S",
-     "calm",
-     "Yes. What appeared viable is becoming hostile to its own purpose. Continuing may compound the problem."
+     "thinking",
+     "Yes. What looked viable is now hostile to its own aim. Pushing on may compound the damage."
     ],
     [
      "H",
-     "calm",
-     "Then persistence could be dangerous here. That's a hard thing to accept about an earnest attempt."
+     "sad",
+     "Hard thing to stop when you meant well."
     ]
    ]
   },
@@ -1991,18 +1981,18 @@
    "lines": [
     [
      "S",
-     "calm",
-     "The rite turns against itself. A significant reversal, with no antecedent account from the zone we omitted. That absence is obstructive."
+     "thinking",
+     "The rite turns against itself. A major reversal—with no prior zone to show what set it off. Maddening."
     ],
     [
      "H",
      "calm",
-     "It's hard to judge the reversal when we don't have what came before the attempt."
+     "Hard to judge without the start."
     ],
     [
      "S",
-     "calm",
-     "Quite. Internal opposition is established; the larger sequence remains broken. Both facts deserve to survive the examination."
+     "tired",
+     "Quite. The reversal is plain; the full sequence stays broken."
     ]
    ]
   },
@@ -2011,23 +2001,23 @@
    "lines": [
     [
      "A",
-     "calm",
-     "Stare harder at the rite going dark. Perhaps standing here will pass for facing the harm it caused."
+     "angry",
+     "Stare harder at it going dark. Maybe standing here counts as fixing the harm."
     ],
     [
      "H",
      "calm",
-     "Your anger's fair. I haven't mistaken this pause for useful work."
+     "Fair. Doesn't fix a thing."
     ],
     [
      "A",
-     "calm",
-     "Fair? Harm stays harm while you stand there feeling earnest about it."
+     "angry",
+     "Harm stays harm while you stand there looking earnest."
     ],
     [
      "H",
      "calm",
-     "Earnestness repairs nothing here. I'll stop holding us up."
+     "I'm moving."
     ]
    ]
   },
@@ -2036,18 +2026,18 @@
    "lines": [
     [
      "A",
-     "calm",
-     "Now the rite turns dark. Is that more worthy of my dead companions? Does uglier pass for honest with you?"
+     "angry",
+     "Now it turns dark. More worthy of my dead, is it? Uglier means more honest?"
     ],
     [
      "H",
-     "calm",
-     "No. The darkness gives me no better account of what you lost."
+     "sad",
+     "No. Gives me nothing about what you lost."
     ],
     [
      "A",
-     "calm",
-     "Good. Misery isn't accuracy. Don't confuse a foul picture with knowing my people."
+     "sad",
+     "Good. Misery's no substitute for knowing my people."
     ]
    ]
   },
@@ -2056,23 +2046,23 @@
    "lines": [
     [
      "H",
-     "calm",
-     "The crystal is breaking under the rite. I kept hoping it could bear the strain."
+     "shock",
+     "The crystal's cracking under it. Kept hoping it'd hold."
+    ],
+    [
+     "H",
+     "sad",
+     "Losing its center. Hope won't keep stone together."
+    ],
+    [
+     "H",
+     "thinking",
+     "Still leaves most of this place a mystery."
     ],
     [
      "H",
      "calm",
-     "But the attempt is losing its center. Hope won't keep that together."
-    ],
-    [
-     "H",
-     "calm",
-     "Knowing where this work breaks still leaves most of the maze unexplained."
-    ],
-    [
-     "H",
-     "calm",
-     "I'll remember the failure plainly. Not make it carry every answer I need."
+     "Remember the break. Leave the rest."
     ]
    ]
   },
@@ -2081,23 +2071,23 @@
    "lines": [
     [
      "Q",
-     "calm",
-     "The crystal's giving way. Everything depends on it, and it's had enough. Oh, hold on a little longer."
+     "scared",
+     "The crystal's giving way! Everything's leaning on it and it's had enough—come on, hold a little longer."
     ],
     [
      "H",
-     "calm",
-     "I'd ask it to hold too. It's frightening to see the center fail."
+     "scared",
+     "Bad sight, watching the center go."
     ],
     [
      "Q",
-     "calm",
-     "Mm. Asking is all I've got. I'd usually pretend that was plenty. Not here."
+     "sad",
+     "Yeah. Asking's all I've got. Usually I'd joke past it. Not here."
     ],
     [
      "H",
      "calm",
-     "You needn't pretend for me. A crystal breaking like this is enough to be afraid of."
+     "You don't have to."
     ]
    ]
   },
@@ -2106,23 +2096,23 @@
    "lines": [
     [
      "S",
-     "calm",
-     "The crystal cannot withstand the rite. The failure is structural now, not merely a defect in the process."
+     "shock",
+     "The crystal cannot bear the rite. Structural failure—far past a simple flaw in method."
     ],
     [
      "H",
-     "calm",
-     "Then there may be more at risk than whether the attempt succeeds."
+     "scared",
+     "More at risk than the rite failing, then."
     ],
     [
      "S",
-     "calm",
-     "Indeed. If the crystal cannot contain the work, subsequent harm becomes possible. That distinction matters."
+     "thinking",
+     "Indeed. If the crystal breaks containment, everything afterward turns dangerous."
     ],
     [
      "H",
-     "calm",
-     "A failed attempt could become a source of danger. I understand that much, though not this whole place."
+     "tired",
+     "Failed rite turned into a hazard. Got it."
     ]
    ]
   },
@@ -2131,23 +2121,23 @@
    "lines": [
     [
      "S",
-     "calm",
-     "The crystal fractures. A definite event, yet without the preceding zone I still cannot assign it a place in the larger account. Unsatisfactory."
+     "thinking",
+     "The crystal fractures. A clear turning point—still marooned without the zone we skipped. Unsatisfactory."
     ],
     [
      "H",
      "calm",
-     "Even something this definite leaves you reaching for context we passed by."
+     "Missing the lead-in."
     ],
     [
      "S",
-     "calm",
-     "It does. I can identify a failing crystal. Explaining the attempt requires evidence from before these rite rooms."
+     "tired",
+     "I can name a failing crystal. Explaining why it was pushed this far takes rooms we never visited."
     ],
     [
      "H",
      "calm",
-     "We can be sure of the break and still be missing what would make sense of it."
+     "Hold the break. Leave the rest open."
     ]
    ]
   },
@@ -2156,18 +2146,18 @@
    "lines": [
     [
      "A",
-     "calm",
-     "A crystal breaks, so you stand idle before its likeness. Useless. Find a less indulgent way to spend our time."
+     "angry",
+     "A crystal breaks, so you stand idle in front of its picture. Useless."
     ],
     [
      "H",
      "calm",
-     "I let the sight stop me. Nothing accomplished by that; I accept it."
+     "Stopped me cold. My fault."
     ],
     [
      "A",
-     "calm",
-     "Count what it prevents. Nothing. Meanwhile, we're still needed elsewhere."
+     "tired",
+     "Count what it prevents. Nothing. Move."
     ]
    ]
   },
@@ -2176,23 +2166,23 @@
    "lines": [
     [
      "A",
-     "calm",
-     "There's your broken crystal. Explain it beautifully. See whether a single one of my companions breathes again."
+     "angry",
+     "There's your broken crystal. Explain it pretty. See if one of my people breathes again."
     ],
     [
      "H",
-     "calm",
-     "An explanation wouldn't repair your loss. I shouldn't put that burden on an answer."
+     "sad",
+     "No explanation fixes that."
     ],
     [
      "A",
-     "calm",
-     "Or offer the answer instead of my people. I won't accept that exchange."
+     "sad",
+     "Don't offer me answers in place of my people. I won't take the trade."
     ],
     [
      "H",
      "calm",
-     "You shouldn't have to. Understanding this break asks no such exchange of you."
+     "Nobody's asking you to."
     ]
    ]
   },
@@ -2201,18 +2191,18 @@
    "lines": [
     [
      "H",
-     "calm",
-     "The failure is spreading beyond the rite. I wish the damage stopped with the attempt."
+     "scared",
+     "It's spilling past the rite. Wish the mess stayed where it started."
+    ],
+    [
+     "H",
+     "sad",
+     "Doesn't. Whatever went wrong in there is reaching out."
     ],
     [
      "H",
      "calm",
-     "It doesn't. Something that went wrong within the work is reaching past it."
-    ],
-    [
-     "H",
-     "calm",
-     "That's the part I need to keep clear: harm spreading, with far more still unexplained."
+     "Harm spreading. Keep that clear and keep moving."
     ]
    ]
   },
@@ -2221,18 +2211,18 @@
    "lines": [
     [
      "Q",
-     "calm",
-     "The failure's getting out. I want to tell it to stay with its own disaster. As if it'd listen."
+     "scared",
+     "Oh no—it's getting out! Wanna tell it to stay inside its own mess, like it'd listen."
     ],
     [
      "H",
-     "calm",
-     "You wish there were a boundary it would respect. So do I."
+     "tired",
+     "Wish it respected a line."
     ],
     [
      "Q",
-     "calm",
-     "A very firm boundary. No wandering off. Oh, I hate how helpless that sounds."
+     "sad",
+     "A nice firm line. No wandering off. Ugh, I hate how small that sounds."
     ]
    ]
   },
@@ -2241,18 +2231,18 @@
    "lines": [
     [
      "S",
-     "calm",
-     "The damage extends beyond the work. Containment has failed as well as the rite itself. A consequential distinction."
+     "shock",
+     "Damage extends past the work. Containment failed alongside the rite. A critical shift."
     ],
     [
      "H",
-     "calm",
-     "Then even people outside the attempt could be hurt by its failure."
+     "scared",
+     "People outside get hurt too."
     ],
     [
      "S",
-     "calm",
-     "Potentially. Once the damage crosses the work's boundary, involvement ceases to be a requirement for exposure."
+     "thinking",
+     "Potentially. Once it crosses the boundary, bystanders share the cost."
     ]
    ]
   },
@@ -2261,18 +2251,18 @@
    "lines": [
     [
      "S",
-     "calm",
-     "Failure propagates beyond the work. Fascinating in isolation, but we omitted the art that should introduce this rite. The explanation still will not join up."
+     "thinking",
+     "Failure spreads past the work. Fascinating on its own—except we skipped the art that introduced this rite."
     ],
     [
      "H",
      "calm",
-     "Every consequence you recognize brings you back to the part we never found."
+     "Every piece loops back to what we missed."
     ],
     [
      "S",
-     "calm",
-     "Yes. Propagation establishes reach. Without that introductory account, the result remains detached from its context."
+     "tired",
+     "Yes. Reach is proven. Context is still missing."
     ]
    ]
   },
@@ -2281,23 +2271,23 @@
    "lines": [
     [
      "A",
-     "calm",
-     "Disaster spreads. Was the wall required to tell you that? Damn this stop; we have enough danger without an illustrated briefing."
+     "angry",
+     "Disaster spreads. Needed a wall to tell you that? Damn this stop—we don't need an illustrated briefing."
     ],
     [
      "H",
      "calm",
-     "I didn't detain us for news. The spread unsettled me, and I stopped."
+     "The spread rattled me."
     ],
     [
      "A",
-     "calm",
-     "While you're unsettled, there's a world needing more than your concern."
+     "angry",
+     "While you're rattled, people out there need more than your concern."
     ],
     [
      "H",
      "calm",
-     "Then my concern belongs out there, with what we can actually do."
+     "Right. Let's go."
     ]
    ]
   },
@@ -2306,18 +2296,18 @@
    "lines": [
     [
      "A",
-     "calm",
-     "Look at all that spreading failure. Shall I count it against my companions' lives for you? What vile accounting."
+     "angry",
+     "Look at all that spreading rot. Want to tally it against my dead? Vile accounting."
     ],
     [
      "H",
-     "calm",
-     "Your loss isn't a cost I can read from this wall. It belongs to people you knew."
+     "sad",
+     "Your loss isn't a number on a wall."
     ],
     [
      "A",
-     "calm",
-     "Then this stranger's disaster gets no claim on that cost. My dead aren't entries in his account."
+     "sad",
+     "Remember that. My dead aren't entries in some stranger's ledger."
     ]
    ]
   },
@@ -2326,23 +2316,23 @@
    "lines": [
     [
      "H",
-     "calm",
-     "The rite has collapsed. There's no attempt left to sustain."
+     "sad",
+     "Collapsed. Nothing left of the rite to hold."
+    ],
+    [
+     "H",
+     "scared",
+     "And whatever it held can walk right out now."
+    ],
+    [
+     "H",
+     "tired",
+     "Still doesn't explain half this maze."
     ],
     [
      "H",
      "calm",
-     "And with it gone, danger could escape. Failure needn't end with those who attempted it."
-    ],
-    [
-     "H",
-     "calm",
-     "That possibility frightens me. It still doesn't explain every danger in this maze."
-    ],
-    [
-     "H",
-     "calm",
-     "The attempt ends here. I can acknowledge that without pretending the questions end beside it."
+     "It ends here. Keep moving."
     ]
    ]
   },
@@ -2351,23 +2341,23 @@
    "lines": [
     [
      "Q",
-     "calm",
-     "It's all come apart. Whatever the rite was holding could get free now. I don't like loose ends like that."
+     "shock",
+     "It all came apart! Whatever that rite was pinning down is loose now. Hate loose ends like that."
     ],
     [
      "H",
-     "calm",
-     "Nor do I. This could leave more than the attempt ruined."
+     "scared",
+     "Worse than the rite failing."
     ],
     [
      "Q",
-     "calm",
-     "Yes. I was wishing for a tidy ending. A foolish little wish, with trouble still able to escape."
+     "sad",
+     "Yeah. Kinda hoped it'd wrap up tidy. Dumb wish, huh?"
     ],
     [
      "H",
      "calm",
-     "Not foolish to wish for less harm. We just can't count on the collapse ending it."
+     "Not dumb. Just unlucky."
     ]
    ]
   },
@@ -2376,23 +2366,23 @@
    "lines": [
     [
      "S",
-     "calm",
-     "The preceding rite pieces culminate in collapse. The progression is coherent: the attempt fails completely."
+     "thinking",
+     "The whole sequence ends in collapse. Coherent progression—total failure."
     ],
     [
      "H",
-     "calm",
-     "So the loss of control wasn't a passing difficulty. The work couldn't survive it."
+     "scared",
+     "Couldn't survive the slip."
     ],
     [
      "S",
-     "calm",
-     "Correct. Such a collapse could also release danger beyond the failed rite. The consequences may outlast the effort."
+     "sad",
+     "Correct. A collapse like this can loose hazards long after the work stops."
     ],
     [
      "H",
-     "calm",
-     "Then this ending could threaten people beyond it. That's a grim connection, even with so much unknown."
+     "tired",
+     "Grim connection. Enough for now."
     ]
    ]
   },
@@ -2401,23 +2391,23 @@
    "lines": [
     [
      "S",
-     "calm",
-     "Collapse. A conclusive end to the rite, and still an incomplete account: the omitted prior zone leaves the whole attempt without a setting. Exasperating."
+     "tired",
+     "Collapse. A clear finish, still floating without the zone we skipped. Exasperating."
     ],
     [
      "H",
      "calm",
-     "Reaching the end hasn't given you the part that would explain where this belongs."
+     "An ending with no start."
     ],
     [
      "S",
-     "calm",
-     "Exactly. Termination is evident. The evidence needed to situate the attempt remains absent."
+     "thinking",
+     "Exactly. The failure is plain. Where it sits in the record is still blank."
     ],
     [
      "H",
      "calm",
-     "An ending we can recognize, inside a story we still don't have in full."
+     "We'll piece it together when we can."
     ]
    ]
   },
@@ -2426,18 +2416,18 @@
    "lines": [
     [
      "A",
-     "calm",
-     "The rite collapses and you supply an audience. Enough. This isn't a gallery, however determined you are to waste our time."
+     "angry",
+     "The rite collapses and you give it an audience. Enough. This isn't a gallery."
     ],
     [
      "H",
      "calm",
-     "The collapse held me up. Watching it for entertainment would be grotesque."
+     "Stopping wasn't for fun."
     ],
     [
      "A",
-     "calm",
-     "Then stop attending. The world can do without another spectator at a dead attempt."
+     "tired",
+     "Stop attending anyway. World doesn't need another spectator at a dead failure."
     ]
    ]
   },
@@ -2446,23 +2436,23 @@
    "lines": [
     [
      "A",
-     "calm",
-     "A stranger's attempt ends. Don't you dare make that the story of the companions I lost."
+     "angry",
+     "A stranger's attempt dies. Don't you dare make that the story of my party."
     ],
     [
      "H",
-     "calm",
-     "You're right to keep your party separate. This collapse has no claim over their lives."
+     "sad",
+     "I won't."
     ],
     [
      "A",
-     "calm",
-     "Remember that. My companions had a story before this wall caught your eye. It doesn't get to finish it."
+     "sad",
+     "My people had a life before this wall caught your eye. It doesn't get to close their book."
     ],
     [
      "H",
      "calm",
-     "Your companions deserve to be remembered as people. Not reduced to a meaning I've found here."
+     "They stay theirs. Moving on."
     ]
    ]
   },
@@ -2471,23 +2461,23 @@
    "lines": [
     [
      "H",
-     "calm",
-     "Those two trusted each other beside an unbroken crystal. That seems a serious bond."
+     "thinking",
+     "Two people trusting each other beside an unbroken crystal."
     ],
     [
      "H",
      "calm",
-     "I can't place either person. Trust is easier to feel here than to understand."
+     "No idea who either of them is."
     ],
     [
      "H",
-     "calm",
-     "With power so close, a friendship could matter terribly to both of them."
+     "sad",
+     "With power that close, a friend would matter."
     ],
     [
      "H",
-     "calm",
-     "An alliance, then. I don't know its terms, or what either person hoped to gain."
+     "thinking",
+     "An alliance. No telling how it ended."
     ]
    ]
   },
@@ -2496,23 +2486,23 @@
    "lines": [
     [
      "Q",
-     "calm",
-     "I'd usually trust a friend before something powerful. These two seem to have trusted both."
+     "thinking",
+     "I'd usually trust a friend before a giant shiny rock. Looks like these two trusted both."
     ],
     [
      "H",
      "calm",
-     "That's a lot to put your faith in. I wish I knew whose friendship this was."
+     "Wish I knew who they were."
     ],
     [
      "Q",
-     "calm",
-     "Me too. I'd like to be happy for them, but I can't quite get there."
+     "sad",
+     "Me too. Wanna feel happy for 'em, and somehow I can't quite get there."
     ],
     [
      "H",
-     "calm",
-     "We don't have to hurry toward happy. A bond like this deserves a slower thought."
+     "tired",
+     "Don't force it. Let's keep going."
     ]
    ]
   },
@@ -2521,23 +2511,23 @@
    "lines": [
     [
      "S",
-     "calm",
-     "An intact crystal, and a friendship with someone who held influence. A consequential alliance."
+     "happy",
+     "An intact crystal, and a partnership with someone who held influence. A consequential alliance."
     ],
     [
      "H",
-     "calm",
-     "Having a friend with power could have meant a great deal to someone here."
+     "thinking",
+     "A friend with pull."
     ],
     [
      "S",
-     "calm",
-     "Access, certainly. Perhaps assistance. The alliance's eventual fate is not established by this encounter."
+     "thinking",
+     "Access, certainly. Assistance, perhaps. What became of the partnership is still unrecorded."
     ],
     [
      "H",
      "calm",
-     "Then I'll take the friendship seriously without deciding what came of it."
+     "Good to know. Moving on."
     ]
    ]
   },
@@ -2546,23 +2536,23 @@
    "lines": [
     [
      "S",
-     "calm",
-     "An alliance beside the intact crystal. We left unread the pictures that should have come before these rooms; now this friendship arrives without a setting. Irritating."
+     "tired",
+     "An alliance beside the intact crystal—dropped in cold because we skipped the rooms before this wing. Irritating."
     ],
     [
      "H",
      "calm",
-     "The trust caught your attention, and you're left trying to fit it somewhere."
+     "No lead-in."
     ],
     [
      "S",
-     "calm",
-     "Yes. I would pursue the alliance's place in the history. The missing work keeps cutting that inquiry short."
+     "thinking",
+     "I would trace where this partnership sits in the sequence. Missing art cuts that inquiry short."
     ],
     [
      "H",
      "calm",
-     "I'll remember these as people who trusted each other, with the connection still open."
+     "Keep it in mind anyway."
     ]
    ]
   },
@@ -2571,33 +2561,33 @@
    "lines": [
     [
      "A",
-     "calm",
-     "An alliance to stare at. How fortunate the world's danger can wait for your inspection."
+     "angry",
+     "An old handshake to stare at. Good thing the world's danger can wait on your tour."
     ],
     [
      "H",
      "calm",
-     "The danger hasn't slipped my mind. Neither has this friendship, though I wasn't admiring a display."
+     "Just a second."
     ],
     [
      "Q",
-     "calm",
-     "Good. I'd hate to pass over the trust as if the people were nothing."
+     "sad",
+     "Hey, don't breeze past it—they actually trusted each other."
     ],
     [
      "S",
-     "calm",
-     "That trust has political significance. One friend appears to have held influence near an intact crystal."
+     "thinking",
+     "One held influence near an intact crystal. That matters."
     ],
     [
      "A",
-     "calm",
-     "Influence preserved in a picture. Not a single person protected by our standing here."
+     "tired",
+     "Influence in paint. Protects nobody while we stand here."
     ],
     [
      "H",
      "calm",
-     "The helplessness angers me too. I'll carry the thought without pretending the pause protects anyone."
+     "Right. Let's move."
     ]
    ]
   },
@@ -2606,33 +2596,33 @@
    "lines": [
     [
      "A",
-     "calm",
-     "My companions stood together once. Don't offer me this alliance as a pleasing likeness."
+     "angry",
+     "My crew stood together once. Don't put this painted handshake next to them."
     ],
     [
      "H",
-     "calm",
-     "There would be no pleasure in that comparison. I wasn't trying to find your companions here."
+     "sad",
+     "I'm not."
     ],
     [
      "Q",
      "calm",
-     "Then let's keep that clear. Nobody lost gets replaced by a friendship we happened to find."
+     "Nobody's swapping your friends out for two strangers on a wall, {A}."
     ],
     [
      "S",
      "calm",
-     "Agreed. This alliance concerns influence and the crystal; Brunn's party is a separate history."
+     "She is right. Keep your anger on the picture, {A}."
     ],
     [
      "A",
-     "calm",
-     "Keep my party out of the resemblance. Their lives aren't yours to lend to these two."
+     "sad",
+     "Their lives aren't yours to lend to these two."
     ],
     [
      "H",
      "calm",
-     "I'll respect that. The alliance can remain unknown without borrowing people you mourn."
+     "They stay yours. Let's walk."
     ]
    ]
   },
@@ -2641,18 +2631,18 @@
    "lines": [
     [
      "H",
-     "calm",
-     "Someone came alone to study the crystal while it was still intact. In secret, apparently."
+     "thinking",
+     "Came alone to study the crystal while it was still whole. In secret."
     ],
     [
      "H",
-     "calm",
-     "Not a gathering. Just private work, with no one there to share the uncertainty."
+     "scared",
+     "No crowd. Just private work, nobody there to talk him out of it."
     ],
     [
      "H",
-     "calm",
-     "That secrecy troubles me. The study stays private, and the seeker's reasons stay hidden from me."
+     "tired",
+     "Secrecy never ends well down here."
     ]
    ]
   },
@@ -2661,23 +2651,23 @@
    "lines": [
     [
      "Q",
-     "calm",
-     "Someone wanted a closer look badly enough to come alone. I'd rather have company. Even quiet company."
+     "thinking",
+     "Someone wanted a closer look badly enough to sneak in solo. I'd rather have company. Even quiet company."
     ],
     [
      "H",
      "calm",
-     "So would I. Private study doesn't seem less frightening because nobody else is there."
+     "Same."
     ],
     [
      "Q",
-     "calm",
-     "No. And if a thought goes sour, there's nobody to interrupt it. I'd be good at that bit."
+     "happy",
+     "Plus, if a thought goes sour, nobody's there to interrupt it! I'm great at that bit."
     ],
     [
      "H",
-     "calm",
-     "An interruption might have been welcome. We don't know what this person was working through."
+     "tired",
+     "Could've used an interruption here."
     ]
    ]
   },
@@ -2686,18 +2676,18 @@
    "lines": [
     [
      "S",
-     "calm",
-     "A solitary investigation of the intact crystal. The privacy is significant; this was secret study."
+     "happy",
+     "A solitary investigation of the intact crystal. The secrecy is deliberate."
     ],
     [
      "H",
-     "calm",
-     "Then the work could still have been questions, rather than anyone putting a plan into motion."
+     "thinking",
+     "Still just questions, maybe."
     ],
     [
      "S",
-     "calm",
-     "Precisely. Inquiry alone establishes neither a public undertaking nor a method already being attempted."
+     "thinking",
+     "Precisely. Private study establishes inquiry—nothing yet of a public rite or a settled plan."
     ]
    ]
   },
@@ -2706,23 +2696,23 @@
    "lines": [
     [
      "S",
-     "calm",
-     "Secret research interests me. Finding it after we skipped the pictures on the way into this wing leaves the research suspended, however."
+     "thinking",
+     "Secret research—my favorite sort of clue, left hanging because we skipped the rooms before this wing."
     ],
     [
      "H",
      "calm",
-     "You'd want the private work to lead somewhere, instead of meeting it like this."
+     "No telling where it fits."
     ],
     [
      "S",
-     "calm",
-     "I would. Where does such private work belong? The neglected account should have helped me answer that."
+     "tired",
+     "Exactly. Private work leaves thin trails even with the full sequence."
     ],
     [
      "H",
-     "calm",
-     "For now, I can stay with how lonely the questions must have been."
+     "sad",
+     "Lonely way to hunt for answers."
     ]
    ]
   },
@@ -2731,33 +2721,33 @@
    "lines": [
     [
      "A",
-     "calm",
-     "Now we're watching private study. An excellent occupation for people with no urgent danger to face."
+     "angry",
+     "Private study. Grand way to spend an afternoon while real trouble's still loose."
     ],
     [
      "H",
      "calm",
-     "Urgent danger is exactly why the secrecy unsettled me. This wasn't entertainment."
+     "The secrecy caught me."
     ],
     [
      "Q",
-     "calm",
-     "Unsettled, yes. Sneaking off to think about something so powerful feels awfully lonely."
+     "scared",
+     "Sneaking off alone with something that big? Feels cold just looking at it."
     ],
     [
      "S",
-     "calm",
-     "The isolation supports that reading. A person investigated the crystal privately, rather than conducting a public rite."
+     "thinking",
+     "He examined the crystal alone. No council, no witnesses."
     ],
     [
      "A",
-     "calm",
-     "And our private concern over the research leaves every danger untouched."
+     "tired",
+     "And staring at his homework leaves every monster out there breathing."
     ],
     [
      "H",
      "calm",
-     "The secrecy disturbed me. I still have to answer the danger in front of us."
+     "Fair. Moving."
     ]
    ]
   },
@@ -2766,33 +2756,33 @@
    "lines": [
     [
      "A",
-     "calm",
-     "My dead had questions worth hearing. Now you offer me secret research as though it could take their place."
+     "angry",
+     "My dead had questions worth hearing. Now we stop for some hermit's secret notes."
     ],
     [
      "H",
-     "calm",
-     "I wouldn't invite that. Your grief deserves better than a hope I put into someone else's work."
+     "sad",
+     "Not putting this over them."
     ],
     [
      "Q",
-     "calm",
-     "Better, yes. This lonely business can't be asked to stand where his people should be."
+     "sad",
+     "Come on, {A}—nobody's asking this wall to stand where your people should be."
     ],
     [
      "S",
      "calm",
-     "Nor does the evidence suggest it. This is private inquiry into the crystal, unrelated to Brunn's companions."
+     "This is solitary study of the crystal, {A}. Nothing to do with your company."
     ],
     [
      "A",
-     "calm",
-     "My companions had questions. All silent now. Don't make me listen for them in this research."
+     "sad",
+     "All their questions went quiet. Don't make me listen for them here."
     ],
     [
      "H",
      "calm",
-     "The research can't speak for your companions. I'll attend to its questions without putting theirs among them."
+     "We won't. Let's go."
     ]
    ]
   },
@@ -2801,23 +2791,23 @@
    "lines": [
     [
      "H",
-     "calm",
-     "The man here seems particular now. Someone with a life, rather than a sign for something else."
+     "thinking",
+     "An actual person now. Someone with a life."
+    ],
+    [
+     "H",
+     "scared",
+     "Face is still hidden, though."
+    ],
+    [
+     "H",
+     "sad",
+     "Funny how real a stranger can feel without a name."
     ],
     [
      "H",
      "calm",
-     "His face still isn't given to me. I shouldn't pretend that closeness tells me who he is."
-    ],
-    [
-     "H",
-     "calm",
-     "But the closeness stays. An unknown person can feel painfully real."
-    ],
-    [
-     "H",
-     "calm",
-     "I'll leave the hint unfinished. A life I can sense, with no name I can honestly give it."
+     "Leave the guess alone. Keep walking."
     ]
    ]
   },
@@ -2826,18 +2816,18 @@
    "lines": [
     [
      "Q",
-     "calm",
-     "Oh. There's a person in this now. I almost expect to know him, without a face to help me."
+     "shock",
+     "Oh—there's a real person in this one! Almost feel like I ought to know him, even without a face."
     ],
     [
      "H",
-     "calm",
-     "I get that feeling too. It brings him closer without telling me who he is."
+     "thinking",
+     "Feels closer, yeah."
     ],
     [
      "Q",
-     "calm",
-     "Close enough to feel sorry for, perhaps. Not close enough to start guessing."
+     "sad",
+     "Close enough to feel sorry for, maybe. Not close enough to guess."
     ]
    ]
   },
@@ -2846,23 +2836,23 @@
    "lines": [
     [
      "S",
-     "calm",
-     "A particular man begins to emerge from the account. His identity remains withheld, which makes the personal emphasis interesting."
+     "happy",
+     "A single figure separates from the crowd now. His face stays withheld, which makes the focus deliberate."
     ],
     [
      "H",
-     "calm",
-     "I can think of a life behind all this now, even without knowing whose life."
+     "thinking",
+     "A real life behind all this."
     ],
     [
      "S",
-     "calm",
-     "That distinction is supported. Withholding the face preserves uncertainty while allowing the man to matter as an individual."
+     "thinking",
+     "Supported. Hiding the face keeps him unnamed while centering the record on one man."
     ],
     [
      "H",
      "calm",
-     "Then the uncertainty needn't turn him back into a symbol."
+     "Enough to remember."
     ]
    ]
   },
@@ -2871,18 +2861,18 @@
    "lines": [
     [
      "S",
-     "calm",
-     "A man, not merely an emblem. Yet with his face withheld, what we did not read behind us still leaves no complete account."
+     "thinking",
+     "One specific man, face deliberately hidden. Without the rooms we passed over, he floats with no context."
     ],
     [
      "H",
-     "calm",
-     "It hurts to get this close to a person and still have so little to understand him by."
+     "sad",
+     "Close enough to sting."
     ],
     [
      "S",
-     "calm",
-     "The man draws closer, yes. That makes the absent testimony more troubling: this personal account still has no complete setting."
+     "tired",
+     "Yes. The closer the record gets to a person, the worse those missing rooms grate."
     ]
    ]
   },
@@ -2891,33 +2881,33 @@
    "lines": [
     [
      "A",
-     "calm",
-     "No name for the man, and still we halt. Evidently our urgent business has become staring."
+     "angry",
+     "No face, no name, and still we halt. Our urgent business has turned into sightseeing."
     ],
     [
      "H",
      "calm",
-     "I'm not trying to wring a name out of him. The thought of an actual person caught me."
+     "Just caught my eye."
     ],
     [
      "Q",
-     "calm",
-     "Caught me too. That's plenty to feel without making a guessing game of him."
+     "sad",
+     "Caught mine too. Hard not to stop when a wall suddenly feels like somebody."
     ],
     [
      "S",
      "calm",
-     "Indeed. An individual is suggested; any identification would exceed what his withheld face permits."
+     "An individual is indicated. Guessing who he is goes past the evidence."
     ],
     [
      "A",
-     "calm",
-     "A nameless man has your sympathy. How generous. Who does the sympathy rescue?"
+     "angry",
+     "A nameless man gets your sympathy. Who does that save?"
     ],
     [
      "H",
      "calm",
-     "No one by itself. But I won't make myself stop caring just to prove I can keep moving."
+     "Nobody. Let's move."
     ]
    ]
   },
@@ -2926,33 +2916,33 @@
    "lines": [
     [
      "A",
-     "calm",
-     "I know my companions' faces. This concealed one has no business returning their stare."
+     "sad",
+     "I remember every one of my people's faces. This hidden one has no business staring back."
     ],
     [
      "H",
-     "calm",
-     "This man can't meet that longing. I'm sorry the withheld face brought it so close."
+     "sad",
+     "Sorry, {A}."
     ],
     [
      "Q",
-     "calm",
-     "That hurts to hear. This man is almost real to us, and still not one of Brunn's friends."
+     "sad",
+     "Ugh, that stings. He feels almost real, and he's still nobody we can bring back for {A}."
     ],
     [
      "S",
      "calm",
-     "Correct. His concealed identity provides no basis for associating him with that party."
+     "{Q} is right. A hidden face is no reason to drag your dead into this room, {A}."
     ],
     [
      "A",
-     "calm",
-     "And I won't give my grief a target just because a man won't show his face."
+     "angry",
+     "I'm not hunting a ghost just because a man hid his face."
     ],
     [
      "H",
      "calm",
-     "You needn't hunt him for us. We're left with a person, not someone we can accuse."
+     "Then let's leave him behind."
     ]
    ]
   },
@@ -2961,18 +2951,18 @@
    "lines": [
     [
      "H",
-     "calm",
-     "A friendship ended over the crystal. That's the hurt I find here."
+     "sad",
+     "A friendship broke over the crystal."
+    ],
+    [
+     "H",
+     "thinking",
+     "Power that big wedged right between two people. Can't hear the fight, just see the split."
     ],
     [
      "H",
      "calm",
-     "Something that powerful came between people who had a bond. I can't hear the quarrel behind it."
-    ],
-    [
-     "H",
-     "calm",
-     "I can mourn the split without choosing a betrayer. The friendship ended; the blame isn't mine to supply."
+     "No telling who was right. Still hurts to look at."
     ]
    ]
   },
@@ -2981,23 +2971,23 @@
    "lines": [
     [
      "Q",
-     "calm",
-     "The crystal cost someone a friend. I'd like to scold it, but that wouldn't be fair either."
+     "sad",
+     "Aw, the crystal cost someone a friend. I'd scold the rock, except it's a rock."
     ],
     [
      "H",
-     "calm",
-     "No. We can feel the loss without deciding how the quarrel went."
+     "sad",
+     "Don't need the words to feel the split."
     ],
     [
      "Q",
-     "calm",
-     "Mm. No villain for me to wag a finger at. Just a friendship gone."
+     "tired",
+     "Yeah. No villain to wag a finger at. Just a friendship gone."
     ],
     [
      "H",
      "calm",
-     "That's sad enough without giving either person words we never heard."
+     "Sad enough as it is."
     ]
    ]
   },
@@ -3006,23 +2996,23 @@
    "lines": [
     [
      "S",
-     "calm",
-     "The crystal appears to have ended a friendship. A personal rupture, not merely disagreement about an object."
+     "thinking",
+     "The crystal ended a friendship. A personal break, far deeper than a policy dispute."
     ],
     [
      "H",
-     "calm",
-     "Losing the friendship is what stays with me. We don't need to know every word to feel that."
+     "sad",
+     "That's the part that sticks."
     ],
     [
      "S",
      "calm",
-     "No. The rupture is supported; the terms of any quarrel are not. We should preserve that limit."
+     "The rupture is clear. The terms of the quarrel are absent; we should leave them so."
     ],
     [
      "H",
      "calm",
-     "I'll remember a bond breaking, rather than decide what became of either person."
+     "Leave the fight to them."
     ]
    ]
   },
@@ -3031,18 +3021,18 @@
    "lines": [
     [
      "S",
-     "calm",
-     "A friendship breaks over the crystal. The missed stretch before this personal story went unseen, and I dislike how abruptly this rupture enters the history."
+     "tired",
+     "A friendship snaps over the crystal. Skipping the earlier rooms makes this rupture land with zero lead-up."
     ],
     [
      "H",
-     "calm",
-     "The abruptness hurts. We meet the loss without the stretch that could set it among the rest."
+     "sad",
+     "Hits abrupt."
     ],
     [
      "S",
-     "calm",
-     "The loss is abrupt to us. Without that unread work, I cannot set this ended friendship within the larger history."
+     "thinking",
+     "Abrupt to us. Without the rooms behind us, I cannot place where the fracture began."
     ]
    ]
   },
@@ -3051,33 +3041,33 @@
    "lines": [
     [
      "A",
-     "calm",
-     "A friendship ends, and we pay our respects to the picture. That will frighten the danger off."
+     "angry",
+     "Two friends fall out, and we pause to pay respects. That'll scare the monsters off."
     ],
     [
      "H",
      "calm",
-     "The danger still needs facing. Losing a friendship made me stop; grieving it couldn't stand in for facing that danger."
+     "Just a breath, {A}."
     ],
     [
      "Q",
-     "calm",
-     "It does hurt. Losing a friend over the crystal feels miserable, whichever person we might side with."
+     "sad",
+     "Come on, losing a friend over something that big is miserable, whoever started it."
     ],
     [
      "S",
      "calm",
-     "We have no grounds for taking sides. Only the crystal's role in ending the bond is established."
+     "We have no basis to take sides. Only the break itself is shown."
     ],
     [
      "A",
-     "calm",
-     "Fine. An established split, with absolutely nothing in the living world repaired."
+     "tired",
+     "Fine. A verified split, and nothing outside repaired."
     ],
     [
      "H",
      "calm",
-     "That bitter part is true. I'll leave the quarrel unnamed and turn back to what needs us."
+     "Let's go."
     ]
    ]
   },
@@ -3086,33 +3076,33 @@
    "lines": [
     [
      "A",
-     "calm",
-     "My people didn't die in a disagreement over a crystal. Keep this broken friendship to itself."
+     "angry",
+     "My crew didn't die in some petty quarrel over a rock. Keep their split to itself."
     ],
     [
      "H",
-     "calm",
-     "I wasn't joining the losses together. A disagreement couldn't tell me what your party endured."
+     "sad",
+     "Nobody's comparing them."
     ],
     [
      "Q",
      "calm",
-     "Or speak for his friends. We'll let these people have their own sad split."
+     "Relax, {A}. These two can have their own bad breakup without touching your people."
     ],
     [
      "S",
      "calm",
-     "That is the sound reading. The crystal ended a bond here; the account supplies no parallel to Brunn's party."
+     "Leave {Q} alone, {A}. She is stating the plain fact: this quarrel has nothing to do with your party."
     ],
     [
      "A",
-     "calm",
-     "Good. I won't have their deaths rounded off into someone else's quarrel."
+     "sad",
+     "Good. Don't fold my dead into somebody else's argument."
     ],
     [
      "H",
      "calm",
-     "Nothing about your party needs rounding off. This friendship has an ending we can leave separate."
+     "We won't."
     ]
    ]
   },
@@ -3121,23 +3111,23 @@
    "lines": [
     [
      "H",
-     "calm",
-     "A man asked the council for help. Asking must have mattered a great deal."
+     "thinking",
+     "Asked the council for help. Took nerve to stand in front of them."
+    ],
+    [
+     "H",
+     "sad",
+     "And they told him no."
+    ],
+    [
+     "H",
+     "tired",
+     "Nothing lonelier than walking out of a room full of people who could've helped."
     ],
     [
      "H",
      "calm",
-     "And the answer was no. I keep thinking of having to hear that."
-    ],
-    [
-     "H",
-     "calm",
-     "A refusal from people with authority could leave someone terribly alone."
-    ],
-    [
-     "H",
-     "calm",
-     "A denied plea. I can't yet place the person, but I can feel what that answer would cost."
+     "Denied plea. Keep moving."
     ]
    ]
   },
@@ -3146,23 +3136,23 @@
    "lines": [
     [
      "Q",
-     "calm",
-     "Someone asked for help and got turned away. Oh. I'd have kept hoping for a nicer answer."
+     "sad",
+     "Someone asked for help and got shown the door. Ugh, I'd have kept hoping one of 'em would cave."
     ],
     [
      "H",
-     "calm",
-     "I'd have hoped too. It's hard to stop waiting when people have the power to help."
+     "sad",
+     "Hard to stop hoping when they had the power."
     ],
     [
      "Q",
-     "calm",
-     "Yes. You keep thinking one person might change their mind. Then nobody does."
+     "tired",
+     "Yeah. You keep waiting for one hand to go up, and nobody moves."
     ],
     [
      "H",
      "calm",
-     "The refusal must have been hard to carry. That's what this old plea leaves me thinking about."
+     "Heavy thing to carry out of there."
     ]
    ]
   },
@@ -3171,18 +3161,18 @@
    "lines": [
     [
      "S",
-     "calm",
-     "A council rejected a request for assistance. Interesting: authority was approached, and authority declined."
+     "thinking",
+     "A council rejected a formal appeal. Interesting—he went to authority first, and authority turned him away."
     ],
     [
      "H",
-     "calm",
-     "Then someone had to take that refusal away with them. That sounds desperately lonely."
+     "sad",
+     "Lonely walk out."
     ],
     [
      "S",
      "calm",
-     "Lonely, but also a distinct political event. The council's denial deserves examination on its own terms."
+     "Lonely, and politically decisive. That refusal changes everything that follows."
     ]
    ]
   },
@@ -3191,23 +3181,23 @@
    "lines": [
     [
      "S",
-     "calm",
-     "Help was denied. We left the work just before these accounts unexamined, so the council's refusal sits outside a satisfactory account."
+     "tired",
+     "Help denied. With the rooms before this left unread, the council's refusal sits with no context around it."
     ],
     [
      "H",
-     "calm",
-     "A refusal would already be hard to take in. Missing its setting leaves you trying to understand the hurt twice over."
+     "sad",
+     "Stings either way."
     ],
     [
      "S",
-     "calm",
-     "Twice over, and still incompletely. I keep reaching for the neglected testimony to understand where the appeal belongs."
+     "thinking",
+     "Still incomplete. I keep reaching for the skipped rooms to see what drove the appeal."
     ],
     [
      "H",
      "calm",
-     "I'll keep the denied appeal in mind, with the setting still uncertain."
+     "Hold onto the refusal. We'll move."
     ]
    ]
   },
@@ -3216,33 +3206,33 @@
    "lines": [
     [
      "A",
-     "calm",
-     "A council refused to help. Don't stand here giving those idle bastards the dignity of wisdom."
+     "angry",
+     "A council said no. Don't stand here giving those idle bastards the look of wisdom."
     ],
     [
      "H",
      "calm",
-     "I wasn't honoring the refusal. I understand the anger at people who could help and wouldn't."
+     "Nobody's defending them."
     ],
     [
      "Q",
-     "calm",
-     "I couldn't laugh that off either. Being sent away when you've asked properly feels cruel."
+     "angry",
+     "Right? Asking properly and getting brushed off like that is plain cruel."
     ],
     [
      "S",
      "calm",
-     "The denial warrants that judgment. This council belongs to the recorded event, however, not our present company."
+     "The judgment is fair. That council is long gone, however; save your breath for the hall ahead."
     ],
     [
      "A",
-     "calm",
-     "Old refusal, lasting cost. The world doesn't escape what people wouldn't do."
+     "angry",
+     "Old refusal, same rot. The living always pay for cowards in tall chairs."
     ],
     [
      "H",
-     "calm",
-     "That's why the refusal troubles me. I'll remember the cost rather than imagine we can confront that council now."
+     "tired",
+     "Yeah. Let's move."
     ]
    ]
   },
@@ -3251,33 +3241,33 @@
    "lines": [
     [
      "A",
-     "calm",
-     "No help from the council. Don't make that refusal the moment my party had no one beside them."
+     "angry",
+     "Council turned him down. Don't tie that to the night my team had nobody at their backs."
     ],
     [
      "H",
-     "calm",
-     "That moment is yours to remember. I wasn't placing your companions before this council."
+     "sad",
+     "I'm not, {A}."
     ],
     [
      "Q",
-     "calm",
-     "We won't leave his friends inside somebody else's appeal. His loss is already hard enough."
+     "sad",
+     "We wouldn't shove your friends into some stranger's bad day at court."
     ],
     [
      "S",
      "calm",
-     "Agreed. The pictured council denied assistance in this account. Its members are not standing before us."
+     "No one on that council is standing in this room, {A}. Keep your sights clear."
     ],
     [
      "A",
-     "calm",
-     "Then I have no assembly here to punish for the people I'm mourning."
+     "tired",
+     "Nobody left here to punish anyway."
     ],
     [
      "H",
      "calm",
-     "No. That anger has nowhere honest to land in this old denial."
+     "Let's walk."
     ]
    ]
   },
@@ -3287,17 +3277,17 @@
     [
      "H",
      "calm",
-     "Two people shared a toast. A moment of company, at least."
+     "Two people raising a glass. A bit of company, at least."
+    ],
+    [
+     "H",
+     "thinking",
+     "One face still kept in shadow."
     ],
     [
      "H",
      "calm",
-     "One face stays unknown. Company doesn't tell me who that companion was."
-    ],
-    [
-     "H",
-     "calm",
-     "Nor what the toast was for. I'll let the shared drink remain a moment I can't place."
+     "No telling what they drank to. Leave it be."
     ]
    ]
   },
@@ -3306,18 +3296,18 @@
    "lines": [
     [
      "Q",
-     "calm",
-     "A toast. I'd like that bit, usually. It's harder when one person's face stays hidden."
+     "happy",
+     "A toast! Usually my favorite kind of scene—harder when half the table's hiding its face."
     ],
     [
      "H",
-     "calm",
-     "Harder to feel the company without wanting to fill in who was there."
+     "thinking",
+     "Makes you want to fill in who sat there."
     ],
     [
      "Q",
      "calm",
-     "Yes. I can leave a place for someone without picking a person to put in it."
+     "Yeah. Better to leave the chair empty than guess wrong."
     ]
    ]
   },
@@ -3326,23 +3316,23 @@
    "lines": [
     [
      "S",
-     "calm",
-     "A shared toast, with one participant's face withheld. An intriguing limit on the account."
+     "thinking",
+     "A shared toast, one participant's face withheld. A deliberate omission."
     ],
     [
      "H",
      "calm",
-     "The company matters, then, even though we can't give both people a name."
+     "The company still counts."
     ],
     [
      "S",
      "calm",
-     "It may. But neither an identity nor a conversation can be recovered merely from that company."
+     "It may. Neither a name nor a word of their talk can be recovered from a raised glass."
     ],
     [
      "H",
      "calm",
-     "Then the toast can stay a toast. I won't put a speech into it."
+     "Let a toast stay a toast."
     ]
    ]
   },
@@ -3351,18 +3341,18 @@
    "lines": [
     [
      "S",
-     "calm",
-     "A toast with an unidentified companion. Passing those pictures without reading them has left me without context for this company. Annoying."
+     "tired",
+     "A toast with an unnamed companion. Passing over the earlier pictures leaves this moment with no anchor. Annoying."
     ],
     [
      "H",
      "calm",
-     "The company invites you in, and the missing context leaves you outside it."
+     "Outside looking in."
     ],
     [
      "S",
-     "calm",
-     "Outside it, yes. The toast is intimate, and the unseen account denies me a context for that intimacy."
+     "thinking",
+     "Exactly. An intimate moment, stripped of whatever led up to it."
     ]
    ]
   },
@@ -3371,33 +3361,33 @@
    "lines": [
     [
      "A",
-     "calm",
-     "An old toast earns a halt. The living can wait while you attend to somebody else's drink."
+     "angry",
+     "An old drink earns a stop. The living can wait while you admire somebody's tavern night."
     ],
     [
      "H",
      "calm",
-     "There was no pleasure in holding us here. The company made me pause."
+     "Just a look."
     ],
     [
      "Q",
      "calm",
-     "Company can do that. I still feel it, though I can't tell who the hidden person is."
+     "Hey, a quiet drink with a friend hits different down here—even if we can't see who it is."
     ],
     [
      "S",
-     "calm",
-     "The shared toast supports that feeling. We still cannot name the hidden companion, or recover what either person said."
+     "thinking",
+     "Shared company is clear. Identity and words are both unrecoverable."
     ],
     [
      "A",
-     "calm",
-     "A drink with no words. Yet here we are, while actual people still need saving."
+     "tired",
+     "A drink with no words, while real people still need saving."
     ],
     [
      "H",
      "calm",
-     "I haven't forgotten those people. We can leave the toast without turning it into anything more."
+     "Haven't forgotten them. Moving."
     ]
    ]
   },
@@ -3406,33 +3396,33 @@
    "lines": [
     [
      "A",
-     "calm",
-     "This toast isn't the last night I had with my party. Don't start putting our voices in it."
+     "sad",
+     "That toast isn't the last night I had with my crew. Don't put our voices in it."
     ],
     [
      "H",
-     "calm",
-     "I wouldn't put your voices there. You remember that night with your companions; we have no part in it."
+     "sad",
+     "I wouldn't."
     ],
     [
      "Q",
-     "calm",
-     "And nobody here is offering a different drink in their place. That would be horrible."
+     "sad",
+     "Nobody here's trading out your last night with them, {A}. That'd be awful."
     ],
     [
      "S",
      "calm",
-     "It would also be unsupported. A toast and a concealed companion do not provide an account of Brunn's party."
+     "Agreed. Leave the shadow on the wall where it belongs, {A}."
     ],
     [
      "A",
-     "calm",
-     "Their last company stays mine. No picture gets to claim a seat among us."
+     "sad",
+     "Their last drink stays mine. No picture gets a chair at that table."
     ],
     [
      "H",
      "calm",
-     "Keep that memory whole. We can leave this other company unidentified."
+     "It's yours. Let's go."
     ]
    ]
   },
@@ -3441,23 +3431,23 @@
    "lines": [
     [
      "H",
-     "calm",
-     "A man wanted to save his wife. That fear must have filled everything."
+     "sad",
+     "Wanted to save his wife. That kind of fear crowds out everything else."
     ],
     [
      "H",
-     "calm",
-     "A crystal-rite was offered as a cure, if he could harness the crystal correctly."
+     "thinking",
+     "Offered a crystal-rite as a cure—if he could harness it right."
     ],
     [
      "H",
-     "calm",
-     "If. That's a hard word to hear when someone you love needs help."
+     "scared",
+     "'If.' Heavy word when someone you love is slipping."
     ],
     [
      "H",
-     "calm",
-     "A possible cure, not a recovery. I can feel the hope without knowing the seeker."
+     "tired",
+     "A maybe, nothing more. Move on."
     ]
    ]
   },
@@ -3466,23 +3456,23 @@
    "lines": [
     [
      "Q",
-     "calm",
-     "Someone came looking for a way to save his wife. I'd want the answer to be yes so badly."
+     "sad",
+     "Came looking for a way to save his wife. Man, you'd want the answer to be yes so badly."
     ],
     [
      "H",
-     "calm",
-     "Me too. When love and fear get that close, an offer must be hard to hear calmly."
+     "sad",
+     "Hard to hear an offer like that calmly."
     ],
     [
      "Q",
-     "calm",
-     "Especially a maybe. You'd hold it so carefully, as if hoping too hard might spoil it."
+     "scared",
+     "Especially a maybe. You'd hold it like glass, scared to breathe on it."
     ],
     [
      "H",
-     "calm",
-     "And still need to ask whether the cure could work. The offer can't answer everything by itself."
+     "tired",
+     "An offer's still no guarantee."
     ]
    ]
   },
@@ -3491,23 +3481,23 @@
    "lines": [
     [
      "S",
-     "calm",
-     "A wizard proposed a cure for a wife: harness the crystal correctly through a suitable rite. The condition matters."
+     "thinking",
+     "A wizard proposed a cure for a sick wife: harness the crystal cleanly through a rite. That condition matters."
     ],
     [
      "H",
-     "calm",
-     "Hearing a condition like that must be frightening when the person you love needs the cure."
+     "scared",
+     "Rough condition to hear when you're desperate."
     ],
     [
      "S",
      "calm",
-     "Frightening, certainly. This is a proposed method, to be examined independently of any appeal for political assistance."
+     "Certainly. Note also this is a private method, separate from any council appeal."
     ],
     [
      "H",
-     "calm",
-     "I'll keep the offer distinct. It gives the seeker hope, not a certainty about his wife."
+     "sad",
+     "Hope with a sharp edge."
     ]
    ]
   },
@@ -3516,23 +3506,23 @@
    "lines": [
     [
      "S",
-     "calm",
-     "A conditional crystal-rite offered to save a wife. The ritual account we failed to visit would matter here; its absence obstructs the inquiry."
+     "thinking",
+     "A conditional crystal-rite to save a wife. The rite rooms we skipped would tie straight into this; missing them blocks the chain."
     ],
     [
      "H",
      "calm",
-     "The offer leaves you wanting to follow the hope, and we've missed where that hope would lead."
+     "Missing what came after."
     ],
     [
      "S",
-     "calm",
-     "Exactly where the missing rite account would be valuable. Correct harnessing is specified; I still lack the history of what followed the offer."
+     "tired",
+     "Correct harnessing is specified. What followed the offer sits in rooms we passed by."
     ],
     [
      "H",
-     "calm",
-     "Then I'll remember the condition along with the hope. Neither should disappear just because the account is incomplete."
+     "sad",
+     "Keep the condition in mind, then."
     ]
    ]
   },
@@ -3541,33 +3531,33 @@
    "lines": [
     [
      "A",
-     "calm",
-     "A cure promised in a picture. Let the sick take comfort in our standing here, then."
+     "angry",
+     "A cure promised in paint. Sure that brings real comfort to the sick out there."
     ],
     [
      "H",
-     "calm",
-     "The promise wasn't a rescue I could claim. I stopped at how much someone would want to believe it."
+     "sad",
+     "Just thinking how bad someone would want to believe it."
     ],
     [
      "Q",
-     "calm",
-     "So much. Wanting your wife to live is love, even when all you've been offered is a chance."
+     "sad",
+     "Wanting your wife to live—you'd grab a sliver of a chance with both hands."
     ],
     [
      "S",
-     "calm",
-     "A chance dependent on correct harnessing through a crystal-rite. A wizard's proposed method, not a grant of political assistance."
+     "thinking",
+     "A conditional crystal-rite proposed by a wizard. Separate from the council's refusal."
     ],
     [
      "A",
-     "calm",
-     "And a proposal preserved here won't cure a single living sufferer."
+     "tired",
+     "And a painted offer heals nobody breathing today."
     ],
     [
      "H",
      "calm",
-     "I know the offer can't reach them. The wanting still hurts to think about."
+     "I know. Let's walk."
     ]
    ]
   },
@@ -3576,33 +3566,33 @@
    "lines": [
     [
      "A",
-     "calm",
-     "A way to save a wife. What a generous promise to set beside the silence where my party ought to be."
+     "angry",
+     "A way to save a wife. Fine promise to set next to the silence where my team ought to be."
     ],
     [
      "H",
-     "calm",
-     "That silence can't be answered by this offer. I wasn't asking you to hope for your companions through it."
+     "sad",
+     "Wasn't asking you to look at it for them."
     ],
     [
      "Q",
-     "calm",
-     "No borrowed hope. Someone wanting his wife alive doesn't give Brunn back the people he misses."
+     "sad",
+     "No borrowed hope here. Some man wanting his wife alive doesn't give {A} back his friends."
     ],
     [
      "S",
      "calm",
-     "Correct. The proposal concerns a wife and a crystal-rite, not restoration of Brunn's companions."
+     "She is right, {A}. Keep your grief where it belongs; this bargain is a different man's."
     ],
     [
      "A",
-     "calm",
-     "My companions had hope too. Don't make this wife's chance the answer to their silence."
+     "sad",
+     "My people had hope too. Don't set her chance next to their graves."
     ],
     [
      "H",
      "calm",
-     "Her chance answers nothing about your party. The wish to save her belongs to her husband."
+     "I won't. Moving."
     ]
    ]
   },
@@ -3611,23 +3601,23 @@
    "lines": [
     [
      "H",
-     "calm",
-     "My father. The man who loved this woman is my father."
+     "shock",
+     "Dad. The man loving her—that's my dad."
     ],
     [
      "H",
-     "calm",
-     "I came into this place for him. I never expected to meet him inside a love like this."
+     "scared",
+     "I came down here for him. Never thought I'd find him like this."
     ],
     [
      "H",
-     "calm",
-     "Why am I ashamed? I didn't choose what happened, but I can hardly bear the connection."
+     "sad",
+     "Why do I feel ashamed? I didn't do any of this."
     ],
     [
      "H",
-     "calm",
-     "He could love her that much. I keep returning to that, as though it ought to make being his son less frightening."
+     "tired",
+     "He loved her that much. Still doesn't make standing here any easier."
     ]
    ]
   },
@@ -3636,23 +3626,23 @@
    "lines": [
     [
      "Q",
-     "calm",
-     "Oh, Hero. This has hit you hard. Stay with me a moment."
+     "shock",
+     "Whoa—{H}, hey. You went white as chalk. Stay right here a sec."
     ],
     [
      "H",
-     "calm",
-     "That's my father with her. I feel ashamed saying it, and I don't know how to stop."
+     "shock",
+     "That's my dad with her."
     ],
     [
      "Q",
-     "calm",
-     "Then say it with me here. He's your father; you haven't done anything wrong by loving him."
+     "sad",
+     "Hey. Breathe. He's your dad—loving him doesn't put his mess on you."
     ],
     [
      "H",
-     "calm",
-     "Loving him used to be easy. Seeing how tender he could be has left me more confused, not less."
+     "sad",
+     "Used to be simple, loving him."
     ]
    ]
   },
@@ -3661,23 +3651,23 @@
    "lines": [
     [
      "S",
-     "calm",
-     "Your father, with the woman he loved. That connection concerns him; it does not accuse you."
+     "shock",
+     "Your father, with the woman he loved. That record belongs to him; it makes no case against you."
     ],
     [
      "H",
-     "calm",
-     "My father. Saying it feels shameful. I wasn't ready to find so much tenderness in him here."
+     "sad",
+     "My dad. Feels shameful even saying it."
     ],
     [
      "S",
      "calm",
-     "Tenderness is part of this history. You may acknowledge it; kinship does not oblige you to defend his conduct."
+     "Kinship does not oblige you to defend his actions. You may look at it plainly."
     ],
     [
      "H",
-     "calm",
-     "I was already searching for a defense. Perhaps I can stop at being stunned that this love was his."
+     "tired",
+     "I'll try."
     ]
    ]
   },
@@ -3686,23 +3676,23 @@
    "lines": [
     [
      "S",
-     "calm",
-     "This loving man is your father. The connection is painful, but you are not responsible for his choices."
+     "shock",
+     "That man is your father. Painful to uncover, and still none of your doing."
     ],
     [
      "H",
-     "calm",
-     "My father... I feel exposed just knowing it. How do I hold this?"
+     "scared",
+     "It's him. Feel caught just standing here."
     ],
     [
      "S",
-     "calm",
-     "As knowledge, not a charge. Neglecting the earlier work has left other connections unresolved; that irritates me, but it gives no grounds for condemning you."
+     "thinking",
+     "Take it as fact, nothing more. The rooms we skipped still leave gaps around it, and none of them indict you."
     ],
     [
      "H",
-     "calm",
-     "Knowledge. I'll try that word. It still shocks me that the man I came for belongs to such a gentle moment."
+     "sad",
+     "Fact. Right."
     ]
    ]
   },
@@ -3711,33 +3701,33 @@
    "lines": [
     [
      "A",
-     "calm",
-     "Your father. There's the man, loving his wife. An ugly connection to have handed back to you."
+     "shock",
+     "Your father. There he is, smiling at his wife. Ugly truth to get handed down here."
     ],
     [
      "H",
-     "calm",
-     "My father... The recognition shocked me. The shame reached me before I could understand anything."
+     "sad",
+     "My dad."
     ],
     [
      "Q",
-     "calm",
-     "Then let the shame miss you. You didn't choose his actions, and loving your dad isn't a crime."
+     "sad",
+     "Hey, don't let that sink in wrong—you didn't pick what he did, {H}."
     ],
     [
      "S",
      "calm",
-     "There is no case against Hero. His father's capacity for affection is significant, but it transfers no responsibility to the son."
+     "There is no case against {H}. The father's devotion transfers zero blame to {H}."
     ],
     [
      "A",
-     "calm",
-     "Keep the son clear, then. His father can answer for the ruin the rest of us are choking on."
+     "angry",
+     "Keep the kid clear, then. The father can answer for the ruin the rest of us are choking on."
     ],
     [
      "H",
-     "calm",
-     "Hearing you separate us helps. But I still love him, and I don't know where that leaves me."
+     "sad",
+     "I still love him. Don't know what to do with that."
     ]
    ]
   },
@@ -3746,33 +3736,33 @@
    "lines": [
     [
      "A",
-     "calm",
-     "That loving husband is your father. A cruel family truth. I won't dress it kindly for you."
+     "sad",
+     "That husband's your father. Cruel thing to walk into. Won't dress it up soft."
     ],
     [
      "H",
-     "calm",
-     "My father. I don't know what to say. The shame is choking everything else."
+     "shock",
+     "It's him. I don't know what to say."
     ],
     [
      "Q",
-     "calm",
-     "Then don't say something clever. You haven't earned shame for being his son."
+     "sad",
+     "Then don't say anything clever. You haven't done a thing to be ashamed of."
     ],
     [
      "S",
      "calm",
-     "Precisely. The relationship is established; guilt is not inherited along with it. He may love his father and still judge him."
+     "Guilt is not inherited. Keep that clear, {A}."
     ],
     [
      "A",
-     "calm",
-     "Your father gets my anger, not you. My dead had lives worth wanting too."
+     "angry",
+     "Your father gets my anger, kid. My dead had lives worth wanting too."
     ],
     [
      "H",
-     "calm",
-     "They did. I won't use his love to excuse their loss, even while I'm trying to understand him."
+     "sad",
+     "They did. I'm not excusing him."
     ]
    ]
   },
@@ -3781,23 +3771,23 @@
    "lines": [
     [
      "H",
-     "calm",
-     "I recognized Dad beside his sick wife. Yet finding their happiness hurts in a way I hadn't prepared for."
+     "sad",
+     "Knew it was Dad already. Seeing them happy still hits like a gut punch."
     ],
     [
      "H",
-     "calm",
-     "Because it wasn't only happiness. It was something he could lose."
+     "scared",
+     "Something that bright—something he could lose."
     ],
     [
      "H",
-     "calm",
-     "He turned to the ritual to keep his wife alive. That is what his love drove him to attempt."
+     "shock",
+     "He ran the ritual to keep her alive. That's why he did it."
     ],
     [
      "H",
-     "calm",
-     "Understanding that frightens me. A moment ago I felt ashamed of him; now I'm afraid of how close I come to understanding the wish."
+     "tired",
+     "Scares me how close I come to understanding that wish."
     ]
    ]
   },
@@ -3806,23 +3796,23 @@
    "lines": [
     [
      "Q",
-     "calm",
-     "You knew he loved her. Does seeing them happy make it worse?"
+     "sad",
+     "You already knew he loved her. Seeing 'em happy makes it hurt worse, huh?"
     ],
     [
      "H",
-     "calm",
-     "Yes. Dad wasn't reaching for power just to have it. He used the ritual because he wanted her to live."
+     "sad",
+     "He did the ritual to keep her alive. Just wanted her to live."
     ],
     [
      "Q",
-     "calm",
-     "Oh. I'd want her to live too. You can feel that much. It isn't agreeing with what he did."
+     "sad",
+     "Oh. I'd want her to live too. Feeling that doesn't mean you're signing off on what he broke."
     ],
     [
      "H",
-     "calm",
-     "I keep mixing those together. Stay close while I try to wish her well without defending him."
+     "tired",
+     "Hard to keep the two apart."
     ]
    ]
   },
@@ -3831,23 +3821,23 @@
    "lines": [
     [
      "S",
-     "calm",
-     "His love and her illness belong to one account. Your father undertook the rite as an attempt to cure his wife."
+     "thinking",
+     "His devotion and her illness join cleanly now. Your father ran the rite to cure his wife."
     ],
     [
      "H",
-     "calm",
-     "A cure. So that was his purpose. Why does understanding him feel like something I should conceal?"
+     "sad",
+     "A cure. Feels wrong, even understanding why."
     ],
     [
      "S",
      "calm",
-     "Because you are confusing explanation with approval. The purpose can be understood without approving the decision."
+     "Explanation is never acquittal. You can name his motive and still condemn the result."
     ],
     [
      "H",
-     "calm",
-     "Then I'll say what I understand. Dad wanted her alive, and knowing why still leaves me shaken by what he chose."
+     "tired",
+     "Wanted her alive. Still wrecked everything."
     ]
    ]
   },
@@ -3856,23 +3846,23 @@
    "lines": [
     [
      "S",
-     "calm",
-     "Your father's affection supplies the link to her illness: the ritual was meant to preserve his wife's life."
+     "thinking",
+     "His love ties straight back to her bedside: he ran the ritual to save his wife's life."
     ],
     [
      "H",
-     "calm",
-     "That link hurts. I almost wish I hadn't understood it. Is that cowardly?"
+     "sad",
+     "Almost wish I hadn't put that together."
     ],
     [
      "S",
      "calm",
-     "Pain is not cowardice. I resent the unread work behind us for leaving the broader account in fragments, but his purpose is no longer among those gaps."
+     "Grief is not cowardice. Missing rooms still leave gaps in the wider record; his motive is no longer one of them."
     ],
     [
      "H",
-     "calm",
-     "Then I won't hide from that purpose. However much is missing, I understand what Dad was afraid of losing."
+     "tired",
+     "I see what he was scared of losing."
     ]
    ]
   },
@@ -3881,33 +3871,33 @@
    "lines": [
     [
      "A",
-     "calm",
-     "Your dear father in happier company. Look at you shrinking from him again."
+     "angry",
+     "Your father in sunnier days. Look at you shrinking back from him again."
     ],
     [
      "H",
-     "calm",
-     "I can't help it. We knew who he was already, but this happiness makes the shame worse."
+     "sad",
+     "Seeing them happy makes it worse."
     ],
     [
      "Q",
-     "calm",
-     "Stop making him shrink, then. He's allowed to miss a dad he could feel safe loving."
+     "angry",
+     "Knock it off, {A}—let {H} breathe for five seconds!"
     ],
     [
      "S",
      "calm",
-     "That longing is not culpability. The new connection is motive: his father tried to save his wife by performing the rite."
+     "{Q} is right. The new fact is motive: the father ran the rite to save his wife."
     ],
     [
      "A",
-     "calm",
-     "And left everyone else to choke on the result. His wife mattered; apparently the world could take its chances."
+     "angry",
+     "And left everyone else to choke on the fallout. His wife mattered; the world could rot."
     ],
     [
      "H",
-     "calm",
-     "That is what I can't settle. Wanting her alive sounds so human, and it led him somewhere I can hardly face."
+     "sad",
+     "Wanting her alive feels so ordinary. What it cost doesn't."
     ]
    ]
   },
@@ -3916,33 +3906,33 @@
    "lines": [
     [
      "A",
-     "calm",
-     "So your father had happiness to lose. My friends did too. We won't be admiring his at their expense."
+     "angry",
+     "So your father had happiness to lose. My crew did too. We're not admiring his over their graves."
     ],
     [
      "H",
-     "calm",
-     "I wasn't admiring it. I felt ashamed for wanting him to have kept it."
+     "sad",
+     "I'm not admiring it."
     ],
     [
      "Q",
-     "calm",
-     "You can want a good thing for him. That doesn't push Brunn's friends aside."
+     "sad",
+     "Wanting good things for someone doesn't shove {A}'s friends aside."
     ],
     [
      "S",
      "calm",
-     "It does not. Taken with her illness, this love explains the ritual: he intended it to rescue his wife."
+     "It does not. Taken with her illness, this explains the rite: he ran it to rescue his wife."
     ],
     [
      "A",
-     "calm",
-     "A rescue for her. My party ended up dead. Don't expect that explanation to sweeten him for me."
+     "sad",
+     "A rescue for her. My party ended up dead. Don't expect that to soften him for me."
     ],
     [
      "H",
-     "calm",
-     "No sweetness. I understand his reason now, and I can hear exactly why it gives you no comfort."
+     "sad",
+     "I wouldn't ask you to."
     ]
    ]
   },
@@ -3951,23 +3941,23 @@
    "lines": [
     [
      "H",
-     "calm",
-     "His wife was pregnant and sick. And the man afraid beside her is Dad."
+     "shock",
+     "Pregnant and sick. And the man terrified beside her—that's Dad."
     ],
     [
      "H",
-     "calm",
-     "Dad. I came here worried about him, and found a fear of his that I never knew."
+     "sad",
+     "Came down here worried about him. Found a fear of his I never knew."
     ],
     [
      "H",
-     "calm",
-     "I feel ashamed, as though recognizing him meant I had been keeping something from everyone."
+     "scared",
+     "Feel like I got caught hiding something, and I only just saw it."
     ],
     [
      "H",
-     "calm",
-     "But I only just understood. Even alone, I seem to be apologizing for a life I didn't know he had."
+     "tired",
+     "My own dad. Keep moving."
     ]
    ]
   },
@@ -3976,23 +3966,23 @@
    "lines": [
     [
      "Q",
-     "calm",
-     "She's ill, with a little one coming. Oh, Hero, you look as if something just broke."
+     "shock",
+     "She's sick, with a baby coming—oh, {H}, you look like the floor just dropped out."
     ],
     [
      "H",
-     "calm",
-     "The man is my dad. I recognized him and wanted to hide it. I'm ashamed of that too."
+     "shock",
+     "That's my dad. Wanted to hide it the second I saw him."
     ],
     [
      "Q",
-     "calm",
-     "Hey, you told me. I'm still here. You don't have to be brave about every tiny bit of this."
+     "sad",
+     "Hey, you told me. I'm right here. You don't gotta be iron through all of this."
     ],
     [
      "H",
-     "calm",
-     "I thought I'd have to explain him before I could say it. I'm relieved you let me be frightened instead."
+     "sad",
+     "Thanks, {Q}."
     ]
    ]
   },
@@ -4001,23 +3991,23 @@
    "lines": [
     [
      "S",
-     "calm",
-     "The husband is your father. Illness during his wife's pregnancy makes this a particularly intimate history."
+     "shock",
+     "The husband is your father. Illness during pregnancy—this is deeply personal ground."
     ],
     [
      "H",
-     "calm",
-     "Intimate enough that I feel I shouldn't let you see it. As if his being here were my fault."
+     "scared",
+     "Feels like I shouldn't let anyone look at it."
     ],
     [
      "S",
      "calm",
-     "Secrecy would not protect you from a fault you never committed. Your recognition is evidence about him, not against you."
+     "Hiding it would shield you from nothing. You committed no fault; this is evidence about him."
     ],
     [
      "H",
-     "calm",
-     "Evidence about him. That's harder to bear than a guess, but at least I don't have to pretend I missed it."
+     "sad",
+     "Harder to carry than a guess."
     ]
    ]
   },
@@ -4026,23 +4016,23 @@
    "lines": [
     [
      "S",
-     "calm",
-     "Your father, facing a wife ill during pregnancy. I take it the recognition has overwhelmed you."
+     "shock",
+     "Your father, beside a wife sick in pregnancy. That hit you hard."
     ],
     [
      "H",
-     "calm",
-     "Yes. It's him. I feel caught, though I had nothing to keep secret."
+     "sad",
+     "It's him. Feel guilty just knowing."
     ],
     [
      "S",
      "calm",
-     "Then do not manufacture guilt. The work we passed unread still prevents other parts from fitting together; I dislike that omission, not your connection to him."
+     "Do not invent guilt. Skipping the earlier art irritates me; your kinship with him does not."
     ],
     [
      "H",
-     "calm",
-     "I needed that made clear. We haven't understood everything, but this is Dad, and I can't put him at a distance anymore."
+     "tired",
+     "Okay. Thanks, {S}."
     ]
    ]
   },
@@ -4051,33 +4041,33 @@
    "lines": [
     [
      "A",
-     "calm",
-     "That's your father beside his sick wife. Quite a shock to find him here instead of safely in your thoughts."
+     "shock",
+     "That's your father beside his sick wife. Rough place to run into him."
     ],
     [
      "H",
-     "calm",
-     "It is. I came here afraid for him. Now I'm ashamed even to admit he's mine."
+     "sad",
+     "Came down here scared for him. Now I'm ashamed he's mine."
     ],
     [
      "Q",
-     "calm",
-     "Don't let that stick, Hero. Brunn can be angry without making you scared to love your dad."
+     "angry",
+     "Don't let that stick, {H}! {A} can be mad without making you scared to love your dad."
     ],
     [
      "S",
      "calm",
-     "The distinction is necessary. Pregnancy and illness make this painful; identifying the husband establishes no fault in his son."
+     "{Q} is correct. Identifying the husband puts zero fault on {H}."
     ],
     [
      "A",
-     "calm",
-     "His son stays out of it. The father is the bastard I want answers from while the living still pay."
+     "angry",
+     "The kid stays out of it. The father's the bastard I want answers from while the living still pay."
     ],
     [
      "H",
-     "calm",
-     "Then ask them of him. I can't supply his answers just because I recognized his face."
+     "tired",
+     "Ask him, then. I don't have his answers."
     ]
    ]
   },
@@ -4086,33 +4076,33 @@
    "lines": [
     [
      "A",
-     "calm",
-     "Your father. His wife sick and pregnant, and here you are looking as if the disgrace were yours."
+     "sad",
+     "Your father. Wife sick and pregnant, and you're standing there like the disgrace belongs to you."
     ],
     [
      "H",
-     "calm",
-     "I know it's him. I don't know why hearing you say it makes me feel so small."
+     "sad",
+     "I know it's him."
     ],
     [
      "Q",
-     "calm",
-     "Because he's being cruel about it. You can care about your family, Hero. You haven't hurt his by caring."
+     "angry",
+     "Ease up, {A}! Caring about your own family doesn't hurt his, {H}."
     ],
     [
      "S",
      "calm",
-     "That is correct. Recognizing his father does not diminish Brunn's loss or assign Hero responsibility for it."
+     "Enough, {A}. Recognizing that man neither diminishes your dead nor indicts {H}."
     ],
     [
      "A",
-     "calm",
-     "I want his father to answer for my dead. The son can keep his grief; I've no use for it."
+     "angry",
+     "I want the father to answer for my crew. Keep your grief, kid—I've no use for it."
     ],
     [
      "H",
-     "calm",
-     "You sound almost angry that I have it. I'll keep it anyway. He is my father, and this hurts."
+     "sad",
+     "I'll keep it anyway. He's still my dad."
     ]
    ]
   },
@@ -4121,23 +4111,23 @@
    "lines": [
     [
      "H",
-     "calm",
-     "My father's wife was sick while she was pregnant. The love I already know about had this much to fear."
+     "sad",
+     "Sick while she was pregnant. All that love I saw earlier had this much fear under it."
     ],
     [
      "H",
-     "calm",
-     "The name hasn't changed. What hurts is taking in how much she was carrying."
+     "shock",
+     "Wait—that's why he ran the rite. To save her."
     ],
     [
      "H",
-     "calm",
-     "Was that the reason for the rite? Not power for himself, but a way to save her. That's what I hadn't understood."
+     "scared",
+     "All of this, trying to pull her back from the edge."
     ],
     [
      "H",
-     "calm",
-     "I want to reach for him at that thought, and then I feel ashamed. His reason brings him closer; it doesn't put me at ease."
+     "tired",
+     "Brings him closer. Doesn't make it any easier to stomach."
     ]
    ]
   },
@@ -4146,23 +4136,23 @@
    "lines": [
     [
      "Q",
-     "calm",
-     "Your father's wife was pregnant and ill. Oh, that's a lot of fear for one person."
+     "sad",
+     "Your dad's wife—pregnant and sick. Oh man, that's way too much fear for one room."
     ],
     [
      "H",
-     "calm",
-     "For both of them. I keep feeling ashamed, as if I ought to answer for how much it hurt."
+     "sad",
+     "For both of them."
     ],
     [
      "Q",
-     "calm",
-     "You can't owe an answer for someone else's pain. Not even someone you love. Stay here with me instead."
+     "sad",
+     "Hey, you don't owe anyone an answer for their pain. Stick close to me a second."
     ],
     [
      "H",
-     "calm",
-     "Here, then. I think I finally understand the ritual: Dad was trying to cure her. I hadn't put his love and that fear together until this."
+     "shock",
+     "He ran the ritual to cure her. Just put it together."
     ]
    ]
   },
@@ -4171,23 +4161,23 @@
    "lines": [
     [
      "S",
-     "calm",
-     "Her illness gives his attachment a consequence we had not established: your father performed the ritual to save her."
+     "thinking",
+     "Her illness closes the gap: your father performed the ritual to save his wife."
     ],
     [
      "H",
-     "calm",
-     "So loving her was why he did it. I'm ashamed of the relief I felt when you said that."
+     "scared",
+     "Felt a flash of relief hearing that. Hate that I did."
     ],
     [
      "S",
      "calm",
-     "Relief at finding a reason is not acquittal. It resolves a question; it cannot erase the consequences."
+     "Relief at finding a motive is never acquittal. It answers why; it erases nothing."
     ],
     [
      "H",
-     "calm",
-     "It was that sudden relief that scared me. I haven't forgiven him; I've stopped wondering what he hoped the ritual would do."
+     "sad",
+     "I haven't forgiven him. Just stopped wondering why."
     ]
    ]
   },
@@ -4196,23 +4186,23 @@
    "lines": [
     [
      "S",
-     "calm",
-     "She was ill as well as pregnant. We can connect his ritual to that danger now: he wanted to prevent his wife's death."
+     "thinking",
+     "Sick and pregnant. That locks in the motive: he ran the rite to keep his wife from dying."
     ],
     [
      "H",
-     "calm",
-     "I hadn't seen that connection. It makes me ache for him, and then feel ashamed for aching."
+     "sad",
+     "Makes me ache for him. Then ashamed for aching."
     ],
     [
      "S",
      "calm",
-     "Sympathy requires no such penalty. Our neglected reading still leaves the surrounding history disordered, which is exasperating; it does not invalidate this discovery of purpose."
+     "Save the self-punishment. Our skipped rooms still leave the broader record messy; his purpose is clear."
     ],
     [
      "H",
-     "calm",
-     "I'll let myself feel it, then. Dad was frightened for her. That is something I understand now, even with so much unresolved."
+     "tired",
+     "He was terrified for her. That much I get now."
     ]
    ]
   },
@@ -4221,33 +4211,33 @@
    "lines": [
     [
      "A",
-     "calm",
-     "Your father's wife, pregnant and sick. There's the fear inside his love. Ugly to swallow now, isn't it?"
+     "sad",
+     "Your father's wife, pregnant and sick. There's the fear under his love. Hard swallow, huh?"
     ],
     [
      "H",
-     "calm",
-     "It is. I knew he loved her, but this leaves me grieving and ashamed together."
+     "sad",
+     "Yeah."
     ],
     [
      "Q",
-     "calm",
-     "The grief can stay. The shame shouldn't have been pushed onto you. You weren't the one deciding."
+     "sad",
+     "Grieve if you need to, {H}. Just drop the shame—you weren't the one making that call."
     ],
     [
      "S",
-     "calm",
-     "Indeed. We are not identifying him again. Her illness reveals what his decision was for: the ritual was his means of saving her."
+     "thinking",
+     "Her illness settles the motive: the ritual was his attempt to save her."
     ],
     [
      "A",
-     "calm",
-     "Saving her. A fine intention for a man who left the world this bill. He can answer for it himself."
+     "angry",
+     "Saving her. Noble thought for a man who left the whole world the bill. He can answer for it himself."
     ],
     [
      "H",
      "calm",
-     "He must. I've only just grasped what he meant to do for her; understanding that won't make me offer forgiveness on everyone's behalf."
+     "He will. I'm not forgiving him for anyone."
     ]
    ]
   },
@@ -4256,33 +4246,33 @@
    "lines": [
     [
      "A",
-     "calm",
-     "Your father's pregnant wife was ill. So much fear inside that love. Bitter for his son to take in."
+     "sad",
+     "Your father's pregnant wife, laid up sick. Bitter thing for you to walk into."
     ],
     [
      "H",
-     "calm",
-     "Bitter, yes. I feel ashamed for grieving them when you have your own dead."
+     "sad",
+     "Feels wrong grieving them in front of you."
     ],
     [
      "Q",
-     "calm",
-     "You can grieve more than one person. Brunn's pain doesn't forbid yours, and neither makes you guilty."
+     "sad",
+     "You can hurt for more than one person, {H}. {A}'s pain doesn't cancel yours."
     ],
     [
      "S",
-     "calm",
-     "Nor does learning his purpose. This illness joins the facts: he attempted the ritual because his wife needed saving."
+     "thinking",
+     "The facts join cleanly: he attempted the ritual because his wife needed saving."
     ],
     [
      "A",
-     "calm",
-     "Now we have his precious reason. My friends are still dead. Don't ask me to be grateful for understanding him."
+     "angry",
+     "Great. Now we've got his precious reason. My friends are still dead. Don't ask me to thank him for loving her."
     ],
     [
      "H",
-     "calm",
-     "I wasn't going to. This explains a choice I couldn't understand before; it gives me nothing that could comfort you."
+     "sad",
+     "I wouldn't."
     ]
    ]
   }

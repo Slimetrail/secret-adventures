@@ -65,7 +65,7 @@ test('Tavern 3 shop: owner 3 art; sells moonleaf and fowl (zone 3 food) and silk
  h.r.s5.shopList(2,'craft');for(const id of ['tent','p_silk','p_hide','p_shard','w_sword','w_helm','w_leather','w_bow'])a.ok(q(h,'[data-buy='+id+']'),'no '+id);
  h.r.s5.shopList(1,'food');a.equal(q(h,'[data-buy=i_moonleaf]'),null,'Tavern 2 sells moonleaf');a.ok(q(h,'[data-buy=i_meat]'));
  h.r.s5.shopList(2,'recipes');a.ok(qa(h,'[data-recipe]').length>0);});
-test('zone 3 encounters use the 7 zone 3 monsters, each with an installed pixel sprite; levels start at 20',()=>{const seen=new Set(),files=read('party.js');
+test('zone 3 encounters use the 10 zone 3 monsters, each with an installed pixel sprite; levels start at 20',()=>{const seen=new Set(),files=read('party.js');
  for(let s=1;s<400;s++)for(const m of R.encounter(3,20,0,'normal',s*7919,null)){seen.add(m.n);a.equal(m.zone,3);a.ok(m.lvl>=20&&m.lvl<=30);}
  a.deepEqual([...seen].sort(),plain(R.MONSTERS[3]).sort());
  for(const nm of R.MONSTERS[3]){const f=files.match(new RegExp('"'+nm+'":"(z3-[a-z]+)"'));a.ok(f,'no sprite key for '+nm);a.ok(fs.existsSync(path.join(__dirname,'..','art6','fight',f[1]+'.png')),f[1]);}});
@@ -103,7 +103,7 @@ test('save picker round trip in zone 3: save at Tavern 3, load restores position
  h.r.s5.leaveShop(2);h.click(q(h,'[data-save-slot=2]'));a.equal(h.r.ui(),'tavern');Object.assign(h.pos,{x:0,y:64,f:0});L.gold=1;L.party[0].bag=[];
  a.equal(h.r.loadSlot(2),true);a.deepEqual([h.pos.x,h.pos.y],[51,14]);a.equal(h.r.live().gold,77);a.deepEqual(plain(h.r.live().party[0].bag),['c_stew','i_moonleaf']);});
 test('leveling, CON and crits hold at zone 3 levels: xpNeed, 4 points/level, CON drives HP/DEF, rogue/archer crit capped at 30%',()=>{
- for(const L of [20,25,29])a.equal(R.xpNeed(L),Math.round(5*L*L+25*L+30));a.equal(R.pointsEarned(30),R.START_POINTS+4*29);
+ for(const L of [20,25,29])a.equal(R.xpNeed(L),Math.round(3.8*L*L+18*L+38));a.equal(R.pointsEarned(30),R.START_POINTS+4*29);
  const w=R.newChar('W','human','warrior',{str:3},R.SKILLS.warrior[0].id),hp0=R.maxHp(w,1),d0=R.defense(w);w.stats.con+=5;a.ok(R.maxHp(w,1)>hp0&&R.defense(w)>d0);
  const s0=R.maxHp(w,1);w.stats.sta+=5;a.equal(R.maxHp(w,1),s0,'STA still adds HP');a.equal(R.critChance(w),0);
  const rg=R.newChar('Q','cat','rogue',{sta:3},R.SKILLS.rogue[0].id);rg.stats.sta=40;a.equal(R.critChance(rg),0.30);

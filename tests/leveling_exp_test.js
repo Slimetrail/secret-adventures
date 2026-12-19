@@ -138,9 +138,9 @@ test("centre pressure stays inside each zone band", () => {
 
 // ---- Jeremy t2358u: approved leveling pace and 4 points per level (t2361u) ----
 test("t2358u/t2361u xpNeed and pointsEarned (4 per level, 46 at level 10)", () => {
- for (let l = 1; l < R.CAP; l++) assert.equal(R.xpNeed(l), Math.round(5 * l * l + 25 * l + 30));
+ for (let l = 1; l < R.CAP; l++) assert.equal(R.xpNeed(l), Math.round(3.8 * l * l + 18 * l + 38));/* v114 sa-leveling-v114 §5.3 */
  assert.equal(R.xpNeed(R.CAP), Infinity);
- assert.deepEqual([1, 2, 5, 10].map(R.xpNeed), [60, 100, 280, 780]);
+ assert.deepEqual([1, 2, 5, 10].map(R.xpNeed), [60, 89, 223, 598]);
  for (let l = 1; l <= R.CAP + 5; l++) assert.equal(R.pointsEarned(l), R.START_POINTS + 4 * (Math.min(l, R.CAP) - 1));
  assert.deepEqual([1, 2, 10, 50, 60].map(R.pointsEarned), [10, 14, 46, 206, 206]);
 });

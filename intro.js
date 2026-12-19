@@ -98,7 +98,7 @@ function sync(){const b=box();if(!b)return;const on=b.classList.contains("on"),s
 function endFaces(b){const p=b.dataset.moodPair,i=+b.dataset.moodIndex;if(!p||p==="Intro"||isNaN(i))return [null,null];
  const f=["mira","sorrel","brunn"].map(c=>"moods/"+p+"/l"+(i+1)+"-"+c+".webp").filter(has);return [f[0]||null,f[1]||null];}
 // t2393u/t2394u: credits are their own screen after the end-game review, with the faith badge small in the bottom-left corner
-const CREDIT_LINES=["Music: SlimeTrail Production","Art: SlimeTrail Production","Game Design: SlimeTrail Production"];
+const CREDIT_LINES=["Music: SlimeTrail Productions","Art: SlimeTrail Productions","Game Design: SlimeTrail Productions"];
 function credits(b){if(b.querySelector(".icred"))return;const c=el("div","icred");c.id="icred";c.appendChild(el("div","icred-h","Credits"));c.appendChild(el("div","icred-t",TITLE));
  for(const l of CREDIT_LINES)c.appendChild(el("div","icred-l",l));c.appendChild(el("div","icred-l","Thank you for playing."));
  const t=b.querySelector(".s6t");t.appendChild(c);
@@ -154,7 +154,17 @@ function keyMoments(){const s=s6(),l=S.rpg.live();if(!s||!l)return [];const J=TX
 // mood lookup: intro by line index; endings by exact spoken text (picnic reveal pairs are not in the sheet, so never mooded)
 const END_BY_TEXT={};Object.keys(TX.endings).forEach(p=>TX.endings[p].forEach((m,i)=>{(END_BY_TEXT[m.text]||(END_BY_TEXT[m.text]=[])).push({pair:p,i});}));
 function moodFor(scene,i,text){if(scene==="opening"){const m=TX.intro[i];return m&&m.text===text?{pair:"Intro",i,m}:null;}
- if(scene==="ending"){const h=END_BY_TEXT[text];if(!h)return null;const x=h[0];return {pair:x.pair,i:x.i,m:TX.endings[x.pair][x.i]};}return null;}
+ if(scene==="ending"){const h=END_BY_TEXT[text];if(!h)return null;const x=h.length>1?pickEnding(h,i):h[0];return {pair:x.pair,i:x.i,m:TX.endings[x.pair][x.i]};}return null;}
+// v114 Hermes hook: D2[0] and D2-alt[0] share one spoken text, so a text-only lookup always returned D2 (Sorrel art/listener).
+// When several endings share the text, choose the candidate whose own pair lines line up with the ending lines actually playing
+// at scene line i; if that is still ambiguous, use the party (low ending: Mira+Brunn without Sorrel plays D2-alt); else the first.
+function pickEnding(h,i){let lines=null,s6=null;try{s6=S.rpg.s6;const s=s6.st();lines=s6.endingLines(s&&s.ending);}catch(e){}
+ const txt=l=>Array.isArray(l)?l[2]:l&&typeof l.t==="string"?l.t:null;
+ if(Array.isArray(lines)&&lines[i]){const fit=h.filter(x=>{const seq=TX.endings[x.pair]||[],start=i-x.i;if(start<0||!seq.length)return false;
+   for(let j=0;j<seq.length;j++){const l=lines[start+j];if(l==null)break;if(txt(l)!==seq[j].text)return false;}return true;});
+  if(fit.length===1)return fit[0];if(fit.length>1)h=fit;}
+ try{const A=!!s6.who("A"),Sch=!!s6.who("S"),want=A&&!Sch?"D2-alt":"D2";const x=h.find(y=>y.pair===want);if(x)return x;}catch(e){}
+ return h[0];}
 function applyMood(b){const sc=b.dataset.scene,i=+b.dataset.line;let text=null;try{const L=S.rpg.s6.line();if(L&&L.kind===sc&&L.i===i)text=b.querySelector(".s6more.on")?b.querySelector(".s6t").textContent:null;}catch(e){}
  if(text==null){if(b.dataset.moodLine!==String(i)){delete b.dataset.moodPair;}return;}const r=moodFor(sc,i,text);
  b.dataset.moodLine=i;if(r){b.dataset.moodPair=r.pair;b.dataset.moodIndex=r.i;b.dataset.moodFace=r.m.face;b.dataset.moodListen=r.m.listen[1];}else{delete b.dataset.moodPair;delete b.dataset.moodFace;delete b.dataset.moodListen;}}

@@ -33,12 +33,12 @@ test('sample odds from real typical heroes (half of level points into the stat) 
  a.deepEqual([1,10,25,50].map(L=>Math.round(G.chance(typical('human','str',L))*100)),[25,50,62,75]);});
 
 test('prices: in every zone the gear costs more than anything else in that zone\'s shop (Tent 100 is the priciest today)',()=>{
- a.deepEqual(plain(G.ZONE_PRICE.slice(1)),[150,250,400,600,900]);
+ a.deepEqual(plain(G.ZONE_PRICE.slice(1)),[110,200,330,500,720]);
  // zone z buys at Tavern z (zone z side) and Tavern z-1 (zone z side); zone 5 buys at Tavern 4 only
  for(let z=1;z<=5;z++){const shops=[z-2,z-1].filter(t=>t>=0&&t<=3);let top=0;
   for(const t of shops){const st=E.stock(t);for(const id of st.basic.concat(st.gear,st.ing,st.parts))top=Math.max(top,E.price(id));for(const d of E.recipesFor(t))top=Math.max(top,E.RECIPE_PRICE[E.dish(d).tier]);}
-  a.equal(top,100,'zone '+z+' priciest');for(const id of G.IDS){a.ok(E.gearPrice(id,z)>top,id+' zone '+z);a.equal(E.gearPrice(id,z),G.price(z));}}
- a.equal(E.sellPrice('g_rope'),75,'sells for half the zone 1 price anywhere');a.equal(E.price('tent'),100);});
+  a.equal(top,[0,100,120,220,350,350][z],'zone '+z+' priciest other shop item');/* WO-SA2: tiered shop gear s2-s4 costs more than the 100g tent */for(const id of G.IDS){a.ok(E.gearPrice(id,z)>top,id+' zone '+z);a.equal(E.gearPrice(id,z),G.price(z));}}
+ a.equal(E.sellPrice('g_rope'),55,'sells for half the zone 1 price anywhere');a.equal(E.price('tent'),100);});
 
 test('crystal ball route: nearest unfound tavern/camp/door along open edges, never through a room door on the way or a tavern archway',()=>{
  const mask=M.mask,zone=i=>+M.zone[i],kinds=new Map();M.camps.forEach(c=>kinds.set(c[1]*N+c[0],'camp'));M.taverns.forEach(c=>kinds.set(c[1]*N+c[0],'tavern'));

@@ -130,7 +130,7 @@ def t_monster_scaling(p):
   check(ev(pg,'RPG.makeMonster(3,0,5,1,"normal").lvl>RPG.makeMonster(3,0,5,0,"normal").lvl'),'centre not stronger')
   check(ev(pg,'RPG.centreFactor(32,32,65)')==1 and ev(pg,'RPG.centreFactor(0,64,65)')==0,'centre factor')
   names=ev(pg,'RPG.MONSTERS.slice(1).flat()');want=['Rat','Slime','Big bug','Cave bat','Giant spider','Mud toad','Fungus creeper','Goblin','Kobold','Hobgoblin brute','Wraith','Dire wolf','Giant scorpion','Ogre warlord','Shadow drake','Salamander','Chimera','Wyvern']
-  check(len(names)==35 and all(w in names for w in want),'monster lists');check(ev(pg,'RPG.BOSS.n')=='Iron Golem','boss');b.close()
+  check(len(names)==50 and all(w in names for w in want),'monster lists');check(ev(pg,'RPG.BOSS.n')=='Iron Golem','boss');b.close()
 def t_fight_sim(p):
   b,c=ctx(p);pg=page(c)
   r=ev(pg,'''(()=>{const mk=()=>{const h=RPG.newChar("a","human","warrior",{str:4,sta:2},"cleave");["sword","leather"].forEach(i=>{h.bag.push(i);RPG.equip(h,i,RPG.ITEMS[i].slot)});return h};

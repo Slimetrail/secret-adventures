@@ -8,22 +8,22 @@ const TALKS=[
    "Q",
    "S"
   ],
-  "gate": "branch-drip",
+  "gate": null,
   "lines": [
    [
     "Q",
-    "calm",
-    "This drip picked me. Same spot on my shoulder, like I signed up for it."
+    "shock",
+    "Hey! That branch drip picked me! Same spot on my shoulder three times!"
    ],
    [
     "S",
     "calm",
-    "Melt and leftover rain gather at one tip. Once that tip is full, it drops in the same place."
+    "Shift six inches left, {Q}. Water always gathers on the lowest twig."
    ],
    [
     "Q",
-    "calm",
-    "The tip keeps filling and I keep getting hit. It has terrible aim except when it's me."
+    "laugh",
+    "Done! Ha—missed me! Take that, tree!"
    ]
   ]
  },
@@ -34,27 +34,27 @@ const TALKS=[
    "Q",
    "A"
   ],
-  "gate": "undone-bootlace",
+  "gate": null,
   "lines": [
    [
     "Q",
-    "calm",
-    "My lace came undone again. I'm tying it before I stand on it."
+    "tired",
+    "Bootlace came undone again. I'd better tie it before I faceplant."
    ],
    [
     "A",
-    "calm",
-    "Your own boot comes apart and you fuss over the string. Any fool can keep a lace tied."
+    "angry",
+    "Any fool can tie a knot that holds past dusk."
    ],
    [
     "Q",
-    "calm",
-    "It slipped while I was sitting still. The lace came loose. I didn't."
+    "happy",
+    "It's a slippery lace, {A}! I'll double-knot it so you don't lose sleep."
    ],
    [
     "A",
     "calm",
-    "Then tie it shut and drop the subject."
+    "Tie it tight and drop it."
    ]
   ]
  },
@@ -65,27 +65,27 @@ const TALKS=[
    "S",
    "A"
   ],
-  "gate": "fire-ring-stone",
+  "gate": null,
   "lines": [
    [
     "S",
-    "calm",
-    "A stone has rolled out of the fire ring. The gap will let coals and loose twigs catch outside the circle."
+    "thinking",
+    "A stone rolled out of the fire ring. Sparks will jump the gap."
    ],
    [
     "A",
-    "calm",
-    "Put the stone back yourself. I am not your hand for a ring that shifted."
+    "angry",
+    "Put it back yourself. I'm not your errand boy."
    ],
    [
     "S",
     "calm",
-    "The ring is open where that stone sat. Heat will reach past it whether you reset the stone or I do."
+    "Your bedroll sits directly across from that gap, {A}."
    ],
    [
     "A",
-    "calm",
-    "Then tend your own gap. I will not crawl around the fire for a stone."
+    "tired",
+    "Fine. Kicked it back. Quit hovering."
    ]
   ]
  },
@@ -96,27 +96,27 @@ const TALKS=[
    "S",
    "Q"
   ],
-  "gate": "dusk-gnats",
+  "gate": null,
   "lines": [
    [
     "S",
     "calm",
-    "Small flies are circling your face. Still air and the fire draw them at dusk."
+    "Dusk gnats are swarming your face, {Q}."
    ],
    [
     "Q",
-    "calm",
-    "Hey. Back up, you little tags. I didn't ask for a circling fan club."
+    "shock",
+    "Ack—shoo! Back off, tiny fan club! I didn't sign up for this!"
    ],
    [
     "S",
-    "calm",
-    "Waving them only stirs the air they are already riding. They return to the same warm, damp pocket."
+    "tired",
+    "Flailing only pulls them back into the warm air around you. Step into the smoke."
    ],
    [
     "Q",
-    "calm",
-    "I wave and they ride right back in. Fine. They can have the air around my nose if they're that stubborn."
+    "tired",
+    "Smoke in my eyes or bugs in my nose... camping's glamorous."
    ]
   ]
  },
@@ -127,27 +127,27 @@ const TALKS=[
    "Q",
    "A"
   ],
-  "gate": "sleeve-thread",
+  "gate": null,
   "lines": [
    [
     "Q",
-    "calm",
-    "There's a loose thread on my sleeve, and it keeps catching my fingers. I'm trying to pick it free."
+    "thinking",
+    "Loose thread on my cuff keeps snagging my fingers. Come here, you..."
    ],
    [
     "A",
-    "calm",
-    "Leave the thread alone. Picking at it only proves how little it takes to rattle you."
+    "angry",
+    "Quit picking at string. You're going to unravel the whole sleeve."
    ],
    [
     "Q",
-    "calm",
-    "I'm freeing my fingers when it snags them. That is the thread grabbing me, not me sitting here spooked by a bit of string."
+    "happy",
+    "I'm snapping it clean, watch—there! Problem solved!"
    ],
    [
     "A",
-    "calm",
-    "Then snap it already. I have seen enough of that ritual."
+    "tired",
+    "Took you long enough."
    ]
   ]
  },
@@ -158,22 +158,22 @@ const TALKS=[
    "Q",
    "S"
   ],
-  "gate": "hissing-wood",
+  "gate": null,
   "lines": [
    [
     "Q",
-    "calm",
-    "That piece of wood is hissing at us. It really doesn't want to burn."
+    "happy",
+    "Listen to that log hissing at us! It really doesn't want to burn."
    ],
    [
     "S",
-    "calm",
-    "Green or damp wood spends the fire's heat on steam first. It will not catch cleanly until that moisture is gone."
+    "thinking",
+    "Green wood. Half the fire's heat is going straight into steam."
    ],
    [
     "Q",
-    "calm",
-    "The fire's paying in steam before the wood even agrees to help. No wonder it sounds so sour."
+    "laugh",
+    "No wonder it sounds so grumpy—I'd hiss too if I were soaking wet!"
    ]
   ]
  },
@@ -188,18 +188,18 @@ const TALKS=[
   "lines": [
    [
     "Q",
-    "calm",
-    "My shoulder has decided it lives here now. It won't go back to being a regular shoulder."
+    "tired",
+    "Ow... my shoulder decided it lives up by my ear now. Won't come down."
    ],
    [
     "S",
     "calm",
-    "A held guard keeps the joint set. After repeated swings, that set remains when the work stops."
+    "Drop your arm and roll it backward once. Holding a guard locks the joint."
    ],
    [
     "Q",
-    "calm",
-    "I held that guard a long time. Of course it stayed set. I'm not going to argue it back into moving right now."
+    "happy",
+    "Ooh, that popped! Weirdly satisfying. Still sore though, can't lie."
    ]
   ]
  },
@@ -210,27 +210,27 @@ const TALKS=[
    "Q",
    "A"
   ],
-  "gate": "popped-button",
+  "gate": null,
   "lines": [
    [
     "Q",
-    "calm",
-    "A button just gave up on me. It lasted the whole scramble and then popped like it was bored."
+    "shock",
+    "Wait—a button just popped off my coat! Survived the fight and quit after!"
    ],
    [
     "A",
-    "calm",
-    "A fight ends and you hover over a button. Sloppy dressing, and you want pity for a fastening that failed."
+    "angry",
+    "A brawl ends and you're fussing over a button."
    ],
    [
     "Q",
-    "calm",
-    "It popped when I moved after the scramble. I'm holding it so I don't lose it, not asking anyone to feel sorry for my shirt."
+    "happy",
+    "Hey, I'm pocketing it so I can sew it back! Buttons aren't free down here!"
    ],
    [
     "A",
-    "calm",
-    "Then pocket it. I will not stand here while you nurse a button."
+    "tired",
+    "Pocket it and keep moving."
    ]
   ]
  },
@@ -241,27 +241,27 @@ const TALKS=[
    "S",
    "A"
   ],
-  "gate": "leaning-light",
+  "gate": null,
   "lines": [
    [
     "S",
-    "calm",
-    "That lantern was knocked crooked in the clash. If it keeps slipping, it will not keep lighting the room."
+    "thinking",
+    "That lantern got knocked crooked in the fight. If it tips further, it goes out."
    ],
    [
     "A",
-    "calm",
-    "Do not hand me a tilted light as if I missed the mess I just made fighting. I am not here to straighten what already fell."
+    "angry",
+    "I just cleared the room, {S}. I'm not straightening furniture."
    ],
    [
     "S",
     "calm",
-    "The tilt is leftover from the hitting. A light that leans will throw less and less as it slips farther."
+    "If the glass cracks, we walk out blind. Right it."
    ],
    [
     "A",
-    "calm",
-    "Then leave it crooked. I will not spend the after of a fight on a lantern."
+    "tired",
+    "Done. Now let's leave."
    ]
   ]
  },
@@ -272,27 +272,27 @@ const TALKS=[
    "Q",
    "S"
   ],
-  "gate": "plaster-chips",
+  "gate": null,
   "lines": [
    [
     "Q",
-    "calm",
-    "Look at my shoulders. The wall left me all these little chips, like it wanted to come with us."
+    "laugh",
+    "Look at my shoulders—I'm covered in plaster! The wall wanted to come with us."
    ],
    [
     "S",
     "calm",
-    "A struck wall throws chips onto nearby cloth. What settled on you is plaster from that hit, not a fresh injury."
+    "Brush them off before they work inside your collar. Plaster chafes."
    ],
    [
     "Q",
-    "calm",
-    "Good. I'd rather be dusty than cut. The wall just shared what it lost."
+    "happy",
+    "Better dusty than cut, right? I'll take a free powdering any day."
    ],
    [
     "S",
-    "calm",
-    "Cloth holds debris after a nearby strike. Your skin under it was not the surface that broke."
+    "thinking",
+    "Only if you shake it off away from my notes."
    ]
   ]
  },
@@ -307,23 +307,23 @@ const TALKS=[
   "lines": [
    [
     "Q",
-    "calm",
-    "My throat feels scraped raw. I guess I used it harder than I thought."
+    "tired",
+    "Ugh, my throat feels scraped raw. Guess I yelled louder than I thought."
    ],
    [
     "A",
-    "calm",
-    "Every scrape needs an audience with you. Now it is your throat, and you want it heard."
+    "angry",
+    "Every little scrape needs an audience with you."
    ],
    [
     "Q",
-    "calm",
-    "I shouted and breathed hard in the clash. The scrape is sitting where that work went. I felt it, and I said so."
+    "angry",
+    "I was calling out the flanker behind you, {A}! You're welcome!"
    ],
    [
     "A",
     "calm",
-    "Then that is enough of it. A raw throat does not entitle you to my attention."
+    "Drink some water and save your voice."
    ]
   ]
  },
@@ -334,27 +334,27 @@ const TALKS=[
    "S",
    "A"
   ],
-  "gate": "stuffed-air",
+  "gate": null,
   "lines": [
    [
     "S",
-    "calm",
-    "The air in here still feels stuffed. Loud work can leave a dull fullness after the noise drops."
+    "tired",
+    "The air in here feels thick after all that noise. My ears are still ringing."
    ],
    [
     "A",
-    "calm",
-    "You turn leftover thick air into something I am meant to sit and study. I lived through the noise. Keep the weather of this room out of my ear."
+    "angry",
+    "We just killed the thing. Quit dissecting the air."
    ],
    [
     "S",
     "calm",
-    "The fullness is pressure still working its way out. It is the clash still sitting in the air, not a sound you failed to notice."
+    "I am noting that the next hall will sound quieter than it is. Watch the corners."
    ],
    [
     "A",
     "calm",
-    "The clash is over. I refuse another description of leftover air."
+    "Fair enough. Keep your eyes up."
    ]
   ]
  },
@@ -365,27 +365,27 @@ const TALKS=[
    "Q",
    "S"
   ],
-  "gate": "wet-wipe-cups",
+  "gate": null,
   "lines": [
    [
     "Q",
-    "calm",
-    "They wiped right through our cups. Now there's a wet streak, and my cup nearly skidded off."
+    "shock",
+    "Hey, they wiped right around our cups! Mine nearly skidded off the table!"
    ],
    [
     "S",
-    "calm",
-    "We have not finished with those cups. Wiping around them only spreads the wet instead of clearing it."
+    "tired",
+    "All that rag did was smear cold water under the mugs."
    ],
    [
     "Q",
-    "calm",
-    "Yeah, the cloth just pushed the wet into a new place. The cups were still working."
+    "laugh",
+    "Look, mine's skating! Ten points if it makes it to your elbow!"
    ],
    [
     "S",
     "calm",
-    "In-use cups belong on the table. The wet can wait until they are actually cleared."
+    "If it touches my sleeve, you are buying the next round."
    ]
   ]
  },
@@ -394,29 +394,30 @@ const TALKS=[
   "context": "tavern",
   "speakers": [
    "Q",
+   "S",
    "A"
   ],
-  "gate": "sticky-bench",
+  "gate": null,
   "lines": [
    [
     "Q",
-    "calm",
-    "Ugh. I sat down on something sticky. The bench had a crumb waiting for me."
+    "shock",
+    "Ew! I sat right on something sticky! This bench set a trap for me!"
    ],
    [
     "A",
-    "calm",
-    "You sit down and immediately find a way to make a mess of it. A crumb on a bench and you announce it like an injury."
+    "angry",
+    "Sit down for two seconds and you're already making a mess of it."
    ],
    [
     "Q",
-    "calm",
-    "The sticky patch was on the bench before I sat. I landed on a seat that was already messy. Finding it after I sat is just how a marked bench works."
+    "angry",
+    "I didn't spill it, {A}! It was waiting here before we walked in!"
    ],
    [
-    "A",
+    "S",
     "calm",
-    "Then scrape it off and stop talking. A sticky bench is not a wound."
+    "That spill was here before we sat, {A}, so blaming {Q} for the floor is lazy."
    ]
   ]
  },
@@ -427,27 +428,27 @@ const TALKS=[
    "S",
    "A"
   ],
-  "gate": "ticking-drip",
+  "gate": null,
   "lines": [
    [
     "S",
-    "calm",
-    "A drip keeps ticking behind this seat. It returns on the same count each time, from the same leak."
+    "tired",
+    "A leak is dripping behind this bench. Every four seconds, exact."
    ],
    [
     "A",
-    "calm",
-    "Count it somewhere else. I did not sit down to hear you mark time for a leak."
+    "angry",
+    "Quit counting drips in my ear, {S}."
    ],
    [
     "S",
     "calm",
-    "The interval stays even because the leak does not change its pace. The sound will keep landing just behind us on that count."
+    "Three... four. There. Now you will hear it too."
    ],
    [
     "A",
-    "calm",
-    "Enough counting. I already hear the drip."
+    "angry",
+    "One more count and I'm moving tables."
    ]
   ]
  },
@@ -462,18 +463,18 @@ const TALKS=[
   "lines": [
    [
     "Q",
-    "calm",
-    "If I sit here like a statue my shoulders lock up. I'm rolling my wrists so they don't go stiff, that's all."
+    "tired",
+    "If I sit still like a statue my wrists lock up. Just rolling 'em out."
    ],
    [
     "S",
     "calm",
-    "Seated rolling stays on your side of the table. Nothing in that motion reaches the station."
+    "Keep your elbows on your own half of the bench and I have no objection."
    ],
    [
     "Q",
-    "calm",
-    "Right. My wrists aren't in charge of anyone's station. I still don't want them locking up while we sit."
+    "happy",
+    "Deal! I'm staying strictly inside my invisible chalk line."
    ]
   ]
  },
@@ -488,23 +489,23 @@ const TALKS=[
   "lines": [
    [
     "Q",
-    "calm",
-    "Ugh, hiccups. They keep jumping in while we're waiting."
+    "shock",
+    "Ugh—hic! Great, hiccups! Right when we've got nothing to do!"
    ],
    [
     "A",
-    "calm",
-    "Those hitching breaths are just another bid for attention. You would rather hitch than let anyone forget you are here."
+    "angry",
+    "Even your breathing has to make a racket."
    ],
    [
     "Q",
-    "calm",
-    "A hiccup isn't something I schedule. It caught me in the middle of sitting here. I'm stuck with it the same as you are."
+    "laugh",
+    "Quick, scare me! Make your meanest face—wait, that's just your normal face!"
    ],
    [
     "A",
-    "calm",
-    "Then that hitch is yours. Do not look at me like I owe it patience."
+    "angry",
+    "Hold your breath before I help you."
    ]
   ]
  },
@@ -519,23 +520,23 @@ const TALKS=[
   "lines": [
    [
     "S",
-    "calm",
-    "Another scrap just went into the discard beside the station. They are still cutting or cleaning there."
+    "thinking",
+    "Fresh shavings just hit the bin behind the counter. They are still trimming it."
    ],
    [
     "A",
-    "calm",
-    "You read our wait in scraps now. I never asked to follow along with what they throw away."
+    "angry",
+    "Reading our wait out of a scrap bin now."
    ],
    [
     "S",
     "calm",
-    "From this bench, the discard is what still changes. As long as trimmings keep landing there, they have not finished the cutting or cleaning."
+    "It tells me we have five more minutes instead of twenty. Use the rest."
    ],
    [
     "A",
-    "calm",
-    "Then watch their scraps without me. I will stay in this seat until they stop, list or no list."
+    "tired",
+    "Wake me when they call us."
    ]
   ]
  }

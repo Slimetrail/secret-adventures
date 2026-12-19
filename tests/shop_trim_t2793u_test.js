@@ -19,8 +19,10 @@ const q=(h,s)=>h.ov.querySelector(s),qa=(h,s)=>h.ov.querySelectorAll(s);
 const at=(h,x,y,f=0)=>Object.assign(h.pos,{x,y,f});
 const SPECIAL=['g_lockpick','g_crystal','g_hide','g_rope'];
 const TAV=[ [0,14,49], [1,19,24], [2,51,15], [3,46,48] ];
+const WORN=['w_sword','w_dagger','w_bow','w_staff','w_leather','w_helm','w_buckler'];
+const TIER_GEAR=[1,2,3,4].map(n=>['sword','dagger','bow','staff','vest','shield','cap'].map(k=>'s'+n+'_'+k));
 
-test('shop stock and Craft list: no plain lockpick or rope; special gear, tents and worn gear stay',()=>{
+test('shop stock and Craft list: no plain lockpick or rope; special gear, tents and tiered shop gear stay; worn gear off the shelves',()=>{
  const h=harness();const E=h.c.window.ECON,I=h.c.window.RPG.ITEMS;
  a.ok(I.lockpick&&I.rope,'I.lockpick and I.rope must stay for old saves');
  a.equal(I.lockpick.n,'Lockpicks');a.equal(I.rope.n,'Rope');
@@ -30,18 +32,29 @@ test('shop stock and Craft list: no plain lockpick or rope; special gear, tents 
   const st=E.stock(t);
   a.ok(!st.basic.includes('lockpick')&&!st.basic.includes('rope'),'stock().basic tavern '+(t+1));
   a.ok(st.basic.includes('tent')&&st.basic.includes('ration'));
-  a.ok(st.gear.length,'worn gear still in stock');
-  a.ok(st.gear.every(id=>I[id]&&I[id].worn));
+  a.ok(st.basic.includes('salts'),'WO-SA2: salts sold in tavern '+(t+1));
+  // WO-SA2 rebalance: shelves carry the tiered s1-s4 shop gear (7 per tavern, 28 total); worn w_* stay in I for saves only
+  a.deepEqual(plain(st.gear),plain(TIER_GEAR[t]),'tiered shop gear tavern '+(t+1));
+  a.ok(st.gear.every(id=>I[id]&&I[id].shop&&!I[id].worn));
+  a.ok(!st.gear.some(id=>WORN.includes(id)),'no worn gear on the shelf');
  }
+ for(const id of WORN)a.ok(I[id]&&I[id].worn,'worn '+id+' kept for old saves');
+ a.equal(new Set(TIER_GEAR.flat()).size,28,'28 tiered s1-s4 shop items');
+ a.ok(TIER_GEAR.flat().every(id=>I[id]),'all 28 tiered items exist');
  for(const [t,x,y] of TAV){
   at(h,x,y);h.r.live().gold=5000;h.r.s5.shopList(t,'craft');
   const buys=qa(h,'[data-buy]').map(r=>r.dataset.buy);
   a.ok(!buys.includes('lockpick')&&!buys.includes('rope'),'shop buy list tavern '+(t+1));
   a.ok(buys.includes('tent'),'tent still sold');
-  for(const id of E.stock(t).gear)a.ok(buys.includes(id),'worn '+id);
+  for(const id of TIER_GEAR[t])a.ok(buys.includes(id),'tiered '+id);
+  a.ok(!buys.some(id=>WORN.includes(id)),'worn gear not sold tavern '+(t+1));
+  h.r.s5.shopList(t,'food');const food=qa(h,'[data-buy]').map(r=>r.dataset.buy);
+  a.ok(food.includes('salts'),'salts on the food shelf tavern '+(t+1));
+  a.ok(!food.some(id=>WORN.includes(id)),'worn gear not on food shelf tavern '+(t+1));
+  h.r.s5.shopList(t,'craft');
   a.deepEqual(qa(h,'[data-special]').map(r=>r.dataset.special),SPECIAL,'special gear tavern '+(t+1));
   const labs=[...qa(h,'.s4lab')].map(e=>e.textContent);
-  a.ok(labs.includes('Gear'),'Gear header stays (worn gear is still listed)');
+  a.ok(labs.includes('Gear'),'Gear header stays (tiered shop gear is listed)');
   a.ok(labs.includes('Special gear'));
   a.ok(labs.includes('Tent'));
  }
@@ -69,7 +82,7 @@ test('old save holding plain lockpick and rope loads, and they can be sold',()=>
 
 test('VER 109 pins: econ v21, party v45; wait text and locked files unchanged',()=>{
  const sw=read('sw.js'),html=read('index.html');
- a.match(sw,/^const VER="110",CACHE="sota-s1-v"\+VER/);
+ a.match(sw,/^const VER="112",CACHE="sota-s1-v"\+VER/);
  for(const p of ['econ.js?v=21','party.js?v=50'])for(const s of [sw,html])a.ok(s.includes(p),p);
  for(const p of ['econ.js?v=20','party.js?v=44'])for(const s of [sw,html])a.ok(!s.includes(p),'stale '+p);
  a.ok(read('game.js').includes('d.textContent="Please wait for update to continue.";'));

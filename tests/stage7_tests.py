@@ -10,17 +10,17 @@ ROOT=os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 LOCKS=json.load(open(os.path.join(ROOT,'tests/locks7.json')))
 ZONE_GEAR=json.load(open(os.path.join(ROOT,'tests/zone-gear7.json')))
 BALANCE=open(os.path.join(ROOT,'tests/balance7.js')).read()
-NAMES=[['Rat','Slime','Big bug','Cave bat','Giant spider','Mud toad','Fungus creeper'],['Goblin','Orc','Fairy','Kobold','Wild boar','Pixie swarm','Hobgoblin brute'],['Centaur','Werewolf','Skeleton','Ghoul','Harpy','Dire wolf','Wraith'],['Minotaur','Griffin','Lizard man','Stone gargoyle','Manticore','Ogre warlord','Giant scorpion'],['Basilisk','Dragon','Hydra','Wyvern','Chimera','Salamander','Shadow drake']]
+NAMES=[['Rat','Slime','Big bug','Cave bat','Giant spider','Mud toad','Fungus creeper','Cave crayfish','Glowworm','Blind cave mole'],['Goblin','Orc','Fairy','Kobold','Wild boar','Pixie swarm','Hobgoblin brute','Hollow treant','Giant wasp','Strangle vine'],['Centaur','Werewolf','Skeleton','Ghoul','Harpy','Dire wolf','Wraith','Pale banshee','Grave mimic','Bone crawler'],['Minotaur','Griffin','Lizard man','Stone gargoyle','Manticore','Ogre warlord','Giant scorpion','Lamia','Ember hellhound','Bronze cyclops'],['Basilisk','Dragon','Hydra','Wyvern','Chimera','Salamander','Shadow drake','Ash phoenix','Gorgon','Grave behemoth']]
 def setup(p):
  b,c=ctx(p);pg=page(c);return b,pg
 def source(pg,name):return pg.request.get(S4.BASE+name).text()
 def fixture(pg):pg.add_script_tag(url=S4.BASE+"tests/balance7.js")
 def t_roster(p):
- b,pg=setup(p);check(ev(pg,'RPG.MONSTERS.slice(1)')==NAMES,'35 names/order changed')
+ b,pg=setup(p);check(ev(pg,'RPG.MONSTERS.slice(1)')==NAMES,'50 names/order changed')
  for z in range(1,6):
   ms=ev(pg,f'Array.from({{length:7}},(_,i)=>RPG.makeMonster({z},i,30,.5,"normal"))')
-  check(len({m['role'] for m in ms})==7,'zone roles not distinct')
-  check(len({(m['atk'],m['def'],m['pierce']) for m in ms})==7,'roster is HP-only reskins')
+  check(len({m['role'] for m in ms})==10,'zone roles not distinct')
+  check(len({(m['atk'],m['def'],m['pierce']) for m in ms})==10,'roster is HP-only reskins')
   check(max(m['hp'] for m in ms)/min(m['hp'] for m in ms)>1.5,'no tank / low-HP tradeoff')
   check(all(not m['boss'] for m in ms),'another boss added')
  b.close()
@@ -30,7 +30,7 @@ def t_scaling_and_hallway(p):
  for k in range(7):
   ms=ev(pg,f'[1,2,3,4,5].map(z=>RPG.makeMonster(z,{k},40,0,"normal"))')
   # Role tradeoffs can cross HP (a later glass cannon vs an earlier tank); the zone base and roster averages rise.
-  means=ev(pg,'[1,2,3,4,5].map(z=>{const a=Array.from({length:7},(_,i)=>RPG.makeMonster(z,i,40,0,"normal"));return [a.reduce((s,m)=>s+m.hp,0)/7,a.reduce((s,m)=>s+m.atk,0)/7]})')
+  means=ev(pg,'[1,2,3,4,5].map(z=>{const a=Array.from({length:10},(_,i)=>RPG.makeMonster(z,i,40,0,"normal"));return [a.reduce((s,m)=>s+m.hp,0)/7,a.reduce((s,m)=>s+m.atk,0)/7]})')
   check(all(means[i][0]<means[i+1][0] and means[i][1]<means[i+1][1] for i in range(4)),'zone scaling lost')
   check(ev(pg,f'RPG.makeMonster(3,{k},30,1,"normal").hp>RPG.makeMonster(3,{k},30,0,"normal").hp'),'centre scaling lost')
  s=source(pg,'party.js');check('rid>=0?0.25:0.06' in s,'hallway no longer about 6%');check('if(stepsSince<10)return;' in s,'no cooldown')

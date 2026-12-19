@@ -8,22 +8,22 @@ const TALKS=[
    "Q",
    "S"
   ],
-  "gate": "damp-boots",
+  "gate": null,
   "lines": [
    [
     "Q",
-    "calm",
-    "My boots keep talking. Every step is squelch, squelch. They're very chatty today."
+    "laugh",
+    "My boots won't shut up. Every step is squelch, squelch. Very chatty today."
    ],
    [
     "S",
     "calm",
-    "Dew collected on the walk in. Wet cloth will hold the chill until it dries."
+    "Set them by the stones to dry. Damp leather pulls heat out of your feet."
    ],
    [
     "Q",
-    "calm",
-    "Until it dries. So they aren't going to cheer up just because I asked them to."
+    "tired",
+    "Fine, fine. Guess they won't cheer up just because I asked nicely."
    ]
   ]
  },
@@ -38,23 +38,23 @@ const TALKS=[
   "lines": [
    [
     "Q",
-    "calm",
-    "I didn't mean to start a song. It just showed up under my breath."
+    "happy",
+    "Oops—didn't mean to hum. The tune just sneaked out on its own."
    ],
    [
     "A",
-    "calm",
-    "Even your silence finds a way to leak. That noise is as empty as you are."
+    "angry",
+    "Even your quiet leaks. That noise is as empty as your head."
    ],
    [
     "Q",
-    "calm",
-    "The tune found me. I wasn't throwing it at you, and it didn't leave my head hollow."
+    "angry",
+    "It's three notes under my breath, {A}. Didn't realize quiet had a guard."
    ],
    [
     "A",
-    "calm",
-    "Aim it nowhere. I came here for quiet, not your leftover noise."
+    "tired",
+    "Keep it bottled. I sat down for rest, not a recital."
    ]
   ]
  },
@@ -69,23 +69,23 @@ const TALKS=[
   "lines": [
    [
     "S",
-    "calm",
-    "The coals should be covered. Left open, they will burn through what fuel remains."
+    "thinking",
+    "Bank the coals. Left open, we burn through the last dry wood by midnight."
    ],
    [
     "A",
-    "calm",
-    "Cover them yourself. I don't need a lesson in keeping a fire from dying."
+    "angry",
+    "Bank them yourself. I don't need a lesson on tending a fire."
    ],
    [
     "S",
     "calm",
-    "It is not a lesson. Uncovered coals will be ash before this stop is over."
+    "Your boot is six inches from the spade. Mine is not."
    ],
    [
     "A",
-    "calm",
-    "Then pile the ash yourself. Spare me the forecast."
+    "tired",
+    "Spare me the geometry. Hand me the ash scoop."
    ]
   ]
  },
@@ -96,27 +96,27 @@ const TALKS=[
    "Q",
    "S"
   ],
-  "gate": "boot-grit",
+  "gate": null,
   "lines": [
    [
     "Q",
-    "calm",
-    "There's a pebble in my boot. One tiny rock, and now it owns the whole step."
+    "shock",
+    "Ow—there's a pebble in my boot! One tiny rock, and now it owns my whole foot."
    ],
    [
     "S",
-    "calm",
-    "Take it out. Left there, it will work deeper and raise a sore."
+    "tired",
+    "Shake it out now. Leave it in and you will limp by the third turn."
    ],
    [
     "Q",
-    "calm",
-    "Work deeper and raise a sore. I thought it was only being a pest."
+    "happy",
+    "Already on it! Didn't realize the little pest had ambitions."
    ],
    [
     "S",
     "calm",
-    "Remove it before you stand again. Walking on it wastes the next stretch."
+    "Check the lining too before you lace up."
    ]
   ]
  },
@@ -131,23 +131,23 @@ const TALKS=[
   "lines": [
    [
     "Q",
-    "calm",
-    "Tell me something. For once. It doesn't have to be a long something."
+    "thinking",
+    "Tell me one story, {A}. Just once. Doesn't even have to be long."
    ],
    [
     "A",
-    "calm",
-    "You want a performance. I don't speak so you have something to clap at."
+    "angry",
+    "I'm not a bard. I don't talk so you have something to clap at."
    ],
    [
     "Q",
-    "calm",
-    "I asked for a word, not a show. I wanted to hear you. I can ask for that and still have my wits."
+    "sad",
+    "Wasn't asking for a show. Just wanted to hear your voice when you're not mad."
    ],
    [
     "A",
     "calm",
-    "Then sit with the quiet. Nothing I have is meant for you."
+    "Sit with the quiet. Nothing I have is meant for you."
    ]
   ]
  },
@@ -158,22 +158,22 @@ const TALKS=[
    "Q",
    "S"
   ],
-  "gate": "low-supply",
+  "gate": null,
   "lines": [
    [
     "Q",
-    "calm",
-    "Look at this flask. It's more air than water now. Very spacious of it."
+    "thinking",
+    "Look at this flask. It's more air than water now. Very spacious."
    ],
    [
     "S",
     "calm",
-    "There is not enough to spend freely. Using it now leaves us short later."
+    "Stop shaking it and cap it. What is left has to cover the next hall."
    ],
    [
     "Q",
-    "calm",
-    "Short later. The lonely look is a warning, then, not an invitation."
+    "sad",
+    "Right. Good thing I didn't take that heroic extra gulp."
    ]
   ]
  },
@@ -188,23 +188,23 @@ const TALKS=[
   "lines": [
    [
     "S",
-    "calm",
-    "The clash is still in your ears. That ringing is leftover pressure from the noise."
+    "thinking",
+    "Stop shaking your head. That ringing is just pressure from the clash."
    ],
    [
     "Q",
-    "calm",
-    "Oh. That explains the buzzing. I thought my head had started its own little hive."
+    "shock",
+    "Oh! Good—I thought my ears had started their own little beehive."
    ],
    [
     "S",
-    "calm",
-    "The pressure has not cleared yet. It will fade as the ears settle, not because you joke it away."
+    "tired",
+    "Give it a minute to clear. Joking at it will not quiet the echo."
    ],
    [
     "Q",
-    "calm",
-    "Not because I joke it away. Good to know the hive has its own ideas."
+    "laugh",
+    "Hey, my bees like a good audience! Okay, okay—waiting."
    ]
   ]
  },
@@ -219,23 +219,23 @@ const TALKS=[
   "lines": [
    [
     "Q",
-    "calm",
+    "scared",
     "Look at my hands. They're still dancing. Nobody even asked them to."
    ],
    [
     "A",
-    "calm",
-    "Shaking already. One hard fight and you come apart at the wrists."
+    "angry",
+    "Shaking already. One rough bout and you come apart at the wrists."
    ],
    [
     "Q",
-    "calm",
-    "They're shaking. I didn't drop anything, and I didn't come apart."
+    "angry",
+    "I didn't drop a thing, {A}. Shaking hands still landed every hit."
    ],
    [
     "A",
     "calm",
-    "Hold them still before I have to watch you fumble the next simple thing."
+    "Steady them before you fumble the next simple move."
    ]
   ]
  },
@@ -250,23 +250,23 @@ const TALKS=[
   "lines": [
    [
     "S",
-    "calm",
-    "That ended sooner than the pressure suggested. The last stand broke before the effort matched it."
+    "thinking",
+    "That dropped faster than expected. Its guard broke early."
    ],
    [
     "A",
-    "calm",
-    "Too soon. I still had heat for it, and it dropped anyway."
+    "angry",
+    "Too fast. I still had swing left in me when it hit the stone."
    ],
    [
     "S",
     "calm",
-    "The fight ended at the drop, not at your satisfaction. Remaining heat does not rewrite that."
+    "Dead is dead. Save the extra swing for whatever waits past the door."
    ],
    [
     "A",
-    "calm",
-    "Then I am left with the heat and nothing to spend it on. That sits wrong."
+    "tired",
+    "Left me with heat and nowhere to put it. Sits wrong."
    ]
   ]
  },
@@ -281,18 +281,18 @@ const TALKS=[
   "lines": [
    [
     "Q",
-    "calm",
-    "Well. My sleeve has a new opening. I don't remember ordering that."
+    "shock",
+    "Well! My sleeve has a brand-new window. Don't remember ordering that."
    ],
    [
     "S",
     "calm",
-    "A tear left alone will spread. Mend it, or the sleeve will keep opening."
+    "Stitch it at the next stop, or the whole cuff will tear off on a catch."
    ],
    [
     "Q",
-    "calm",
-    "Won't hold. So the new opening is going to keep growing if I admire it."
+    "happy",
+    "Got it—I won't admire the breeze. Needle and thread at camp."
    ]
   ]
  },
@@ -307,23 +307,23 @@ const TALKS=[
   "lines": [
    [
     "Q",
-    "calm",
-    "I can feel the dust in my hair. I must look like I lost an argument with the floor."
+    "laugh",
+    "Ugh, dust in my hair. I must look like I lost a fight with the floor."
    ],
    [
     "A",
-    "calm",
-    "You notice the dirt on your head and miss everything that mattered."
+    "angry",
+    "You fuss over dirt on your head and miss everything that mattered."
    ],
    [
     "Q",
-    "calm",
-    "The dust is on me. I can feel that and still know what just happened."
+    "angry",
+    "I can brush off dust and still remember what tried to bite us—I'm not blind."
    ],
    [
     "A",
-    "calm",
-    "Then stop preening. The dirt is the only thing you managed to collect."
+    "tired",
+    "Quit preening. Dirt's the only trophy you picked up."
    ]
   ]
  },
@@ -338,23 +338,23 @@ const TALKS=[
   "lines": [
    [
     "S",
-    "calm",
-    "Dust from the fight is still in the air. It will settle on its own."
+    "tired",
+    "Cover your mouth a moment. The dust cloud is still hanging thick."
    ],
    [
     "A",
-    "calm",
-    "I have eyes. I can see the haze. Your comments on it help no one."
+    "angry",
+    "I can see the haze. Don't need you calling the weather."
    ],
    [
     "S",
     "calm",
-    "It will sting the throat until it drops. That is why I marked it."
+    "Suit yourself. Coughing down here carries two rooms over."
    ],
    [
     "A",
-    "calm",
-    "Then let it drop without the commentary. I can taste it already."
+    "thinking",
+    "Point taken. Let it settle."
    ]
   ]
  },
@@ -365,27 +365,27 @@ const TALKS=[
    "Q",
    "S"
   ],
-  "gate": "table",
+  "gate": null,
   "lines": [
    [
     "Q",
-    "calm",
-    "This table has opinions. Every time I set my cup down, it sends it walking."
+    "laugh",
+    "This table has opinions. Every time I set my cup down, it goes walking."
    ],
    [
     "S",
     "calm",
-    "One leg is shorter than the others. An uneven base will keep the surface rocking."
+    "Short front leg. Put your cup toward the center before it spills."
    ],
    [
     "Q",
-    "calm",
-    "A short leg. So the cup isn't restless. The table is."
+    "happy",
+    "Aha! So the cup isn't haunted—the carpenter just got bored."
    ],
    [
     "S",
-    "calm",
-    "Set the cup nearer the center. The rock is worse toward the edge."
+    "happy",
+    "Likely. Keep it off the edge."
    ]
   ]
  },
@@ -400,23 +400,23 @@ const TALKS=[
   "lines": [
    [
     "Q",
-    "calm",
+    "happy",
     "The room already had a beat. My fingers just joined in. They do that."
    ],
    [
     "A",
-    "calm",
-    "Tapping along like a child. You cannot hear a sound without adding a stupider one."
+    "angry",
+    "Tapping like a child. Can't hear a sound without adding a worse one."
    ],
    [
     "Q",
-    "calm",
-    "I joined a beat that was already here. I heard it and followed. Hate the tapping if you want. Don't treat me like a child."
+    "angry",
+    "Hate the tapping if you want, {A}. Just don't talk down to me."
    ],
    [
     "A",
-    "calm",
-    "Then keep those fingers still. The room was loud enough without your help."
+    "tired",
+    "Keep your knuckles still. This place is loud enough."
    ]
   ]
  },
@@ -427,27 +427,27 @@ const TALKS=[
    "S",
    "A"
   ],
-  "gate": "listed-price",
+  "gate": null,
   "lines": [
    [
     "S",
-    "calm",
-    "The listed price is high for what it covers. Paying it now buys less than the number suggests."
+    "thinking",
+    "That price board is steep for what it buys. We can do better later."
    ],
    [
     "A",
-    "calm",
-    "Then stop reading the board at me. I didn't ask you to weigh every coin."
+    "angry",
+    "Stop reading the wall at me. I didn't ask you to count my coin."
    ],
    [
     "S",
     "calm",
-    "The use does not match the cost. That comparison is why I spoke, not a request that you tally anything."
+    "I am counting ours. Overpaying here leaves us short deeper in."
    ],
    [
     "A",
-    "calm",
-    "Then keep the comparison. I can dislike a price without your arithmetic."
+    "tired",
+    "Keep the ledger to yourself. I can hate a price without your math."
    ]
   ]
  },
@@ -462,18 +462,18 @@ const TALKS=[
   "lines": [
    [
     "Q",
-    "calm",
-    "If I tip any farther, this bench is going to catch my chin. I'm halfway to a nap already."
+    "tired",
+    "Tip any farther and this bench catches my chin. I'm halfway asleep."
    ],
    [
     "S",
     "calm",
-    "Sleeping upright will not replace rest. The work will end when it ends, whether your eyes close or not."
+    "Do not slump on the table. You will only wake up with a stiff neck."
    ],
    [
     "Q",
-    "calm",
-    "Won't replace rest, and won't hurry the finish. I heard that. My chin hasn't."
+    "happy",
+    "Tell that to my eyelids, {S}. They're already voting for a nap."
    ]
   ]
  },
@@ -488,23 +488,23 @@ const TALKS=[
   "lines": [
    [
     "Q",
-    "calm",
-    "If this cup lands closer to that ring than yours, I win. It's a very serious contest."
+    "laugh",
+    "Closest cup to that stain wins. Watch out—it's a very serious contest."
    ],
    [
     "A",
-    "calm",
-    "A child's game. You invent nonsense because your head cannot sit still."
+    "angry",
+    "A kid's game. You invent nonsense because you can't sit still."
    ],
    [
     "Q",
-    "calm",
-    "I lined up a few cups to pass the time. Call the game small if you want. I still know what I'm doing."
+    "happy",
+    "Beats staring at the wall! Come on, you're losing by two inches."
    ],
    [
     "A",
-    "calm",
-    "Then watch them quietly. Your little contest is already more than I wanted to see."
+    "tired",
+    "Play by yourself. I've already seen more of this than I wanted."
    ]
   ]
  },
@@ -519,23 +519,23 @@ const TALKS=[
   "lines": [
    [
     "S",
-    "calm",
-    "The heat has not fallen off. Finished work would have gone cool by now."
+    "thinking",
+    "The hearth heat is still high. They are not near the cooling step yet."
    ],
    [
     "A",
-    "calm",
-    "I can feel the heat. I don't need you to tell me we are still trapped beside it."
+    "angry",
+    "I can feel the sweat on my neck. Don't remind me we're stuck beside it."
    ],
    [
     "S",
     "calm",
-    "The smell has not thinned either. Both signs fade only after the work is done."
+    "Watch the tongs, not the door. It will go faster if you stop pacing."
    ],
    [
     "A",
-    "calm",
-    "Then sit with the stink if it comforts you. I already know we aren't leaving yet."
+    "tired",
+    "Easy for you to say. I'm done baking on this bench."
    ]
   ]
  }

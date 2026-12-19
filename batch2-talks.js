@@ -12,18 +12,18 @@ const TALKS=[
   "lines": [
    [
     "Q",
-    "calm",
-    "Everything was so much easier to carry before I put it down. Can't we leave packing till later?"
+    "tired",
+    "Everything was way easier to carry before I put it down. Can't we pack later?"
    ],
    [
     "S",
     "calm",
-    "The pause has already relieved the fatigue. Delaying the packing gains nothing."
+    "You have rested. Waiting will not make your pack lighter."
    ],
    [
     "Q",
-    "calm",
-    "Then I'd better pack. Hand me my pack before I talk myself into sitting longer."
+    "happy",
+    "Fine, I'll pack—hand it over before I talk myself into a nap."
    ]
   ]
  },
@@ -38,23 +38,23 @@ const TALKS=[
   "lines": [
    [
     "Q",
-    "calm",
+    "happy",
     "I'll roll the bedding. Look, two willing hands. No waiting."
    ],
    [
     "A",
-    "calm",
-    "Two extra hands. That means a mess I will have to undo."
+    "angry",
+    "Two extra hands means a mess I have to undo."
    ],
    [
     "Q",
-    "calm",
-    "You haven't even let me touch it. I can roll bedding without your permission to be useful."
+    "shock",
+    "Hey! You haven't even let me touch it yet."
    ],
    [
     "A",
     "calm",
-    "Then make yourself useful. Every fold you botch is yours to fix."
+    "Touch it, then. Every crooked fold is yours to fix."
    ]
   ]
  },
@@ -74,18 +74,18 @@ const TALKS=[
    ],
    [
     "A",
-    "calm",
-    "And you need to tell me that? I can see how little you've handed me."
+    "angry",
+    "I have eyes. I can see how thin the share is."
    ],
    [
     "S",
-    "calm",
-    "That is half of what is here. There is no larger portion to offer."
+    "thinking",
+    "That is half of what we carry. No larger portion exists."
    ],
    [
     "A",
-    "calm",
-    "Then keep the explanation. It makes a thin share no easier to swallow."
+    "tired",
+    "Keep the tally. Counting crumbs never filled a stomach."
    ]
   ]
  },
@@ -96,22 +96,22 @@ const TALKS=[
    "Q",
    "S"
   ],
-  "gate": "fire-cold",
+  "gate": null,
   "lines": [
    [
     "Q",
-    "calm",
+    "scared",
     "Brr. I liked this spot better when my teeth weren't knocking."
    ],
    [
     "S",
-    "calm",
-    "The fuel has burned through. Those embers cannot maintain the heat."
+    "thinking",
+    "The wood burned down to ash. Embers will not hold the cold off."
    ],
    [
     "Q",
-    "calm",
-    "Then I'll get more wood. I'd rather hear that crackle than my teeth."
+    "happy",
+    "On it. I'd rather hear a crackle than my own jaw."
    ]
   ]
  },
@@ -126,23 +126,23 @@ const TALKS=[
   "lines": [
    [
     "Q",
-    "calm",
-    "It's awfully quiet. I could tell you something. Oh, now I have to choose."
+    "thinking",
+    "It's awfully quiet. I could tell you a story—ooh, now I have to pick one."
    ],
    [
     "A",
-    "calm",
-    "Choose silence. Nothing out of your mouth has improved it."
+    "angry",
+    "Pick silence. Nothing out of your mouth has ever improved it."
    ],
    [
     "Q",
-    "calm",
-    "You don't have to like my chatter. That doesn't make every word worthless."
+    "angry",
+    "You don't have to like my chatter. Doesn't make me a pest."
    ],
    [
     "A",
-    "calm",
-    "Then keep those precious words to yourself. I want the quiet back."
+    "tired",
+    "Save your breath. I want the quiet back."
    ]
   ]
  },
@@ -157,18 +157,18 @@ const TALKS=[
   "lines": [
    [
     "Q",
-    "calm",
+    "happy",
     "Here. A grand, generous sip. Well, a sip. Take it before I oversell it."
    ],
    [
     "S",
     "calm",
-    "Only a small one. Some of this water needs to remain in the flask."
+    "A small one. We still need water for the next stretch."
    ],
    [
     "Q",
-    "calm",
-    "A smaller grand sip, then. I'll put the stopper back before I get generous again."
+    "laugh",
+    "One modest, heroic sip, coming right up. Stopper's going back in."
    ]
   ]
  },
@@ -183,18 +183,18 @@ const TALKS=[
   "lines": [
    [
     "Q",
-    "calm",
-    "I was going to say—oh! Now I've lost the air and the words. Nearly had both."
+    "shock",
+    "I was going to say—oh! Lost my breath and the joke at once."
    ],
    [
     "S",
-    "calm",
-    "Wait until your breathing steadies. You are cutting off your own sentences."
+    "tired",
+    "Catch your air first. You are clipping your own words in half."
    ],
    [
     "Q",
-    "calm",
-    "So that's where they went. I'll save the next one till I can finish it."
+    "laugh",
+    "Ha—fair! I'll save the punchline till my lungs clock back in."
    ]
   ]
  },
@@ -209,23 +209,23 @@ const TALKS=[
   "lines": [
    [
     "Q",
-    "calm",
-    "My hands haven't settled yet. Funny how my mouth's ready before they are."
+    "scared",
+    "My hands still haven't settled. Funny how my mouth's ready first."
    ],
    [
     "A",
-    "calm",
-    "Ready to babble. You've already let your attention rot."
+    "angry",
+    "Ready to babble. You dropped your guard the second it fell."
    ],
    [
     "Q",
-    "calm",
-    "I'm talking to you, not forgetting where I am. I can do both."
+    "angry",
+    "I'm talking to you, {A}. My eyes are still on the hall."
    ],
    [
     "A",
     "calm",
-    "Then keep your eyes working. Your mouth hasn't earned my confidence."
+    "Keep them there. Your mouth hasn't earned my trust."
    ]
   ]
  },
@@ -240,23 +240,23 @@ const TALKS=[
   "lines": [
    [
     "S",
-    "calm",
-    "Too much energy went into recovering from those wide swings."
+    "thinking",
+    "You spent half your wind hauling back from those wide swings."
    ],
    [
     "A",
-    "calm",
-    "All that strength spent hauling back. Wretched, sloppy work."
+    "angry",
+    "Sloppy work. I know what I did."
    ],
    [
     "S",
     "calm",
-    "Sloppy is accurate. The openings did not require that extra motion."
+    "The openings were narrower than your reach. Shorter cuts would hold."
    ],
    [
     "A",
-    "calm",
-    "I know the openings were there. I swung wide anyway."
+    "sad",
+    "I saw the openings. Swung wide anyway."
    ]
   ]
  },
@@ -271,18 +271,18 @@ const TALKS=[
   "lines": [
    [
     "Q",
-    "calm",
-    "Hold your arm out. I'm hoping that's dust. Dust is my favorite injury."
+    "scared",
+    "Hold your arm out. Tell me that's dust. Dust is my favorite injury."
    ],
    [
     "S",
     "calm",
-    "A surface scrape. There is no deeper wound beneath it."
+    "A surface scrape. Nothing deeper underneath."
    ],
    [
     "Q",
-    "calm",
-    "Not dust, then. Still, I'll take a scrape over what I was worried about."
+    "happy",
+    "Phew. I'll take a scrape over whatever my brain just pictured."
    ]
   ]
  },
@@ -297,18 +297,18 @@ const TALKS=[
   "lines": [
    [
     "Q",
-    "calm",
-    "Ha—sorry. That laugh slipped out. My nerves haven't caught up yet."
+    "laugh",
+    "Ha—sorry! That laugh just slipped out. My nerves are still buzzing."
    ],
    [
     "A",
-    "calm",
-    "Listen to yourself. Too weak to keep even that under control."
+    "angry",
+    "Listen to yourself. Too rattled to keep even that shut."
    ],
    [
     "Q",
-    "calm",
-    "A laugh got out. I didn't fall apart. Don't confuse the two."
+    "angry",
+    "A laugh got out, {A}. I didn't fold. Big difference."
    ]
   ]
  },
@@ -323,23 +323,23 @@ const TALKS=[
   "lines": [
    [
     "S",
-    "calm",
-    "The echoes are fading. I need to hear what remains beneath them."
+    "thinking",
+    "Wait. Let the echoes die so I can hear what is behind them."
    ],
    [
     "A",
-    "calm",
-    "You need an excuse to cower. Now you're picking through echoes."
+    "angry",
+    "Looking for an excuse to stall? Now you're chasing ghosts."
    ],
    [
     "S",
     "calm",
-    "Echoes can conceal movement. Waiting for them to fade separates the sounds."
+    "Echoes hide footsteps. Three seconds of quiet separates the two."
    ],
    [
     "A",
-    "calm",
-    "Separate them, then. Don't drag this out to feed your nerves."
+    "tired",
+    "Three seconds, then. Don't drag this out to feed your nerves."
    ]
   ]
  },
@@ -354,18 +354,18 @@ const TALKS=[
   "lines": [
    [
     "Q",
-    "calm",
-    "Ooh. My feet have handed all their work to this chair. Very generous of them."
+    "happy",
+    "Ooh. My feet just handed all their work to this chair. Very generous."
    ],
    [
     "S",
     "calm",
-    "Removing the weight gives the muscles time to recover. This stop will help."
+    "Keep the weight off them. This stop is meant for recovery."
    ],
    [
     "Q",
-    "calm",
-    "Then I'll let the chair keep the job a bit. My feet aren't asking for it back."
+    "laugh",
+    "Don't worry, the chair's hired. My feet aren't asking for the job back."
    ]
   ]
  },
@@ -380,23 +380,23 @@ const TALKS=[
   "lines": [
    [
     "Q",
-    "calm",
-    "There's so much to look at in here. I keep getting halfway round and starting over."
+    "happy",
+    "There's so much to look at in here! I keep getting halfway round and starting over."
    ],
    [
     "A",
-    "calm",
-    "Gawking again. Can't enter a room without showing how empty your head is."
+    "angry",
+    "Gawking again. Can't enter a room without advertising an empty head."
    ],
    [
     "Q",
-    "calm",
-    "I'm curious. My head can hold a little more than what I've already seen."
+    "shock",
+    "It's called curiosity! My head's got room for more than scowls."
    ],
    [
     "A",
-    "calm",
-    "Then use it without gaping. Your curiosity looks like helplessness."
+    "tired",
+    "Look without gaping. You look like an easy mark."
    ]
   ]
  },
@@ -411,23 +411,23 @@ const TALKS=[
   "lines": [
    [
     "S",
-    "calm",
-    "Once the fatigue eases, another hour here will provide little benefit."
+    "thinking",
+    "Once our breathing settles, another hour here buys us very little."
    ],
    [
     "A",
-    "calm",
-    "So I sit here until you decide I've rested enough. Keep that authority to yourself."
+    "angry",
+    "So I sit till you say I'm rested? Keep that leash to yourself."
    ],
    [
     "S",
     "calm",
-    "You can judge your own fatigue. I am stating the point at which the stop ceases to help."
+    "Judge your own legs. I am only noting when the stop stops helping."
    ],
    [
     "A",
-    "calm",
-    "Then leave my judgment out of it. I don't need you measuring my tiredness."
+    "tired",
+    "Leave my legs out of it. I don't need you timing my fatigue."
    ]
   ]
  },
@@ -438,22 +438,22 @@ const TALKS=[
    "Q",
    "S"
   ],
-  "gate": "loud",
+  "gate": null,
   "lines": [
    [
     "Q",
-    "calm",
+    "happy",
     "Listen to all that clatter. Even the cups sound excited."
    ],
    [
     "S",
-    "calm",
-    "It is obscuring your voice. I missed the beginning of that sentence."
+    "tired",
+    "They are louder than you are. I missed the first half of that sentence."
    ],
    [
     "Q",
-    "calm",
-    "Oh. The cups are winning. I'll lean nearer so you get the whole thing."
+    "laugh",
+    "Oh, the cups are winning! Hang on, I'll lean in and beat them."
    ]
   ]
  },
@@ -468,23 +468,23 @@ const TALKS=[
   "lines": [
    [
     "Q",
-    "calm",
-    "There. The payment's ready. I'll tuck the change away before it gets ideas."
+    "happy",
+    "There—paid up. I'll tuck the change away before it gets ideas."
    ],
    [
     "A",
-    "calm",
-    "As if you'd notice it missing. You're careless with anything worth keeping."
+    "angry",
+    "As if you'd notice it gone. You're sloppy with anything worth keeping."
    ],
    [
     "Q",
-    "calm",
-    "I counted it before I put it away. Nothing's missing just because you expect it to be."
+    "angry",
+    "I counted every coin before it hit my pouch. Nothing's missing—check if you want."
    ],
    [
     "A",
     "calm",
-    "Keep counting. One careful moment doesn't make you reliable."
+    "Keep counting. One neat minute doesn't make you reliable."
    ]
   ]
  },
@@ -499,18 +499,18 @@ const TALKS=[
   "lines": [
    [
     "Q",
-    "calm",
-    "Mmm. I was going to talk between bites. That's become a much less tempting plan."
+    "happy",
+    "Mmm. I was going to talk between bites. That's way less tempting now."
    ],
    [
     "S",
     "calm",
-    "It is an ordinary meal. The nourishment matters more than the taste."
+    "It is an ordinary plate. Eat for the road, not the seasoning."
    ],
    [
     "Q",
-    "calm",
-    "Ordinary can taste nice. I'll have the nourishment with the nice part still attached."
+    "laugh",
+    "Ordinary can still taste good! You're allowed to enjoy one bite, {S}."
    ]
   ]
  },
@@ -525,18 +525,18 @@ const TALKS=[
   "lines": [
    [
     "Q",
-    "calm",
-    "How can the work still be going? I've run out of ways to cross my ankles."
+    "tired",
+    "How is it still not done? I've run out of ways to cross my ankles."
    ],
    [
     "S",
     "calm",
-    "Completion takes time. Your discomfort does not shorten the remaining work."
+    "Good work takes the time it takes. Fidgeting will not hurry the bench."
    ],
    [
     "Q",
-    "calm",
-    "No shortcuts through my ankles, then. I'll uncross them and give the work a chance."
+    "happy",
+    "No shortcuts through my ankles, huh? Fine, I'll sit like a statue."
    ]
   ]
  },
@@ -551,23 +551,23 @@ const TALKS=[
   "lines": [
    [
     "Q",
-    "calm",
-    "Still working. I suppose I can wait a little more. My knees might complain."
+    "tired",
+    "Still going. I can wait a bit more, though my knees might file a complaint."
    ],
    [
     "A",
-    "calm",
-    "Of course you can. You've never valued a minute enough to resent wasting it."
+    "angry",
+    "Of course you can. You've never valued a minute enough to resent losing it."
    ],
    [
     "Q",
-    "calm",
-    "I'm not wasting it. Something's getting made. I don't have to be busy for that to matter."
+    "angry",
+    "Something's getting made! Waiting for good gear isn't wasted time."
    ],
    [
     "A",
-    "calm",
-    "Then cling to that. You seem eager to excuse every minute this takes."
+    "tired",
+    "Tell yourself that. You'll excuse any delay that lets you sit."
    ]
   ]
  },
@@ -583,22 +583,22 @@ const TALKS=[
    [
     "S",
     "calm",
-    "Stopping the craft now would discard work already completed. The result requires the remaining steps."
+    "Stopping the craft now throws away the work already finished."
    ],
    [
     "A",
-    "calm",
-    "And I pay for those steps by rotting here. A tidy bargain for you."
+    "angry",
+    "And I pay for the rest by rotting on this bench. Neat bargain."
    ],
    [
     "S",
-    "calm",
-    "The delay is the same for each of us. Abandoning the work would add a loss without recovering that time."
+    "thinking",
+    "We all lose the same minutes. Walking out adds a loss for nothing."
    ],
    [
     "A",
-    "calm",
-    "Keep your tally of losses. It doesn't make this wait less foul."
+    "tired",
+    "Keep your ledger. Doesn't make this wait any less foul."
    ]
   ]
  }

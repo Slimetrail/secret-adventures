@@ -23,7 +23,7 @@ const give=(h,id,who=0)=>h.r.live().party[who].bag.push(id);
 test('shop: Special gear lists all four in every tavern; the price is the zone\'s and above every other shop item; other classes are greyed',()=>{
  for(const [t,x,y,z] of [[0,14,49,1],[0,14,48,2],[1,19,24,3],[2,51,15,4],[3,46,48,5]]){const h=harness();at(h,x,y);h.r.live().gold=5000;h.r.s5.shopList(t,'craft');
   const rows=qa(h,'[data-special]');a.deepEqual(rows.map(r=>r.dataset.special),['g_lockpick','g_crystal','g_hide','g_rope'],'tavern '+(t+1));
-  const price=[0,150,250,400,600,900][z];for(const r of rows)a.match(r.querySelector('.s4on').textContent,new RegExp(' · '+price+'g'));
+  const price=[0,110,200,330,500,720][z];for(const r of rows)a.match(r.querySelector('.s4on').textContent,new RegExp(' · '+price+'g'));
   const others=qa(h,'[data-buy]').filter(r=>!r.dataset.special).map(r=>+r.querySelector('.s4on').textContent.match(/ · (\d+)g/)[1]);a.ok(Math.max(...others)<price,'zone '+z+' gear is the priciest');
   a.deepEqual(rows.map(r=>r.classList.contains('off')),[true,true,true,false],'only the warrior hero row is open');
   a.match(rows[0].querySelector('.s4on').textContent,/Rogue only/);}});
@@ -33,7 +33,7 @@ test('buying: the small "Use at your own risk" warning shows before any gold is 
  h.click(q(h,'[data-special="g_rope"]'));const p=body(h,'#s7risk');a.ok(p,'warning box');a.equal(p.querySelector('[data-risk]').textContent,'Use at your own risk');
  a.equal(h.r.live().gold,1000,'no gold yet');a.equal(bagHas(h,'g_rope'),0);
  h.click(p.querySelector('[data-riskcancel]'));a.equal(body(h,'#s7risk'),null);a.equal(h.r.live().gold,1000);a.equal(bagHas(h,'g_rope'),0);
- h.click(q(h,'[data-special="g_rope"]'));h.click(body(h,'[data-riskbuy]'));a.equal(h.r.live().gold,850);a.equal(bagHas(h,'g_rope'),1);
+ h.click(q(h,'[data-special="g_rope"]'));h.click(body(h,'[data-riskbuy]'));a.equal(h.r.live().gold,890);/* 1000 - 110g zone 1 price */a.equal(bagHas(h,'g_rope'),1);
  // not enough gold: Buy is disabled and nothing changes
  h.r.live().gold=100;h.r.s5.shopList(0,'craft');h.r.special.ask('g_rope',0);a.equal(body(h,'[data-riskbuy]').disabled,true);h.click(body(h,'[data-riskbuy]'));a.equal(h.r.live().gold,100);
  // wrong class: no warning box and no sale

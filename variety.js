@@ -94,8 +94,12 @@ function arPiece(rowId,base,s,room){const m=/^AR([1-4])-(\d+[a-z]?)-([A-Z]+)$/.e
  if(!pc||!Array.isArray(pc.lines)||!pc.lines.length)return base;if(pc.journal)queueJournal(s,pc.id,room,pc.journal);return pc.lines.map(l=>l.slice());}
 API.arPiece=arPiece;
 // write queued variant journal thoughts at a camp (journal pages are camp-only, t2192u)
+// v114 Hermes hook: queued journal notes were written raw, so {H}/{Q}/{S}/{A} tokens and default companion names were never
+// filled (spoken lines go through story.js fill()). Fill them here, at write time; blank / non-string notes are dropped, never written.
+function journalText(t){if(typeof t!=="string"||!t.trim())return null;let out=t;try{out=fill(t);}catch(e){out=t;}
+ if(typeof out!=="string"||!out.trim())out=t;return /\{(undefined|null)\}|^(undefined|null)$/.test(out.trim())?null:out;}
 function flushJournal(k){const s=api.st();if(!s||!Array.isArray(s.vjournal)||!s.vjournal.length)return 0;const js=s.journalSplit=s.journalSplit||{pages:[],done:{}};js.pages=js.pages||[];js.done=js.done||{};let n=0;
- s.vjournal.forEach(x=>{const key="vj:"+x.id;if(js.done[key])return;js.done[key]=1;js.pages.push({kind:"art-rooms-remembered",id:"VJ-"+x.id,key,text:x.text,room:x.room,camp:k==null?null:k,campNo:js.camps|0});n++;});s.vjournal=[];return n;}
+ s.vjournal.forEach(x=>{const key="vj:"+x.id;if(js.done[key])return;js.done[key]=1;const text=journalText(x&&x.text);if(!text)return;js.pages.push({kind:"art-rooms-remembered",id:"VJ-"+x.id,key,text,room:x.room,camp:k==null?null:k,campNo:js.camps|0});n++;});s.vjournal=[];return n;}
 API.flushJournal=flushJournal;
 // the camp hook (h6 "camp", fired by a camp save) is wrapped once every script has loaded, so it runs whichever talk module answers
 function wrapCampLast(){if(H.__vjCamp)return;const oC=H.camp;H.camp=function(k){try{flushJournal(k);}catch(e){}return oC.apply(this,arguments);};H.__vjCamp=true;}

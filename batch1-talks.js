@@ -43,22 +43,22 @@ const TALKS=[
   "lines": [
    [
     "A",
-    "calm",
+    "tired",
     "Try not to trip over the kindling. Unlike you, I am actually stopping."
    ],
    [
     "Q",
-    "calm",
+    "happy",
     "I laid the wood. You can pretend it appeared on its own if that helps."
    ],
    [
     "A",
-    "calm",
+    "angry",
     "It helps me remember who to blame when it dies."
    ],
    [
     "Q",
-    "calm",
+    "angry",
     "Then keep an eye on it with me, instead of just waiting to be right."
    ]
   ]
@@ -79,17 +79,17 @@ const TALKS=[
    ],
    [
     "A",
-    "calm",
+    "tired",
     "Fine. Don't poke me early because you got bored of standing there."
    ],
    [
     "S",
-    "calm",
+    "thinking",
     "I will wake you when the time is up. Boredom is not the measure."
    ],
    [
     "A",
-    "calm",
+    "angry",
     "Just don't fall asleep on your feet and leave me exposed."
    ]
   ]
@@ -105,17 +105,17 @@ const TALKS=[
   "lines": [
    [
     "Q",
-    "calm",
+    "happy",
     "Hot food. I can feel my hands again. That's basically magic."
    ],
    [
     "S",
-    "calm",
+    "thinking",
     "It is heat and salt. Your hands were cold because you stopped moving."
    ],
    [
     "Q",
-    "calm",
+    "happy",
     "You can call it heat and salt. I'm still calling it a win."
    ],
    [
@@ -136,22 +136,22 @@ const TALKS=[
   "lines": [
    [
     "Q",
-    "calm",
+    "angry",
     "Sit. I packed a wrap and I'm not jogging after you with it."
    ],
    [
     "A",
-    "calm",
+    "angry",
     "You would miss anyway. That sloppy care is how people stay hurt."
    ],
    [
     "Q",
-    "calm",
+    "angry",
     "I'm not sloppy. I'm trying to keep you from opening it again."
    ],
    [
     "A",
-    "calm",
+    "tired",
     "Then wrap it and spare me the speech."
    ]
   ]
@@ -167,17 +167,17 @@ const TALKS=[
   "lines": [
    [
     "Q",
-    "calm",
+    "tired",
     "Can't sleep either? I can sit here and keep you company. I don't even have to talk. Much."
    ],
    [
     "S",
-    "calm",
+    "thinking",
     "Company that talks about not talking is still talking. Silence lets the mind slow down."
    ],
    [
     "Q",
-    "calm",
+    "happy",
     "Right. I'll just... be here. Breathing. That's allowed, right?"
    ],
    [
@@ -229,22 +229,22 @@ const TALKS=[
   "lines": [
    [
     "A",
-    "calm",
+    "angry",
     "You left your side open long enough to get us both killed."
    ],
    [
     "Q",
-    "calm",
+    "angry",
     "I saw it after. I closed it. We're still here."
    ],
    [
     "A",
-    "calm",
+    "angry",
     "After is when people die. Try during."
    ],
    [
     "Q",
-    "calm",
+    "angry",
     "I did try during. That's why I'm arguing instead of bleeding out."
    ]
   ]
@@ -260,12 +260,12 @@ const TALKS=[
   "lines": [
    [
     "S",
-    "calm",
+    "thinking",
     "Two of the blows landed closer than they should have. The margin was poor."
    ],
    [
     "A",
-    "calm",
+    "angry",
     "I saw. I wanted that thing broken sooner than it broke."
    ],
    [
@@ -275,7 +275,7 @@ const TALKS=[
    ],
    [
     "A",
-    "calm",
+    "angry",
     "No. But I can still hate how long it stood there."
    ]
   ]
@@ -291,17 +291,17 @@ const TALKS=[
   "lines": [
    [
     "Q",
-    "calm",
+    "happy",
     "Nobody's leaking. I'm counting that as a perfect performance."
    ],
    [
     "S",
-    "calm",
+    "thinking",
     "It means we were not hit well. It does not mean the halls have gone quiet."
    ],
    [
     "Q",
-    "calm",
+    "angry",
     "I didn't say the halls threw us a party. I said we did okay."
    ],
    [
@@ -322,17 +322,17 @@ const TALKS=[
   "lines": [
    [
     "Q",
-    "calm",
+    "happy",
     "Look at us. Still on our feet. I'm taking a tiny victory lap in my head."
    ],
    [
     "A",
-    "calm",
+    "angry",
     "A victory lap for not falling over. Set the bar in the dirt, why don't you."
    ],
    [
     "Q",
-    "calm",
+    "angry",
     "The bar was staying alive. I cleared it. You can keep your dirt."
    ]
   ]
@@ -348,12 +348,12 @@ const TALKS=[
   "lines": [
    [
     "S",
-    "calm",
+    "thinking",
     "Corners first. I will not stand easy until I have seen behind that overturned slab."
    ],
    [
     "A",
-    "calm",
+    "tired",
     "It's empty. You're stalling because you like to fuss."
    ],
    [
@@ -363,7 +363,7 @@ const TALKS=[
    ],
    [
     "A",
-    "calm",
+    "angry",
     "Then look and be done. I am not applauding the caution."
    ]
   ]
