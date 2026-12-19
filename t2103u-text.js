@@ -43,7 +43,7 @@
   },
   {
    "who": "Dad",
-   "text": "Leave it there, son. That one's mine to carry, not yours to figure out.",
+   "text": "Leave it there. That one's mine to carry, not yours to figure out.",
    "face": "A gentle shut-down. Tired deflection, eyes lowering or turning away. Not cruel and not a confession.",
    "listen": [
     "{H}",

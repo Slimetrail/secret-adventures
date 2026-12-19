@@ -4331,7 +4331,7 @@
     "line": [
      "D",
      "calm",
-     "Leave it there, son. That one's mine to carry, not yours to figure out."
+     "Leave it there. That one's mine to carry, not yours to figure out."
     ]
    },
    {

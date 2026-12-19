@@ -413,7 +413,7 @@ function itemQuick(id){const it=R.ITEMS[id];if(!it)return [];const o=[["Type",IT
  for(const [k,n] of [["atk","ATK"],["mag","MAG"],["def","DEF"],["hp","HP"]])if(it[k]&&typeof it[k]==="number")o.push([n,(it[k]>0?"+":"")+it[k]]);
  if(it.a)o.push(["Armour",["","Light","Medium","Heavy"][it.a]||String(it.a)]);
  if(it.slot==="chest"){const m=gearMaterial(id);o.push(["Look",{cloth:"Cloth",leather:"Leather",metal:"Metal"}[m]||"Cloth"]);}
- if(it.heal)o.push(["Heals",it.heal>=1?"full":Math.round(it.heal*100)+"% HP"]);if(it.mana)o.push(["Mana",Math.round(it.mana*100)+"% MP"]);if(it.mp&&it.slot!=="acc")o.push(["Mana",it.mp>=1?"full":Math.round(it.mp*100)+"% MP"]);
+ if(it.heal)o.push(["Heals",it.heal>=1?"full":Math.round(it.heal*100)+"% HP"]);if(it.mana)o.push(["Mana",Math.round(it.mana*100)+"% MP"]);if(it.mp&&!it.mana&&it.slot!=="acc")o.push(["Mana",it.mp>=1?"full":Math.round(it.mp*100)+"% MP"]);/* WO-SA2-CLEANUP-1: ether carries mp:0.5 plus the mana:0.5 alias; show one Mana row */
  if(it.revive)o.push(["Revives",Math.round(it.revive*100)+"% HP"]);
  o.push(["Weight",it.w+" kg"]);const sp=E.sellPrice?E.sellPrice(id):it.v;if(sp)o.push(["Sells for",sp+" gold"]);return o;}
 function itemDesc(id,c){const it=R.ITEMS[id];if(!it)return "";const n=(it.n||"").toLowerCase(),A=["","Light","Medium","Heavy"][it.a]||"";let t="";

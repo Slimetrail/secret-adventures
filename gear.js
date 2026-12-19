@@ -11,7 +11,7 @@ const ITEMS={
  g_rope:{n:"Warrior's rope",cls:"warrior",stat:"str",w:1,use:"bag",icon:"\u{1FAA2}"}};
 const IDS=Object.keys(ITEMS);
 // t2756u: the most expensive thing in every shop. The priciest item today is the Tent (100 gold) in all four shops.
-const ZONE_PRICE=[0,150,250,400,600,900];
+const ZONE_PRICE=[0,110,200,330,500,720];
 // t2757u: low 25%, medium 50%, very high 75%. Fixed stat values, the same for STR, MAN and STA; a smooth line between them.
 // Above very high is capped at 75% (open question for Jeremy).
 const BANDS=Object.freeze({low:8,medium:15,high:30}),RATES=Object.freeze({low:0.25,medium:0.5,high:0.75});

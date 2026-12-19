@@ -22,7 +22,8 @@ const DISHES=[
  ["hydra","Hydra broth",["hydrascale","roots","spice"],{sta:100,str:10,f:3},4],["steak","Dragon steak",["dragonmeat","firepepper","salt"],{str:30,f:5},4],
  ["banquet","Crystal banquet",["starfruit","dragonmeat","moonleaf","honey"],{hp:100,mp:100,sta:100,str:20,f:3},4]].map(([id,n,ing,fx,tier])=>({id,n,ing,fx,tier}));
 const TIERN=["","Weak","Medium","Strong","Very strong"],RECIPE_PRICE=[0,20,45,80,140],SPOIL_STEPS=400;
-DISHES.forEach(d=>{I["d_"+d.id]={n:d.n,slot:"dish",w:0.8,v:4*d.tier,dish:d.id};});
+DISHES.forEach(d=>{const DISH_V={toast:2,broth:2,mash:2,egg:2,skewer:2,stew:5,tea:4,jerky:7,pie:7,ironbread:8,hydra:14,steak:15};
+I["d_"+d.id]={n:d.n,slot:"dish",w:0.8,v:(d.id in DISH_V?DISH_V[d.id]:4*d.tier),dish:d.id};});
 function fxText(fx){const o=[];if(fx.hp)o.push(fx.hp>=100?"full health":"+"+fx.hp+"% health");if(fx.mp)o.push(fx.mp>=100?"full mana":"+"+fx.mp+"% mana");if(fx.sta)o.push(fx.sta>=100?"full stamina":"+"+fx.sta+"% stamina");if(fx.str)o.push("+"+fx.str+"% strength");return o.join(", ")+(fx.str||fx.sta?" (until the next meal)":"");}/* t2778u: dish buffs last until the next meal or a tavern */
 const key=a=>a.slice().sort().join("+");const BYKEY={};DISHES.forEach(d=>BYKEY[key(d.ing)]=d);
 // cook: ingredient ids (without i_) -> dish or null. Same set in any order.
@@ -48,18 +49,28 @@ const GEAR=(typeof window!=="undefined"&&window.SOTA_GEAR)||null;
 if(GEAR)GEAR.IDS.forEach(id=>{const g=GEAR.ITEMS[id];I[id]={n:g.n,slot:"gear",w:g.w,v:Math.floor(GEAR.price(1)/2),special:true,cls:g.cls,stat:g.stat};PRICE[id]=GEAR.price(1);});
 function gearPrice(id,zone){return GEAR&&GEAR.ITEMS[id]?GEAR.price(zone):price(id);}
 function price(id){return PRICE[id]||0;}
-function sellPrice(id){const it=I[id];if(!it)return 0;if(it.tent||it.slot==="junk"||it.slot==="part"||it.slot==="dish"||it.slot==="ing")return it.v||0;return Math.max(1,Math.floor((PRICE[id]||it.v||(it.atk||it.def||it.mag?16:2))/2));}
+const SELL_FIX={potion:4,ether:4,salts:7};
+function sellPrice(id){const it=I[id];if(!it)return 0;if(SELL_FIX[id]!=null)return SELL_FIX[id];if(it.tent||it.slot==="junk"||it.slot==="part"||it.slot==="dish"||it.slot==="ing")return it.v||0;return Math.max(1,Math.floor((PRICE[id]||it.v||(it.atk||it.def||it.mag?16:2))/2));}
+
+// WO-SA2 tavern gear tiers T1-T4 (tavern index t -> tier t+1). Each piece sits between the previous zone's chest tier and this zone's chest tier.
+const SHOP_GEAR_DEF=[
+ [["s1_sword","Shop sword",{slot:"weapon",t:"sword",w:4,atk:7},55],["s1_dagger","Shop dagger",{slot:"weapon",t:"dagger",w:1,atk:5},45],["s1_bow","Shop bow",{slot:"weapon",t:"bow",w:2,atk:6},55],["s1_staff","Shop staff",{slot:"weapon",t:"staff",w:2,atk:2,mag:6},55],["s1_vest","Shop vest",{slot:"chest",a:2,w:4,def:4},55],["s1_shield","Shop shield",{slot:"offhand",a:2,w:3,def:3},40],["s1_cap","Shop cap",{slot:"helmet",a:1,w:0.5,def:2},40]],
+ [["s2_sword","Fine sword",{slot:"weapon",t:"sword",w:4,atk:12},120],["s2_dagger","Fine dagger",{slot:"weapon",t:"dagger",w:1,atk:8},100],["s2_bow","Fine bow",{slot:"weapon",t:"bow",w:2,atk:10},120],["s2_staff","Fine staff",{slot:"weapon",t:"staff",w:2,atk:4,mag:10},120],["s2_vest","Fine vest",{slot:"chest",a:2,w:4,def:7},120],["s2_shield","Fine shield",{slot:"offhand",a:2,w:3,def:5},85],["s2_cap","Fine cap",{slot:"helmet",a:1,w:0.5,def:4},85]],
+ [["s3_sword","Master sword",{slot:"weapon",t:"sword",w:4,atk:19},220],["s3_dagger","Master dagger",{slot:"weapon",t:"dagger",w:1,atk:13},180],["s3_bow","Master bow",{slot:"weapon",t:"bow",w:2,atk:16},220],["s3_staff","Master staff",{slot:"weapon",t:"staff",w:2,atk:8,mag:16},220],["s3_vest","Master vest",{slot:"chest",a:2,w:4,def:11},220],["s3_shield","Master shield",{slot:"offhand",a:3,w:8,def:11},150],["s3_cap","Master helm",{slot:"helmet",a:1,w:0.5,def:7},150]],
+ [["s4_sword","Runic shop sword",{slot:"weapon",t:"sword",w:4,atk:26},350],["s4_dagger","Runic shop dagger",{slot:"weapon",t:"dagger",w:1,atk:19},300],["s4_bow","Runic shop bow",{slot:"weapon",t:"bow",w:2,atk:23},350],["s4_staff","Runic shop staff",{slot:"weapon",t:"staff",w:2,atk:12,mag:23},350],["s4_vest","Runic shop vest",{slot:"chest",a:2,w:4,def:16},350],["s4_shield","Runic shop shield",{slot:"offhand",a:3,w:8,def:18},240],["s4_cap","Runic shop helm",{slot:"helmet",a:1,w:0.5,def:10},240]]];
+const SHOP_GEAR=SHOP_GEAR_DEF.map(tier=>tier.map(x=>x[0]));
+SHOP_GEAR_DEF.forEach(tier=>tier.forEach(([id,n,st,pr])=>{I[id]=Object.assign({n,shop:true},st);PRICE[id]=pr;}));
 // ---- tavern shops (index 0-3 = Tavern 1-4). Taverns 3 and 4 also sell tent parts ----
 const KEEPERS=[{name:"Brannoc",look:"dwarf",tag:"Stout dwarf, braided beard"},{name:"Wynn",look:"human",tag:"Blond human, quick smile"},{name:"Sylvaine",look:"elf",tag:"Silver-haired elf, calm"},{name:"Miso",look:"cat",tag:"White-haired cat-folk, sharp eyes"}];
-function stock(t){const s=["ration","potion","ether","tent"];/* t2793u: plain lockpick/rope kept in I/PRICE for old saves, not sold */
- const gear=[["w_dagger","w_sword","w_buckler"],["w_bow","w_staff","w_leather"],["w_sword","w_helm","w_leather","w_bow"],["w_sword","w_helm","w_leather","w_staff","w_buckler"]][t];
+function stock(t){const s=["ration","potion","ether","salts","tent"];/* t2793u: plain lockpick/rope kept in I/PRICE for old saves, not sold */
+ const gear=SHOP_GEAR[t];
  const ing=Object.keys(ING).filter(k=>ING[k][1]>=1&&ING[k][1]<=t+1).map(k=>"i_"+k);
  const parts=t>=2?["p_silk","p_hide","p_shard"]:[];return {basic:s,gear,ing,parts};}
 function recipesFor(t){return DISHES.filter(d=>d.tier<=Math.min(4,t+1)&&d.ing.every(x=>ING[x][1]>0)).map(d=>d.id);}
 // ---- tent: very costly to buy, much cheaper to build from parts. Lasts TENT_NIGHTS camps ----
 // t2350u: a tent is a weak 2-box craft from zone 1-2 parts: 1 spider silk (zone 1) + 1 boar hide (zone 2). Was silk 4, hide 3, shard 2.
 // t2356u/t2357u (Jeremy): each tent is good for ONE camp save (was 5 nights). Re-saving on the same camp spot uses no tent.
-const TENT={buy:100,fee:10,parts:{p_silk:1,p_hide:1},nights:1};
+const TENT={buy:65,fee:10,parts:{p_silk:1,p_hide:1},nights:1};
 // ---- Jeremy t2342u/t2345u/t2347u/t2350u: camp crafting by trial and error. 4 boxes, ONE item per box; a recipe is an exact
 // set of single items (same item twice = two boxes), any order. Box count sets strength: 2 weak, 3 medium, 4 strong.
 // Any later 3-box recipe needs a material first found in zone 3+, a 4-box recipe a zone 5 material (see firstZone); Smelling salts and

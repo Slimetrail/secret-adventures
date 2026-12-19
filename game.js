@@ -178,10 +178,14 @@ function seamExit(t,z){const k=SEAMS.findIndex(s=>s.t===t);if(k<0)return false;c
  updHud();return true;}
 let pickCol=new Int16Array(1),pickY0=new Int32Array(1),pickY1=new Int32Array(1),pickArch=new Int8Array(1);
 function ensurePick(w){if(pickCol.length<w){pickCol=new Int16Array(w);pickY0=new Int32Array(w);pickY1=new Int32Array(w);pickArch=new Int8Array(w);}}
-// ---------- renderer ----------
-const cv=document.getElementById("view"),ctx=cv.getContext("2d",{alpha:false});
+// ---------- renderer (WebGL2 PBR via SOTA_GL with seamless 2D Canvas raycaster fallback) ----------
+const cv=document.getElementById("view");
+const glOk=!!(window.SOTA_GL&&window.SOTA_GL.init(cv,{M,G,solid,bzone,doorRoom,archB,solvedR,mark,mkKind,ZA,ARCH,POST,SEAMS}));
+const ctx=glOk?null:cv.getContext("2d",{alpha:false});
 let W=0,H=0,img=null,buf=null,zbuf=null;
-function resize(){const vw=window.innerWidth,vh=window.innerHeight,asp=vw/vh;const px=window.__SOTA_PIX||110000;
+function resize(){
+ if(glOk){window.SOTA_GL.resize();W=cv.width;H=cv.height;zbuf=new Float32Array(W);return;}
+ const vw=window.innerWidth,vh=window.innerHeight,asp=vw/vh;const px=window.__SOTA_PIX||110000;
  W=Math.max(120,Math.round(Math.sqrt(px*asp)));H=Math.max(120,Math.round(W/asp));cv.width=W;cv.height=H;img=ctx.createImageData(W,H);buf=new Uint32Array(img.data.buffer);zbuf=new Float32Array(W);}
 window.addEventListener("resize",resize);resize();
 const fogNow=[...ZA[zoneOf[st.y*N+st.x]].fog];
@@ -196,6 +200,23 @@ function render(t){
  const light=d=>{const i=d*4;return i>=63?Lt[63]:Lt[i|0];};
  const colTop=new Int32Array(W),colBot=new Int32Array(W);
  archDrawn.ts=0;archDrawn.cols=0;
+ if(glOk){
+  ensurePick(W);
+  for(let x=0;x<W;x++){
+   const cam=2*x/W-1,rx=dx+plx*cam,ry=dy+ply*cam;let mx=px|0,my=py|0;
+   const ddx=Math.abs(1/rx),ddy=Math.abs(1/ry);let sx,sy,sdx,sdy,side=0;
+   if(rx<0){sx=-1;sdx=(px-mx)*ddx;}else{sx=1;sdx=(mx+1-px)*ddx;}
+   if(ry<0){sy=-1;sdy=(py-my)*ddy;}else{sy=1;sdy=(my+1-py)*ddy;}
+   let guard=0,door=-1,arch=-1;
+   while(guard++<400){if(sdx<sdy){sdx+=ddx;mx+=sx;side=0;}else{sdy+=ddy;my+=sy;side=1;}
+    if(mx<0||my<0||mx>=G||my>=G)break;const bi=my*G+mx;if(solid[bi])break;const dr=doorRoom[bi];if(dr>=0){door=dr;break;}if(archB[bi]>=0){if(ARCH.ready)arch=archB[bi];break;}}
+   const perp=side===0?sdx-ddx:sdy-ddy,lh=foc/perp,top=h2-lh/2,bot=h2+lh/2;
+   pickCol[x]=door;pickArch[x]=arch;pickY0[x]=Math.max(0,Math.ceil(top));pickY1[x]=Math.min(H,Math.ceil(bot));zbuf[x]=perp;
+   if(arch>=0){archDrawn.ts=ARCH.size;archDrawn.cols++;}
+  }
+  window.SOTA_GL.render(t,vis,zoneOf[st.y*N+st.x],flick,fogNow,za);
+  return;
+ }
  for(let x=0;x<W;x++){
   const cam=2*x/W-1,rx=dx+plx*cam,ry=dy+ply*cam;let mx=px|0,my=py|0;
   const ddx=Math.abs(1/rx),ddy=Math.abs(1/ry);let sx,sy,sdx,sdy,side=0,pz=bzone[my*G+mx];
@@ -313,5 +334,5 @@ window.SOTA={contentCap,seams:()=>SEAMS.map(s=>JSON.parse(JSON.stringify(s))),ar
  markSolved:i=>{solvedR[i]=1;saveRooms();},saveRooms,visitedCount:()=>visCount,isVisited:(x,y)=>!!visited[y*N+x],trailCells:()=>trail.map(i=>[i%N,(i/N)|0]),
  core:{solvedR,clearedR,mask,zoneOf,visited,trail:()=>trail,M,DIRS,BIT},
  teleport:(x,y,f)=>{st.x=x;st.y=y;st.f=f;visit(y*N+x);trail=[y*N+x];if(window.SOTA.onStep)SOTA.onStep();vis.x=x;vis.y=y;vis.a=f*Math.PI/2;anim.on=false;const z=ZA[zoneOf[y*N+x]].fog;fogNow[0]=z[0];fogNow[1]=z[1];fogNow[2]=z[2];save();updHud();},
- compass:()=>({deg:cmpDeg,f:cmpF,art:cmpEl?cmpEl.dataset.art:null}),size:()=>({W,H}),vis:()=>({x:vis.x,y:vis.y,a:vis.a}),N,zones:()=>{const c=[0,0,0,0,0,0];for(let i=0;i<N*N;i++)c[zoneOf[i]]++;return c;}};
+ compass:()=>({deg:cmpDeg,f:cmpF,art:cmpEl?cmpEl.dataset.art:null}),glStats:()=>(window.SOTA_GL?window.SOTA_GL.stats():{active:false}),size:()=>({W,H}),vis:()=>({x:vis.x,y:vis.y,a:vis.a}),N,zones:()=>{const c=[0,0,0,0,0,0];for(let i=0;i<N*N;i++)c[zoneOf[i]]++;return c;}};
 })();
