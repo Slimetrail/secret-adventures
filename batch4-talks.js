@@ -353,7 +353,7 @@ const TALKS=[
    ],
    [
     "A",
-    "thinking",
+    "calm",
     "Point taken. Let it settle."
    ]
   ]
