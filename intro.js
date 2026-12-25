@@ -45,7 +45,7 @@ function buildTitle(){if(tt)return tt;tt=el("div","ititle");tt.id="ititle";tt.da
  tt.appendChild(controls);
  /* t2446u/t2449u/t2450u: visible Continue / Load Game / New Game buttons; the hidden hold-to-continue (and tap) gestures stay, but no button press reaches them */
  /* WO-SA-VERSION-FOOTER / WO-SA-CREDITS-LINE: small version + credit footer on the title (Build/Version per M-717287) */
- const foot=el("div","ititle-foot");foot.id="ititle-foot";foot.appendChild(el("div","ititle-foot-v","Build 115 · Version 2 (v122)"));foot.appendChild(el("div","ititle-foot-c","Designed and created by SlimeTrail Productions"));foot.style.pointerEvents="none";tt.appendChild(foot);
+ const foot=el("div","ititle-foot");foot.id="ititle-foot";foot.appendChild(el("div","ititle-foot-v","Build 115 · Version 3 (v123)"));foot.appendChild(el("div","ititle-foot-c","Designed and created by SlimeTrail Productions"));foot.style.pointerEvents="none";tt.appendChild(foot);
  const menu=el("div","ititle-menu");menu.id="ititle-menu";for(const type of ["pointerdown","pointerup","pointercancel","click"])menu.addEventListener(type,e=>e.stopPropagation());tt.appendChild(menu);
  let t0=0,tm=0,fired=false;
  tt.addEventListener("pointerdown",e=>{e.preventDefault();t0=performance.now();fired=false;clearTimeout(tm);tm=setTimeout(()=>{fired=true;longPress();},LONG_MS);});
@@ -174,7 +174,7 @@ let cv=null,cOpen=false,cTitleTimer=0,cDialogWatch=0;
 function caveDialog(){try{return !!(S && S.rpg && S.rpg.s6 && S.rpg.s6.line && S.rpg.s6.line());}catch(e){return false;}}
 function showCave(){clearTimeout(cTitleTimer);clearInterval(cDialogWatch);cTitleTimer=0;cDialogWatch=0;const h=hero();if(!h)return;if(!cv){cv=el("div","icave");cv.id="icave";cv.innerHTML='<div class="icave-bg"></div><div class="icave-title"></div><img class="icave-hero" alt=""><div class="icave-tap">Tap to begin</div>';
   cv.addEventListener("pointerup",e=>{e.preventDefault();e.stopPropagation();hideCave();});cv.addEventListener("click",e=>{e.preventDefault();e.stopPropagation();});document.body.appendChild(cv);}
- const back="cave/back-"+h.race+"-"+h.cls+".webp",ok=has(back)&&has("cave/backdrop.webp")&&has("cave/title.webp");
+ const caveCls=(h.cls==="knight"||h.cls==="berserker")?"warrior":h.cls,back="cave/back-"+h.race+"-"+caveCls+".webp",/* vc8: knight/berserker use the warrior cave art, this lookup only */ok=has(back)&&has("cave/backdrop.webp")&&has("cave/title.webp");
  cv.dataset.artReady=ok?"1":"0";cv.dataset.hero=h.race+"-"+h.cls;
  cv.querySelector(".icave-bg").style.backgroundImage="none";
  clearTimeout(cTitleTimer);cv.dataset.titleShown="0";
