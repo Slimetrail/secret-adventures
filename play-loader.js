@@ -51,6 +51,7 @@ const SCRIPTS=[
  "t3338u-talks-storyart-z1z2.js?v=1",
  "t3338u-talks-tavern-talks-z1z2.js?v=1",
  "t3338u-talks-camp-tone.js?v=1",
+ "t3338u-talks-thin-cells.js?v=1",
  "talk-picker.js?v=6",
  "dialogue-tree.js?v=2"
 ];
