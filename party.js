@@ -4,9 +4,10 @@
 "use strict";
 const R=window.RPG,S=window.SOTA,M=window.MAZE,C=S.core,N=M.n;
 const SAVE="sota.party",DEV_NOFIGHT="sota.dev.nofight";
+const DEV_OK=!(location.hostname==="appassets.androidplatform.net"||document.documentElement.classList.contains("play-offline"));
 // Stage 6 story hooks: story.js fills window.S6H; off in maze-only test mode (dev.nofight)
 function flushCampNotes(k){/* WO-SA-CAMP-NOTE-FLUSH-ORDER: queued camp journal notes (s.vjournal) are written at camp entry itself, before any H.camp wrapper or the auto camp talk can short-circuit, so the flush no longer depends on script load order. Variety.flushJournal is idempotent per note id (it skips any id already in js.done["vj:"+id] and empties the queue), so repeat calls at the same camp never write a note twice. */try{const V=window.Variety;if(V&&typeof V.flushJournal==="function")V.flushJournal(k);}catch(e){console.error(e);}}
-function h6(k,a,b){if(k==="camp")flushCampNotes(a);try{const H=window.S6H;if(!H||!H[k]||localStorage.getItem(DEV_NOFIGHT)==="1"||localStorage.getItem("sota.dev.nostory")==="1")return undefined;return H[k](a,b);}catch(e){console.error(e);return undefined;}}
+function h6(k,a,b){if(k==="camp")flushCampNotes(a);try{const H=window.S6H;if(!H||!H[k]||DEV_OK&&(localStorage.getItem(DEV_NOFIGHT)==="1"||localStorage.getItem("sota.dev.nostory")==="1"))return undefined;return H[k](a,b);}catch(e){console.error(e);return undefined;}}
 const displayText=t=>window.CompanionDisplay?window.CompanionDisplay.rewrite(t,live):t;
 const $=id=>document.getElementById(id),el=(t,c,txt)=>{const e=document.createElement(t);if(c)e.className=c;if(txt!=null)e.textContent=displayText(txt);return e;};
 const clone=o=>JSON.parse(JSON.stringify(o));
@@ -982,7 +983,7 @@ function loop(t){if(!F||!fcv){return;}sizeF();const t0=performance.now(),g=fctx,
 // ---------- hooks from the walk ----------
 function zoneAt(x,y){return C.zoneOf[y*N+x];}
 function fightHere(why){const p=S.state(),z=zoneAt(p.x,p.y),cf=R.centreFactor(p.x,p.y,N),pl=R.partyLevel(live.party);startFight((why==="room"?R.roomEncounter:R.encounter)(z,pl,cf,live.diff,(live.seed+fightNo*104729+p.x*65+p.y)>>>0,live.party),why);}
-S.afterStep=rid=>{if(!live)return;s5init();live.steps++;checkSpoil();updHere();crystalDone();h6("step");if(localStorage.getItem(DEV_NOFIGHT)==="1")return;const p=S.state();stepsSince++;
+S.afterStep=rid=>{if(!live)return;s5init();live.steps++;checkSpoil();updHere();crystalDone();h6("step");if(DEV_OK&&localStorage.getItem(DEV_NOFIGHT)==="1")return;const p=S.state();stepsSince++;
  /* t2528u-t2539u: a seam tavern is entered by bumping its archway (S.onArchBump), never by stepping on a cell */
  if(R.isSavePoint(M,p.x,p.y)&&seamTav(p.x,p.y)<0){const t=M.taverns.findIndex(c=>c[0]===p.x&&c[1]===p.y);let joined="";
   if(t>=0){live.lastTav={t,x:p.x,y:p.y,f:p.f};/* t2759u rope */clearMealBuffs();/* t2778u */h6("reachedTavern",t);const def=R.companionFor(t,live.party,h6("plan"));if(def){const c=R.makeCompanion(def,R.partyLevel(live.party));live.party.push(c);joined=c.name+" joined the party! ";h6("joined",c,t);}}
@@ -1020,12 +1021,12 @@ function treasurePanel(l){const found=[],pending=l.items.slice();
  }
  blockOpeningClick();tryFit();draw();
 }
-S.onRoomOpen=id=>{if(!live||localStorage.getItem(DEV_NOFIGHT)==="1")return;const r=M.rooms[id];
+S.onRoomOpen=id=>{if(!live||DEV_OK&&localStorage.getItem(DEV_NOFIGHT)==="1")return;const r=M.rooms[id];
  if(r.k==="monster"){stepsSince=0;fightHere("room");}
  else if(r.k==="treasure"){const l=R.treasure(r.z,(live.seed^(id*2654435761))>>>0,R.partyLevel(live.party),live.party);live.gold+=l.gold;treasurePanel(l);}
  else if(r.k==="story")h6("wall",id);};
 // t3335u phase 4: a known art room entered again (talk-picker.js decides; at most once per room per rest)
-S.onRoomRevisit=id=>{if(!live||ui||localStorage.getItem(DEV_NOFIGHT)==="1")return;const r=M.rooms[id];if(r&&r.k==="story")h6("wallAgain",id);};
+S.onRoomRevisit=id=>{if(!live||ui||DEV_OK&&localStorage.getItem(DEV_NOFIGHT)==="1")return;const r=M.rooms[id];if(r&&r.k==="story")h6("wallAgain",id);};
 // ================= Stage 5: economy, shops, cooking, tent =================
 const E=window.ECON;
 function s5init(){if(!live)return;if(live.steps==null)live.steps=0;live.fresh=live.fresh||{};live.recipes=live.recipes||{};if(live.tentWear==null)live.tentWear=0;cleanDishMixes();}
@@ -1905,7 +1906,7 @@ function lvlPopup(lines){const old=$("s5lvl");if(old)old.remove();const p=el("di
 const pb=$("partyb");function updBtn(){pb.classList.toggle("need",!live);$("s4hint").style.display=live?"none":"block";}
 pb.addEventListener("click",e=>{e.preventDefault();if(S.mapOpen&&S.mapOpen())return;if(S.puzzleOpen&&S.puzzleOpen())return;if(ui)return;if(!live)creation();else partyScreen();});
 if(save)restore();
-updBtn();if(localStorage.getItem(DEV_NOFIGHT)!=="1"){const boot=()=>{if(window.SOTA_INTRO_BOOT)window.SOTA_INTRO_BOOT();else if(!live)creation();};if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",boot);else boot();}/* t2103u: intro.js shows the title-only menu first */window.addEventListener("resize",()=>{if(fcv&&ui==="fight")sizeF();closeBranch();});
+updBtn();if(!(DEV_OK&&localStorage.getItem(DEV_NOFIGHT)==="1")){const boot=()=>{if(window.SOTA_INTRO_BOOT)window.SOTA_INTRO_BOOT();else if(!live)creation();};if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",boot);else boot();}/* t2103u: intro.js shows the title-only menu first */window.addEventListener("resize",()=>{if(fcv&&ui==="fight")sizeF();closeBranch();});
 const csCSS=el("style");csCSS.textContent=`
 .csgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;width:100%}
 .csCard{position:relative;display:flex;flex-direction:column;align-items:stretch;min-height:44px;padding:6px 6px 8px;margin:0;border-radius:14px 11px 15px 10px;border:2.5px solid #6b4a22;background:linear-gradient(180deg,#2a1c10,#1a110a);color:#f3e2b5;font:700 16px Georgia,serif;box-shadow:0 2px 0 rgba(0,0,0,.55),inset 0 0 10px rgba(0,0,0,.45);touch-action:manipulation;-webkit-tap-highlight-color:transparent;cursor:pointer;overflow:hidden}
