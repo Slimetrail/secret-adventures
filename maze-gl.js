@@ -82,9 +82,11 @@ void main(){
   vec4 rma = texture(uRma, uvw);
   // WO-SA-CAMP-SIGN-ORIENT: camp lantern glass marks itself with a negative blue tint (no other
   // geometry uses vTint.b < 0); it renders as a warm self-lit amber core with no texture detail.
+  bool isTorch = vLayer > 24.5;
+  if(isTorch && albS.a < 0.35) discard;
   bool lanternGlass = vTint.b < 0.0;
   vec3 albedo = lanternGlass ? vec3(1.0, 0.74, 0.32) : albS.rgb * vTint;
-  float ao = albS.a;
+  float ao = isTorch ? 1.0 : albS.a;
   float rough = clamp(rma.r, 0.12, 0.98);
   float metal = rma.g;
   float emis = lanternGlass ? 1.0 : rma.b;
@@ -111,7 +113,7 @@ void main(){
 
   // Emissive runes, lava seams, door seals, glowing hearths
   float pulse = 0.86 + 0.14 * sin(uTime * 3.2 + vWorldPos.x * 1.7 + vWorldPos.z * 1.3);
-  col += albedo * emis * (1.25 * uGlowMul * pulse);
+  col += albedo * emis * (1.25 * (isTorch ? max(uGlowMul, 1.35) : uGlowMul) * pulse);
 
   // Exponential depth fog
   float dist = length(uCamPos - vWorldPos);
@@ -382,6 +384,12 @@ let worldLights=[]; // {x,y,z,r,g,b,i,kind,phase}
 let active=false,dpr=1,lastStats={active:false,drawCalls:0,triangles:0,visibleChunks:0,width:0,height:0,dpr:1,lightsActive:0};
 
 const Z_TINT=[null,[1.02,0.96,0.86],[0.88,1.02,0.88],[0.86,0.96,1.08],[1.08,0.84,0.82],[0.94,0.84,1.08]];
+const Z_WALL_TINT=[null,[1.139,0.971,0.582],[0.531,0.634,0.466],[0.569,0.725,0.932],[0.971,0.44,0.414],[0.505,0.349,0.712]];
+function cellHash(x,y,salt){
+  let h=((x*374761393)^(y*668265263)^(salt*2147483647))>>>0;
+  h=Math.imul(h^(h>>>13),1274126177)>>>0;
+  return ((h^(h>>>16))>>>0)/4294967296;
+}
 const Z_MOTE=[null,[1.0,0.88,0.58],[0.64,0.98,0.58],[0.72,0.92,1.0],[1.0,0.54,0.22],[0.86,0.62,1.0]];
 
 function makeTexArray(gl,data,size,layers,aniso){
@@ -435,7 +443,8 @@ function buildWorld(d){
       const uOff=(((bx*13+by*7)&3)*0.25);
 
       // Flagstone floor
-      b.quad([bx,0,by+1],[bx+1,0,by+1],[bx+1,0,by],[bx,0,by],[0,1,0],[1,0,0],0,0,1,1,fLayer,[1,1,1]);
+      const fl=cellHash(bx,by,11)<0.08?24:fLayer;
+      b.quad([bx,0,by+1],[bx+1,0,by+1],[bx+1,0,by],[bx,0,by],[0,1,0],[1,0,0],0,0,1,1,fl,[1,1,1]);
 
       // Barrel-vaulted ceiling (oriented along open axis) + cross-rib beam
       const openNS=isOpen(bx,by-1)||isOpen(bx,by+1);
@@ -475,10 +484,12 @@ function buildWorld(d){
         [ 1,0, [bx+1,0,by],[bx+1,0,by+1],[bx+1,WALL_H,by+1],[bx+1,WALL_H,by], [-1,0,0],[0,0,1],
           [bx+0.955,0,by,bx+1,0.10,by+1], [bx+0.95,0.91,by,bx+1,WALL_H,by+1], [bx+0.96,0,by+0.925,bx+1,WALL_H,by+1]]
       ];
-      for(const f of faces){
-        const nx=bx+f[0],ny=by+f[1];
+      const wt=Z_WALL_TINT[z]||Z_WALL_TINT[1];
+      for(let fi=0;fi<faces.length;fi++){
+        const f=faces[fi],nx=bx+f[0],ny=by+f[1];
         if(nx<0||ny<0||nx>=G||ny>=G||solid[ny*G+nx]!==1)continue;
-        b.quad(f[2],f[3],f[4],f[5],f[6],f[7],uOff,1,uOff+1,0,wLayer,[1,1,1]);
+        const wl=cellHash(bx*4+fi,by,23)<0.08?23:wLayer;
+        b.quad(f[2],f[3],f[4],f[5],f[6],f[7],uOff,1,uOff+1,0,wl,wt);
         const pl=f[8],cn=f[9],pi=f[10];
         b.box(pl[0],pl[1],pl[2],pl[3],pl[4],pl[5],20,zt);
         b.box(cn[0],cn[1],cn[2],cn[3],cn[4],cn[5],20,zt);
@@ -706,6 +717,50 @@ function buildWorld(d){
   }
   signMesh=uploadMesh(gl,signB);
 
+  // 5. Corridor wall torches (layer 25 torch_bracket) + warm light pools: no dead ends, spaced out
+  const campSet=new Set();
+  for(let i=0;i<M.camps.length;i++)campSet.add((2*M.camps[i][0]+1)+","+(2*M.camps[i][1]+1));
+  const tNb=[[0,-1],[0,1],[-1,0],[1,0]];
+  for(let by=1;by<G-1;by++){
+    for(let bx=1;bx<G-1;bx++){
+      if(!isOpen(bx,by)||campSet.has(bx+","+by))continue;
+      let openN=0,nearSpecial=false;
+      const wallFaces=[];
+      for(let fi=0;fi<4;fi++){
+        const nx=bx+tNb[fi][0],ny=by+tNb[fi][1],ni=ny*G+nx;
+        if(isOpen(nx,ny))openN++;
+        else if(doorRoom[ni]>=0||archB[ni]>=0)nearSpecial=true;
+        else if(solid[ni]===1)wallFaces.push(fi);
+      }
+      if(openN<2||nearSpecial||!wallFaces.length)continue;
+      if(cellHash(bx,by,37)>=0.28)continue;
+      const cx=bx+0.5,cz=by+0.5;
+      let tooClose=false;
+      for(let li=0;li<worldLights.length;li++){
+        const L=worldLights[li],dd=(L.x-cx)*(L.x-cx)+(L.z-cz)*(L.z-cz);
+        if(dd<18){tooClose=true;break;}
+      }
+      if(tooClose)continue;
+      const fi=wallFaces[Math.floor(cellHash(bx,by,41)*wallFaces.length)];
+      const b=getB(bx,by),off=0.025,hw=0.21,y0=0.42,y1=0.84;
+      let lx=cx,lz=cz;
+      if(fi===0){ // north wall z=by, normal +Z
+        b.quad([cx-hw,y0,by+off],[cx+hw,y0,by+off],[cx+hw,y1,by+off],[cx-hw,y1,by+off],[0,0,1],[1,0,0],0,1,1,0,25,[1,1,1]);
+        lz=by+0.20;
+      }else if(fi===1){ // south wall z=by+1, normal -Z
+        b.quad([cx+hw,y0,by+1-off],[cx-hw,y0,by+1-off],[cx-hw,y1,by+1-off],[cx+hw,y1,by+1-off],[0,0,-1],[-1,0,0],0,1,1,0,25,[1,1,1]);
+        lz=by+0.80;
+      }else if(fi===2){ // west wall x=bx, normal +X
+        b.quad([bx+off,y0,cz+hw],[bx+off,y0,cz-hw],[bx+off,y1,cz-hw],[bx+off,y1,cz+hw],[1,0,0],[0,0,-1],0,1,1,0,25,[1,1,1]);
+        lx=bx+0.20;
+      }else{ // east wall x=bx+1, normal -X
+        b.quad([bx+1-off,y0,cz-hw],[bx+1-off,y0,cz+hw],[bx+1-off,y1,cz+hw],[bx+1-off,y1,cz-hw],[-1,0,0],[0,0,1],0,1,1,0,25,[1,1,1]);
+        lx=bx+0.80;
+      }
+      worldLights.push({x:lx,y:0.72,z:lz,r:1.0,g:0.72,b:0.34,i:0.90,kind:"torch",phase:cellHash(bx,by,53)*6.283});
+    }
+  }
+
   // Upload non-empty chunks
   chunks=[];
   for(const g of grid){
@@ -824,7 +879,7 @@ function render(tMs,vis,zone,flick,fogNow,za){
   const lp=new Float32Array(16),lcol=new Float32Array(16);
   for(let i=0;i<lc;i++){
     const L=near[i][1];
-    const fl=L.kind==="camp"?(0.86+0.14*Math.sin(t*9.2+L.phase)+0.06*Math.sin(t*17.1+L.phase)):(0.95+0.05*Math.sin(t*3.7+L.phase));
+    const fl=L.kind==="camp"?(0.86+0.14*Math.sin(t*9.2+L.phase)+0.06*Math.sin(t*17.1+L.phase)):(L.kind==="torch"?(0.90+0.08*Math.sin(t*7.8+L.phase)+0.04*Math.sin(t*14.3+L.phase)):(0.95+0.05*Math.sin(t*3.7+L.phase)));
     lp[i*4]=L.x;lp[i*4+1]=L.y;lp[i*4+2]=L.z;lp[i*4+3]=8.0;
     lcol[i*4]=L.r;lcol[i*4+1]=L.g;lcol[i*4+2]=L.b;lcol[i*4+3]=L.i*fl;
   }
@@ -970,5 +1025,5 @@ function dispose(){
   chunks=[];doors=[];archQuads=[];active=false;gl=null;
 }
 
-root.SOTA_GL={init,render,resize,dispose,isActive:()=>active,stats:()=>Object.assign({},lastStats),paintedStatus,paintedReady:()=>paintedReady};
+root.SOTA_GL={init,render,resize,dispose,isActive:()=>active,stats:()=>Object.assign({},lastStats),paintedStatus,paintedReady:()=>paintedReady,torches:()=>worldLights.filter(l=>l.kind==="torch")};
 })(typeof window!=="undefined"?window:globalThis);

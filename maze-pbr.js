@@ -7,7 +7,7 @@ const S=256;
 // Layer layout inside the 22-layer TEXTURE_2D_ARRAY:
 // 0..4: Zone 1-5 walls | 5..9: Zone 1-5 floors | 10..14: Zone 1-5 ceilings
 // 15..19: Zone 1-5 doors | 20: carved trim/hearth stone | 21: weathered timber
-const LAYERS=23; // WO-SA2-MAZE-PBR-WIRE: + layer 22 = lit open-door threshold
+const LAYERS=26; // +22 threshold, 23 wall_cracked, 24 floor_worn, 25 torch_bracket
 const OUT=512; // GPU TEXTURE_2D_ARRAY resolution (painted WebP maps are 512x512)
 const PBR_DIR="assets-v2/maze-pbr/";
 
@@ -325,6 +325,9 @@ function build(){
   packLayer(genTrim(9101),albedo,normal,rma,20);
   packLayer(genTimber(9203),albedo,normal,rma,21);
   packLayer(genThreshold(9307),albedo,normal,rma,22);
+  packLayer(genWall(1,9401),albedo,normal,rma,23);
+  packLayer(genFloor(1,9501),albedo,normal,rma,24);
+  // layer 25 (torch_bracket) stays alpha=0 until painted sprite uploads
   cached={size:S,layers:LAYERS,albedo,normal,rma};
   return cached;
 }
@@ -393,10 +396,14 @@ function buildBoot(){
 
 // Painted WebP q90 maps (manifest_maze_pbr.json): v=0 top (no Y flip), normal OpenGL +Y.
 const PAINTED=[
+  {name:"wall_cutblock",layers:[0,1,2,3,4]},
+  {name:"floor_terracotta",layers:[5,6,7,8,9]},
   {name:"door_z1",layer:15},{name:"door_z2",layer:16},{name:"door_z3",layer:17},
   {name:"door_z4",layer:18},{name:"door_z5",layer:19},
   {name:"camp_hearth_stone",layer:20},{name:"tavern_timber",layer:21},
-  {name:"door_open_threshold",layer:22}
+  {name:"door_open_threshold",layer:22},
+  {name:"wall_cracked",layer:23},{name:"floor_worn",layer:24},
+  {name:"torch_bracket",layer:25}
 ];
 const MAPS=["albedo","normal","rme"];
 const SIGN_FILE="tavern_sign_emblem.webp";
@@ -431,7 +438,7 @@ function loadPainted(gl,tex){
   if(paintedPromise)return paintedPromise;
   status.state="loading";status.startedAt=Date.now();
   const jobs=[];
-  for(const p of PAINTED)for(const m of MAPS)jobs.push({url:PBR_DIR+p.name+"_"+m+".webp",layer:p.layer,map:m});
+  for(const p of PAINTED)for(const m of MAPS)jobs.push({url:PBR_DIR+p.name+"_"+m+".webp",layers:p.layers||[p.layer],map:m});
   const setUnpack=()=>{
     gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL,false);
     gl.pixelStorei(gl.UNPACK_PREMULTIPLY_ALPHA_WEBGL,false);
@@ -446,7 +453,7 @@ function loadPainted(gl,tex){
       const target=job.map==="albedo"?tex.albedo:(job.map==="normal"?tex.normal:tex.rma);
       gl.bindTexture(gl.TEXTURE_2D_ARRAY,target);
       setUnpack();
-      gl.texSubImage3D(gl.TEXTURE_2D_ARRAY,0,0,0,job.layer,OUT,OUT,1,gl.RGBA,gl.UNSIGNED_BYTE,img);
+      for(const ly of job.layers)gl.texSubImage3D(gl.TEXTURE_2D_ARRAY,0,0,0,ly,OUT,OUT,1,gl.RGBA,gl.UNSIGNED_BYTE,img);
       const err=gl.getError();
       if(err!==gl.NO_ERROR)throw new Error("GL error 0x"+err.toString(16));
       status.uploaded.push(job.url);

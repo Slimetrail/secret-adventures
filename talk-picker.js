@@ -67,6 +67,7 @@ function validate(batches,rooms,opt){opt=opt||{};const errors=[],warnings=[],tal
    if(!MIXES.includes(t.mix))no("mix must be one of "+MIXES.join(" | ")+" (sorted names)");
    const hasA=t.mix==="brunn+mira+sorrel";
    if(!(t.brunn==null||t.brunn==="save"||t.brunn==="died"))no("brunn must be null, save or died");else if(t.brunn!=null&&!hasA)no("brunn set but Brunn is not in the mix");
+   if(!(t.tone==null||t.tone==="friendly"||t.tone==="disgruntled"))no("tone must be null, friendly or disgruntled");
    if(!(t.zones==null||(Array.isArray(t.zones)&&t.zones.length&&t.zones.every(z=>Number.isInteger(z)&&z>=1&&z<=5))))no("zones must be null or an array of 1-5");
    if(t.slot==="art-room"){const r=rooms&&rooms[t.room_id];
     if(!Number.isInteger(t.room_id)||!r)no("room_id must be a ROOM_ART room id");else{if(t.place!==r[1])no("place "+t.place+" does not match room "+t.room_id+" ("+r[1]+")");
@@ -101,7 +102,7 @@ function validate(batches,rooms,opt){opt=opt||{};const errors=[],warnings=[],tal
     if(typeof t.journal==="string"&&(CLASS_RACE.test(t.journal)||SPOILER.test(t.journal)))no("journal has a class, race or spoiler word");}
    if(!ok)return;ids.add(id);
    talks.push({id,batch:bn,slot:t.slot,place:t.place==null?null:t.place,room_id:t.room_id==null?null:t.room_id,zones:t.zones||null,mix:t.mix,brunn:t.brunn||null,visit:t.visit||null,teller:t.teller||null,moment:t.moment||null,
-    mealType:t.mealType||null,dish:t.dish||null,mainSpeaker:t.mainSpeaker||null,hurt:typeof t.hurt==="boolean"?t.hurt:null,wall:t.wall==null?null:t.wall,flags:Array.isArray(t.flags)&&t.flags.length?t.flags.slice():null,
+    mealType:t.mealType||null,dish:t.dish||null,mainSpeaker:t.mainSpeaker||null,hurt:typeof t.hurt==="boolean"?t.hurt:null,tone:t.tone||null,wall:t.wall==null?null:t.wall,flags:Array.isArray(t.flags)&&t.flags.length?t.flags.slice():null,
     lines:t.lines.map(l=>[l[0],l[1],l[2]]),journal:t.journal||null});});});
  return {talks,errors,warnings,batches:info};}
 // ---------- shuffle bag ----------
@@ -131,6 +132,7 @@ function matches(t,ctx,mk,moment){if(t.slot!==ctx.slot||t.mix!==mk)return false;
  if(t.wall!=null&&!(ctx.walls&&ctx.walls[t.wall]))return false;
  if(t.flags&&!matchFlags(t.flags,ctx.treeFlags))return false;
  if(ctx.slot==="after-food"&&!mealAllowed(t,ctx))return false;
+ if(ctx.slot==="camp"&&ctx.tone){if((t.tone||"friendly")!==ctx.tone)return false;}
  return true;}
 // EGL-63 monster gate: fight talks carry no monster field, so a talk that names a monster (e.g. the Glowworm start talk) could be drawn for any
 // fight in its zone and mix. A talk that names monsters is eligible only when every monster it names is in the current fight; talks naming none stay generic.
@@ -151,7 +153,7 @@ function pools(talks,ctx){const mk=mixKey(ctx.mix),out=[];
  for(const k of mixes){let moment=ctx.moment,list=talks.filter(t=>matches(t,ctx,k,moment));
   if(ctx.slot==="fight"&&moment==="down"&&!list.length){moment="low-hp";list=talks.filter(t=>matches(t,ctx,k,moment));}
   if(!list.length)continue;const br=k.includes("brunn")&&ctx.brunn?":"+ctx.brunn:"";const vm=ctx.slot==="fight"?":"+moment:ctx.visit?":"+ctx.visit:"";
-  const hm=ctx.slot==="camp"?(ctx.hurt?":hurt":":ok"):(ctx.slot==="after-food"&&(ctx.dish||ctx.dishName)?":"+normDish(ctx.dish||ctx.dishName):"");
+  const hm=ctx.slot==="camp"?((ctx.hurt?":hurt":":ok")+(ctx.tone?":"+ctx.tone:"")):(ctx.slot==="after-food"&&(ctx.dish||ctx.dishName)?":"+normDish(ctx.dish||ctx.dishName):"");
   out.push({key:"t38:"+ctx.slot+":"+placeKey(ctx)+":"+k+br+vm+hm,tier:k===mk?"exact":"subset",mix:k,list});}
  return out;}
 // pick with the two stores: dev = {v,seed,pools}, save = live.vpools (or {}). Returns {talk,key,tier} or null. Both stores get the new state.
@@ -183,6 +185,12 @@ function campHurt(){const DT=root.DialogueTree;if(!DT)return false;
  if(typeof DT.campStateNow==="function")return DT.campStateNow()==="hurt";
  if(typeof DT.deriveCampState==="function"){const s=api.st(),l=live(),R=root.RPG;if(s&&l&&R)return DT.deriveCampState({s,l,R,dark:zone()>=4,letterKeys:api.LETTER_KEYS})==="hurt";}
  return false;}
+const CAMP_LOW_BOND=1; // s.bond is 0..6; 0-1 (bottom third) = disgruntled, 2-6 = friendly
+function campTone(hurt){const s=api.st(),t=t38();
+ if(hurt||(t&&t.prevHurt)||(t&&t.lostFight))return "disgruntled";
+ const pres=present(false);
+ if(pres.length&&s&&s.bond){const low=Math.min.apply(null,pres.map(c=>Number.isFinite(s.bond[c])?s.bond[c]:0));if(low<=CAMP_LOW_BOND)return "disgruntled";}
+ return "friendly";}
 function mealFavors(fx){const fn=api.packageDialogue&&api.packageDialogue.favors;const R=root.RPG;
  const fav=m=>{if(!m||!fx)return false;if(typeof fn==="function")return !!fn(m,fx);const cl=R&&R.CLASSES&&R.CLASSES[m.cls],k=cl&&cl.main;return !!(k&&(k==="man"?fx.mp>0:fx[k]>0));};
  return code=>fav(api.who(code));}
@@ -200,7 +208,8 @@ H.wallAgain=function(id){const s=api.st(),t=t38();if(!s||!t||!s.walls[id]||FIXED
  if(t.rooms[id]===(t.rest|0))return false;const tk=choose({slot:"art-room",room:+id,visit:"later",mix:present(false)});t.rooms[id]=t.rest|0;if(!tk)return false;return playTalk("art-room",tk,{wall:wallArt(id)},id);};
 // ---- camp (exact mix only, hurt + wall + flags gated) ----
 const oCamp=H.camp;H.camp=function(k){const t=t38();if(t)t.rest=(t.rest|0)+1;if(!t||(api.sequential&&api.sequential.select("camp")))return oCamp.apply(this,arguments);
- const tk=choose({slot:"camp",mix:present(false),hurt:campHurt()});if(!tk)return oCamp.apply(this,arguments);return playTalk("camp",tk,{bg:S.rpg.s5.campBg(tk)});};
+ const hurt=campHurt(),tone=campTone(hurt);t.prevHurt=!!hurt;t.lostFight=false;
+ const tk=choose({slot:"camp",mix:present(false),hurt,tone});if(!tk)return oCamp.apply(this,arguments);return playTalk("camp",tk,{bg:S.rpg.s5.campBg(tk)});};
 // ---- tavern: exact mix only; the owner layer first (party.js calls ownerVisit before tavern), then one companion story per arrival ----
 const oTav=H.tavern;H.tavern=function(n){const s=api.st(),l=live(),t=t38();if(!s||!l||!t||!(n>=0&&n<=3))return oTav.apply(this,arguments);const vk=n+":"+l.steps;if(t.visitKey===vk)return;
  t.visitKey=vk;t.rest=(t.rest|0)+1;const first=!t.tav[n];t.tav[n]=1;if(api.sequential&&api.sequential.select("tavern"))return oTav.apply(this,arguments);
@@ -245,6 +254,7 @@ H.fightLow=function(ev){const t=t38(),l=live();if(!t||!l||!ev||fightState.low||!
 // win: one line on the Victory panel every 3-5 wins (seeded), never on the Golem win, never on the same win as the after-fight talk
 function afterDue(s){const pk=Number.isInteger(s.afterGap)&&(s.afterCount|0)+1>=s.afterGap;const z4=zone()===4&&((s.z4Wins|0)+1)%3===0;return pk||z4;}
 const oEnd=H.fightEnd;H.fightEnd=function(how){const r=oEnd?oEnd.apply(this,arguments):undefined;const t=t38(),l=live(),s=api.st(),F=S.rpg.fight&&S.rpg.fight();
+ if(how==="lose"&&t)t.lostFight=true;
  if(how!=="win"||!t||!l||!s||!F||F.m.some(m=>m.boss))return r;if(!Number.isInteger(t.winGap))t.winGap=gap(l.vseed,"t38:wingap:0",3,5);t.winN=(t.winN|0)+1;
  if(t.winN<t.winGap||afterDue(s))return r;const tk=choose({monsters:fightMonsters(),slot:"fight",moment:"win",mix:present(false),can:awake});if(!tk)return r;
  const mn=document.getElementById("fmenu");if(!mn)return r;const box=el("div","s4note t38win");box.dataset.t38=tk.id;tk.lines.forEach(x=>box.appendChild(lineRow(x)));const go=document.getElementById("fdone");mn.insertBefore(box,go||null);
@@ -282,12 +292,13 @@ function campTreeCands(){const DT=root.DialogueTree;if(!DT||typeof DT.nodes!=="f
 function campAuto(k,why){const t=t38(),l=live(),s=api.st();if(!t||!l||!s||busy())return false;
  const step=l.steps|0;if(t.campStep===step)return false; // rate limit across repeat rests at the same camp stop
  if(api.sequential&&api.sequential.select("camp"))return false; // sequential keeps priority, as in the old chain
- const hurt=campHurt(),cands=campTreeCands();
- const cctx={slot:"camp",mix:present(false),hurt,zone:zone(),brunn:api.brunnVer?api.brunnVer():null,walls:s.walls||null,treeFlags:s.treeFlags||null};
+ const hurt=campHurt(),tone=campTone(hurt),cands=campTreeCands();
+ const cctx={slot:"camp",mix:present(false),hurt,tone,zone:zone(),brunn:api.brunnVer?api.brunnVer():null,walls:s.walls||null,treeFlags:s.treeFlags||null};
  const hasT38=pools(talks(),cctx).length>0;
  const pool=cands.map(n=>({tree:n})).concat(hasT38?[{t38:true}]:[]);if(!pool.length)return false;
  const pickOne=pool[Math.floor(Math.random()*pool.length)];
- if(pickOne.t38){const tk=choose({slot:"camp",mix:present(false),hurt});if(!tk)return false;t.rest=(t.rest|0)+1;t.campStep=step;last.push({slot:"camp",id:tk.id,auto:why||"arrive"});return stickerTalk(tk.id,tk.lines.map(l=>l.slice()),null);}
+ t.prevHurt=!!hurt;t.lostFight=false;
+ if(pickOne.t38){const tk=choose({slot:"camp",mix:present(false),hurt,tone});if(!tk)return false;t.rest=(t.rest|0)+1;t.campStep=step;last.push({slot:"camp",id:tk.id,auto:why||"arrive"});return stickerTalk(tk.id,tk.lines.map(l=>l.slice()),null);}
  const n=pickOne.tree;s.treeSeen=s.treeSeen||{};s.treeSeen[n.id]=(s.treeSeen[n.id]|0)+1;t.rest=(t.rest|0)+1;t.campStep=step;
  if(root.Variety&&typeof root.Variety.flushJournal==="function"){try{root.Variety.flushJournal(k);}catch(e){}}
  last.push({slot:"camp",id:n.id,auto:why||"arrive"});return stickerTalk(n.id,n.opener,n);}
