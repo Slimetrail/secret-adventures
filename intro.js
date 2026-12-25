@@ -45,7 +45,7 @@ function buildTitle(){if(tt)return tt;tt=el("div","ititle");tt.id="ititle";tt.da
  tt.appendChild(controls);
  /* t2446u/t2449u/t2450u: visible Continue / Load Game / New Game buttons; the hidden hold-to-continue (and tap) gestures stay, but no button press reaches them */
  /* WO-SA-VERSION-FOOTER / WO-SA-CREDITS-LINE: small version + credit footer on the title (Build/Version per M-717287) */
- const foot=el("div","ititle-foot");foot.id="ititle-foot";foot.appendChild(el("div","ititle-foot-v","Build 115 · Version 4 (v124)"));foot.appendChild(el("div","ititle-foot-c","Designed and created by SlimeTrail Productions"));foot.style.pointerEvents="none";tt.appendChild(foot);
+ const foot=el("div","ititle-foot");foot.id="ititle-foot";foot.appendChild(el("div","ititle-foot-v","Build 115 · Version 5 (v125)"));foot.appendChild(el("div","ititle-foot-c","Designed and created by SlimeTrail Productions"));foot.style.pointerEvents="none";tt.appendChild(foot);
  const menu=el("div","ititle-menu");menu.id="ititle-menu";for(const type of ["pointerdown","pointerup","pointercancel","click"])menu.addEventListener(type,e=>e.stopPropagation());tt.appendChild(menu);
  let t0=0,tm=0,fired=false;
  tt.addEventListener("pointerdown",e=>{e.preventDefault();t0=performance.now();fired=false;clearTimeout(tm);tm=setTimeout(()=>{fired=true;longPress();},LONG_MS);});
@@ -57,8 +57,8 @@ function buildTitle(){if(tt)return tt;tt=el("div","ititle");tt.id="ititle";tt.da
 function titleMenu(){const m=$("ititle-menu");if(!m)return;m.replaceChildren();const any=(()=>{try{return S.rpg.saveSlots().some(Boolean);}catch(e){return hasSave();}})();
  const b=(t,id,f)=>{const x=el("button","ink s4b ititle-b",t);x.type="button";x.id=id;x.addEventListener("click",e=>{e.preventDefault();e.stopPropagation();f();});m.appendChild(x);return x;};
  if(hasSave())b("Continue","ititle-cont",()=>whenPlayReady(()=>{if(tOpen){hideTitle();loOn=true;if(S.armMazeQuiet)S.armMazeQuiet();}}));
- const lg=b("Load Game","ititle-load",()=>whenPlayReady(()=>{if(!tOpen)return;hideTitle();loOn=true;S.rpg.savePicker("load",null,()=>{S.rpg.closeUI();showTitle();});}));if(!any){lg.disabled=true;lg.title="No saved games yet";}
- b("New Game","ititle-new",()=>{if(!hasSave()){shortTap();return;}m.replaceChildren();m.appendChild(el("div","s4note ititle-ask","Start a new game? When you confirm your new hero, it is saved over Slot "+((S.rpg.activeSlot?S.rpg.activeSlot():0)+1)+". Your other slots are kept."));
+ const lg=b("Load","ititle-load",()=>whenPlayReady(()=>{if(!tOpen)return;hideTitle();loOn=true;S.rpg.savePicker("load",null,()=>{S.rpg.closeUI();showTitle();});}));if(!any){lg.disabled=true;lg.title="No saved games yet";}
+ b("New","ititle-new",()=>{if(!hasSave()){shortTap();return;}m.replaceChildren();m.appendChild(el("div","s4note ititle-ask","Start a new game? When you confirm your new hero, it is saved over Slot "+((S.rpg.activeSlot?S.rpg.activeSlot():0)+1)+". Your other slots are kept."));
   b("Yes, new game","ititle-newyes",()=>{titleMenu();shortTap();});b("No","ititle-newno",()=>titleMenu());});}
 let pendingStart=false;
 function whenPlayReady(fn){
