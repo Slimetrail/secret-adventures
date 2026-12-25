@@ -717,7 +717,7 @@ function buildWorld(d){
   }
   signMesh=uploadMesh(gl,signB);
 
-  // 5. Corridor wall torches (layer 25 torch_bracket) + warm light pools: no dead ends, spaced out
+  // 5. Corridor wall torches (layer 25 torch_bracket) + warm light pools: every T-junction, seeded ~1/3.5 of corners; none on straights, dead ends, 4-way, camps, doorways
   const campSet=new Set();
   for(let i=0;i<M.camps.length;i++)campSet.add((2*M.camps[i][0]+1)+","+(2*M.camps[i][1]+1));
   const tNb=[[0,-1],[0,1],[-1,0],[1,0]];
@@ -732,15 +732,13 @@ function buildWorld(d){
         else if(doorRoom[ni]>=0||archB[ni]>=0)nearSpecial=true;
         else if(solid[ni]===1)wallFaces.push(fi);
       }
-      if(openN<2||nearSpecial||!wallFaces.length)continue;
-      if(cellHash(bx,by,37)>=0.28)continue;
+      if(nearSpecial||!wallFaces.length)continue;
+      const oN=isOpen(bx,by-1),oS=isOpen(bx,by+1),oW=isOpen(bx-1,by),oE=isOpen(bx+1,by);
+      let kind=null;
+      if(openN===3)kind="tee";
+      else if(openN===2&&!((oN&&oS)||(oW&&oE))){if(cellHash(bx,by,37)<0.2857)kind="corner";}
+      if(!kind)continue;
       const cx=bx+0.5,cz=by+0.5;
-      let tooClose=false;
-      for(let li=0;li<worldLights.length;li++){
-        const L=worldLights[li],dd=(L.x-cx)*(L.x-cx)+(L.z-cz)*(L.z-cz);
-        if(dd<18){tooClose=true;break;}
-      }
-      if(tooClose)continue;
       const fi=wallFaces[Math.floor(cellHash(bx,by,41)*wallFaces.length)];
       const b=getB(bx,by),off=0.025,hw=0.21,y0=0.42,y1=0.84;
       let lx=cx,lz=cz;
@@ -757,7 +755,7 @@ function buildWorld(d){
         b.quad([bx+1-off,y0,cz-hw],[bx+1-off,y0,cz+hw],[bx+1-off,y1,cz+hw],[bx+1-off,y1,cz-hw],[-1,0,0],[0,0,1],0,1,1,0,25,[1,1,1]);
         lx=bx+0.80;
       }
-      worldLights.push({x:lx,y:0.72,z:lz,r:1.0,g:0.72,b:0.34,i:0.90,kind:"torch",phase:cellHash(bx,by,53)*6.283});
+      worldLights.push({x:lx,y:0.72,z:lz,r:1.0,g:0.72,b:0.34,i:0.90,kind:"torch",at:kind,phase:cellHash(bx,by,53)*6.283});
     }
   }
 
