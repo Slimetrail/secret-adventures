@@ -9,15 +9,15 @@ test("every legal party mix: 14 heroes, each with every companion class plan pla
 });
 test("attack-only at L50 (best zone 5 gear): about 5% for every mix (fixed seeds, 300 fights per mix here)",()=>{
  const M=S.mixes(),ws=M.map((mx,mi)=>{let w=0;for(let k=0;k<300;k++)w+=S.fight(S.party(mx),(mi*100003+k*7919+17)>>>0,S.attackOnly).win;return 100*w/300;});
- const mean=ws.reduce((x,y)=>x+y,0)/ws.length;a.ok(mean>=3&&mean<=7,"mean "+mean.toFixed(2));
- ws.forEach((w,i)=>a.ok(w>=1&&w<=11,"mix "+i+" "+w.toFixed(1)));
+ const mean=ws.reduce((x,y)=>x+y,0)/ws.length;a.equal(mean,0,"mean "+mean.toFixed(2));/* WO-SA-FINAL-BOSS-TUNE: tuned Golem (HP 80000), attack-only wins 0% */
+ ws.forEach((w,i)=>a.equal(w,0,"mix "+i+" "+w.toFixed(1)));
 });
 test("sensible play with a kit still wins most Golem fights at L50 (same sim player)",()=>{
  const M=S.mixes();let w=0,n=0;for(let mi=0;mi<M.length;mi+=5)for(let k=0;k<40;k++){const p=S.party(M[mi]);S.giveKit(p);w+=S.fight(p,(mi*100003+k*7919+17)>>>0,S.sensible).win;n++;}
- a.ok(w/n>=0.85,"sensible + kit "+(100*w/n).toFixed(1)+"%");
+ a.ok(w/n>=0.40&&w/n<=0.55,"sensible + kit "+(100*w/n).toFixed(1)+"%");/* WO-SA-FINAL-BOSS-TUNE: measured 47.1% (226/480) on the tuned Golem; band 40-55% */
 });
 test("iron skin: a plain Attack chips the same share of max HP for every L50 hero (power, race, class and crits do not matter); less below L50",()=>{
- const g=R.makeBoss("normal");a.equal(g.max,21000);a.equal(R.BOSS.def,600);
+ const g=R.makeBoss("normal");a.equal(g.max,80000);/* WO-SA-FINAL-BOSS-TUNE: 21000 -> 80000 */a.equal(R.BOSS.def,600);
  const lo=Math.round(g.max*R.GOLEM_CHIP*0.85),hi=Math.round(g.max*R.GOLEM_CHIP*1.15);
  S.mixes().slice(0,14).forEach((mx,mi)=>{const p=S.party(mx);p.forEach((c,i)=>{for(let s=0;s<20;s++){const b=R.makeBoss("normal"),F=new R.Fight(p,[b],"normal",mi*977+i*31+s);const t=F.act(i,"attack",null,0),d=b.max-b.hp;
   a.ok(d>=lo&&d<=hi,c.race+" "+c.cls+" "+d);a.ok(!/Critical/.test(t));a.match(t,/Iron skin! Plain blows only chip it\. Use skills!/);}});});

@@ -41,7 +41,7 @@ Object.assign(I,{ration:{n:"Ration",slot:"use",w:0.4,heal:0.15,camp:true,v:2},lo
  w_staff:{n:"Scorched staff",slot:"weapon",t:"staff",w:2,atk:2,mag:4,worn:true},w_leather:{n:"Patched vest",slot:"chest",a:2,w:4,def:2,worn:true},w_helm:{n:"Dented helm",slot:"helmet",a:3,w:3,def:2,worn:true},
  w_buckler:{n:"Split buckler",slot:"offhand",a:2,w:3,def:1,worn:true}});
 // ---- prices ----
-const PRICE={ration:4,potion:20,ether:25,salts:30,lockpick:15,rope:10,tent:100,w_sword:40,w_dagger:20,w_bow:35,w_staff:35,w_leather:35,w_helm:40,w_buckler:25,p_silk:30,p_hide:40,p_shard:15};
+const PRICE={ration:4,potion:20,ether:25,salts:30,lockpick:15,rope:10,tent:65,w_sword:40,w_dagger:20,w_bow:35,w_staff:35,w_leather:35,w_helm:40,w_buckler:25,p_silk:30,p_hide:40,p_shard:15};
 for(const k in ING)PRICE["i_"+k]=TIERP[ING[k][1]]||0;
 // t2759u special class gear (gear.js): slot "gear", hero-only, used up on use. The buy price depends on the zone (SOTA_GEAR.price);
 // PRICE here is only the zone 1 price, so it sells for half of that anywhere (no buy-low, sell-high loop between zones).
@@ -49,21 +49,21 @@ const GEAR=(typeof window!=="undefined"&&window.SOTA_GEAR)||null;
 if(GEAR)GEAR.IDS.forEach(id=>{const g=GEAR.ITEMS[id];I[id]={n:g.n,slot:"gear",w:g.w,v:Math.floor(GEAR.price(1)/2),special:true,cls:g.cls,stat:g.stat};PRICE[id]=GEAR.price(1);});
 function gearPrice(id,zone){return GEAR&&GEAR.ITEMS[id]?GEAR.price(zone):price(id);}
 function price(id){return PRICE[id]||0;}
-const SELL_FIX={potion:4,ether:4,salts:7};
-function sellPrice(id){const it=I[id];if(!it)return 0;if(SELL_FIX[id]!=null)return SELL_FIX[id];if(it.tent||it.slot==="junk"||it.slot==="part"||it.slot==="dish"||it.slot==="ing")return it.v||0;return Math.max(1,Math.floor((PRICE[id]||it.v||(it.atk||it.def||it.mag?16:2))/2));}
+const SELL_FIX={ration:2,potion:4,ether:4,salts:7,p_gheal:12,p_gmana:12,p_grand:20,p_grevive:16};
+function sellPrice(id){const it=I[id];if(!it)return 0;if(it.rare)return 0;if(SELL_FIX[id]!=null)return SELL_FIX[id];if(it.tent||it.slot==="junk"||it.slot==="part"||it.slot==="dish"||it.slot==="ing")return it.v||0;return Math.max(1,Math.floor((PRICE[id]||it.v||(it.atk||it.def||it.mag?16:2))/2));}
 
 // WO-SA2 tavern gear tiers T1-T4 (tavern index t -> tier t+1). Each piece sits between the previous zone's chest tier and this zone's chest tier.
 const SHOP_GEAR_DEF=[
- [["s1_sword","Shop sword",{slot:"weapon",t:"sword",w:4,atk:7},55],["s1_dagger","Shop dagger",{slot:"weapon",t:"dagger",w:1,atk:5},45],["s1_bow","Shop bow",{slot:"weapon",t:"bow",w:2,atk:6},55],["s1_staff","Shop staff",{slot:"weapon",t:"staff",w:2,atk:2,mag:6},55],["s1_vest","Shop vest",{slot:"chest",a:2,w:4,def:4},55],["s1_shield","Shop shield",{slot:"offhand",a:2,w:3,def:3},40],["s1_cap","Shop cap",{slot:"helmet",a:1,w:0.5,def:2},40]],
- [["s2_sword","Fine sword",{slot:"weapon",t:"sword",w:4,atk:12},120],["s2_dagger","Fine dagger",{slot:"weapon",t:"dagger",w:1,atk:8},100],["s2_bow","Fine bow",{slot:"weapon",t:"bow",w:2,atk:10},120],["s2_staff","Fine staff",{slot:"weapon",t:"staff",w:2,atk:4,mag:10},120],["s2_vest","Fine vest",{slot:"chest",a:2,w:4,def:7},120],["s2_shield","Fine shield",{slot:"offhand",a:2,w:3,def:5},85],["s2_cap","Fine cap",{slot:"helmet",a:1,w:0.5,def:4},85]],
- [["s3_sword","Master sword",{slot:"weapon",t:"sword",w:4,atk:19},220],["s3_dagger","Master dagger",{slot:"weapon",t:"dagger",w:1,atk:13},180],["s3_bow","Master bow",{slot:"weapon",t:"bow",w:2,atk:16},220],["s3_staff","Master staff",{slot:"weapon",t:"staff",w:2,atk:8,mag:16},220],["s3_vest","Master vest",{slot:"chest",a:2,w:4,def:11},220],["s3_shield","Master shield",{slot:"offhand",a:3,w:8,def:11},150],["s3_cap","Master helm",{slot:"helmet",a:1,w:0.5,def:7},150]],
- [["s4_sword","Runic shop sword",{slot:"weapon",t:"sword",w:4,atk:26},350],["s4_dagger","Runic shop dagger",{slot:"weapon",t:"dagger",w:1,atk:19},300],["s4_bow","Runic shop bow",{slot:"weapon",t:"bow",w:2,atk:23},350],["s4_staff","Runic shop staff",{slot:"weapon",t:"staff",w:2,atk:12,mag:23},350],["s4_vest","Runic shop vest",{slot:"chest",a:2,w:4,def:16},350],["s4_shield","Runic shop shield",{slot:"offhand",a:3,w:8,def:18},240],["s4_cap","Runic shop helm",{slot:"helmet",a:1,w:0.5,def:10},240]]];
+ [["s1_sword","Shop sword",{slot:"weapon",t:"sword",w:4,atk:7},55],["s1_dagger","Shop dagger",{slot:"weapon",t:"dagger",w:1,atk:5},45],["s1_bow","Shop bow",{slot:"weapon",t:"bow",w:2,atk:6},55],["s1_staff","Shop staff",{slot:"weapon",t:"staff",w:2,atk:2,mag:6},55],["s1_vest","Shop vest",{slot:"chest",a:2,w:4,def:4},55],["s1_shield","Shop shield",{slot:"offhand",a:2,w:3,def:3},40],["s1_cap","Shop cap",{slot:"helmet",a:1,w:0.5,def:2},40],["s1_light_vest","Shop light vest",{slot:"chest",a:1,mat:"leather",w:1,def:3},45]],
+ [["s2_sword","Fine sword",{slot:"weapon",t:"sword",w:4,atk:12},120],["s2_dagger","Fine dagger",{slot:"weapon",t:"dagger",w:1,atk:8},100],["s2_bow","Fine bow",{slot:"weapon",t:"bow",w:2,atk:10},120],["s2_staff","Fine staff",{slot:"weapon",t:"staff",w:2,atk:4,mag:10},120],["s2_vest","Fine vest",{slot:"chest",a:2,w:4,def:7},120],["s2_shield","Fine shield",{slot:"offhand",a:2,w:3,def:5},85],["s2_cap","Fine cap",{slot:"helmet",a:1,w:0.5,def:4},85],["s2_light_vest","Fine light vest",{slot:"chest",a:1,mat:"leather",w:1,def:6},95]],
+ [["s3_sword","Master sword",{slot:"weapon",t:"sword",w:4,atk:19},220],["s3_dagger","Master dagger",{slot:"weapon",t:"dagger",w:1,atk:13},180],["s3_bow","Master bow",{slot:"weapon",t:"bow",w:2,atk:16},220],["s3_staff","Master staff",{slot:"weapon",t:"staff",w:2,atk:8,mag:16},220],["s3_vest","Master vest",{slot:"chest",a:2,w:4,def:11},220],["s3_shield","Master shield",{slot:"offhand",a:3,w:8,def:11},150],["s3_cap","Master helm",{slot:"helmet",a:1,w:0.5,def:7},150],["s3_light_vest","Master light vest",{slot:"chest",a:1,mat:"leather",w:1,def:10},170]],
+ [["s4_sword","Runic shop sword",{slot:"weapon",t:"sword",w:4,atk:26},350],["s4_dagger","Runic shop dagger",{slot:"weapon",t:"dagger",w:1,atk:19},300],["s4_bow","Runic shop bow",{slot:"weapon",t:"bow",w:2,atk:23},350],["s4_staff","Runic shop staff",{slot:"weapon",t:"staff",w:2,atk:12,mag:23},350],["s4_vest","Runic shop vest",{slot:"chest",a:2,w:4,def:16},350],["s4_shield","Runic shop shield",{slot:"offhand",a:3,w:8,def:18},240],["s4_cap","Runic shop helm",{slot:"helmet",a:1,w:0.5,def:10},240],["s4_light_vest","Runic shop light vest",{slot:"chest",a:1,mat:"leather",w:1,def:14},270]]];
 const SHOP_GEAR=SHOP_GEAR_DEF.map(tier=>tier.map(x=>x[0]));
 SHOP_GEAR_DEF.forEach(tier=>tier.forEach(([id,n,st,pr])=>{I[id]=Object.assign({n,shop:true},st);PRICE[id]=pr;}));
 // ---- tavern shops (index 0-3 = Tavern 1-4). Taverns 3 and 4 also sell tent parts ----
 const KEEPERS=[{name:"Brannoc",look:"dwarf",tag:"Stout dwarf, braided beard"},{name:"Wynn",look:"human",tag:"Blond human, quick smile"},{name:"Sylvaine",look:"elf",tag:"Silver-haired elf, calm"},{name:"Miso",look:"cat",tag:"White-haired cat-folk, sharp eyes"}];
 function stock(t){const s=["ration","potion","ether","salts","tent"];/* t2793u: plain lockpick/rope kept in I/PRICE for old saves, not sold */
- const gear=SHOP_GEAR[t];
+ const gear=(SHOP_GEAR[t]||[]).filter(id=>!(I[id]&&I[id].t==="bow"));/* WO-SA-CS-CLASS-LOCK: new games never offer bows; bow items stay defined for old saves */
  const ing=Object.keys(ING).filter(k=>ING[k][1]>=1&&ING[k][1]<=t+1).map(k=>"i_"+k);
  const parts=t>=2?["p_silk","p_hide","p_shard"]:[];return {basic:s,gear,ing,parts};}
 function recipesFor(t){return DISHES.filter(d=>d.tier<=Math.min(4,t+1)&&d.ing.every(x=>ING[x][1]>0)).map(d=>d.id);}
@@ -139,5 +139,114 @@ function drops(zone,seed){const r=R.rng((seed^0x2c1b3c6d)>>>0),out=[];const pz=O
 // ---- bulk: body parts are light alone, but more than 5 parts gets heavy, 10 is very heavy ----
 function partBulk(n){return Math.max(0,n-5)*0.6+Math.max(0,n-9)*1.2;}
 function stacks(bag){const m=new Map();bag.forEach(id=>m.set(id,(m.get(id)||0)+1));return [...m].map(([id,n])=>({id,n}));}
-window.ECON={gearPrice,GEAR,ING,DISHES,TIERN,RECIPE_PRICE,SPOIL_STEPS,fxText,cook,PARTS,FOOD,PRICE,price,sellPrice,KEEPERS,stock,recipesFor,TENT,payFee,drops,partBulk,stacks,CRAFTS,CRAFT_BOXES,STRENGTH,firstZone,craftZone,craftSize,useScore,useText,craftMatch,craftFail,countOf,needList,mixKey,FAILS,FAIL_ITEM,FAIL_STINK_STEPS,POISON_FIGHTS,POISON_BONUS,BAD_HP,BAD_MP,BAD_STA,BAD_STA_FIGHTS,badText,PIX,pixelArt,dish:id=>DISHES.find(d=>d.id===id)};
+
+// ---- WO-SA-TAVERN-ECONOMY (Jeremy t3278u): stock, dynamic pricing, upgrades, rares, potion tiers ----
+const stockCap=30;
+const CRAFT_SELL_CAP=false; // TE §14 switch: crafted-output sell cap, off by default
+const FINISHED=["ration","potion","ether","salts","p_gheal","p_gmana","p_grand","p_grevive"];
+const RARES={
+ r_briar_heart:{n:"Briar heart",zone:2,tav:0},
+ r_moonlit_fang:{n:"Moonlit fang",zone:3,tav:1},
+ r_griffin_talon:{n:"Griffin talon",zone:4,tav:2},
+ r_golem_ember:{n:"Golem ember",zone:5,tav:3}};
+const RARE_IDS=Object.keys(RARES);
+for(const id of RARE_IDS){const m=RARES[id];I[id]={n:m.n,slot:"part",w:0.1,v:0,rare:true,zone:m.zone};}
+const POTION_TIERS={
+ p_gheal:{n:"Greater healing potion",w:0,heal:0.70,v:12,prices:[null,120,180,300],need:{i_moonleaf:1,i_sage:1,p_fang:1}},
+ p_gmana:{n:"Greater mana potion",w:0,mana:0.80,mp:0.80,v:12,prices:[null,120,180,300],need:{i_fish:1,i_sage:1,i_moonleaf:1}},
+ p_grand:{n:"Grand elixir",w:0,heal:1.0,mana:1.0,mp:1.0,v:20,prices:[null,null,300,480],need:{i_starfruit:1,i_firepepper:1,j_gem:1}},
+ p_grevive:{n:"Grand smelling salts",w:0.2,revive:0.50,battle:true,v:16,prices:[null,null,240,400],need:{i_moonleaf:1,p_feather:1,p_horn:1}}};
+for(const id in POTION_TIERS){const m=POTION_TIERS[id];I[id]=Object.assign({n:m.n,slot:"use",w:m.w,v:m.v},m.heal?{heal:m.heal}:{},m.mana?{mana:m.mana}:{},m.mp?{mp:m.mp}:{},m.revive?{revive:m.revive}:{},m.battle?{battle:true}:{});}
+function stockStart(t){
+ const o={};
+ ["ration","potion","ether","salts"].forEach(id=>{o[id]=3;});
+ if(t>=1){o.p_gheal=3;o.p_gmana=3;}
+ if(t>=2){o.p_grand=3;o.p_grevive=3;}
+ stock(t).ing.forEach(id=>{o[id]=3;});
+ Object.keys(ING).filter(k=>ING[k][1]===0).forEach(k=>{o["i_"+k]=0;});
+ Object.keys(PARTS).forEach(id=>{o[id]=0;});
+ if(t>=2){o.p_silk=3;o.p_hide=3;o.p_shard=3;}
+ ["j_tooth","j_bone","j_scale","j_horn","j_gem"].forEach(id=>{o[id]=0;});
+ RARE_IDS.forEach(id=>{o[id]=0;});
+ return o;}
+function stockMul(h){const hc=Math.max(0,Math.min(stockCap,Number(h)||0));return Math.max(0.5,Math.min(1.5,6/(hc+3)));}
+function listPrice(id){return PRICE[id]>0?PRICE[id]:2*sellPrice(id);}
+function tierPrice(id,t){const m=POTION_TIERS[id];if(!m)return 0;const p=m.prices[t];return p!=null?p:0;}
+function isTurnInItem(id){const it=I[id];if(!it)return false;return it.slot==="part"||it.slot==="junk"||it.slot==="ing"||it.slot==="rare"||FINISHED.includes(id);}
+function turnInOk(t,id,h){return isTurnInItem(id)&&((Number(h)||0)+1<=stockCap);}
+function stockTake(q,need){if(!q||!need)return false;for(const k in need){const n=need[k]|0;if(n>0&&(q[k]||0)<n)return false;}for(const k in need){const n=need[k]|0;if(n>0)q[k]=(q[k]||0)-n;}return true;}
+function dynSell(id,h){
+ const it=I[id];if(!it)return 0;if(it.rare)return 0;
+ const b=sellPrice(id);
+ const isDyn=it.slot==="part"||it.slot==="junk"||it.slot==="ing"||FINISHED.includes(id);
+ if(!isDyn){
+  if(CRAFT_SELL_CAP&&(it.slot==="dish"||it.craft)){
+   const d=it.dish&&DISHES.find(x=>x.id===it.dish);
+   const cr=!d&&CRAFTS.find(x=>x.out===id);
+   const ins=d?d.ing.map(x=>"i_"+x):(cr?needList(cr.need):null);
+   if(ins&&ins.length){const cap=ins.reduce((s,k)=>s+Math.max(1,Math.round(sellPrice(k)*0.5)),0);return Math.min(b,cap);}
+  }
+  return b;}
+ return Math.max(1,Math.round(b*stockMul(h)));}
+function dynBuy(id,h,t){
+ if(POTION_TIERS[id])return tierPrice(id,t!=null?t:0);
+ if(FINISHED.includes(id))return price(id);
+ const it=I[id];
+ if(it&&!it.rare&&(it.slot==="ing"||it.slot==="part"||it.slot==="junk")){
+  const list=listPrice(id);
+  return Math.max(2*list,Math.round(2*list*stockMul(h)));}
+ return price(id);}
+const TAV_PARTS=[["p_shard","p_hide","p_ear"],["p_shard","p_pelt","p_fang"],["p_feather","p_horn"],["p_dscale","p_claw"]];
+const TAV_JUNK=[["j_bone","j_scale"],["j_scale","j_horn"],["j_horn","j_gem"],["j_gem"]];
+const TAV_FOODS=[["i_herbs","i_egg","i_meat"],["i_sage","i_fish","i_fowl"],["i_moonleaf","i_firepepper","i_griffinegg"],["i_starfruit","i_hydrascale","i_dragonmeat"]];
+const TAV_RARE=["r_briar_heart","r_moonlit_fang","r_griffin_talon","r_golem_ember"];
+const SPECIALS={
+ S1:{id:"S1",name:"Staggering",desc:"12% chance on damaging hits to stagger 1 turn (blows ×0.80; no effect on the Iron Golem)",armour:false},
+ S2:{id:"S2",name:"Leeching",desc:"Heal 4% of damage dealt",armour:false},
+ S3:{id:"S3",name:"Keen",desc:"+6% crit chance on hits and spells",armour:false},
+ S4:{id:"S4",name:"Warding",desc:"15% chance incoming blow is reduced by 25% (armour only; stacks with Defend)",armour:true}};
+// Per-item gold from r2 §2 (SCOPE §5) and flat rank gains from UP §2. Light vests use r2 % of their shop price and vest DEF gains.
+const UPG_DEF={
+ s1_sword:{stat:"atk",gains:[1,1,2],gold:[8,14,19],spGold:22},s1_dagger:{stat:"atk",gains:[1,1,1],gold:[7,11,16],spGold:18},
+ s1_bow:{stat:"atk",gains:[1,1,1],gold:[8,14,19],spGold:22},s1_staff:{stat:"mag",gains:[1,1,1],gold:[8,14,19],spGold:22},
+ s1_vest:{stat:"def",gains:[1,1,1],gold:[8,14,19],spGold:22},s1_shield:{stat:"def",gains:[1,1],gold:[6,10],spGold:16},
+ s1_cap:{stat:"def",gains:[1,1],gold:[6,10],spGold:16},s1_light_vest:{stat:"def",gains:[1,1,1],gold:[7,11,16],spGold:18},
+ s2_sword:{stat:"atk",gains:[2,2,2],gold:[30,48,72],spGold:84},s2_dagger:{stat:"atk",gains:[1,1,2],gold:[25,40,60],spGold:70},
+ s2_bow:{stat:"atk",gains:[1,2,2],gold:[30,48,72],spGold:84},s2_staff:{stat:"mag",gains:[1,2,2],gold:[30,48,72],spGold:84},
+ s2_vest:{stat:"def",gains:[1,1,1],gold:[30,48,72],spGold:84},s2_shield:{stat:"def",gains:[1,2,2],gold:[21,34,51],spGold:59},
+ s2_cap:{stat:"def",gains:[1,1,1],gold:[21,34,51],spGold:59},s2_light_vest:{stat:"def",gains:[1,1,1],gold:[24,38,57],spGold:67},
+ s3_sword:{stat:"atk",gains:[2,2,2],gold:[44,77,110],spGold:132},s3_dagger:{stat:"atk",gains:[1,2,2],gold:[36,63,90],spGold:108},
+ s3_bow:{stat:"atk",gains:[2,2,2],gold:[44,77,110],spGold:132},s3_staff:{stat:"mag",gains:[2,2,2],gold:[44,77,110],spGold:132},
+ s3_vest:{stat:"def",gains:[1,1,2],gold:[44,77,110],spGold:132},s3_shield:{stat:"def",gains:[2,2,2],gold:[30,53,75],spGold:90},
+ s3_cap:{stat:"def",gains:[1,1],gold:[30,53],spGold:90},s3_light_vest:{stat:"def",gains:[1,1,2],gold:[34,60,85],spGold:102},
+ s4_sword:{stat:"atk",gains:[3,3,3],gold:[158,263,350],spGold:402},s4_dagger:{stat:"atk",gains:[2,2,3],gold:[135,225,300],spGold:345},
+ s4_bow:{stat:"atk",gains:[2,2,3],gold:[158,263,350],spGold:402},s4_staff:{stat:"mag",gains:[2,2,3],gold:[158,263,350],spGold:402},
+ s4_vest:{stat:"def",gains:[1,2,2],gold:[158,263,350],spGold:402},s4_shield:{stat:"def",gains:[4,4,4],gold:[108,180,240],spGold:276},
+ s4_cap:{stat:"def",gains:[1,1],gold:[108,180],spGold:276},s4_light_vest:{stat:"def",gains:[1,2,2],gold:[122,203,270],spGold:311}};
+function rankBonus(id,rank,key){
+ const def=UPG_DEF[id];if(!def||!(rank>0))return 0;
+ if(key&&def.stat!==key)return 0;
+ const n=Math.min(rank|0,def.gains.length);let sum=0;for(let i=0;i<n;i++)sum+=def.gains[i];return sum;}
+function upgradePlan(copy,t){
+ if(!copy||!UPG_DEF[copy.id])return {reason:"not_eligible"};
+ if(copy.tav!==t)return {reason:"wrong_tavern"};
+ const def=UPG_DEF[copy.id],maxRanks=def.gains.length,rank=Math.max(0,copy.rank|0);
+ const it=I[copy.id],isArm=!!(it&&["chest","offhand","helmet"].includes(it.slot));
+ const nextRank=rank<maxRanks?rank+1:null;
+ const gold=nextRank?def.gold[nextRank-1]:0;
+ const partsCount=nextRank?(maxRanks===2?1:(nextRank===1?1:2)):0;
+ const junkCount=nextRank&&isArm&&nextRank>1?1:0;
+ const food=nextRank?1:0;
+ const partsPool=(TAV_PARTS[t]||[]).slice(),junkPool=(TAV_JUNK[t]||[]).slice(),foodPool=(TAV_FOODS[t]||[]).slice();
+ const need={};if(partsCount)need._parts=partsCount;if(junkCount)need._junk=junkCount;if(food)need._food=food;
+ const rareId=TAV_RARE[t],rareName=I[rareId]?I[rareId].n:rareId;
+ const specials=copy.sp?[]:Object.values(SPECIALS).filter(s=>!s.armour||isArm).map(s=>({id:s.id,name:s.name,desc:s.desc,gold:def.spGold,rare:rareId,rareName}));
+ return {nextRank,maxRanks,gold,need,food,partsCount,partsPool,junkCount,junkPool,foodPool,gainStat:def.stat.toUpperCase(),gainPerRank:nextRank?def.gains[nextRank-1]:0,specials};}
+function rareRoll(zone,seed,pity){
+ if(zone<2||zone>5)return {rare:null,pity:0};
+ const p=Math.max(0,Math.min(7,Number.isInteger(pity)?pity:(Math.floor(Number(pity))||0)));
+ const r=R.rng((seed^0x517cc1b7)>>>0);
+ if(p>=7||r()<0.08)return {rare:TAV_RARE[zone-2],pity:0};
+ return {rare:null,pity:p+1};}
+window.ECON={gearPrice,GEAR,ING,DISHES,TIERN,RECIPE_PRICE,SPOIL_STEPS,fxText,cook,PARTS,FOOD,PRICE,price,sellPrice,KEEPERS,stock,recipesFor,TENT,payFee,drops,partBulk,stacks,CRAFTS,CRAFT_BOXES,STRENGTH,firstZone,craftZone,craftSize,useScore,useText,craftMatch,craftFail,countOf,needList,mixKey,FAILS,FAIL_ITEM,FAIL_STINK_STEPS,POISON_FIGHTS,POISON_BONUS,BAD_HP,BAD_MP,BAD_STA,BAD_STA_FIGHTS,badText,PIX,pixelArt,dish:id=>DISHES.find(d=>d.id===id),stockCap,CRAFT_SELL_CAP,FINISHED,RARES,RARE_IDS,POTION_TIERS,TAV_PARTS,TAV_JUNK,TAV_FOODS,TAV_RARE,SPECIALS,UPG_DEF,stockStart,stockMul,listPrice,tierPrice,isTurnInItem,turnInOk,stockTake,dynSell,dynBuy,rankBonus,upgradePlan,rareRoll};
 })();

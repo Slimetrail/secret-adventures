@@ -115,7 +115,7 @@ test('rogue: simulate() (balance runs, boss) gives exactly the same results with
  for(const d of ['story','normal','hard'])for(let s=1;s<=60;s++){const x=JSON.stringify(B.bossSample(RR,d,s));P.hitCrit=function(ci,c,dm){return this.crit(c,dm);};const y=JSON.stringify(B.bossSample(RR,d,s));P.hitCrit=keep;a.equal(x,y,d+' seed '+s);}});
 
 // ---- Mend (t3350u) ----
-function mendFight(h,hp){h.c.innerWidth=412;h.c.innerHeight=891;const L=h.r.live(),R=h.R;const m=R.makeCompanion(R.COMPANIONS.find(d=>d.skill==='mend'),5);L.party.push(m);L.party[0].lvl=5;
+function mendFight(h,hp){h.c.innerWidth=412;h.c.innerHeight=891;const L=h.r.live(),R=h.R;const m=R.makeCompanion(Object.assign({},R.COMPANIONS.find(d=>d.cls==='mage'),{skill:'mend'}),5);L.party.push(m);L.party[0].lvl=5;
  const mx=L.party.map(c=>R.maxHp(c,R.DIFF[L.diff].hp));L.party.forEach((c,i)=>c.hp=hp[i]==null?mx[i]:hp[i]);h.r.startFight([Object.assign(R.encounter(1,1,.2,'normal',1)[0],{atk:0.0001})]);return mx;}
 const heroTab=h=>BA(h,'button').find(b=>b.className.includes('s4nl')&&!b.disabled);
 function menu(h,...sels){h.click(heroTab(h));for(const s of sels){const b=B(h,s);a.ok(b,'menu has no '+s);h.click(b);}}

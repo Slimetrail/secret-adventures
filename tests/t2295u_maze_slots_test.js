@@ -25,7 +25,7 @@ function fixture(bag=[]){
 }
 test("slots call the party UI while retaining pressed animation",()=>{
  a.doesNotMatch(game,/empty for now|later stages fill them/);a.match(game,/classList.add\("pressed"\);if\(window.SOTA&&SOTA.rpg&&SOTA.rpg.tapMazeSlot\)SOTA.rpg.tapMazeSlot/);
- a.match(game,/animationend/);a.match(party,/S.rpg=\{syncMazeSlots,tapMazeSlot,assignMazeSlot/);
+ a.match(game,/animationend/);a.match(party,/S.rpg=\{(?:[^}]*?,)?syncMazeSlots,tapMazeSlot,assignMazeSlot/);
 });
 test("only potion, ether, ration and actual cooked dishes are offered (t2398u: salts are battle-only)",()=>{
  const {api}=fixture();const allowed=Object.keys(api.R.ITEMS).filter(api.mazeSlotAllowed).sort();

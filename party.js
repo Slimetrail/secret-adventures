@@ -5,7 +5,8 @@
 const R=window.RPG,S=window.SOTA,M=window.MAZE,C=S.core,N=M.n;
 const SAVE="sota.party",DEV_NOFIGHT="sota.dev.nofight";
 // Stage 6 story hooks: story.js fills window.S6H; off in maze-only test mode (dev.nofight)
-function h6(k,a,b){try{const H=window.S6H;if(!H||!H[k]||localStorage.getItem(DEV_NOFIGHT)==="1"||localStorage.getItem("sota.dev.nostory")==="1")return undefined;return H[k](a,b);}catch(e){console.error(e);return undefined;}}
+function flushCampNotes(k){/* WO-SA-CAMP-NOTE-FLUSH-ORDER: queued camp journal notes (s.vjournal) are written at camp entry itself, before any H.camp wrapper or the auto camp talk can short-circuit, so the flush no longer depends on script load order. Variety.flushJournal is idempotent per note id (it skips any id already in js.done["vj:"+id] and empties the queue), so repeat calls at the same camp never write a note twice. */try{const V=window.Variety;if(V&&typeof V.flushJournal==="function")V.flushJournal(k);}catch(e){console.error(e);}}
+function h6(k,a,b){if(k==="camp")flushCampNotes(a);try{const H=window.S6H;if(!H||!H[k]||localStorage.getItem(DEV_NOFIGHT)==="1"||localStorage.getItem("sota.dev.nostory")==="1")return undefined;return H[k](a,b);}catch(e){console.error(e);return undefined;}}
 const displayText=t=>window.CompanionDisplay?window.CompanionDisplay.rewrite(t,live):t;
 const $=id=>document.getElementById(id),el=(t,c,txt)=>{const e=document.createElement(t);if(c)e.className=c;if(txt!=null)e.textContent=displayText(txt);return e;};
 const clone=o=>JSON.parse(JSON.stringify(o));
@@ -17,6 +18,148 @@ let save=null,live=null,ui=null,stepsSince=99,fightNo=0,roll=null;let skDue=fals
 function freshVseed(){try{const a=new Uint32Array(1);(window.crypto||{}).getRandomValues(a);if(a[0])return a[0];}catch(e){}return ((Math.random()*4294967295)>>>0)||1;}
 function ensureVseed(){if(!live||(live.vseed>>>0))return false;live.vseed=freshVseed();if(!live.vpools||typeof live.vpools!=="object")live.vpools={};if(!live.vpick||typeof live.vpick!=="object")live.vpick={};
  if(save&&!(save.vseed>>>0)){save.vseed=live.vseed;save.vpools=save.vpools||{};save.vpick=save.vpick||{};try{localStorage.setItem(SLOT+activeSlot,JSON.stringify(save));if(Number(localStorage.getItem(ACTIVE)||0)===activeSlot)localStorage.setItem(SAVE,JSON.stringify(save));}catch(e){}}return true;}
+/* WO-SA-ECON-SAVE-FIELDS (t3278u / t3300u). Additive save fields for the tavern stock economy. The save stays v:1.
+   Shapes: SCOPE 7d018efe section 9 (lines 223-226) and section 5 (lines 127-130); stock keys: SCOPE section 1 (lines 40-51), TE 61b7c6bd section 2 and section 11.
+   migrateEconomy(L) runs in memory on every load path. It never writes storage. The migrated fields reach storage on the next normal save,
+   and that save first keeps one raw copy of the older slot (econBackupOnce). Interface I3 is AGREED with Game Logic: I3-PROPOSAL.md. */
+const ECON_CAP=30;                                   // TE section 2 "Cap per item per tavern 30"; I3 answer 1: use E.stockCap if it exists, else 30
+const ECON_SLOTS=["weapon","offhand","helmet","chest","gloves","boots","acc1","acc2"]; // rules.js:112 equip slots
+const ECON_PITY=["2","3","4","5"];                    // SCOPE section 6 line 185: live.rarePity = {2:0, 3:0, 4:0, 5:0}
+const ECON_PITY_MAX=7;                               // I3 answer 8: pity 0..7 (pity 8: the 8th won fight gives the rare)
+const ECON_SHOP_GEAR=/^s([1-4])_/;                    // shop gear ids s<tier>_*, tier = tavern index + 1 (econ.js:56-62)
+const ECON_RARES=["r_briar_heart","r_moonlit_fang","r_griffin_talon","r_golem_ember"]; // I3 answer 1: R2..R5, turn-in only, start 0
+const econObj=o=>!!o&&typeof o==="object"&&!Array.isArray(o);
+const econUid=u=>Number.isInteger(u)&&u>0;
+let econStockStartPending=false;                     // true when the fallback below was used (E.stockStart not loaded yet)
+function econCap(){const c=window.ECON&&window.ECON.stockCap;return Number.isInteger(c)&&c>0?c:ECON_CAP;}
+// I3: E.stockStart(t) -> {[itemId]: startH} for tavern t (0..3). Called behind a guard.
+function econStockStart(t){
+ const EC=window.ECON;
+ if(EC&&typeof EC.stockStart==="function"){try{const o=EC.stockStart(t);if(econObj(o))return o;}catch(e){}}
+ econStockStartPending=true;
+ return econStockStartFallback(t);}
+// FALLBACK: I3 answer 1, the exact values Game Logic will ship for E.stockStart, including the 4 rare keys at 0.
+// Other values from SCOPE section 1 table (lines 44-51), TE section 2, TE section 14 Q3.
+function econStockStartFallback(t){
+ const EC=window.ECON||{},o={};
+ ["ration","potion","ether","salts"].forEach(id=>{o[id]=3;});
+ if(t>=1){o.p_gheal=3;o.p_gmana=3;}
+ if(t>=2){o.p_grand=3;o.p_grevive=3;}
+ try{(EC.stock(t).ing||[]).forEach(id=>{o[id]=3;});}catch(e){}
+ ["i_griffinegg","i_hydrascale","i_dragonmeat"].forEach(id=>{o[id]=0;});
+ Object.keys(EC.PARTS||{}).forEach(id=>{o[id]=0;});
+ if(t>=2){o.p_silk=3;o.p_hide=3;o.p_shard=3;}
+ ["j_tooth","j_bone","j_scale","j_horn","j_gem"].forEach(id=>{o[id]=0;});
+ ECON_RARES.forEach(id=>{o[id]=0;});
+ return o;}
+function migrateEconomy(L){
+ if(!econObj(L)||!Array.isArray(L.party))return L;
+ const CAP=econCap();
+ // 1. Per-tavern stock (SCOPE section 9 line 223, line 229; TE section 11). Only taverns that already have a stock map are filled,
+ //    so a tavern never opened keeps today's lazy creation by shopCounts (I3 answer 3).
+ //    Counts (I3 answer 9): negative, non-numeric or NaN -> start value; over the cap -> cap; 0..cap kept, including old counts above 3.
+ if(L.tavernStock!==undefined&&!econObj(L.tavernStock))L.tavernStock={};
+ if(econObj(L.tavernStock))for(const t of Object.keys(L.tavernStock)){
+  if(!/^[0-3]$/.test(t))continue;
+  let q=L.tavernStock[t];if(!econObj(q)){q={};L.tavernStock[t]=q;}
+  const st=econStockStart(+t);
+  for(const id of Object.keys(st))if(q[id]===undefined||q[id]===null)q[id]=st[id];
+  for(const id of Object.keys(q)){const h=q[id];
+   if(typeof h!=="number"||!Number.isFinite(h)||h<0){const v=st[id];q[id]=typeof v==="number"&&Number.isFinite(v)&&v>=0?Math.min(v,CAP):0;}
+   else if(h>CAP)q[id]=CAP;}}
+ // 2. Copy ledger (SCOPE section 5 lines 127, section 9 line 224). Ledger copies no slot uses are kept, never pruned (I3 answer 6).
+ if(!econObj(L.gearCopies))L.gearCopies={next:1,list:[]};
+ const G=L.gearCopies;
+ if(!Array.isArray(G.list))G.list=[];
+ const byUid=new Map();
+ for(const cp of G.list){if(!econObj(cp)||!econUid(cp.uid)||byUid.has(cp.uid))continue;byUid.set(cp.uid,cp);
+  if(!Number.isInteger(cp.rank)||cp.rank<0)cp.rank=0;
+  if(cp.sp===undefined)cp.sp=null;
+  if(cp.tav===undefined){const m=typeof cp.id==="string"&&cp.id.match(ECON_SHOP_GEAR);cp.tav=m?+m[1]-1:null;}}
+ let next=econUid(G.next)?G.next:1;
+ for(const cp of G.list)if(econObj(cp)&&econUid(cp.uid)&&cp.uid>=next)next=cp.uid+1; // next stays above every uid ever listed, duplicates included
+ const used=new Set();
+ const newCopy=(id,tav)=>{const cp={uid:next++,id,tav,rank:0,sp:null};G.list.push(cp);byUid.set(cp.uid,cp);used.add(cp.uid);return cp.uid;};
+ // a uid is kept only if it names a ledger copy of the same item id that no other slot has claimed yet
+ const keep=(u,id)=>econUid(u)&&byUid.has(u)&&!used.has(u)&&byUid.get(u).id===id;
+ const oldBag=new Map(),oldEq=new Map();
+ // 3. Parallel uid arrays (SCOPE section 5 lines 129-130, section 9 line 225).
+ const members=L.party.map((c,i)=>[c,i]).filter(x=>econObj(x[0]));
+ for(const [c] of members){
+  if(!Array.isArray(c.bag))continue;
+  const old=Array.isArray(c.bagUid)?c.bagUid:[];
+  c.bagUid=c.bag.map(()=>0);oldBag.set(c,old);}
+ for(const [c] of members){
+  if(!econObj(c.equip))continue;
+  const old=econObj(c.equipUid)?c.equipUid:{},nu={};
+  for(const s of ECON_SLOTS)nu[s]=0;
+  for(const s of Object.keys(old))if(!(s in nu))nu[s]=old[s];
+  c.equipUid=nu;oldEq.set(c,old);}
+ // Slot order for claiming and for orphans (I3 answer 5): party index, then equip before bag, then slot order
+ // (equip: weapon, offhand, helmet, chest, gloves, boots, acc1, acc2; bag: index 0, 1, 2, ...).
+ const slots=[];
+ for(const [c] of members){
+  if(econObj(c.equip))for(const s of ECON_SLOTS){const id=c.equip[s];if(id!=null)slots.push({c,kind:"e",s,id});}
+  if(Array.isArray(c.bag))c.bag.forEach((id,k)=>slots.push({c,kind:"b",k,id}));}
+ const getU=x=>x.kind==="e"?(oldEq.get(x.c)||{})[x.s]:(oldBag.get(x.c)||[])[x.k];
+ const setU=(x,u)=>{if(x.kind==="e")x.c.equipUid[x.s]=u;else x.c.bagUid[x.k]=u;};
+ for(const x of slots){const u=getU(x);if(keep(u,x.id)){used.add(u);setU(x,u);}}
+ // 4. Shop gear with no valid uid: first re-attach an UNCLAIMED ledger copy with the same id (I3 answer 5), preferring the highest rank,
+ //    then a non-null sp, then the lowest uid. Only if none exists, mint a new rank-0 copy tagged to its own tier's tavern
+ //    (pre-update gear, Game Builder Q2 ruling; SCOPE section 13 line 307). Only shop gear s1_*..s4_* gets copies;
+ //    chest, start and worn gear stays uid 0 (SCOPE section 5 line 123). mazeSlots are item-id bindings and are never touched (I3 answer 7).
+ const orphan=(id)=>{let best=null;for(const cp of byUid.values()){if(cp.id!==id||used.has(cp.uid))continue;
+   if(!best){best=cp;continue;}
+   const bs=best.sp!=null,cs=cp.sp!=null;
+   if(cp.rank>best.rank||(cp.rank===best.rank&&cs&&!bs)||(cp.rank===best.rank&&cs===bs&&cp.uid<best.uid))best=cp;}
+  return best;};
+ for(const x of slots){
+  const cur=x.kind==="e"?x.c.equipUid[x.s]:x.c.bagUid[x.k];
+  if(cur!==0||typeof x.id!=="string")continue;
+  const m=x.id.match(ECON_SHOP_GEAR);if(!m)continue;
+  const o=orphan(x.id);
+  if(o){used.add(o.uid);setU(x,o.uid);}else setU(x,newCopy(x.id,+m[1]-1));}
+ G.next=next;
+ // 5. Pity counters (SCOPE section 6 line 185, section 9 line 226). I3 answer 8: clamp to 0..7.
+ if(!econObj(L.rarePity))L.rarePity={};
+ for(const z of ECON_PITY){const v=L.rarePity[z];L.rarePity[z]=!Number.isInteger(v)||v<0?0:Math.min(v,ECON_PITY_MAX);}
+ return L;}
+// The single uid allocator (I3 answer 4: buy calls SOTA.rpg.econNextUid()). Returns a fresh uid, unique within this save,
+// from gearCopies.next, and advances next on the live save object, which doSave writes (clone(live)). Migration uses the same counter.
+function econNextUid(L){L=L||live;if(!econObj(L))return 0;migrateEconomy(L);const u=L.gearCopies.next;L.gearCopies.next=u+1;return u;}
+// Raw backup before the first write that stores migrated fields. Separate key from any ".bak" (playerChar backup), never overwritten.
+function econMigrated(o){return econObj(o)&&(o.gearCopies!==undefined||o.rarePity!==undefined);}
+function econBackupOnce(slot,next){
+ try{if(!econMigrated(next))return false;
+  let key=SLOT+slot,raw=localStorage.getItem(key);
+  if(raw==null&&slot===0){key=SAVE;raw=localStorage.getItem(key);}
+  if(raw==null)return false;
+  let o=null;try{o=JSON.parse(raw);}catch(e){}
+  if(econMigrated(o))return false;                  // stored slot already holds the new fields: nothing to protect
+  const bk=SLOT+slot+".econbak";
+  if(localStorage.getItem(bk)!=null)return false;   // never overwrite an existing backup
+  localStorage.setItem(bk,raw);return true;
+ }catch(e){return false;}}
+/* WO-SA-CS-SAVE-MIGRATION (t3186u character select). Additive: the save stays v:1 and older builds ignore the new field.
+   playerChar is "hero"|"mira"|"sorrel"|"brunn" once the player has chosen. A save with no valid playerChar is a LEGACY save:
+   it plays as "hero" but stays legacy (nothing is written on load) so the display seat can keep the old race rule (Alden).
+   Game Builder ruling: no archer remap. Archer stays a hidden legacy class and old archer saves load unchanged. */
+const PLAYER_CHARS=["hero","mira","sorrel","brunn"];
+const isPlayerChar=v=>PLAYER_CHARS.includes(v);
+function storedPlayerChar(){ // the active slot as stored, not the live copy
+ try{let raw=localStorage.getItem(SLOT+activeSlot);if(raw==null&&activeSlot===0)raw=localStorage.getItem(SAVE);const o=JSON.parse(raw||"null");return o&&isPlayerChar(o.playerChar)?o.playerChar:null;}catch(e){return null;}}
+function playerChar(){if(!live)return null;if(isPlayerChar(live.playerChar))return live.playerChar;const s=storedPlayerChar();return s;}
+function effectivePlayerChar(){return playerChar()||"hero";}
+function isLegacySave(){return playerChar()===null;}
+// Before the first write that adds playerChar to an older slot, keep one raw copy of that slot (SCOPE section 4 step 4).
+function csBackupOnce(slot){try{const raw=localStorage.getItem(SLOT+slot);if(raw==null)return;const o=JSON.parse(raw);if(!o||typeof o!=="object"||isPlayerChar(o.playerChar))return;
+  const k=SLOT+slot+".bak";if(localStorage.getItem(k)==null)localStorage.setItem(k,raw);}catch(e){}}
+function setPlayerChar(c){if(!isPlayerChar(c)||!live)return false;
+ const had=Object.prototype.hasOwnProperty.call(live,"playerChar"),prev=live.playerChar;live.playerChar=c;
+ if(!save)return true;// no stored save yet: kept in memory, written by the normal save that creates it
+ try{csBackupOnce(activeSlot);const next=clone(save);next.playerChar=c;
+  localStorage.setItem(SLOT+activeSlot,JSON.stringify(next));if(Number(localStorage.getItem(ACTIVE)||0)===activeSlot)localStorage.setItem(SAVE,JSON.stringify(next));
+  save=next;return true;}catch(e){if(had)live.playerChar=prev;else delete live.playerChar;return false;}}
 function validSave(o){try{return o&&o.v===1&&Array.isArray(o.party)&&o.party.length>=1&&o.party.length<=4&&o.party.every(c=>R.allowed(c.race,c.cls)&&c.lvl>=1&&c.lvl<=R.CAP)&&R.DIFF[o.diff]&&o.at&&o.at.x>=0&&o.at.x<N&&o.at.y>=0&&o.at.y<N&&o.rooms&&Array.isArray(o.rooms.s)&&Array.isArray(o.rooms.c);}catch(e){return false;}}
 // Four independent saves; active points at the last written/loaded slot. SAVE mirrors it for older builds.
 const SLOT=SAVE+".slot",ACTIVE=SAVE+".active";
@@ -26,7 +169,7 @@ function saveSlots(){const slots=Array.from({length:4},(_,i)=>readSave(SLOT+i));
  if(!slots.some(Boolean)){const old=readSave(SAVE);if(old){slots[0]=old;try{localStorage.setItem(SLOT+0,JSON.stringify(old));}catch(e){}}}return slots;}
 {const slots=saveSlots();let i=0;try{i=Number(localStorage.getItem(ACTIVE)||0);}catch(e){}
  activeSlot=Number.isInteger(i)&&i>=0&&i<4&&slots[i]?i:Math.max(0,slots.findIndex(Boolean));
- if(slots[activeSlot]){save=slots[activeSlot];live=clone(save);skDue=live.party.some(skNoteDue);live.party.forEach(c=>{R.clampPoints(c);R.migrateSkills(c);});/* t2358u/t2360u old saves; t3335u skills: ranks, active 5, picks */wakeLoaded();migrateMealBuffs(live);/* t2778u */migrateSaltsBoxes(live);ensureVseed();setTimeout(repairJoins,0);/* t3335u: after story.js is loaded (its party plan) */}}
+ if(slots[activeSlot]){save=slots[activeSlot];live=clone(save);skDue=live.party.some(skNoteDue);live.party.forEach(c=>{R.clampPoints(c);R.migrateSkills(c);});/* t2358u/t2360u old saves; t3335u skills: ranks, active 5, picks */wakeLoaded();migrateMealBuffs(live);/* t2778u */migrateSaltsBoxes(live);migrateEconomy(live);/* WO-SA-ECON-SAVE-FIELDS, in memory only */ensureVseed();setTimeout(()=>{repairJoins();migrateEconomy(live);if(typeof R.migrateClasses==="function")R.migrateClasses(live);},0);/* t3335u: after story.js is loaded (its party plan); Storage boot-order fix + WO-SA-CS-CLASS-LOCK */}}
 function hpMul(){return R.DIFF[live.diff].hp;}
 /* t3335u (plan item 8, old-save companion repair): before the here-tab fix a save could get past a tavern without its companion joining
    (Mira T1, Sorrel T2, Brunn T4; nobody at T3). On load, the highest tavern reached (lastTav, a save made at a tavern, or a save made in
@@ -51,7 +194,9 @@ function doSave(start,slot=activeSlot){if(!Number.isInteger(slot)||slot<0||slot>
  if(!start&&!endOk&&tavIdx(p.x,p.y)<0){s5init();const same=save&&save.at&&save.at.x===p.x&&save.at.y===p.y;if(!same&&!hasTent())return false;/* t2356u: re-saving where the tent is already pitched uses no tent */if(!same){tentUndo={wear:live.tentWear,bags:live.party.map(c=>c.bag.slice())};live.tentWear++;if(live.tentWear>=E.TENT.nights){takeOne("tent");live.tentWear=0;}}}
  // Camp scene gates observe arrival injuries; seen flags enter this save. Saving never rests.
  if(!start&&!endOk&&tavIdx(p.x,p.y)<0)h6("camp",M.camps.findIndex(c=>c[0]===p.x&&c[1]===p.y));
- live.party.forEach(c=>R.migrateSkills(c));/* t3335u: the save holds ranks, active 5 and picks, so a load is exact */syncMazeSlots();live.at={x:p.x,y:p.y,f:p.f,name:start?"the start":endOk?"the centre door":placeName(p.x,p.y)};live.rooms=roomsNow();if(S.mazeSnap)live.maze=S.mazeSnap();if(!Array.isArray(live.beasts))live.beasts=[];live.hpv=1;/* t2442u: save made with exact-HP loading */const next=clone(live);
+ live.party.forEach(c=>R.migrateSkills(c));/* t3335u: the save holds ranks, active 5 and picks, so a load is exact */syncMazeSlots();if(live.playerChar!==undefined&&!isPlayerChar(live.playerChar))delete live.playerChar;live.at={x:p.x,y:p.y,f:p.f,name:start?"the start":endOk?"the centre door":placeName(p.x,p.y)};live.rooms=roomsNow();if(S.mazeSnap)live.maze=S.mazeSnap();if(!Array.isArray(live.beasts))live.beasts=[];live.hpv=1;/* t2442u: save made with exact-HP loading */migrateEconomy(live);/* WO-SA-ECON-SAVE-FIELDS */const next=clone(live);
+ econBackupOnce(slot,next);
+ if(isPlayerChar(live.playerChar))csBackupOnce(slot);
  try{localStorage.setItem(SLOT+slot,JSON.stringify(next));localStorage.setItem(ACTIVE,String(slot));localStorage.setItem(SAVE,JSON.stringify(next));}catch(e){/* t2451u all-or-nothing: a failed write uses no tent */if(tentUndo){live.tentWear=tentUndo.wear;live.party.forEach((c,j)=>{if(tentUndo.bags[j])c.bag=tentUndo.bags[j];});}tentUndo=null;toast("Could not save. Storage may be full.");return false;}
  tentUndo=null;activeSlot=slot;save=next;return true;}
 function loadSlot(slot){const o=saveSlots()[slot];if(!o)return false;
@@ -95,7 +240,7 @@ function savePicker(mode,done,cancel,before,opt){const w=page("save-picker");w.a
  /* t3335u item 3: the leave-tavern picker can also leave with no save (no tent, nothing written) */if(opt&&opt.leave){const lb=tapBtn("Leave without saving",opt.leave,"wide");lb.dataset.nosave="1";w.appendChild(lb);}}
 
 // death: everything goes back to the last save
-function restore(){if(!save)return false;campVisit=null;live=clone(save);syncMazeSlots();skDue=live.party.some(skNoteDue);live.party.forEach(c=>{R.clampPoints(c);R.migrateSkills(c);if(c&&c.lvl<R.CAP&&c.xp>=R.xpNeed(c.lvl))R.gainXp(c,0,hpMul());});/* v114 (t2942u): old-save XP rollover under the lower xpNeed curve */repairJoins();/* t2358u old saves; t3335u skills and missed joins */migrateMealBuffs(live);/* t2778u */wakeLoaded();ensureVseed();if(!Array.isArray(live.beasts))live.beasts=[];const r=save.rooms;C.solvedR.fill(0);C.clearedR.fill(0);r.s.forEach(i=>C.solvedR[i]=1);r.c.forEach(i=>C.clearedR[i]=1);S.saveRooms();
+function restore(){if(!save)return false;campVisit=null;live=clone(save);syncMazeSlots();skDue=live.party.some(skNoteDue);live.party.forEach(c=>{R.clampPoints(c);R.migrateSkills(c);if(c&&c.lvl<R.CAP&&c.xp>=R.xpNeed(c.lvl))R.gainXp(c,0,hpMul());});/* v114 (t2942u): old-save XP rollover under the lower xpNeed curve */repairJoins();/* t2358u old saves; t3335u skills and missed joins */migrateMealBuffs(live);/* t2778u */migrateEconomy(live);/* WO-SA-ECON-SAVE-FIELDS, in memory only */if(typeof R.migrateClasses==="function")R.migrateClasses(live);/* WO-SA-CS-CLASS-LOCK, in memory only */syncAllUpg();wakeLoaded();ensureVseed();if(!Array.isArray(live.beasts))live.beasts=[];const r=save.rooms;C.solvedR.fill(0);C.clearedR.fill(0);r.s.forEach(i=>C.solvedR[i]=1);r.c.forEach(i=>C.clearedR[i]=1);S.saveRooms();
  if(S.applyMaze)S.applyMaze(save.maze||{x:save.at.x,y:save.at.y,f:save.at.f});else S.teleport(save.at.x,save.at.y,save.at.f);stepsSince=0;}
 // t2404u: while the craft pop-up is open, the toast ("You made ...!") goes where it covers neither the "Tap a box" hints
 // (the pop-up's own hint and the camp lesson box) nor the pop-up's buttons: above the pop-up, else just under it, else at the bottom.
@@ -109,7 +254,7 @@ const REMIND_MS=6000;function remind(t){clearTimeout(remind.h);if(!t)return;cons
  const wait=()=>{let clear=0;const look=()=>{if(open())clear=0;else if(++clear>=2){show();return;}remind.h=setTimeout(look,150);};remind.h=setTimeout(look,150);};
  if(open())wait();else{show();remind.h=setTimeout(()=>{if(open())wait();},120);}}
 // ---------- screens ----------
-const ov=$("s4");function openUI(kind){if(!/^(party|equip|stats|move-items|cookbook|skill)$/.test(kind))lockStats();ui=kind;document.documentElement.classList.add("s4open");ov.className="open "+kind;ov.dataset.kind=kind;document.documentElement.classList.remove("s5shop-open");closeBranch();}
+const ov=$("s4");function openUI(kind){if(typeof portraitDock==="function")setTimeout(portraitDock,0);if(!/^(party|equip|stats|move-items|cookbook|skill)$/.test(kind))lockStats();ui=kind;document.documentElement.classList.add("s4open");ov.className="open "+kind;ov.dataset.kind=kind;document.documentElement.classList.remove("s5shop-open");closeBranch();}
 function closeUI(){lockStats();campVisit=null;ui=null;document.documentElement.classList.remove("s5shop-open");document.documentElement.classList.remove("s4open");ov.className="";ov.dataset.kind="";ov.dataset.result="";ov.innerHTML="";closeBranch();updBtn();}
 S.uiOpen=()=>!!ui;
 function head(title,back){const h=el("div","s4head");h.appendChild(el("div","s4title",title));if(back)h.appendChild(tapBtn("Back",back,"s4back"));return h;}
@@ -123,7 +268,7 @@ function page(kind){const top=ui===kind?ov.scrollTop:0;openUI(kind);ov.innerHTML
 function mazeSlotAllowed(id){const it=R.ITEMS[id];return !!it&&!it.craft&&!it.revive&&((it.slot==="use"&&(it.heal||it.mana||id==="ration"))||it.slot==="dish");}
 // old saves: a maze box that held salts is cleared; boxes are only shortcuts, so every salts copy is still in a bag (re-added if one is missing)
 function migrateSaltsBoxes(L){if(!L||!Array.isArray(L.mazeSlots))return 0;let n=0;L.mazeSlots=L.mazeSlots.map(id=>{if(id==="salts"){n++;return null;}return id;});
- if(n){const have=L.party.reduce((t,c)=>t+c.bag.filter(x=>x==="salts").length,0);for(let k=have;k<n;k++)L.party[0].bag.push("salts");}return n;}
+ if(n){const have=L.party.reduce((t,c)=>t+c.bag.filter(x=>x==="salts").length,0);for(let k=have;k<n;k++)bagPush(L.party[0],"salts");}return n;}
 function syncMazeSlots(){migrateSaltsBoxes(live);/* t2398u: old saves */const bindings=live&&Array.isArray(live.mazeSlots)?live.mazeSlots:[],counts={};
  if(live)live.party.forEach(c=>c.bag.forEach(id=>{if(mazeSlotAllowed(id))counts[id]=(counts[id]||0)+1;}));
  const next=Array.from({length:4},(_,i)=>{const id=bindings[i];if(!mazeSlotAllowed(id)||!(counts[id]>0))return null;counts[id]--;return id;});
@@ -163,7 +308,7 @@ const PCACHE=new Map();
 // t2437u QA: a portrait drawn before its sprite has loaded was cached as a plain dark square for good. Only cache a drawn portrait;
 // until then hand back the dark card and redraw the <img> when the sprite arrives.
 function portrait(c,onReady){const k=c.race+"|"+c.cls+"|"+gearLookOf(c)+(c.equip?"|"+gear4Sig(c):"");if(PCACHE.has(k))return PCACHE.get(k);const sk=heroKey(c);const g4=gear4Hero(c);const ready=!!g4||(!gear4Anchors()&&!!spr(sk))||(GEAR4.st===3&&!!spr(sk));const cv=document.createElement("canvas");cv.width=cv.height=96;const g=cv.getContext("2d");
- const bgc={warrior:"#3a1620",rogue:"#1a1f2c",archer:"#14281c",mage:"#1e1840"}[c.cls],rg=g.createRadialGradient(40,30,4,48,48,70);rg.addColorStop(0,bgc);rg.addColorStop(1,"#07040e");g.fillStyle=rg;g.fillRect(0,0,96,96);
+ const bgc={warrior:"#3a1620",rogue:"#1a1f2c",archer:"#14281c",mage:"#1e1840",knight:"#3a1620",berserker:"#3a1620"}[c.cls],rg=g.createRadialGradient(40,30,4,48,48,70);rg.addColorStop(0,bgc);rg.addColorStop(1,"#07040e");g.fillStyle=rg;g.fillRect(0,0,96,96);
  drawHero(g,Object.assign({},c,{hp:1}),56,150,150,0,false);const u=cv.toDataURL();if(ready)PCACHE.set(k,u);else if(onReady&&SPR[sk]&&SPR[sk].addEventListener)SPR[sk].addEventListener("load",()=>onReady(portrait(c)),{once:true});return u;}
 function pimg(c,cls){const i=el("img",cls||"s4por");i.src=portrait(c,u=>{i.src=u;});i.alt="";return i;}
 function bar(v,mx,cls){const b=el("span","s4bar "+(cls||""));const f=el("span","s4barf");f.style.width=Math.max(0,Math.min(100,v/mx*100))+"%";b.appendChild(f);return b;}
@@ -222,17 +367,35 @@ function slideTree(items,level){if(level===0){closeBranch();br=el("div","s4br sl
  if(level>0&&cols.every(c=>c===col||c.style.display==="none"))col.style.marginTop="0px";/* VER 83: wider HP/MP name tabs can hide the opener on a 360px phone; then sit beside the name */
  return col;}
 // ---- character creation ----
-const cc={name:"Hero",race:"human",cls:"warrior",add:{str:0,sta:0,con:0,man:0},skill:null,diff:"normal",warned:false,err:""};
+const cc={name:"Hero",char:null,race:"human",cls:"warrior",add:{str:0,sta:0,con:0,man:0},skill:null,diff:"normal",warned:false,err:""};
+// ---- t3186u/t3188u character select: one pick of 4 replaces the Race and Class steps ----
+// race/cls are the existing internal ids (rules.js unchanged): Knight/Berserker -> warrior, Thief -> rogue, Mage -> mage.
+const CS_CHARS=[
+ {id:"hero",name:"Human Hero",cls:"Knight",race:"human",k:"knight",art:"art-portraits/hero/hero-calm.webp"},
+ {id:"mira",name:"Mira",cls:"Thief",race:"cat",k:"rogue",art:"art-portraits/mira/mira-calm.webp"},
+ {id:"sorrel",name:"Sorrel",cls:"Mage",race:"elf",k:"mage",art:"art-portraits/sorrel/sorrel-calm.webp"},
+ {id:"brunn",name:"Brunn",cls:"Berserker",race:"dwarf",k:"berserker",art:"art-portraits/brunn/brunn-calm.webp"}];
+/* savePlayerChar(c): the ONE place the character pick is stored.
+   Merged with Storage's save API: calls only SOTA.party.setPlayerChar(c) (SCOPE-save-api.md). Stub removed. */
+function savePlayerChar(c){
+ if(!CS_CHARS.some(x=>x.id===c))return false;
+ return SOTA.party.setPlayerChar(c);}
+function csPick(id){const ch=CS_CHARS.find(x=>x.id===id);if(!ch)return;cc.char=id;cc.race=ch.race;cc.cls=ch.k;cc.add={str:0,sta:0,con:0,man:0};cc.skill=null;}
 function ccSpent(){const b=R.RACES[cc.race].base;return ["str","sta","con","man"].reduce((t,k)=>t+R.spendCost(b[k],b[k]+cc.add[k]),0);}
 function ccChange(f){return ()=>{f();cc.warned=false;cc.err="";creation();};}
 function creation(){const w=page("create");w.classList.add("cc");w.appendChild(head("Make your hero"));
- w.appendChild(el("div","s4note","Pick a name, race and class, spend 10 points, choose a skill, then Confirm."));
+ w.appendChild(el("div","s4note","Pick a name and a character, spend 10 points, choose a skill, then Confirm."));
  w.appendChild(el("div","s4lab","1. Name"));const nm=el("input","s4name");nm.id="ccname";nm.maxLength=14;nm.placeholder="Type your hero's name";nm.value=cc.name;nm.autocomplete="off";nm.setAttribute("enterkeyhint","done");
  /* t2437u QA: "Hero" is only the default: tapping the box clears it so typing does not add to it; left empty it goes back to "Hero" */nm.addEventListener("focus",()=>{if(nm.value==="Hero"){nm.value="";cc.name="";}});nm.addEventListener("blur",()=>{if(!nm.value.trim()){nm.value="Hero";cc.name="Hero";}});nm.addEventListener("input",()=>{cc.name=nm.value;if(cc.err&&nm.value.trim()){cc.err="";const e=$("ccerr");if(e)e.textContent="";}});nm.addEventListener("keydown",e=>{if(e.key==="Enter")nm.blur();});w.appendChild(nm);
- w.appendChild(el("div","s4lab","2. Race"));const rr=el("div","s4row");for(const k in R.RACES){const b=tapBtn(R.RACES[k].name,ccChange(()=>{cc.race=k;if(!R.allowed(k,cc.cls))cc.cls=R.RACES[k].classes[0];cc.add={str:0,sta:0,con:0,man:0};cc.skill=null;}),cc.race===k?"sel":"");b.dataset.race=k;rr.appendChild(b);}w.appendChild(rr);
- w.appendChild(el("div","s4note",{human:"Any class, any armor. Average.",elf:"Mage, archer, rogue, warrior. Armor up to medium. Strong mana.",dwarf:"Warrior, rogue, archer. No magic. Very strong, carries a lot.",cat:"Mage, rogue, warrior. Light armor only. Strong stamina, weak strength, carries little."}[cc.race]));
- w.appendChild(el("div","s4lab","3. Class"));const cr=el("div","s4row");for(const k in R.CLASSES){const ok=R.allowed(cc.race,k),b=tapBtn(R.CLASSES[k].name,ccChange(()=>{if(!ok)return;cc.cls=k;cc.skill=null;}),(cc.cls===k?"sel":"")+(ok?"":" off"));b.dataset.cls=k;b.disabled=!ok;cr.appendChild(b);}w.appendChild(cr);
- const left=R.START_POINTS-ccSpent();const lab=el("div","s4lab","4. Stats - points left: "+left);lab.id="ccleft";w.appendChild(lab);
+ w.appendChild(el("div","s4lab","2. Character"));const cg=el("div","csgrid");cg.id="csgrid";cg.setAttribute("role","radiogroup");cg.setAttribute("aria-label","Choose your character");
+ CS_CHARS.forEach(ch=>{const on=cc.char===ch.id,b=el("button","csCard"+(on?" sel":""));b.type="button";b.dataset.char=ch.id;b.setAttribute("role","radio");b.setAttribute("aria-checked",on?"true":"false");
+  const im=el("img","csArt");im.src=ch.art;im.alt=ch.name+", "+ch.cls;im.draggable=false;im.width=768;im.height=1024;b.appendChild(im);
+  const t=el("span","csText");const cn=el("b","csName"),cl=el("span","csCls");cn.textContent=ch.name;cl.textContent=ch.cls;t.appendChild(cn);t.appendChild(cl);/* raw text: CompanionDisplay would swap the word "Hero" for the player name */b.appendChild(t);
+  if(on)b.appendChild(el("span","csTick","\u2713"));
+  b.addEventListener("click",e=>{e.preventDefault();ccChange(()=>csPick(ch.id))();});cg.appendChild(b);});
+ w.appendChild(cg);
+ const csSel=CS_CHARS.find(x=>x.id===cc.char);const csNote=el("div","s4note csChosen");csNote.textContent=csSel?"Playing as "+csSel.name+" \u00b7 "+csSel.cls+".":"Tap a character to choose who you play.";w.appendChild(csNote);
+ const left=R.START_POINTS-ccSpent();const lab=el("div","s4lab","3. Stats - points left: "+left);lab.id="ccleft";w.appendChild(lab);
  const SN={str:"Strength",sta:"Stamina",con:"Constitution",man:"Mana"},b=R.RACES[cc.race].base;
  for(const k of["str","sta","con","man"]){const v=b[k]+cc.add[k],row=el("div","s4stat");row.appendChild(el("span","s4sn",SN[k]+(R.CLASSES[cc.cls].main===k?" *":"")));
   const minus=tapBtn("-",ccChange(()=>{if(cc.add[k]>0)cc.add[k]--;}),"s4pm"+(cc.add[k]>0?"":" off"));minus.dataset.dec=k;row.appendChild(minus);
@@ -240,18 +403,21 @@ function creation(){const w=page("create");w.classList.add("cc");w.appendChild(h
   const blocked=cc.race==="dwarf"&&k==="man",c=R.cost(v),plus=tapBtn("+",ccChange(()=>{if(!blocked&&left>=c)cc.add[k]++;}),"s4pm"+(blocked||left<c?" off":""));plus.dataset.inc=k;row.appendChild(plus);
   row.appendChild(el("span","s4cost",blocked?"no magic":"next costs "+c));w.appendChild(row);}
  w.appendChild(el("div","s4note","* main stat for this class. Higher stats cost more points."));
- w.appendChild(el("div","s4lab","5. Starting skill"));const sr=el("div","s4row");R.SKILLS[cc.cls].slice(0,3).forEach(s=>{const bt=tapBtn(s.n,ccChange(()=>{cc.skill=s.id;}),cc.skill===s.id?"sel":"");bt.dataset.skill=s.id;sr.appendChild(bt);});w.appendChild(sr);
- w.appendChild(el("div","s4lab","6. Difficulty"));const dr=el("div","s4row");for(const k in R.DIFF){const bt=tapBtn(R.DIFF[k].name,ccChange(()=>{cc.diff=k;}),cc.diff===k?"sel":"");bt.dataset.diff=k;dr.appendChild(bt);}w.appendChild(dr);
+ w.appendChild(el("div","s4lab","4. Starting skill"));const sr=el("div","s4row");R.SKILLS[cc.cls].slice(0,3).forEach(s=>{const bt=tapBtn(s.n,ccChange(()=>{cc.skill=s.id;}),cc.skill===s.id?"sel":"");bt.dataset.skill=s.id;sr.appendChild(bt);});w.appendChild(sr);
+ w.appendChild(el("div","s4lab","5. Difficulty"));const dr=el("div","s4row");for(const k in R.DIFF){const bt=tapBtn(R.DIFF[k].name,ccChange(()=>{cc.diff=k;}),cc.diff===k?"sel":"");bt.dataset.diff=k;dr.appendChild(bt);}w.appendChild(dr);
  w.appendChild(el("div","s4note",{story:"Story: heroes have double health, monsters hit half as hard.",normal:"Normal: the game as planned.",hard:"Hard: monsters hit 50% harder."}[cc.diff]));
  const foot=el("div","s4foot");const er=el("div","s4err",cc.err);er.id="ccerr";er.setAttribute("role","alert");foot.appendChild(er);
- const go=tapBtn(cc.warned?"Confirm anyway":"Confirm hero",ccConfirm,"s4go");go.id="ccgo";foot.appendChild(go);w.appendChild(foot);}
+ const go=tapBtn(cc.warned?"Confirm anyway":"Confirm hero",ccConfirm,"s4go");go.id="ccgo";foot.appendChild(go);w.appendChild(foot);const sp=el("div","csSpacer");sp.setAttribute("aria-hidden","true");w.appendChild(sp);csFitSpacer(w,foot);}
+/* t3186u overlap fix: size the spacer to the measured sticky footer (Confirm + app buttons + safe area) */
+function csFitSpacer(w,foot){const fit=()=>{const sp=w.querySelector(".csSpacer");if(!sp||!foot.isConnected)return;sp.style.height=Math.ceil(foot.getBoundingClientRect().height)+"px";};if(typeof requestAnimationFrame==="function")requestAnimationFrame(fit);else fit();if(typeof ResizeObserver==="function"){const ro=new ResizeObserver(fit);ro.observe(foot);}/* intro.js adds the app buttons to the footer after render, so keep following its size */}
 function ccConfirm(){const nmEl=$("ccname");if(nmEl)cc.name=nmEl.value;if(!cc.name.trim())cc.name="Hero";/* t2437u QA: empty = default name */const left=R.START_POINTS-ccSpent();
  if(!cc.name.trim()){cc.err="Type a name for your hero first.";creation();const n=$("ccname");if(n)n.scrollIntoView({block:"center"});return;}
- if(!cc.skill){cc.err="Pick a starting skill (step 5).";creation();return;}
+ if(!cc.char){cc.err="Pick a character (step 2).";creation();const g=$("csgrid");if(g)g.scrollIntoView({block:"center"});return;}
+ if(!cc.skill){cc.err="Pick a starting skill (step 4).";creation();return;}
  if(left>0&&!cc.warned){cc.warned=true;cc.err="You still have "+left+" stat point"+(left>1?"s":"")+" left. Spend them, or tap Confirm anyway.";creation();return;}
  const h=R.newChar(cc.name.trim(),cc.race,cc.cls,cc.add,cc.skill);
- const kit={warrior:["sword","leather"],rogue:["dagger","leather"],archer:["bow","leather"],mage:["staff","robe"]}[cc.cls];kit.forEach(id=>{if(id==="leather"&&!R.canEquip(h,id,"chest"))id="robe";h.bag.push(id);R.equip(h,id,R.ITEMS[id].slot);});h.bag.push("potion","potion","potion","ether","ether");/* t2372s8806: kit is exactly 3 Healing + 2 Mana (ether) + 3 hide + 3 silk */h.bag.push("p_hide","p_hide","p_hide","p_silk","p_silk","p_silk");/* t2356u: tent parts for the first-camp craft lesson */
- live={v:1,party:[h],gold:20,diff:cc.diff,seed:(Math.random()*1e9)|0,vseed:freshVseed(),vpools:{},vpick:{},steps:0,fresh:{},recipes:{},tentWear:0,beasts:[]};live.party[0].hp=R.maxHp(h,hpMul());if(S.resetRun)S.resetRun();doSave(true);cc.warned=false;cc.err="";closeUI();toast("Welcome, "+h.name+"! Your hero is in the party. Game saved.");h6("created");}
+ const kit={warrior:["sword","leather"],knight:["sword","leather"],berserker:["sword","leather"],rogue:["dagger","leather"],archer:["bow","leather"],mage:["staff","robe"]}[cc.cls];kit.forEach(id=>{if(id==="leather"&&!R.canEquip(h,id,"chest"))id="robe";h.bag.push(id);R.equip(h,id,R.ITEMS[id].slot);});h.bag.push("potion","potion","potion","ether","ether");/* t2372s8806: kit is exactly 3 Healing + 2 Mana (ether) + 3 hide + 3 silk */h.bag.push("p_hide","p_hide","p_hide","p_silk","p_silk","p_silk");/* t2356u: tent parts for the first-camp craft lesson */
+ live={v:1,party:[h],gold:20,diff:cc.diff,seed:(Math.random()*1e9)|0,vseed:freshVseed(),vpools:{},vpick:{},steps:0,fresh:{},recipes:{},tentWear:0,beasts:[]};live.party[0].hp=R.maxHp(h,hpMul());if(S.resetRun)S.resetRun();savePlayerChar(cc.char);/* t3186u: store the character pick via SOTA.party.setPlayerChar */doSave(true);cc.warned=false;cc.err="";closeUI();toast("Welcome, "+h.name+"! Your hero is in the party. Game saved.");h6("created");}
 // ---- party screen: portrait + panel cards; tap anywhere on a card for the character sheet ----
 function gearText(c){const n=s=>c.equip[s]&&R.ITEMS[c.equip[s]].n;const a=[n("weapon"),n("offhand")].filter(Boolean),b=[n("helmet"),n("chest"),n("gloves"),n("boots"),n("acc1"),n("acc2")].filter(Boolean);return [a.join(", ")||"No weapon",b.join(", ")||"No armor"];}
 function partyScreen(){const w=page("party");w.appendChild(head("Party",closeUI));
@@ -325,7 +491,22 @@ function skillsPanel(c,i){R.migrateSkills(c);const act=R.activeOf(c),pend=R.pick
   const nm=el("span","skrn",s.n);rw.appendChild(nm);rw.appendChild(el("span","skrm","R"+r+" · "+R.skillMp(c,s)+" MP"));
   const u=tapBtn(sw&&sw.id===id?"Cancel":"Use",()=>{if(sw&&sw.id===id){skSwap=null;}else if(R.activeOf(c).length<R.LOADOUT){R.setActive(c,id,true);skSwap=null;}else skSwap={i,id};charScreen(i);},"skuse");u.dataset.skuse=id;rw.appendChild(u);rows.appendChild(rw);});}
  else p.appendChild(el("div","sknote dim",c.skills.length>1?"All learned skills are in use.":"Learn more skills with skill picks (every 3 levels)."));
+ lockedSkills(c,p);
  return p;}
+/* WO-SA-SKILLS-LOCKED-DISPLAY (approved t3251u): after the learned rows, a compact greyed "Locked" list of the skills this member can still get,
+   each with its unlock level ("Lv N"). Class-gated variants follow rules.js skillDef (only this member's Knight/Berserker version);
+   the L50 capstone reads "Lv 50 · free". Plain divs: not buttons, no handlers, pointer-events none. Style uses the Skills tab's own variables. */
+function lockedCss(){if(document.getElementById("sklockcss"))return;const st=document.createElement("style");st.id="sklockcss";
+ st.textContent=".sklocklab{margin-top:4px;color:var(--sk-ink-soft)}.sklocks{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:10px;row-gap:1px;min-width:0}"+
+  ".sklock{display:flex;justify-content:flex-start;align-items:baseline;gap:6px;min-width:0;font:var(--sk-text)/var(--sk-line) var(--sk-font);color:var(--sk-ink-soft);opacity:.7;pointer-events:none;user-select:none;-webkit-user-select:none}"+
+  ".sklockn{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.sklocklv{flex:none;white-space:nowrap}";
+ document.head.appendChild(st);}
+function lockedList(c){const L=R.SKILLS&&R.SKILLS[c.cls];if(!Array.isArray(L))return [];
+ return L.map((s,k)=>[s,k]).filter(([s])=>R.skillDef(c,s.id)&&!c.skills.includes(s.id)).sort((a,b)=>(a[0].lv-b[0].lv)||(a[1]-b[1])).map(([s])=>s);}
+function lockedSkills(c,p){const L=lockedList(c);if(!L.length)return;lockedCss();
+ const lab=el("div","sklab sklocklab","Locked");lab.dataset.sklocklab="1";p.appendChild(lab);const g=el("div","sklocks");g.dataset.sklocks=String(L.length);p.appendChild(g);
+ L.forEach(s=>{const rw=el("div","sklock");rw.dataset.sklock=s.id;rw.setAttribute("aria-disabled","true");
+  rw.appendChild(el("span","sklockn",s.n));rw.appendChild(el("span","sklocklv","Lv "+s.lv+(s.cap?" · free":"")));g.appendChild(rw);});}
 function openSkills(i){skOpen=true;skSwap=null;sheetSel=null;charScreen(i||0);}
 // ---- character sheet: figure with square slots, stats, backpack boxes. Tap item then slot, or slot then item ----
 const SLN={weapon:"Weapon",offhand:"Off-hand",helmet:"Helmet",chest:"Chest",gloves:"Gloves",boots:"Boots",acc1:"Ring",acc2:"Ring"};
@@ -403,9 +584,9 @@ function heroLook(k,look,im){const key=k+"|"+look;if(HERO_LOOKS.has(key))return 
 // ---- v114 WO-SA-2D-GEAR-WIRE: 4x art6/gear/ hero base + equipped slim gear composite (256x256 offscreen canvas, cached per race/class/gear) ----
 const GEAR4={A:null,st:0,img:new Map(),cache:new Map(),wait:new Set()};
 function gear4Kick(){GEAR4.cache.clear();PCACHE.clear();}
-function gear4Anchors(){if(GEAR4.st===0){GEAR4.st=1;fetch("art6/gear/anchors.json").then(r=>r.json()).then(a=>{GEAR4.A=a;GEAR4.st=2;gear4Kick();}).catch(()=>{GEAR4.st=3;});}return GEAR4.st===2?GEAR4.A:null;}
+function gear4Anchors(){if(GEAR4.st===0){if(typeof fetch!=="function"){GEAR4.st=3;return null;}GEAR4.st=1;fetch("art6/gear/anchors.json").then(r=>r.json()).then(a=>{GEAR4.A=a;GEAR4.st=2;gear4Kick();}).catch(()=>{GEAR4.st=3;});}return GEAR4.st===2?GEAR4.A:null;}
 function gear4Img(p){let o=GEAR4.img.get(p);if(!o){o={im:new Image(),ok:false};o.im.onload=()=>{o.ok=true;gear4Kick();};o.im.onerror=()=>{o.bad=true;};o.im.src="art6/gear/"+p;GEAR4.img.set(p,o);}return o.ok?o.im:null;}
-function gear4Pose(c){const r=c.race==="dwarf"||c.race==="cat"||c.race==="elf"?c.race:"human",k=r+"-"+c.cls;return GEAR4.A.poses[k]?k:(GEAR4.A.poses["human-"+c.cls]?"human-"+c.cls:null);}
+function gear4Pose(c){const r=c.race==="dwarf"||c.race==="cat"||c.race==="elf"?c.race:"human",k=r+"-"+artCls(c.cls);return GEAR4.A.poses[k]?k:(GEAR4.A.poses["human-"+artCls(c.cls)]?"human-"+artCls(c.cls):null);}
 function gear4Sig(c){const e=c.equip||{},f=(s,slot)=>{const id=e[s];return id?(gearFamily(id,slot)||id):"-";};return [f("helmet","helmet"),f("chest","chest"),f("gloves","gloves"),f("boots","boots"),f("weapon","weapon"),f("offhand","offhand")].join("|");}
 function gear4Hero(c){const A=gear4Anchors();if(!A||!c)return null;const pk=gear4Pose(c);if(!pk)return null;const key=pk+"|"+gear4Sig(c),hit=GEAR4.cache.get(key);if(hit)return hit;
  let pending=false;const get=p=>{const im=gear4Img(p);if(!im)pending=true;return im;};
@@ -435,15 +616,20 @@ function figure(c){const cv=document.createElement("canvas");cv.className="s4fig
  g.strokeStyle="rgba(200,160,90,.5)";g.lineWidth=2;g.strokeRect(3,3,234,294);return cv;}
 // ---- t2657u tap an item: its short description and quick stats show right away in the info box (no extra button). ----
 const ITEM_SLOT_NAME={weapon:"Weapon",offhand:"Off-hand",helmet:"Helmet",chest:"Chest armour",gloves:"Gloves",boots:"Boots",acc:"Ring or charm",use:"Potion",dish:"Meal",ing:"Ingredient",part:"Monster part",junk:"Junk",gear:"Tool",craft:"Crafted item"};
-function itemQuick(id){const it=R.ITEMS[id];if(!it)return [];const o=[["Type",ITEM_SLOT_NAME[it.slot]||it.slot]];
+function tavHere(){try{const p=S.state&&S.state();return p?tavIdx(p.x,p.y):-1;}catch(e){return -1;}}
+function sheetSell(id){const it=R.ITEMS[id],dyn=!!(it&&(["part","junk","ing"].includes(it.slot)||["ration","potion","ether","salts","p_gheal","p_gmana","p_grand","p_grevive"].includes(id))),t=tavHere();
+ if(dyn&&t>=0&&typeof TAV!=="undefined"){const q=TAV.stockMap(t);return {v:TAV.dynSell(id,q[id]!=null?q[id]:0),approx:false,t};}
+ const sp=E.sellPrice?E.sellPrice(id):it&&it.v;return {v:sp,approx:dyn,t:-1};}
+function itemQuick(id,uid){const it=R.ITEMS[id];if(!it)return [];const o=[["Type",ITEM_SLOT_NAME[it.slot]||it.slot]];
  for(const [k,n] of [["atk","ATK"],["mag","MAG"],["def","DEF"],["hp","HP"]])if(it[k]&&typeof it[k]==="number")o.push([n,(it[k]>0?"+":"")+it[k]]);
  if(it.a)o.push(["Armour",["","Light","Medium","Heavy"][it.a]||String(it.a)]);
  if(it.slot==="chest"){const m=gearMaterial(id);o.push(["Look",{cloth:"Cloth",leather:"Leather",metal:"Metal"}[m]||"Cloth"]);}
  if(it.heal)o.push(["Heals",it.heal>=1?"full":Math.round(it.heal*100)+"% HP"]);if(it.mana)o.push(["Mana",Math.round(it.mana*100)+"% MP"]);if(it.mp&&!it.mana&&it.slot!=="acc")o.push(["Mana",it.mp>=1?"full":Math.round(it.mp*100)+"% MP"]);/* WO-SA2-CLEANUP-1: ether carries mp:0.5 plus the mana:0.5 alias; show one Mana row */
  if(it.revive)o.push(["Revives",Math.round(it.revive*100)+"% HP"]);
- o.push(["Weight",it.w+" kg"]);const sp=E.sellPrice?E.sellPrice(id):it.v;if(sp)o.push(["Sells for",sp+" gold"]);return o;}
+ if(uid&&typeof TAV!=="undefined"){const cp=TAV.copyByUid(uid);if(cp&&(cp.rank>0||cp.sp)){const spn=cp.sp&&TAV.SPECIALS[cp.sp]?TAV.SPECIALS[cp.sp].name:cp.sp;o.push(["Upgrade",(cp.rank>0?"+"+cp.rank:"Rank 0")+(spn?" · "+spn:"")]);}}
+ o.push(["Weight",it.w+" kg"]);const ss=sheetSell(id);if(ss.v)o.push(["Sells for",ss.v+" gold"+(ss.approx?" (approx.)":"")]);return o;}
 function itemDesc(id,c){const it=R.ITEMS[id];if(!it)return "";const n=(it.n||"").toLowerCase(),A=["","Light","Medium","Heavy"][it.a]||"";let t="";
- if(it.slot==="weapon"){const who=Object.keys(R.CLASSES).filter(k=>R.CLASSES[k].weapons.includes(it.t)).map(k=>R.CLASSES[k].name);t="A "+(it.t||"weapon")+" for your main hand."+(who.length?" Used by: "+who.join(", ")+".":"");}
+ if(it.slot==="weapon"){const keepW=!!((c&&c.cls==="warrior")||(live&&live.party&&live.party[0]&&live.party[0].cls==="warrior"));const who=Object.keys(R.CLASSES).filter(k=>(keepW||k!=="warrior")&&R.CLASSES[k].weapons.includes(it.t)).map(k=>R.CLASSES[k].name);t="A "+(it.t||"weapon")+" for your main hand."+(who.length?" Used by: "+who.join(", ")+".":"");}
  else if(it.slot==="offhand")t=/tome|book/.test(n)?"A spell book for your off hand. It adds magic.":/dagger|knife|fang|talon/.test(n)?"A second blade for your off hand.":"A shield for your off hand. It blocks hits.";
  else if(it.slot==="chest"){const m=gearMaterial(id);t=(A?A+" ":"")+"armour for your body. Your hero wears the "+m+" look with it.";}
  else if(it.slot==="helmet"||it.slot==="gloves"||it.slot==="boots")t=(A?A+" ":"")+"armour for your "+(it.slot==="helmet"?"head":it.slot==="gloves"?"hands":"feet")+".";
@@ -451,7 +637,7 @@ function itemDesc(id,c){const it=R.ITEMS[id];if(!it)return "";const n=(it.n||"")
  else if(it.slot==="use")t=(it.revive?"Brings a fallen hero back. Use it in battle.":"Use it to feel better: "+(E.useText?E.useText(id):"")).replace(/: $/,".");
  else if(it.slot==="dish")t="A cooked meal: "+(E.fxText&&E.dish&&E.dish(it.dish)?E.fxText(E.dish(it.dish).fx):"food")+".";
  else if(it.slot==="ing")t="Used for cooking. It never spoils.";
- else if(it.slot==="part")t="A monster part. Use it for crafting, or sell it.";
+ else if(it.slot==="part")t=it.rare?"A rare monster part. Turn it in at a tavern for special upgrades.":"A monster part. Use it for crafting, or sell it.";
  else if(it.slot==="junk")t="Junk. Sell it in a shop.";
  else if(it.slot==="gear")t=it.special?specialDesc(id):it.tent?"A tent. You need it to save at a camp.":"A tool for the road.";
  else if(it.slot==="craft")t=E.badText?E.badText(id):"A crafted item.";
@@ -479,7 +665,7 @@ function charScreen(i,pick){closeCmp();const c=live.party[i];if(pick)sheetSel={s
  const colA=el("div","s4colA"),colB=el("div","s4colB");
  // figure with slot squares down both sides
  const doll=el("div","s4doll");const L=el("div","s4slc"),Rr=el("div","s4slc");
- const mk=s=>{const it=c.equip[s]&&R.ITEMS[c.equip[s]],ok=selItem&&fits(selItem,s),b=el("button","s4sq"+(it?" full":"")+(sel&&sel.slot===s?" sel":"")+(ok?(R.canEquip(c,selItem,s)?" ok":" no"):""));b.dataset.slot=s;b.appendChild((it&&itemIc(c.equip[s],"big"))||icon(s));b.appendChild(el("span","s4sqn",it?it.n:SLN[s]));b.setAttribute("aria-label",SLN[s]+": "+(it?it.n:"empty"));
+ const mk=s=>{const it=c.equip[s]&&R.ITEMS[c.equip[s]],euid=TAV.equipUidAt(c,s),ecp=euid?TAV.copyByUid(euid):null,en=it?TAV.copyLabel(c.equip[s],euid):SLN[s],ok=selItem&&fits(selItem,s),b=el("button","s4sq"+(it?" full":"")+(ecp&&(ecp.rank>0||ecp.sp)?" upg":"")+(sel&&sel.slot===s?" sel":"")+(ok?(R.canEquip(c,selItem,s)?" ok":" no"):""));b.dataset.slot=s;b.appendChild((it&&itemIc(c.equip[s],"big"))||icon(s));b.appendChild(el("span","s4sqn",en));if(ecp&&ecp.rank>0)b.appendChild(el("span","s5upg","+"+ecp.rank));b.setAttribute("aria-label",SLN[s]+": "+(it?en:"empty"));
   b.addEventListener("click",e=>{e.preventDefault();if(selItem!=null&&fits(selItem,s)){/* t2657u: a glowing slot opens the same compare as Equip */if(R.canEquip(c,selItem,s))cmpPanel(c,i,selItem,s);else tryEquip(c,i,selItem,s);return;}sheetSel=sel&&sel.slot===s?null:{slot:s};charScreen(i);});return b;};
  ["helmet","chest","gloves","boots"].forEach(s=>L.appendChild(mk(s)));["weapon","offhand","acc1","acc2"].forEach(s=>Rr.appendChild(mk(s)));
  const pot=el("div","s4sq belt");pot.appendChild(icon("use"));pot.appendChild(el("span","s4sqn","Potions "+c.bag.filter(x=>R.ITEMS[x].slot==="use").length));Rr.appendChild(pot);
@@ -498,34 +684,34 @@ function charScreen(i,pick){closeCmp();const c=live.party[i];if(pick)sheetSel={s
   opts.forEach(id=>{const ok=R.canEquip(c,id,s);let pv=[];if(ok){const t=clone(c);R.equip(t,id,s);pv=diffText(sl,statLine(t));}
    const o=el("button","s4opt"+(ok?"":" off"));o.dataset.opt=id;withIc(o,id);o.appendChild(el("span","s4on",R.ITEMS[id].n+(ok?"":" (not allowed)")));const pe=el("span","s4pv");pv.forEach(x=>pe.appendChild(el("span",x[0]==="+"?"up":"down",x)));o.appendChild(pe);
    o.addEventListener("click",e=>{e.preventDefault();if(ok)cmpPanel(c,i,id,s);else tryEquip(c,i,id,s);});info.appendChild(o);});
-  if(cur){const o=el("button","s4opt","Take off "+R.ITEMS[cur].n);o.dataset.unequip=s;withIc(o,cur);o.addEventListener("click",e=>{e.preventDefault();if(!R.unequip(c,s))toast("Backpack too heavy");capVitals(c);sheetSel=null;charScreen(i);});info.appendChild(o);}}
- else if(selItem){const it=R.ITEMS[selItem];const cnt=c.bag.filter(x=>x===selItem).length,fl=it.slot==="dish"?freshLeft(selItem):null;info.appendChild(el("div","s4k",it.n+(cnt>1?" ×"+cnt:"")+" · "+it.w+" kg"+(it.slot==="junk"||it.slot==="part"?" · "+(it.slot==="part"?"monster part":"junk")+", sells for "+it.v+" gold":"")+(it.slot==="ing"?" · ingredient, never spoils":"")));
-  const tq=el("div","s6tap");tq.dataset.tap=selItem;const tqs=el("div","s6tapStats");itemQuick(selItem).forEach(([k,v])=>{const r=el("div","s6tapRow");r.appendChild(el("span","s4k",k));r.appendChild(el("span","s4v",String(v)));tqs.appendChild(r);});tq.appendChild(tqs);tq.appendChild(el("div","s6tapDesc",itemDesc(selItem,c)));info.appendChild(tq);
+  if(cur){const o=el("button","s4opt","Take off "+R.ITEMS[cur].n);o.dataset.unequip=s;withIc(o,cur);o.addEventListener("click",e=>{e.preventDefault();if(!R.unequip(c,s))toast("Backpack too heavy");else syncCharUpg(c);capVitals(c);sheetSel=null;charScreen(i);});info.appendChild(o);}}
+ else if(selItem){const it=R.ITEMS[selItem],selUid=TAV.bagUidAt(c,sel.bag),selCp=selUid?TAV.copyByUid(selUid):null,selUp=!!(selCp&&(selCp.rank>0||selCp.sp));const cnt=selUp?1:c.bag.filter((x,idx)=>x===selItem&&!TAV.isUpgraded(TAV.bagUidAt(c,idx))).length,fl=it.slot==="dish"?freshLeft(selItem):null;info.appendChild(el("div","s4k",TAV.copyLabel(selItem,selUid)+(cnt>1?" ×"+cnt:"")+" · "+it.w+" kg"+(it.slot==="junk"||it.slot==="part"?" · "+(it.slot==="part"?"monster part":"junk")+", sells for "+(tavHere()>=0?sheetSell(selItem).v+" gold":it.v+" gold (approx.)"):"")+(it.slot==="ing"?" · ingredient, never spoils":"")));
+  const tq=el("div","s6tap");tq.dataset.tap=selItem;const tqs=el("div","s6tapStats");itemQuick(selItem,selUid).forEach(([k,v])=>{const r=el("div","s6tapRow");r.appendChild(el("span","s4k",k));r.appendChild(el("span","s4v",String(v)));tqs.appendChild(r);});tq.appendChild(tqs);tq.appendChild(el("div","s6tapDesc",itemDesc(selItem,c)));info.appendChild(tq);
   if(it.slot==="dish")info.appendChild(el("div","s4sub",E.fxText(E.dish(it.dish).fx)+(fl!=null?" · spoils in "+fl+" steps":"")));
   let eqSlot=null;const slots=R.SLOTS.filter(s=>fits(selItem,s));if(slots.length){const s=slots.find(x=>!c.equip[x])||slots[0],ok=R.canEquip(c,selItem,s);if(ok)eqSlot=s;
    if(ok){const t=clone(c);R.equip(t,selItem,s);const pe=el("div","s4pv");pe.dataset.preview="1";const d=diffText(sl,statLine(t));(d.length?d:["no change"]).forEach(x=>pe.appendChild(el("span",x[0]==="+"?"up":x[0]==="-"?"down":"",x)));info.appendChild(pe);
     info.appendChild(el("div","s4note","Tap Equip or a glowing slot to compare."));}else info.appendChild(el("div","s4note bad","Your race or class can't use this."));}
   if(it.craft){const ut=el("div","s4sub",E.useText(selItem));ut.dataset.usetext=selItem;info.appendChild(ut);}
   if(it.slot==="craft"){const bt=el("div","s4sub",E.badText(selItem));bt.dataset.badtext=selItem;info.appendChild(bt);}
-  const row=el("div","s4row s5rowR");if(eqSlot){const eb=tapBtn("Equip",()=>cmpPanel(c,i,selItem,eqSlot),"small");eb.dataset.equipcmp=eqSlot;row.appendChild(eb);}if(it.slot==="craft"&&it.poison){const pb=tapBtn("Apply to weapon",()=>{if(!c.equip.weapon){toast("Equip a weapon first");return;}c.bag.splice(sel.bag,1);c.poison={f:E.POISON_FIGHTS,b:E.POISON_BONUS};sheetSel=null;toast(c.name+"'s "+R.ITEMS[c.equip.weapon].n+" is poisoned for "+E.POISON_FIGHTS+" fights");charScreen(i);},"small");pb.dataset.applypoison="1";row.appendChild(pb);}
+  const row=el("div","s4row s5rowR");if(eqSlot){const eb=tapBtn("Equip",()=>cmpPanel(c,i,selItem,eqSlot),"small");eb.dataset.equipcmp=eqSlot;row.appendChild(eb);}if(it.slot==="craft"&&it.poison){const pb=tapBtn("Apply to weapon",()=>{if(!c.equip.weapon){toast("Equip a weapon first");return;}bagSplice(c,sel.bag);c.poison={f:E.POISON_FIGHTS,b:E.POISON_BONUS};sheetSel=null;toast(c.name+"'s "+R.ITEMS[c.equip.weapon].n+" is poisoned for "+E.POISON_FIGHTS+" fights");charScreen(i);},"small");pb.dataset.applypoison="1";row.appendChild(pb);}
   if(it.slot==="craft"&&it.food){const eb=tapBtn("Eat",()=>{eatFrom(c,sel.bag);sheetSel=null;charScreen(i);},"small");eb.dataset.eat="1";row.appendChild(eb);}
   if(it.slot==="use"&&it.revive)row.appendChild(el("span","s4note","Use in battle")); /* t2398u: salts only in battle */
-  if(it.slot==="use"&&!it.revive)row.appendChild(tapBtn("Use",()=>{c.bag.splice(sel.bag,1);R.useEffect(c,it,hpMul());sheetSel=null;charScreen(i);},"small"));
+  if(it.slot==="use"&&!it.revive)row.appendChild(tapBtn("Use",()=>{bagSplice(c,sel.bag);R.useEffect(c,it,hpMul());sheetSel=null;charScreen(i);},"small"));
   if(it.slot==="dish"){const eb=tapBtn("Eat",()=>{eatFrom(c,sel.bag);sheetSel=null;charScreen(i);},"small");eb.dataset.eat="1";row.appendChild(eb);}
   if(it.special&&GEAR&&GEAR.ITEMS[selItem].use==="bag"){const ub=tapBtn("Use",()=>{sheetSel=null;useSpecial(selItem);},"small");ub.dataset.usegear=selItem;row.appendChild(ub);}
   if(it.special&&GEAR&&GEAR.ITEMS[selItem].use==="lockpick")row.appendChild(el("span","s4note","Use it at a puzzle door"));
-  const dr=tapBtn("Drop",()=>{gone(c.bag[sel.bag]);c.bag.splice(sel.bag,1);sheetSel=null;charScreen(i);},"small");dr.dataset.drop="1";row.appendChild(dr);
+  const dr=tapBtn("Drop",()=>{gone(c.bag[sel.bag]);bagSplice(c,sel.bag);sheetSel=null;charScreen(i);},"small");dr.dataset.drop="1";row.appendChild(dr);
   if(live.party.length>1){const gb=tapBtn(sel.give?"Give ▾":"‹ Give",()=>{sheetSel={bag:sel.bag,give:!sel.give};charScreen(i);},"small");gb.dataset.giveb="1";row.appendChild(gb);}
-  info.appendChild(row);if(sel.give&&live.party.length>1){const gr=el("div","s4row s5give");gr.appendChild(el("span","s4k","Give to:"));live.party.forEach((m,j)=>{if(j===i)return;const ok=R.canCarry(m,selItem),b=tapBtn(m.name+(ok?"":" (too heavy)"),()=>{if(!ok)return;const kk=c.bag.indexOf(selItem);if(kk<0)return;c.bag.splice(kk,1);m.bag.push(selItem);sheetSel=null;toast(it.n+" given to "+m.name);charScreen(i);},"small");b.dataset.give=j;if(!ok)b.classList.add("off");gr.appendChild(b);});info.appendChild(gr);}}
+  info.appendChild(row);if(sel.give&&live.party.length>1){const gr=el("div","s4row s5give");gr.appendChild(el("span","s4k","Give to:"));live.party.forEach((m,j)=>{if(j===i)return;const ok=R.canCarry(m,selItem),b=tapBtn(m.name+(ok?"":" (too heavy)"),()=>{if(!ok)return;const kk=c.bag[sel.bag]===selItem?sel.bag:c.bag.indexOf(selItem);if(kk<0)return;const sp=bagSplice(c,kk);bagPush(m,selItem,sp.uid);sheetSel=null;toast(it.n+" given to "+m.name);charScreen(i);},"small");b.dataset.give=j;if(!ok)b.classList.add("off");gr.appendChild(b);});info.appendChild(gr);}}
  else info.appendChild(el("div","s4note dim","Tap a slot or a backpack item. Then tap the other to equip."));
  const wt=R.bagWeight(c),lim=R.carryLimit(c);colB.appendChild(el("div","s4lab","Backpack · Weight "+(Math.round(wt*10)/10)+" / "+lim+" kg"));colB.appendChild(bar(wt,lim,"wt"));
- const grid=el("div","s4bag"),stk=E.stacks(c.bag);stk.forEach(({id,n})=>{const k=c.bag.indexOf(id),it=R.ITEMS[id],fitsSel=sel&&sel.slot&&fits(id,sel.slot),b=el("button","s4sq"+(sel&&sel.bag===k?" sel":"")+(fitsSel?(R.canEquip(c,id,sel.slot)?" ok":" no"):""));b.dataset.bagi=k;b.dataset.item=id;
-  b.dataset.n=n;b.appendChild(itemIc(id,"big")||icon(it.slot));b.appendChild(el("span","s4sqn",it.n));if(n>1)b.appendChild(el("span","s5cnt","×"+n));b.addEventListener("click",e=>{e.preventDefault();if(sel&&sel.slot&&fits(id,sel.slot)){/* t2657u: a glowing bag item after picking a slot opens the same compare */if(R.canEquip(c,id,sel.slot))cmpPanel(c,i,id,sel.slot);else tryEquip(c,i,id,sel.slot);return;}sheetSel=sel&&sel.bag===k?null:{bag:k};charScreen(i);});grid.appendChild(b);});
+ const grid=el("div","s4bag"),stk=TAV.bagEntries(c);stk.forEach(({id,n,k,uid,copy})=>{const it=R.ITEMS[id],fitsSel=sel&&sel.slot&&fits(id,sel.slot),up=!!(copy&&(copy.rank>0||copy.sp)),b=el("button","s4sq"+(up?" upg":"")+(sel&&sel.bag===k?" sel":"")+(fitsSel?(R.canEquip(c,id,sel.slot)?" ok":" no"):""));b.dataset.bagi=k;b.dataset.item=id;if(uid)b.dataset.uid=String(uid);
+  b.dataset.n=n;b.appendChild(itemIc(id,"big")||icon(it.slot));b.appendChild(el("span","s4sqn",TAV.copyLabel(id,uid)));if(copy&&copy.rank>0)b.appendChild(el("span","s5upg","+"+copy.rank));if(n>1)b.appendChild(el("span","s5cnt","×"+n));b.addEventListener("click",e=>{e.preventDefault();if(sel&&sel.slot&&fits(id,sel.slot)){/* t2657u: a glowing bag item after picking a slot opens the same compare */if(R.canEquip(c,id,sel.slot))cmpPanel(c,i,id,sel.slot);else tryEquip(c,i,id,sel.slot);return;}sheetSel=sel&&sel.bag===k?null:{bag:k};charScreen(i);});grid.appendChild(b);});
  for(let k=stk.length;k<Math.max(12,Math.ceil(stk.length/6)*6);k++)grid.appendChild(el("div","s4sq empty"));
  colB.appendChild(info);colB.appendChild(grid);const wrap=el("div","s4cols");wrap.appendChild(colA);wrap.appendChild(colB);w.appendChild(wrap);}
 // t2437u Skeptic: taking off (or swapping out) HP gear at full HP left HP above the new max (223/218). Cap HP and MP after any gear change.
 function capVitals(c){c.hp=Math.min(c.hp,R.maxHp(c,hpMul()));c.mp=Math.min(c.mp,R.maxMp(c));}
-function tryEquip(c,i,id,s){if(R.equip(c,id,s)){capVitals(c);sheetSel=null;toast(c.name+" equipped "+R.ITEMS[id].n);}else toast(R.ITEMS[id].n+": your race or class can't use this");charScreen(i);}
+function tryEquip(c,i,id,s){if(R.equip(c,id,s)){syncCharUpg(c);capVitals(c);sheetSel=null;toast(c.name+" equipped "+R.ITEMS[id].n);}else toast(R.ITEMS[id].n+": your race or class can't use this");charScreen(i);}
 function equipScreen(i,pick){charScreen(i,pick);}
 function bagScreen(i){sheetSel=null;charScreen(i);}
 // t2441u: move items between party members' bags (journal > Inventory > Move items). Outside fights only.
@@ -536,7 +722,7 @@ function inFight(){return !!F||ui==="fight";}
 function moveItem(from,to,id,n){if(inFight())return {ok:false,msg:"Not during a fight."};const g=live&&live.party[from],r=live&&live.party[to];n=Math.floor(Number(n));
  if(!g||!r||from===to||!R.ITEMS[id]||!(n>=1))return {ok:false,msg:"Pick an item and who gets it."};const have=g.bag.filter(x=>x===id).length;if(have<n)return {ok:false,msg:g.name+" does not have that many."};
  if(R.bagWeight({bag:r.bag.concat(Array(n).fill(id))})>R.carryLimit(r))return {ok:false,msg:r.name+"'s bag is full."};
- for(let k=0;k<n;k++){g.bag.splice(g.bag.lastIndexOf(id),1);r.bag.push(id);}return {ok:true,msg:(n>1?n+" × ":"")+R.ITEMS[id].n+" moved to "+r.name+"."};}
+ for(let k=0;k<n;k++){const idx=g.bag.lastIndexOf(id);const sp=bagSplice(g,idx);bagPush(r,id,sp.uid);}return {ok:true,msg:(n>1?n+" × ":"")+R.ITEMS[id].n+" moved to "+r.name+"."};}
 function moveItems(st,back){if(inFight()){toast("Not during a fight.");return false;}if(!live)return false;if(st)mv=Object.assign({from:mv.from,id:null,n:1},st);if(back!==undefined)moveItems.back=back;
  if(!live.party[mv.from])mv={from:0,id:null,n:1};const w=page("move-items");w.classList.add("s5mv");w.appendChild(head("Move items",()=>{closeUI();if(moveItems.back)moveItems.back();}));
  if(live.party.length<2){w.appendChild(el("div","s4note","Only one hero in the party. Nobody to move items to yet."));return true;}
@@ -550,10 +736,10 @@ function moveItems(st,back){if(inFight()){toast("Not during a fight.");return fa
   const all=tapBtn("All",()=>{mv.n=have;moveItems();},"small");all.dataset.mvall="1";q.append(less,num,more,all);w.appendChild(q);}
  w.appendChild(el("div","s4lab","3. Give "+(mv.n>1?mv.n+" × ":"")+R.ITEMS[mv.id].n+" to:"));const tr=el("div","s5mvrow");
  live.party.forEach((m,j)=>{if(j===mv.from)return;const fits=R.bagWeight({bag:m.bag.concat(Array(mv.n).fill(mv.id))})<=R.carryLimit(m);const b=tapBtn(m.name+(m.hp>0?"":" (knocked out)")+(fits?"":" (bag full)"),()=>{const r=moveItem(mv.from,j,mv.id,mv.n);toast(r.msg);if(r.ok)mv={from:mv.from,id:c.bag.includes(mv.id)?mv.id:null,n:1};moveItems();},"small");b.dataset.mvto=j;if(!fits)b.classList.add("off");tr.appendChild(b);});w.appendChild(tr);return true;}
-function addLoot(id){for(const c of live.party)if(R.canCarry(c,id)){c.bag.push(id);return c.name;}return null;}
+function addLoot(id,uid=0){for(const c of live.party)if(R.canCarry(c,id)){bagPush(c,id,uid);return c.name;}return null;}
 // ---------- fights ----------
 let F=null,fx=[],turnI=0,fcv=null,fctx=null,raf=0,motionEnd=0;
-function startFight(mons,why){if(live){if(!Array.isArray(live.beasts))live.beasts=[];(mons||[]).forEach(m=>{const file=MON_FILE[m.n];if(file&&/^z[1-4]-/.test(file)&&!live.beasts.includes(file))live.beasts.push(file);});}F=new R.Fight(live.party,mons,live.diff,(live.seed+(++fightNo)*7919)|0);F.why=why;{const q=S.state&&S.state();F.bgv=q?((q.x*7+q.y*13+(why==="room"?3:0))%6+6)%6:fightNo%6;}FIGHT_ART.forEach(u=>spr(u.slice(11,-4)));turnI=0;nextAlive();fx=[];deaths=[];deathDone.clear();motionEnd=0;openUI("fight");ov.innerHTML="";ov.dataset.result="";
+function startFight(mons,why){if(live){syncAllUpg();if(!Array.isArray(live.beasts))live.beasts=[];(mons||[]).forEach(m=>{const file=MON_FILE[m.n];if(file&&/^z[1-4]-/.test(file)&&!live.beasts.includes(file))live.beasts.push(file);});}F=new R.Fight(live.party,mons,live.diff,(live.seed+(++fightNo)*7919)|0);F.why=why;{const q=S.state&&S.state();F.bgv=q?((q.x*7+q.y*13+(why==="room"?3:0))%6+6)%6:fightNo%6;}FIGHT_ART.forEach(u=>spr(u.slice(11,-4)));turnI=0;nextAlive();fx=[];deaths=[];deathDone.clear();motionEnd=0;openUI("fight");ov.innerHTML="";ov.dataset.result="";
  const w=el("div","s4fight");const top=el("div","s4stage");fcv=el("canvas");fcv.id="fcv";top.appendChild(fcv);const log=el("div","s4log","");log.id="flog";top.appendChild(log);w.appendChild(top);
  const bot=el("div","s4fbot");bot.id="fbot";const en=el("div","s4enemies");en.id="fen";bot.appendChild(en);const pr=el("div","s4party");pr.id="fparty";bot.appendChild(pr);const mn=el("div","s4menu");mn.id="fmenu";bot.appendChild(mn);w.appendChild(bot);
  ov.appendChild(w);fctx=fcv.getContext("2d");sizeF();say(mons.map(m=>m.n).join(", ")+" appear!");drawMenu();h6("fightStart");cancelAnimationFrame(raf);raf=requestAnimationFrame(loop);}
@@ -606,7 +792,9 @@ function pointsReminder(){if(!live)return "";const w=live.party.filter(c=>points
  return w.map(c=>c.name+" has "+pointsLeft(c)+" stat point"+(pointsLeft(c)>1?"s":"")).join(", ")+" to spend. Tap Party to spend them.";}
 function endFight(){const aftermath=live.party.map(c=>({hp:c.hp,maxHp:R.maxHp(c,hpMul())}));const mn=$("fmenu"),how=F.over;closeBranch();const fe=$("fen");if(fe)fe.style.display="none";
  if(how==="win"){const rw=F.rewards((live.seed^fightNo*31)>>>0);live.gold+=rw.gold;const ups=[];live.party.forEach(c=>{if(c.hp>0){const pp0=R.picksPending(c),g=R.gainXp(c,rw.xp,hpMul());if(g.length)ups.push(c.name+" reached level "+c.lvl+"! HP and MP fully restored."+(R.picksPending(c)>pp0?" Skill pick ready!":""));}});wakeKO();
-  const jn=rw.junk.concat(E.drops(F.m[0].zone,(live.seed^fightNo*131)>>>0)).map(id=>{const who=addLoot(id);return {id,t:R.ITEMS[id].n+(who?"":" (no room, left behind)")};});
+  const fZone=F.m[0].zone,dropsAll=rw.junk.concat(E.drops(fZone,(live.seed^fightNo*131)>>>0));
+   if(fZone>=2&&fZone<=5){live.rarePity=live.rarePity||{"2":0,"3":0,"4":0,"5":0};const rr=E.rareRoll(fZone,(live.seed^fightNo*257)>>>0,live.rarePity[String(fZone)]||0);live.rarePity[String(fZone)]=rr.pity;if(rr.rare)dropsAll.push(rr.rare);}
+   const jn=dropsAll.map(id=>{const who=addLoot(id);return {id,t:R.ITEMS[id].n+(who?"":" (no room, left behind)")};});
   mn.appendChild(el("div","s4win","Victory!"));const bossWon=F.m.some(m=>m.boss);const b=tapBtn("Continue",()=>{F=null;closeUI();if(bossWon)h6("bossWon");else h6("fightContinue",aftermath);},"s4go small");b.id="fdone";mn.appendChild(b);
   {const nt=el("div","s4note","+"+rw.xp+" XP   +"+rw.gold+" gold"+(jn.length?"   Found: ":""));/* t2476u: each found item with its icon; same text as before */jn.forEach((x,k)=>{const sp=el("span","s4loot",x.t+(k<jn.length-1?", ":""));sp.dataset.loot=x.id;withIc(sp,x.id);nt.appendChild(sp);});mn.appendChild(nt);}if(ups.length){mn.appendChild(el("div","s4note glowt",ups.join(". ")));lvlPopup(ups);}tickBuffs();ov.dataset.result="win";}
  else if(how==="lose"){ov.dataset.result="lose";setTimeout(()=>{if(F&&F.over==="lose")lossLoad();},0);}
@@ -626,7 +814,8 @@ const FIGHT_ART=Object.values(MON_FILE).concat(["human-warrior","human-rogue","h
 const SPR={};function spr(n){let im=SPR[n];if(!im){im=new Image();im.src="art6/fight/"+n+".png";SPR[n]=im;}return im.complete&&im.naturalWidth?im:null;}
 // sprite key is the monster name (kind alone repeats across zones); fallback by (zone,kind)
 function monKey(m){if(m.boss)return "boss-golem";return MON_FILE[m.n]||MON_FILE[(R.MONSTERS[m.zone]||[])[m.kind]]||"z1-rat";}
-function heroKey(c){const r=c.race==="human"||!c.race?"human":c.race,k="p-"+r+"-"+c.cls;return FIGHT_ART.includes("art6/fight/"+k+".png")?k:"p-human-"+c.cls;}
+function artCls(cls){return cls==="knight"||cls==="berserker"?"warrior":cls;}/* WO-SA-CS-CLASS-LOCK: Knight/Berserker use the warrior fight art (BALANCE.md 1.5) */
+function heroKey(c){const r=c.race==="human"||!c.race?"human":c.race,k="p-"+r+"-"+artCls(c.cls);return FIGHT_ART.includes("art6/fight/"+k+".png")?k:"p-human-"+artCls(c.cls);}
 // layout: feet point + fit box (fractions of the canvas) per pack size; Iron Golem fills most of the left half
 const SLOTS={1:[[.3,.86,.56,.40]],2:[[.2,.70,.40,.30],[.43,.93,.42,.30]],3:[[.17,.66,.33,.24],[.45,.78,.34,.24],[.22,.95,.34,.24]],4:[[.16,.66,.30,.20],[.45,.74,.30,.20],[.19,.88,.30,.20],[.47,.97,.30,.20]]};
 function fitBox(im,bw,bh){if(!im)return[bw*.8,bh*.8];const k=Math.min(bw/im.naturalWidth,bh/im.naturalHeight);return[im.naturalWidth*k,im.naturalHeight*k];}
@@ -798,7 +987,7 @@ S.afterStep=rid=>{if(!live)return;s5init();live.steps++;checkSpoil();updHere();c
  if(R.isSavePoint(M,p.x,p.y)&&seamTav(p.x,p.y)<0){const t=M.taverns.findIndex(c=>c[0]===p.x&&c[1]===p.y);let joined="";
   if(t>=0){live.lastTav={t,x:p.x,y:p.y,f:p.f};/* t2759u rope */clearMealBuffs();/* t2778u */h6("reachedTavern",t);const def=R.companionFor(t,live.party,h6("plan"));if(def){const c=R.makeCompanion(def,R.partyLevel(live.party));live.party.push(c);joined=c.name+" joined the party! ";h6("joined",c,t);}}
   /* t3335u item 3: no save on arrival (tavern or camp); a tavern saves only from the leave picker, a camp from its Save tab (1 tent) */const said=joined+(joined&&pointsReminder()?pointsReminder()+" ":"")+(t>=0?"Welcome to "+placeName(p.x,p.y)+".":"You reached "+placeName(p.x,p.y)+". Rest, cook, craft or save here (saving uses 1 tent).");if(joined)remind(said);else toast(said);/* t2437u QA: the join + points reminder shows after the join scene */updBtn();updHere();
-  /* t2530u/t2551u: stepping on a camp circle (Safe post) opens the camp tabs; still no auto-save */if(t<0){const k=campIdx(p.x,p.y);if(k>=0&&!ui)campScreen(k);}return;}
+  /* t2530u/t2551u: stepping on a camp circle (Safe post) opens the camp tabs; still no auto-save */if(t<0){const k=campIdx(p.x,p.y);if(k>=0&&!ui){campScreen(k);campArrive(k);}}return;}
  if(S.panelOpen()||(S.storyOpen&&S.storyOpen()))return; // first entry into a room: the room itself decides (see onRoomOpen)
  const hide=window.SOTA_GEAR?window.SOTA_GEAR.hideMode(live.hide):null;if(hide==="pass")return; /* t2759u hide smell pass: no random fights (monster doors fight in onRoomOpen) */
  const stinky=live.stink>0;if(stinky)live.stink--; // t2342u failed craft: monsters smell the party
@@ -824,7 +1013,7 @@ function treasurePanel(l){const found=[],pending=l.items.slice();
    if(!canMakeRoom){w.appendChild(el("div","s4note","Too heavy. Even an empty bag cannot hold it. You can only leave it."));return;}
    w.appendChild(el("div","s4lab","Drop something to make room"));w.appendChild(el("div","s4note","Dropped items are gone. No gold."));
    live.party.forEach((c,ci)=>{if(!c.bag.length)return;w.appendChild(el("div","s4lab",c.name));E.stacks(c.bag).forEach(({id:drop,n})=>{
-    const b=tapBtn("Drop 1 "+R.ITEMS[drop].n+(n>1?" ("+n+")":""),()=>{const k=c.bag.indexOf(drop);if(k<0)return;c.bag.splice(k,1);gone(drop);if(drop==="tent"&&!hasTent())live.tentWear=0;tryFit();draw();},"wide");b.dataset.chestdrop=ci;b.dataset.chestitem=drop;withIc(b,drop);w.appendChild(b);
+    const b=tapBtn("Drop 1 "+R.ITEMS[drop].n+(n>1?" ("+n+")":""),()=>{const k=c.bag.indexOf(drop);if(k<0)return;bagSplice(c,k);gone(drop);if(drop==="tent"&&!hasTent())live.tentWear=0;tryFit();draw();},"wide");b.dataset.chestdrop=ci;b.dataset.chestitem=drop;withIc(b,drop);w.appendChild(b);
    });});return;
   }
   if(found.some(f=>f.who))w.appendChild(el("div","s4note dim","Race and class limits still apply. Keep it for a companion, or sell at a tavern."));w.appendChild(tapBtn("Continue",closeUI,"s4go small"));
@@ -840,13 +1029,29 @@ S.onRoomRevisit=id=>{if(!live||ui||localStorage.getItem(DEV_NOFIGHT)==="1")retur
 // ================= Stage 5: economy, shops, cooking, tent =================
 const E=window.ECON;
 function s5init(){if(!live)return;if(live.steps==null)live.steps=0;live.fresh=live.fresh||{};live.recipes=live.recipes||{};if(live.tentWear==null)live.tentWear=0;cleanDishMixes();}
+// ---- WO-SA-TAVERN-ECONOMY helpers (Jeremy t3278u) ----
+function maybeMigrateEcon(L){if(L&&S.rpg&&typeof S.rpg.migrateEconomy==="function")S.rpg.migrateEconomy(L);}
+function ensureCopies(){s5init();maybeMigrateEcon(live);live.gearCopies=live.gearCopies||{next:1,list:[]};if(!Array.isArray(live.gearCopies.list))live.gearCopies.list=[];if(!(live.gearCopies.next>=1))live.gearCopies.next=1;return live.gearCopies;}
+function nextCopyUid(){const gc=ensureCopies();if(S.rpg&&typeof S.rpg.econNextUid==="function"){const u=S.rpg.econNextUid();if(u>0)return u;}/* pending Storage */return gc.next++;}
+function copyByUid(uid){if(!uid||!live||!live.gearCopies||!Array.isArray(live.gearCopies.list))return null;return live.gearCopies.list.find(x=>x.uid===uid)||null;}
+function bagPush(c,id,uid=0){c.bag.push(id);if(Array.isArray(c.bagUid)){while(c.bagUid.length<c.bag.length-1)c.bagUid.push(0);c.bagUid.push(uid|0);}else if(uid){c.bagUid=new Array(c.bag.length-1).fill(0);c.bagUid.push(uid|0);}}
+function bagSplice(c,k){const id=c.bag.splice(k,1)[0];let uid=0;if(Array.isArray(c.bagUid)){while(c.bagUid.length<c.bag.length+1)c.bagUid.push(0);uid=c.bagUid.splice(k,1)[0]|0;}return {id,uid};}
+function syncCharUpg(c){if(!c||!c.equip)return;const upg={};let any=false;for(const s of R.SLOTS){const id=c.equip[s],u=c.equipUid&&(c.equipUid[s]|0);if(!id||!u)continue;const cp=copyByUid(u);if(!cp||(!(cp.rank>0)&&!cp.sp))continue;const def=E.UPG_DEF&&E.UPG_DEF[cp.id];upg[s]={rank:cp.rank|0,sp:cp.sp||null,stat:def?def.stat:null,bonus:def?E.rankBonus(cp.id,cp.rank,def.stat):0};any=true;}if(any)c.upg=upg;else if(c.upg)delete c.upg;}
+function syncAllUpg(){if(!live||!Array.isArray(live.party))return;live.party.forEach(syncCharUpg);}
+function buildPoolNeed(q,partsPool,partsCount,junkPool,junkCount,foodPool,food){
+ const need={};
+ const takePool=(pool,cnt)=>{let left=cnt|0;for(const id of pool){if(left<=0)break;const avail=(q[id]||0)-(need[id]||0);if(avail>0){const d=Math.min(avail,left);need[id]=(need[id]||0)+d;left-=d;}}return left===0;};
+ if(partsCount>0&&!takePool(partsPool,partsCount))return {ok:false,reason:"parts"};
+ if(junkCount>0&&!takePool(junkPool,junkCount))return {ok:false,reason:"junk"};
+ if(food>0&&!takePool(foodPool,food))return {ok:false,reason:"food"};
+ return {ok:true,need};}
 function haveN(id){return live.party.reduce((t,c)=>t+c.bag.filter(x=>x===id).length,0);}
 function gone(id){const q=live.fresh&&live.fresh[id];if(q&&q.length)q.shift();}
-function takeOne(id){for(let i=live.party.length-1;i>=0;i--){const c=live.party[i],k=c.bag.lastIndexOf(id);if(k>=0){c.bag.splice(k,1);gone(id);return c;}}return null;}
+function takeOne(id){for(let i=live.party.length-1;i>=0;i--){const c=live.party[i],k=c.bag.lastIndexOf(id);if(k>=0){bagSplice(c,k);gone(id);return c;}}return null;}
 function giveDish(id){const who=addLoot(id);if(who){s5init();(live.fresh[id]=live.fresh[id]||[]).push(live.steps+E.SPOIL_STEPS);live.fresh[id].sort((a,b)=>a-b);}return who;}
 function freshLeft(id){const q=live.fresh&&live.fresh[id];return q&&q.length?q[0]-live.steps:null;}
 // cooked food spoils: each dish keeps for SPOIL_STEPS steps. Oldest copy goes first.
-function checkSpoil(){s5init();const out=[];for(const id in live.fresh){const q=live.fresh[id];while(q.length&&q[0]<=live.steps){q.shift();for(const c of live.party){const k=c.bag.lastIndexOf(id);if(k>=0){c.bag.splice(k,1);out.push(R.ITEMS[id].n);break;}}}}if(out.length)toast(out.join(", ")+" spoiled");return out;}
+function checkSpoil(){s5init();const out=[];for(const id in live.fresh){const q=live.fresh[id];while(q.length&&q[0]<=live.steps){q.shift();for(const c of live.party){const k=c.bag.lastIndexOf(id);if(k>=0){bagSplice(c,k);out.push(R.ITEMS[id].n);break;}}}}if(out.length)toast(out.join(", ")+" spoiled");return out;}
 function seamTav(x,y){return S.seamTavernAt?S.seamTavernAt(x,y):-1;}
 // t2564u: a tap that ends a talk must not fall through to the tavern buttons under the dialogue box. The talk closes on pointerdown,
 // so the same tap's click lands on whatever is below (Zone 1 / Shop / Zone 2) and kicked the player out to the save picker. Swallow
@@ -894,30 +1099,74 @@ function partyMeal(id){const it=R.ITEMS[id],d=E.dish(it.dish),fx=d.fx,b=mealBuff
 function clearMealBuffs(){if(live)live.party.forEach(c=>{if(c.buff&&c.buff.meal)delete c.buff;});}
 /* t2778u: old saves stored a dish buff as {str,sta,f,n} counting down by fights. Keep it as a meal buff (until the next meal or a tavern). */
 function migrateMealBuffs(L){if(!L||!Array.isArray(L.party))return 0;let n=0;L.party.forEach(c=>{const b=c&&c.buff;if(!b||b.meal||!(b.f>0))return;const EC=window.ECON/* runs at boot, before const E */,d=EC&&EC.DISHES&&EC.DISHES.find(x=>x.n===b.n);if(!d||!mealBuffOf(d))return;c.buff={str:b.str||0,sta:b.sta||0,n:b.n,meal:"d_"+d.id};n++;});return n;}
-function eatFrom(c,k){const id=c.bag[k];c.bag.splice(k,1);gone(id);eatDish(c,id);toast((R.ITEMS[id].slot==="dish"?"The party ate ":c.name+" ate ")+R.ITEMS[id].n);}
+function eatFrom(c,k){const id=c.bag[k];bagSplice(c,k);gone(id);eatDish(c,id);toast((R.ITEMS[id].slot==="dish"?"The party ate ":c.name+" ate ")+R.ITEMS[id].n);}
 // cooking: the ingredients are always used up. Only a right mix makes a dish and teaches the recipe.
-function cookTry(ings,where){if(!ings.length||!ings.every(x=>haveN("i_"+x)>=ings.filter(y=>y===x).length))return {err:"missing"};
- const d=E.cook(ings);if(d&&!live.party.some(c=>R.canCarry(c,"d_"+d.id)))return {err:"heavy"};ings.forEach(x=>takeOne("i_"+x));
- if(!d)return {fail:true};if(campVisit&&(!where||where==="c"+campVisit.k)){campVisit.cooked=true;campVisit.meal=d;}giveDish("d_"+d.id);const learnt=!live.recipes[d.id];if(learnt)live.recipes[d.id]="earned";
- const p=S.state(),t=where?where[0]==="t"?+where.slice(1):-1:tavIdx(p.x,p.y);if(t>=0)h6("craft","food",t);
+function cookTry(ings,where,src){s5init();ings=(ings||[]).filter(Boolean);const fromStock=src&&src.kind==="stock";
+ if(!ings.length)return {err:"missing"};
+ const d=E.cook(ings);
+ if(fromStock){
+  const q=shopCounts(src.t|0),need=E.countOf(ings.map(x=>"i_"+x));
+  if(!Object.keys(need).every(id=>(q[id]||0)>=need[id]))return {err:"missing"};
+  if(d&&!live.party.some(c=>R.canCarry(c,"d_"+d.id)))return {err:"heavy"};
+  if(!E.stockTake(q,need))return {err:"missing"};
+ }else{
+  if(!ings.every(x=>haveN("i_"+x)>=ings.filter(y=>y===x).length))return {err:"missing"};
+  if(d&&!live.party.some(c=>R.canCarry(c,"d_"+d.id)))return {err:"heavy"};
+  ings.forEach(x=>takeOne("i_"+x));
+ }
+ if(!d)return {fail:true};if(!fromStock&&campVisit&&(!where||where==="c"+campVisit.k)){campVisit.cooked=true;campVisit.meal=d;}giveDish("d_"+d.id);const learnt=!live.recipes[d.id];if(learnt)live.recipes[d.id]="earned";
+ const p=S.state(),t=fromStock?(src.t|0):(where?where[0]==="t"?+where.slice(1):-1:tavIdx(p.x,p.y));if(t>=0)h6("craft","food",t);
  return {dish:d,learnt};}
-// Saved per-tavern consumables: base 3 each, no timed restock. Each sold
-// part/junk/ingredient produces exactly one ration and one potion here only.
-function shopCounts(t=0){s5init();live.tavernStock=live.tavernStock||{};const q=live.tavernStock[t]=live.tavernStock[t]||{};
- ["ration","potion","ether","salts"].concat(E.stock(t).ing).forEach(id=>{if(q[id]==null)q[id]=3;});return q;}
-function buy(id,t=0){const q=shopCounts(t);if(q[id]===0){toast("Out of stock");return false;}const p=E.price(id);if(live.gold<p){toast("Not enough gold");return false;}const who=addLoot(id);if(!who){toast("Nobody can carry that");return false;}live.gold-=p;if(q[id]!=null)q[id]--;toast("Bought "+R.ITEMS[id].n+" ("+who+")");h6("shop");return true;}
+// WO-SA-TAVERN-ECONOMY: per-tavern stock seeded from E.stockStart(t); cap 30; turn-in refills stock, sell never changes h.
+function shopCounts(t=0){s5init();maybeMigrateEcon(live);live.tavernStock=live.tavernStock||{};const q=live.tavernStock[t]=live.tavernStock[t]||{};
+ const start=E.stockStart(t);for(const id in start){if(q[id]==null)q[id]=start[id];}return q;}
+function buy(id,t=0){const q=shopCounts(t);if(q[id]===0){toast("Out of stock");return false;}const h=q[id]!=null?q[id]:3,p=E.dynBuy(id,h,t);if(live.gold<p){toast("Not enough gold");return false;}
+ if(!live.party.some(c=>R.canCarry(c,id))){toast("Nobody can carry that");return false;}
+ let uid=0;
+ if(/^s([1-4])_/.test(id)){const gc=ensureCopies();uid=nextCopyUid();gc.list.push({uid,id,tav:t,rank:0,sp:null});}
+ const who=addLoot(id,uid);if(!who){toast("Nobody can carry that");return false;}
+ live.gold-=p;if(q[id]!=null)q[id]--;toast("Bought "+R.ITEMS[id].n+" ("+who+")");h6("shop");return true;}
 function buyRecipe(did){const d=E.dish(did),p=E.RECIPE_PRICE[d.tier];if(live.recipes[did]){toast("You already know it");return false;}if(live.gold<p){toast("Not enough gold");return false;}live.gold-=p;live.recipes[did]="bought";toast("Recipe bought: "+d.n);h6("shop");return true;}
-function sell(ci,k,t=0){const c=live.party[ci],id=c.bag[k];if(id==null)return 0;const v=E.sellPrice(id);c.bag.splice(k,1);gone(id);if(id==="tent"&&!hasTent())live.tentWear=0;live.gold+=v;if(["part","junk","ing"].includes(R.ITEMS[id].slot)){const q=shopCounts(t);q.ration++;q.potion++;}toast("Sold "+R.ITEMS[id].n+" +"+v+" gold");return v;}
+function sell(ci,k,t=0){const c=live.party[ci],id=c&&c.bag[k];if(id==null)return 0;const q=shopCounts(t),h=q[id]!=null?q[id]:0,v=E.dynSell(id,h);bagSplice(c,k);gone(id);if(id==="tent"&&!hasTent())live.tentWear=0;live.gold+=v;toast("Sold "+R.ITEMS[id].n+" +"+v+" gold");return v;}
+function turnIn(ci,k,t=0){const c=live&&live.party[ci],id=c&&c.bag[k];if(id==null)return {ok:false,reason:"missing"};
+ if(!E.isTurnInItem(id))return {ok:false,reason:"not_accepted",id};
+ const q=shopCounts(t),h=q[id]||0;
+ if(h+1>E.stockCap){toast("Stock full ("+E.stockCap+"/"+E.stockCap+").");return {ok:false,reason:"full",id,h};}
+ bagSplice(c,k);gone(id);q[id]=h+1;toast("Turned in "+R.ITEMS[id].n+" (stock "+q[id]+")");return {ok:true,id,h:q[id]};}
+function upgradeRank(uid,t=0){s5init();maybeMigrateEcon(live);const copy=copyByUid(uid);if(!copy)return {ok:false,reason:"not_found"};
+ const plan=E.upgradePlan(copy,t);if(plan.reason)return {ok:false,reason:plan.reason};
+ if(!plan.nextRank)return {ok:false,reason:"max_rank"};
+ if(live.gold<plan.gold){toast("Not enough gold");return {ok:false,reason:"gold"};}
+ const q=shopCounts(t),bn=buildPoolNeed(q,plan.partsPool,plan.partsCount,plan.junkPool,plan.junkCount,plan.foodPool,plan.food);
+ if(!bn.ok){toast("Tavern stock short ("+bn.reason+")");return {ok:false,reason:bn.reason};}
+ if(!E.stockTake(q,bn.need))return {ok:false,reason:"stock"};
+ live.gold-=plan.gold;copy.rank=plan.nextRank;syncAllUpg();toast(R.ITEMS[copy.id].n+" upgraded to +"+copy.rank);return {ok:true,copy};}
+function upgradeSpecial(uid,t=0,sp){s5init();maybeMigrateEcon(live);const copy=copyByUid(uid);if(!copy)return {ok:false,reason:"not_found"};
+ if(copy.sp)return {ok:false,reason:"has_special"};
+ const plan=E.upgradePlan(copy,t);if(plan.reason)return {ok:false,reason:plan.reason};
+ const spec=(plan.specials||[]).find(x=>x.id===sp);if(!spec)return {ok:false,reason:"bad_special"};
+ if(live.gold<spec.gold){toast("Not enough gold");return {ok:false,reason:"gold"};}
+ const q=shopCounts(t);
+ if(!E.stockTake(q,{[spec.rare]:1})){toast("Missing "+spec.rareName+" in tavern stock");return {ok:false,reason:"rare"};}
+ live.gold-=spec.gold;copy.sp=sp;syncAllUpg();toast(R.ITEMS[copy.id].n+" gained "+spec.name);return {ok:true,copy};}
+function commission(id,t=0){s5init();maybeMigrateEcon(live);const meta=E.POTION_TIERS&&E.POTION_TIERS[id];
+ if(!meta||meta.prices[t]==null)return {ok:false,reason:"not_stocked"};
+ const q=shopCounts(t);if((q[id]||0)>0)return {ok:false,reason:"in_stock"};
+ const pr=E.tierPrice(id,t);if(live.gold<pr){toast("Not enough gold");return {ok:false,reason:"gold"};}
+ for(const k in meta.need){if((q[k]||0)<meta.need[k]){toast("Tavern stock short");return {ok:false,reason:"stock"};}}
+ if(!live.party.some(c=>R.canCarry(c,id))){toast("Nobody can carry that");return {ok:false,reason:"heavy"};}
+ if(!E.stockTake(q,meta.need))return {ok:false,reason:"stock"};
+ live.gold-=pr;const who=addLoot(id);toast("Ordered "+meta.n+" ("+who+")");return {ok:true,id,who,price:pr};}
 // tent build: parts + a crafter fee. The fee is paid in gold, or with spare parts/junk at their sell value (gold covers the rest)
 function tentNeed(){return Object.entries(E.TENT.parts).map(([id,n])=>({id,n,have:haveN(id)}));}
-function spareJunk(){const need=E.TENT.parts,out=[];live.party.forEach(c=>c.bag.forEach(id=>{const it=R.ITEMS[id];if(it&&(it.slot==="junk"||it.slot==="part"))out.push(id);}));
+function spareJunk(){const need=E.TENT.parts,out=[];live.party.forEach(c=>c.bag.forEach(id=>{const it=R.ITEMS[id];if(it&&!it.rare&&(it.slot==="junk"||it.slot==="part"))out.push(id);}));
  const keep={...need};const spare=[];out.forEach(id=>{if(keep[id]>0)keep[id]--;else spare.push(id);});return spare.sort((a,b)=>E.sellPrice(b)-E.sellPrice(a));}
 function buildTent(withJunk){if(!tentNeed().every(x=>x.have>=x.n)){toast("Missing parts");return false;}const pay=E.payFee(E.TENT.fee,live.gold,withJunk?spareJunk():[]);if(!pay){toast("Not enough gold for the fee");return false;}
  if(!live.party.some(c=>R.canCarry(c,"tent")))return false;Object.entries(E.TENT.parts).forEach(([id,n])=>{for(let j=0;j<n;j++)takeOne(id);});pay.parts.forEach(id=>takeOne(id));live.gold-=pay.gold;addLoot("tent");toast("Tent built! Fee: "+pay.gold+" gold"+(pay.parts.length?" + "+pay.parts.length+" junk":""));return true;}
 // ---- the place tab: small "‹ Tavern 2" / "‹ Camp 3" tab while standing there ----
 const here=el("button","ink s5here");here.id="s5here";document.body.appendChild(here);
 function updHere(){const p=S.state&&S.state();let t=-1,k=-1;if(live&&!ui&&p&&!(S.mapOpen&&S.mapOpen())&&!(S.puzzleOpen&&S.puzzleOpen())){t=tavIdx(p.x,p.y);k=t<0?campIdx(p.x,p.y):-1;/* here tab on both cells in front of a seam archway, and on every maze tavern cell */}const on=t>=0||k>=0;here.style.display=on?"block":"none";if(on){here.textContent="‹ "+(t>=0?"Tavern "+(t+1):"Camp "+(k+1));here.dataset.t=t;here.dataset.k=k;}}
-here.addEventListener("click",e=>{e.preventDefault();if(ui)return;const t=+here.dataset.t,k=+here.dataset.k;/* t3335u item 8: the here tab is the same arrival as a bump (join, meal reset, then the tavern) */if(t>=0)S.onArchBump(t);else if(k>=0)campScreen(k);});
+here.addEventListener("click",e=>{e.preventDefault();if(ui)return;const t=+here.dataset.t,k=+here.dataset.k;/* t3335u item 8: the here tab is the same arrival as a bump (join, meal reset, then the tavern) */if(t>=0)S.onArchBump(t);else if(k>=0){campScreen(k);campArrive(k);}});
 setInterval(updHere,400);
 // side tabs on a page: each opens a slide tree to its left
 function sideTabs(w,list){const box=el("div","s5tabs");list.forEach(([label,kids,fn,key])=>{const b=el("button","s4bi s5tab",(kids?"‹ ":"")+label);b.dataset.tab=key;b.addEventListener("click",e=>{e.preventDefault();e.stopPropagation();if(fn){fn();return;}slideTree.at=b;slideTree(kids(),0);slideTree.at=null;});box.appendChild(b);});w.appendChild(box);return box;}
@@ -931,7 +1180,290 @@ function keeperArt(i){const cv=document.createElement("canvas");cv.width=cv.heig
  g.fillStyle=hair;g.beginPath();g.ellipse(48,32,i===0?22:20,12,0,Math.PI,0);g.fill();if(i===2||i===3){g.fillRect(28,30,6,30);g.fillRect(62,30,6,30);}
  if(i===0){g.beginPath();g.moveTo(28,52);g.quadraticCurveTo(48,96,68,52);g.fill();}
  g.fillStyle="#0a0610";g.fillRect(39,44,4,4);g.fillRect(53,44,4,4);g.strokeStyle="#0a0610";g.lineWidth=3;g.strokeRect(1.5,1.5,93,93);return cv;}
-function stackList(ci,fn,filter){const c=live.party[ci];return E.stacks(c.bag).filter(s=>!filter||filter(s.id)).map(s=>({t:R.ITEMS[s.id].n+(s.n>1?" ×"+s.n:"")+" · "+E.sellPrice(s.id)+"g",d:{sell:s.id},fn:()=>fn(ci,c.bag.lastIndexOf(s.id))}));}
+// ---- WO-SA-TAVERN-UI: single I1/I2 adapter (calls real GL/ST functions when present; spec-exact stubs otherwise) ----
+const TAV=(function(){
+ const STOCK_CAP=30;
+ const POTION_TIERS={
+  p_gheal:{n:"Greater healing potion",slot:"use",w:0,v:12,heal:0.7,prices:{1:120,2:180,3:300},need:{i_moonleaf:1,i_sage:1,p_fang:1},fx:"Heals 70% HP"},
+  p_gmana:{n:"Greater mana potion",slot:"use",w:0,v:12,mp:0.8,prices:{1:120,2:180,3:300},need:{i_fish:1,i_sage:1,i_moonleaf:1},fx:"Restores 80% MP"},
+  p_grand:{n:"Grand elixir",slot:"use",w:0,v:20,heal:1,mp:1,prices:{2:300,3:480},need:{i_starfruit:1,i_firepepper:1,j_gem:1},fx:"Full HP & MP"},
+  p_grevive:{n:"Grand smelling salts",slot:"use",w:0,v:16,revive:0.5,battle:true,prices:{2:240,3:400},need:{i_moonleaf:1,p_feather:1,p_horn:1},fx:"Revives 50% HP (battle only)"}
+ };
+ const RARES={
+  r_briar_heart:{n:"Briar heart",slot:"rare",w:0.1,v:0,zone:2,tav:0},
+  r_moonlit_fang:{n:"Moonlit fang",slot:"rare",w:0.1,v:0,zone:3,tav:1},
+  r_griffin_talon:{n:"Griffin talon",slot:"rare",w:0.1,v:0,zone:4,tav:2},
+  r_golem_ember:{n:"Golem ember",slot:"rare",w:0.1,v:0,zone:5,tav:3}
+ };
+ const stubItems=[];
+ Object.entries(POTION_TIERS).forEach(([id,m])=>{if(!R.ITEMS[id]){R.ITEMS[id]={n:m.n,slot:m.slot,w:m.w,v:m.v,heal:m.heal,mp:m.mp,revive:m.revive,battle:m.battle};stubItems.push(id);}});
+ Object.entries(RARES).forEach(([id,m])=>{if(!R.ITEMS[id]){R.ITEMS[id]={n:m.n,slot:m.slot,w:m.w,v:0};stubItems.push(id);}});
+ const JUNK_IDS=["j_tooth","j_bone","j_scale","j_horn","j_gem"];
+ const MON_ING=["i_griffinegg","i_hydrascale","i_dragonmeat"];
+ const FINISHED=["ration","potion","ether","salts","p_gheal","p_gmana","p_grand","p_grevive"];
+ const TAV_PARTS=[["p_shard","p_hide","p_ear"],["p_shard","p_pelt","p_fang"],["p_feather","p_horn"],["p_dscale","p_claw"]];
+ const TAV_JUNK=[["j_bone","j_scale"],["j_scale","j_horn"],["j_horn","j_gem"],["j_gem"]];
+ const TAV_FOODS=[["i_herbs","i_egg","i_meat"],["i_sage","i_fish","i_fowl"],["i_moonleaf","i_firepepper","i_griffinegg"],["i_starfruit","i_hydrascale","i_dragonmeat"]];
+ const TAV_RARE=["r_briar_heart","r_moonlit_fang","r_griffin_talon","r_golem_ember"];
+ const UPG_GOLD={
+  s1_sword:[8,14,19,22],s1_dagger:[7,11,16,18],s1_bow:[8,14,19,22],s1_staff:[8,14,19,22],s1_vest:[8,14,19,22],s1_shield:[6,10,null,16],s1_cap:[6,10,null,16],
+  s2_sword:[30,48,72,84],s2_dagger:[25,40,60,70],s2_bow:[30,48,72,84],s2_staff:[30,48,72,84],s2_vest:[30,48,72,84],s2_shield:[21,34,51,59],s2_cap:[21,34,51,59],
+  s3_sword:[44,77,110,132],s3_dagger:[36,63,90,108],s3_bow:[44,77,110,132],s3_staff:[44,77,110,132],s3_vest:[44,77,110,132],s3_shield:[30,53,75,90],s3_cap:[30,53,null,90],
+  s4_sword:[158,263,350,402],s4_dagger:[135,225,300,345],s4_bow:[158,263,350,402],s4_staff:[158,263,350,402],s4_vest:[158,263,350,402],s4_shield:[108,180,240,276],s4_cap:[108,180,null,276]
+ };
+ const RANK_GAIN={
+  s1_sword:["ATK",1],s1_dagger:["ATK",1],s1_bow:["ATK",1],s1_staff:["MAG",1],s1_vest:["DEF",1],s1_shield:["DEF",1],s1_cap:["DEF",1],
+  s2_sword:["ATK",2],s2_dagger:["ATK",1],s2_bow:["ATK",2],s2_staff:["MAG",2],s2_vest:["DEF",1],s2_shield:["DEF",1],s2_cap:["DEF",1],
+  s3_sword:["ATK",2],s3_dagger:["ATK",2],s3_bow:["ATK",2],s3_staff:["MAG",2],s3_vest:["DEF",1],s3_shield:["DEF",2],s3_cap:["DEF",1],
+  s4_sword:["ATK",3],s4_dagger:["ATK",2],s4_bow:["ATK",3],s4_staff:["MAG",3],s4_vest:["DEF",2],s4_shield:["DEF",2],s4_cap:["DEF",2]
+ };
+ const SPECIALS={
+  S1:{id:"S1",name:"Staggering",desc:"12% chance to stagger 1 turn (blows ×0.80; no effect on the Iron Golem)",armour:false},
+  S2:{id:"S2",name:"Leeching",desc:"Heal 4% of damage dealt",armour:false},
+  S3:{id:"S3",name:"Keen",desc:"+6% crit on hits and spells",armour:false},
+  S4:{id:"S4",name:"Warding",desc:"15% chance incoming blow is reduced by 25% (armour only)",armour:true}
+ };
+ function isFinished(id){return FINISHED.includes(id);}
+ function isRare(id){return !!(RARES[id]||(R.ITEMS[id]&&R.ITEMS[id].slot==="rare"));}
+ function isDynamicSell(id){const it=R.ITEMS[id];if(!it||isRare(id))return false;return ["part","junk","ing"].includes(it.slot)||isFinished(id);}
+ function isTurnInOk(id){return isDynamicSell(id)||isRare(id);}
+ function mult(h){const hc=Math.max(0,Math.min(STOCK_CAP,Number(h)||0));return Math.max(0.5,Math.min(1.5,6/(hc+3)));}
+ function tierPrice(id,t){if(typeof E.tierPrice==="function")return E.tierPrice(id,t);return POTION_TIERS[id]&&POTION_TIERS[id].prices[t]||0;}
+ function tiersFor(t){return Object.keys(POTION_TIERS).filter(id=>POTION_TIERS[id].prices[t]!=null);}
+ function realStock(){return typeof E.stockStart==="function"||typeof E.dynSell==="function";}/* GL stock/pricing landed: shopCounts seeds, TAV must not */
+ function stockMap(t=0){
+  const q=shopCounts(t);
+  if(realStock())return q;
+  tiersFor(t).forEach(id=>{if(q[id]==null)q[id]=3;});
+  MON_ING.forEach(id=>{if(q[id]==null)q[id]=0;});
+  Object.keys(E.PARTS).forEach(id=>{if(q[id]==null)q[id]=(t>=2&&["p_silk","p_hide","p_shard"].includes(id))?3:0;});
+  JUNK_IDS.forEach(id=>{if(q[id]==null)q[id]=0;});
+  Object.keys(RARES).forEach(id=>{if(q[id]==null)q[id]=0;});
+  Object.keys(q).forEach(id=>{if(typeof q[id]==="number")q[id]=Math.max(0,Math.min(STOCK_CAP,q[id]));});
+  return q;
+ }
+ const FIN_SELL={ration:2,potion:4,ether:4,salts:7,p_gheal:12,p_gmana:12,p_grand:20,p_grevive:16};/* TE §3 / §9 sell bases */
+ function clampH(h){return Math.max(0,Math.min(STOCK_CAP,Math.floor(Number(h)||0)));}
+ function baseSell(id){if(isRare(id))return 0;if(FIN_SELL[id]!=null)return FIN_SELL[id];return E.sellPrice?E.sellPrice(id):(R.ITEMS[id]&&R.ITEMS[id].v||0);}
+ function dynSell(id,h){
+  if(typeof E.dynSell==="function")return E.dynSell(id,h);
+  if(isRare(id))return 0;/* stub value only (UP §3 sell 0g); the UI decides from the returned price, not from a rare rule */
+  const b=baseSell(id);
+  if(!isDynamicSell(id))return b;
+  return Math.max(1,Math.round(b*mult(clampH(h))));
+ }
+ function dynBuy(id,h,t=0){
+  if(POTION_TIERS[id])return tierPrice(id,t);
+  if(isFinished(id))return E.price(id);
+  const it=R.ITEMS[id];
+  if(it&&(it.slot==="ing"||it.slot==="part"||it.slot==="junk")){
+   if(typeof E.dynBuy==="function")return E.dynBuy(id,h);
+   const list=E.price(id)||(2*baseSell(id));
+   return Math.max(2*list,Math.round(2*list*mult(h)));
+  }
+  return E.price(id);
+ }
+ function ensureCopies(){s5init();live.gearCopies=live.gearCopies||{next:1,list:[]};if(!Array.isArray(live.gearCopies.list))live.gearCopies.list=[];return live.gearCopies;}
+ function copyByUid(uid){if(!uid||!live||!live.gearCopies||!Array.isArray(live.gearCopies.list))return null;return live.gearCopies.list.find(x=>x.uid===uid)||null;}
+ function isUpgraded(uid){const c=copyByUid(uid);return !!(c&&(c.rank>0||c.sp));}
+ function copyLabel(id,uid){const it=R.ITEMS[id];if(!it)return id;const c=copyByUid(uid);if(!c||(c.rank<=0&&!c.sp))return it.n;const sp=c.sp&&SPECIALS[c.sp]?SPECIALS[c.sp].name:c.sp;return it.n+(c.rank>0?" +"+c.rank:"")+(sp?" ("+sp+")":"");}
+ function bagUidAt(c,k){return c&&Array.isArray(c.bagUid)?(c.bagUid[k]|0):0;}
+ function equipUidAt(c,s){return c&&c.equipUid?(c.equipUid[s]|0):0;}
+ function tagBagItem(c,k,id,t){
+  const gc=ensureCopies();
+  c.bagUid=Array.isArray(c.bagUid)?c.bagUid:c.bag.map(()=>0);
+  while(c.bagUid.length<c.bag.length)c.bagUid.push(0);
+  let uid;
+  if(S.rpg&&typeof S.rpg.econNextUid==="function"){uid=S.rpg.econNextUid();if(!(uid>0))uid=gc.next++;}/* I3: Storage's single allocator when present */
+  else uid=gc.next++;
+  const cp={uid,id,tav:t,rank:0,sp:null};
+  gc.list.push(cp);
+  c.bagUid[k]=uid;
+  return cp;
+ }
+ function bagEntries(c){
+  const out=[],plain=new Map();
+  c.bag.forEach((id,k)=>{
+   const uid=bagUidAt(c,k),cp=uid?copyByUid(uid):null;
+   if(cp&&(cp.rank>0||cp.sp)){out.push({id,n:1,k,uid,copy:cp});return;}
+   if(!plain.has(id)){const e={id,n:1,k,uid:0,copy:null};plain.set(id,e);out.push(e);}
+   else plain.get(id).n++;
+  });
+  return out;
+ }
+ function findCopyHolder(uid){
+  if(!live||!Array.isArray(live.party))return null;
+  for(let ci=0;ci<live.party.length;ci++){
+   const c=live.party[ci];
+   if(c.equipUid){for(const s of R.SLOTS){if((c.equipUid[s]|0)===uid&&c.equip[s])return {ci,where:"equip",slot:s,name:c.name};}}
+   if(Array.isArray(c.bagUid)){const k=c.bagUid.indexOf(uid);if(k>=0&&c.bag[k])return {ci,where:"bag",k,name:c.name};}
+  }
+  return null;
+ }
+ function removeBagAt(c,k){
+  const id=c.bag[k];if(id==null)return null;
+  c.bag.splice(k,1);
+  if(Array.isArray(c.bagUid)&&c.bagUid.length>k)c.bagUid.splice(k,1);
+  return id;
+ }
+ function buyItem(id,t=0){
+  if(typeof buy==="function")return buy(id,t);/* WO-SA-PARTY-MERGE: real GL buy (dynamic price, stock, shop-gear copy uid via Storage's econNextUid) */
+  const q=stockMap(t);
+  if(q[id]===0){toast("Out of stock");return false;}
+  const p=dynBuy(id,q[id]!=null?q[id]:3,t);
+  if(live.gold<p){toast("Not enough gold");return false;}
+  const beforeLen=live.party.map(c=>c.bag.length);
+  const who=addLoot(id);
+  if(!who){toast("Nobody can carry that");return false;}
+  live.gold-=p;
+  if(q[id]!=null)q[id]=Math.max(0,q[id]-1);
+  if(R.ITEMS[id]&&R.ITEMS[id].shop){
+   const ci=live.party.findIndex((c,idx)=>c.bag.length>beforeLen[idx]);
+   if(ci>=0)tagBagItem(live.party[ci],live.party[ci].bag.length-1,id,t);
+  }
+  toast("Bought "+R.ITEMS[id].n+" ("+who+")");
+  h6("shop");
+  return true;
+ }
+ function sellItem(ci,k,t=0){
+  if(typeof E.dynSell==="function")return sell(ci,k,t);
+  const c=live.party[ci],id=c&&c.bag[k];if(id==null)return 0;
+  const q=stockMap(t);
+  const h=q[id]!=null?q[id]:0;
+  const v=dynSell(id,h);
+  if(!(v>0)){toast("You can't sell rares. Turn them in.");return 0;}
+  removeBagAt(c,k);
+  gone(id);
+  if(id==="tent"&&!hasTent())live.tentWear=0;
+  live.gold+=v;
+  toast("Sold "+R.ITEMS[id].n+" +"+v+" gold");
+  return v;
+ }
+ function turnIn(ci,k,t=0){
+  if(typeof window!=="undefined"&&typeof window.turnIn==="function")return window.turnIn(ci,k,t);
+  const c=live.party[ci],id=c&&c.bag[k];
+  if(id==null)return {ok:false,reason:"missing"};
+  if(!isTurnInOk(id))return {ok:false,reason:"not_accepted"};
+  const q=stockMap(t);
+  const h=q[id]||0;
+  if(h+1>STOCK_CAP){toast("Stock full (30/30).");return {ok:false,reason:"full",id,h};}
+  removeBagAt(c,k);
+  gone(id);
+  q[id]=h+1;
+  toast("Turned in "+R.ITEMS[id].n+" (Stock "+q[id]+"/"+STOCK_CAP+")");
+  return {ok:true,id,h:q[id]};
+ }
+ function poolSum(q,ids){return ids.reduce((s,id)=>s+(q[id]||0),0);}
+ function takeFromPool(q,ids,need){
+  if(poolSum(q,ids)<need)return false;
+  let left=need;
+  for(const id of ids){
+   if(left<=0)break;
+   const take=Math.min(q[id]||0,left);
+   q[id]=(q[id]||0)-take;
+   left-=take;
+  }
+  return true;
+ }
+ function upgradePlan(copy,t){
+  if(typeof E.upgradePlan==="function")return E.upgradePlan(copy,t);
+  if(!copy||!UPG_GOLD[copy.id])return {reason:"not_eligible"};
+  if(copy.tav!==t)return {reason:"wrong_tavern"};
+  const row=UPG_GOLD[copy.id],maxRanks=row[2]==null?2:3;
+  const it=R.ITEMS[copy.id],isArm=it&&["chest","offhand","helmet"].includes(it.slot);
+  const nextRank=copy.rank<maxRanks?copy.rank+1:null;
+  const gold=nextRank?row[nextRank-1]:0;
+  const partsCount=nextRank?(maxRanks===2?1:(nextRank===1?1:2)):0;
+  const junkCount=nextRank&&isArm&&nextRank>1?1:0;
+  const partsPool=TAV_PARTS[t]||[],junkPool=TAV_JUNK[t]||[],foodPool=TAV_FOODS[t]||[];
+  const need={};
+  if(partsCount)need._parts=partsCount;
+  if(junkCount)need._junk=junkCount;
+  if(nextRank)need._food=1;
+  const rareId=TAV_RARE[t],spGold=row[3];
+  const specials=copy.sp?[]:Object.values(SPECIALS).filter(s=>isArm?s.armour:!s.armour).map(s=>({id:s.id,name:s.name,desc:s.desc,gold:spGold,rare:rareId,rareName:R.ITEMS[rareId]?R.ITEMS[rareId].n:rareId}));
+  const gain=RANK_GAIN[copy.id]||["ATK",1];
+  return {nextRank,maxRanks,gold,need,food:nextRank?1:0,partsCount,partsPool,junkCount,junkPool,foodPool,gainStat:gain[0],gainPerRank:gain[1],specials};
+ }
+ function upgradeRank(uid,t){
+  if(typeof window!=="undefined"&&typeof window.upgradeRank==="function")return window.upgradeRank(uid,t);
+  const copy=copyByUid(uid);if(!copy)return {ok:false,reason:"not_found"};
+  const plan=upgradePlan(copy,t);if(plan.reason)return {ok:false,reason:plan.reason};
+  if(!plan.nextRank)return {ok:false,reason:"max_rank"};
+  const q=stockMap(t);
+  if(live.gold<plan.gold){toast("Not enough gold");return {ok:false,reason:"gold"};}
+  if(poolSum(q,plan.partsPool)<plan.partsCount){toast("Not enough parts in tavern stock");return {ok:false,reason:"parts"};}
+  if(plan.junkCount&&poolSum(q,plan.junkPool)<plan.junkCount){toast("Not enough junk in tavern stock");return {ok:false,reason:"junk"};}
+  if(poolSum(q,plan.foodPool)<plan.food){toast("Not enough zone food in tavern stock");return {ok:false,reason:"food"};}
+  live.gold-=plan.gold;
+  takeFromPool(q,plan.partsPool,plan.partsCount);
+  if(plan.junkCount)takeFromPool(q,plan.junkPool,plan.junkCount);
+  takeFromPool(q,plan.foodPool,plan.food);
+  copy.rank=plan.nextRank;
+  toast("Upgraded "+copyLabel(copy.id,copy.uid)+"!");
+  return {ok:true,copy};
+ }
+ function upgradeSpecial(uid,t,sp){
+  if(typeof window!=="undefined"&&typeof window.upgradeSpecial==="function")return window.upgradeSpecial(uid,t,sp);
+  const copy=copyByUid(uid);if(!copy)return {ok:false,reason:"not_found"};
+  if(copy.sp)return {ok:false,reason:"has_special"};
+  const plan=upgradePlan(copy,t);if(plan.reason)return {ok:false,reason:plan.reason};
+  const spec=(plan.specials||[]).find(x=>x.id===sp);if(!spec)return {ok:false,reason:"bad_special"};
+  const q=stockMap(t);
+  if(live.gold<spec.gold){toast("Not enough gold");return {ok:false,reason:"gold"};}
+  if((q[spec.rare]||0)<1){toast("Missing "+spec.rareName+" in tavern stock");return {ok:false,reason:"rare"};}
+  live.gold-=spec.gold;
+  q[spec.rare]--;
+  copy.sp=sp;
+  toast("Added "+spec.name+" to "+copyLabel(copy.id,copy.uid)+"!");
+  return {ok:true,copy};
+ }
+ function commission(id,t){
+  if(typeof window!=="undefined"&&typeof window.commission==="function")return window.commission(id,t);
+  const meta=POTION_TIERS[id];if(!meta||meta.prices[t]==null)return {ok:false,reason:"not_stocked"};
+  const q=stockMap(t);
+  if((q[id]||0)>0)return {ok:false,reason:"in_stock"};
+  const price=tierPrice(id,t);
+  if(live.gold<price){toast("Not enough gold");return {ok:false,reason:"gold"};}
+  for(const [k,n] of Object.entries(meta.need)){if((q[k]||0)<n){toast("Tavern stock short on "+(R.ITEMS[k]?R.ITEMS[k].n:k));return {ok:false,reason:"stock"};}}
+  const who=addLoot(id);if(!who){toast("Nobody can carry that");return {ok:false,reason:"heavy"};}
+  live.gold-=price;
+  for(const [k,n] of Object.entries(meta.need))q[k]-=n;
+  toast("Ordered "+meta.n+" ("+who+")");
+  return {ok:true,id,who,price};
+ }
+ function cookFromStock(ings,t){
+  if(cookTry.length>=3)return cookTry(ings,"t"+t,{kind:"stock",t});
+  if(!ings||ings.length<2)return {err:"missing"};
+  const q=stockMap(t),need={};
+  ings.forEach(x=>{const id="i_"+x;need[id]=(need[id]||0)+1;});
+  if(!Object.entries(need).every(([id,n])=>(q[id]||0)>=n))return {err:"missing"};
+  const d=E.cook(ings);
+  if(d&&!live.party.some(c=>R.canCarry(c,"d_"+d.id)))return {err:"heavy"};
+  Object.entries(need).forEach(([id,n])=>{q[id]-=n;});
+  if(!d)return {fail:true};
+  giveDish("d_"+d.id);
+  const learnt=!live.recipes[d.id];if(learnt)live.recipes[d.id]="earned";
+  return {dish:d,learnt};
+ }
+ function craftFromStock(ids,t){
+  if(craftTry.length>=2)return craftTry(ids,{kind:"stock",t});
+  ids=(ids||[]).filter(Boolean);
+  const q=stockMap(t),need=E.countOf(ids);
+  if(ids.length<2||ids.length>E.CRAFT_BOXES||!ids.every(craftable))return {err:"count"};
+  if(!Object.entries(need).every(([id,n])=>(q[id]||0)>=n))return {err:"missing"};
+  const cr=E.craftMatch(ids),dish=craftDish(ids);
+  if(cr&&!live.party.some(c=>R.canCarry(c,cr.out)))return {err:"heavy"};
+  if(dish&&!live.party.some(c=>R.canCarry(c,"d_"+dish.id)))return {err:"heavy"};
+  Object.entries(need).forEach(([id,n])=>{q[id]-=n;});
+  live.crafts=live.crafts||{};
+  if(cr){if(cr.out.startsWith("d_"))giveDish(cr.out);else addLoot(cr.out);const learnt=!live.crafts[cr.id];if(learnt)live.crafts[cr.id]="earned";return {craft:cr,kind:cr.id,item:cr.out,learnt};}
+  if(dish){giveDish("d_"+dish.id);const learnt=!live.recipes[dish.id];if(learnt)live.recipes[dish.id]="earned";return {craft:{id:dish.id,n:dish.n,out:"d_"+dish.id,dish:true},dish,kind:"ration",item:"d_"+dish.id,learnt};}
+  return {fail:"useless",kind:"useless",item:null};
+ }
+ return {STOCK_CAP,POTION_TIERS,RARES,SPECIALS,TAV_PARTS,TAV_JUNK,TAV_FOODS,TAV_RARE,stubItems,isFinished,isRare,isDynamicSell,isTurnInOk,tierPrice,tiersFor,stockMap,baseSell,dynSell,dynBuy,ensureCopies,copyByUid,isUpgraded,copyLabel,bagUidAt,equipUidAt,tagBagItem,bagEntries,findCopyHolder,buyItem,sellItem,turnIn,poolSum,upgradePlan,upgradeRank,upgradeSpecial,commission,cookFromStock,craftFromStock};
+})();
+function stackList(ci,fn,filter){const c=live.party[ci];return TAV.bagEntries(c).filter(s=>!filter||filter(s.id)).map(s=>({t:TAV.copyLabel(s.id,s.uid)+(s.n>1?" ×"+s.n:"")+" · "+E.sellPrice(s.id)+"g",d:{sell:s.id},fn:()=>fn(ci,s.uid?s.k:c.bag.lastIndexOf(s.id))}));}
 const WAIT_UPDATE="Please wait for update to continue.";
 const tavernLabels=t=>["Zone "+(t+1),"Shop","Zone "+(t+2)];
 function zoneOpen(z){const cap=S.contentCap;if(cap&&cap.isZoneOpen)return cap.isZoneOpen(z);
@@ -959,7 +1491,7 @@ function leaveTavern(t,z){if(hubBlocked())return false;if(!zoneOpen(z)){
   savePicker("save",closeUI,()=>tavernScreen(t,false),before,{leave:()=>{before();closeUI();}});return true;}
  savePicker("save",closeUI,()=>tavernScreen(t,false),null,{leave:closeUI});return true;}
 function tavernScreen(t,arrival=true){s5init();campVisit=null;const w=page("tavern");w.classList.add("s5scene","s5hub");w.style.backgroundImage='url("'+tavernBg(t)+'")';w.appendChild(head("Tavern "+(t+1)));
- const nav=el("div","s5hubnav");tavernLabels(t).forEach((label,i)=>{const b=tapBtn(label,()=>{if(hubBlocked()||hubGhostClick())return;if(i===1)buyScreen(t);else leaveTavern(t,i===0?t+1:t+2);},"small");b.dataset.hub=i;nav.appendChild(b);});w.appendChild(nav);
+ const nav=el("div","s5hubnav");tavernLabels(t).forEach((label,i)=>{const b=tapBtn(label,()=>{if(hubBlocked()||hubGhostClick())return;if(i===1)buyScreen(t);else leaveTavern(t,i===0?t+1:t+2);},"small");b.dataset.hub=i;nav.appendChild(b);});w.appendChild(nav);portraitDock();
  if(arrival){live.party.forEach(c=>{c.hp=R.maxHp(c,hpMul());c.mp=R.maxMp(c);});h6("ownerVisit",t);h6("tavern",t);}}
 /* t3335u item 3: leaving the shop goes straight back to the tavern (no save picker) */function leaveShop(t){tavernScreen(t,false);}
 // t2445u/t2452u/t2453u/t2454u scene framing. Story pictures end at the top of the dialogue box (--s6top).
@@ -988,6 +1520,10 @@ function frameScenes(){const d=$("s6d"),root=document.documentElement,W=innerWid
  const left=Math.round((x0+x1)/2-(g[0]+g[2])/2*S),top=Math.round(y0+Math.max(0,(y1-y0-gh*S)/2)-g[1]*S*OWNER_AR);
  w.style.setProperty("--ownS",Math.round(S)+"px auto");w.style.setProperty("--ownX",left+"px");w.style.setProperty("--ownY",top+"px");
  const R=q=>({l:left+q[0]*S,t:top+q[1]*S*OWNER_AR,r:left+q[2]*S,b:top+q[3]*S*OWNER_AR});
+ /* WO-SA-TAVERN-UI v2 (Hephaestus ask-k2k2j4): on shop sub-screens the content under the Gold line starts below the whole keeper
+    picture (art bottom = top + S*OWNER_AR), not only below the owner band, so no note, tab or row covers the scene art.
+    Only --ownBand (the Gold line's bottom margin) grows; the art size and position above are unchanged. */
+ if(sub){const artB=top+S*OWNER_AR,cur=parseFloat(w.style.getPropertyValue("--ownBand"))||0;w.style.setProperty("--ownBand",Math.max(cur,Math.round(artB+8-gb))+"px");}
  frameLast={owner:t,sub,face:R(f),body:R(g),area:{l:x0,t:y0,r:x1,b:y1},inset,art:{l:left,t:top,w:S,h:S*OWNER_AR}};return frameLast;}
 {let q=0;const go=()=>{if(q)return;q=requestAnimationFrame(()=>{q=0;frameScenes();});};addEventListener("resize",go);
  if(typeof MutationObserver==="function"&&document.body)new MutationObserver(go).observe(document.body,{subtree:true,childList:true,attributes:true,attributeFilter:["class","data-line"]});/* guarded: node test harnesses have no MutationObserver/Image */
@@ -996,23 +1532,198 @@ function shopPage(kind,t,title,back){const w=page(kind);w.classList.add("s5scene
  document.documentElement.classList.add("s5shop-open");w.appendChild(head(title,back));return w;}
 // Shop root Back and Done save, while subpages go up one screen.
 function buyScreen(t,line=true){s5init();const w=shopPage("buy",t,E.KEEPERS[t].name+" · Shop",()=>leaveShop(t));goldLine(w);
- sideTabs(w,[["Recipes",null,()=>shopList(t,"recipes"),"recipes"],["Food",null,()=>shopList(t,"food"),"food"],["Craft",null,()=>shopList(t,"craft"),"craft"],["Sell",null,()=>sellScreen(t),"sell"],["Done",null,()=>leaveShop(t),"done"]]);
+ sideTabs(w,[["Recipes",null,()=>shopList(t,"recipes"),"recipes"],["Food",null,()=>shopList(t,"food"),"food"],["Craft",null,()=>shopList(t,"craft"),"craft"],["Sell",null,()=>sellScreen(t),"sell"],["Upgrade",null,()=>upgradeScreen(t),"upgrade"],["Cook & Brew",null,()=>tavernCookScreen(t,"cook"),"kitchen"],["Done",null,()=>leaveShop(t),"done"]]);
  if(line)h6("owner",t,"STOCK");}
-function shopRow(w,label,data,fn,off){const o=el("button","s4opt s5row"+(off?" off":""));for(const k in data)o.dataset[k]=data[k];{const iid=data.buy||data.sell||(data.recipe&&(R.ITEMS["d_"+data.recipe]?"d_"+data.recipe:data.recipe))||(data.tentb?"tent":null);if(iid)withIc(o,iid);}/* t2476u */o.appendChild(el("span","s4on",label));o.addEventListener("click",e=>{e.preventDefault();fn();});w.appendChild(o);return o;}
+function shopRow(w,label,data,fn,off){const o=el("button","s4opt s5row"+(off?" off":""));for(const k in data)o.dataset[k]=data[k];{const iid=data.buy||data.sell||data.commission||(data.recipe&&(R.ITEMS["d_"+data.recipe]?"d_"+data.recipe:data.recipe))||(data.tentb?"tent":null);if(iid)withIc(o,iid);}/* t2476u */o.appendChild(el("span","s4on",label));o.addEventListener("click",e=>{e.preventDefault();fn();});w.appendChild(o);return o;}
 function shopList(t,kind){s5init();const st=E.stock(t),w=shopPage("shop-"+kind,t,{recipes:"Recipes",food:"Food",craft:"Craft"}[kind],()=>buyScreen(t,false));w.dataset.list=kind;goldLine(w);
- const q=shopCounts(t),item=id=>shopRow(w,R.ITEMS[id].n+" · "+E.price(id)+"g"+(q[id]!=null?" · Stock "+q[id]:""),{buy:id},()=>{buy(id,t);shopList(t,kind);},live.gold<E.price(id)||q[id]===0);
+ const q=TAV.stockMap(t),item=id=>{const pr=TAV.dynBuy(id,q[id]!=null?q[id]:3,t);return shopRow(w,R.ITEMS[id].n+" · "+pr+"g"+(q[id]!=null?" · Left "+q[id]:""),{buy:id},()=>{TAV.buyItem(id,t);shopList(t,kind);},live.gold<pr||q[id]===0);};
  if(kind==="recipes"){const l=E.recipesFor(t).filter(id=>!live.recipes[id]);if(!l.length)w.appendChild(el("div","s4note dim","You know all the recipes sold here."));
   l.forEach(id=>{const d=E.dish(id);shopRow(w,d.n+" · "+E.RECIPE_PRICE[d.tier]+"g",{recipe:id},()=>{buyRecipe(id);shopList(t,kind);},live.gold<E.RECIPE_PRICE[d.tier]);});}
- else if(kind==="food"){["ration","potion","ether","salts"].concat(st.ing).forEach(item);}
+ else if(kind==="food"){
+  ["ration","potion","ether","salts"].forEach(item);
+  const tiers=TAV.tiersFor(t);
+  if(tiers.length){
+   w.appendChild(el("div","s4lab","Potions"));
+   tiers.forEach(id=>{
+    const m=TAV.POTION_TIERS[id],pr=TAV.tierPrice(id,t),h=q[id]||0;
+    if(h>0){shopRow(w,m.n+" · "+pr+"g · Left "+h+" · "+m.fx,{buy:id},()=>{TAV.buyItem(id,t);shopList(t,kind);},live.gold<pr);}
+    else{
+     const needOk=Object.entries(m.need).every(([k,n])=>(q[k]||0)>=n),needTxt=Object.entries(m.need).map(([k,n])=>(R.ITEMS[k]?R.ITEMS[k].n:k)+" "+(q[k]||0)+"/"+n).join(" + ");
+     shopRow(w,"Order "+m.n+" · "+pr+"g · Left 0 ("+needTxt+")",{commission:id},()=>{TAV.commission(id,t);shopList(t,kind);},live.gold<pr||!needOk);
+    }
+   });
+  }
+  w.appendChild(el("div","s4lab","Ingredients"));
+  st.ing.forEach(item);
+ }
  else{w.appendChild(el("div","s4lab","Tent"));item("tent");shopRow(w,"‹ Build a tent from parts",{tentb:"1"},()=>tentScreen(t)).querySelector(".s4on").classList.add("s5more");
   w.appendChild(el("div","s4lab","Gear"));st.gear.forEach(item);/* t2793u: plain lockpick/rope off the shelf; worn gear stays */
   specialRows(w,t);
   if(st.parts.length){w.appendChild(el("div","s4lab","Parts"));st.parts.forEach(item);}
   w.appendChild(el("div","s4note dim","Dead warriors' gear is cheap but worse than new."));}}
-// Sell: lists only what the party carries (bags of every member), sold at the normal sell rules
-function sellScreen(t){s5init();const w=shopPage("sell",t,"Sell",()=>buyScreen(t,false));goldLine(w);let any=0;
- live.party.forEach((c,ci)=>{const s=E.stacks(c.bag);if(!s.length)return;w.appendChild(el("div","s4lab",c.name));s.forEach(x=>{any++;shopRow(w,R.ITEMS[x.id].n+(x.n>1?" ×"+x.n:"")+" · "+E.sellPrice(x.id)+"g",{sell:x.id,who:ci},()=>{sell(ci,c.bag.lastIndexOf(x.id),t);sellScreen(t);});});});
- if(!any)w.appendChild(el("div","s4note dim","The party carries nothing to sell."));w.appendChild(el("div","s4note dim","Parts and junk sell for their worth; other things for half."));}
+// Sell & Turn in: lists every party member's bag (upgraded copies separated), with dynamic sell price and stock turn-in.
+function sellScreen(t){s5init();const w=shopPage("sell",t,"Sell & Turn in",()=>buyScreen(t,false));goldLine(w);
+ const q=TAV.stockMap(t);
+ w.appendChild(el("div","s4note","Sell for gold, or turn in to fill the tavern's shelves."));
+ let any=0;
+ live.party.forEach((c,ci)=>{
+  const entries=TAV.bagEntries(c);if(!entries.length)return;
+  w.appendChild(el("div","s4lab",c.name));
+  entries.forEach(x=>{
+   any++;
+   const id=x.id,canTurn=TAV.isTurnInOk(id),h=q[id]!=null?q[id]:0;
+   const price=TAV.dynSell(id,h),noSell=!(price>0),bagIdx=x.uid?x.k:c.bag.lastIndexOf(id);
+   const card=el("div","s5txcard");
+   const top=el("div","s5txtop");
+   withIc(top,id);
+   top.appendChild(el("span","s5txname",TAV.copyLabel(id,x.uid)+(x.n>1?" ×"+x.n:"")));
+   if(canTurn)top.appendChild(el("span","s5txstk","Left "+h+"/"+TAV.STOCK_CAP));
+   card.appendChild(top);
+   const acts=el("div","s5txacts");
+   const sb=el("button","s4opt s5txbtn"+(noSell?" off":""),noSell?"Can't be sold":"Sell · "+price+"g");
+   sb.type="button";sb.dataset.sell=id;sb.dataset.who=String(ci);if(x.uid)sb.dataset.uid=String(x.uid);
+   sb.addEventListener("click",e=>{e.preventDefault();if(noSell){toast("You can't sell rares. Turn them in.");return;}TAV.sellItem(ci,bagIdx,t);sellScreen(t);});
+   acts.appendChild(sb);
+   if(canTurn){
+    const full=h>=TAV.STOCK_CAP;
+    const tb=el("button","s4opt s5txbtn s5turn"+(full?" off":""),full?"Shelves full":"Turn in");
+    tb.type="button";tb.dataset.turnin=id;tb.dataset.who=String(ci);
+    tb.addEventListener("click",e=>{e.preventDefault();TAV.turnIn(ci,bagIdx,t);sellScreen(t);});
+    acts.appendChild(tb);
+   }
+   card.appendChild(acts);
+   w.appendChild(card);
+  });
+ });
+ if(!any)w.appendChild(el("div","s4note dim","You have nothing to sell or turn in."));}
+// Upgrade tab: ranks and specials for gear bought at this tavern, drawing parts, junk, food and rares from tavern stock.
+function upgradeScreen(t){s5init();const w=shopPage("upgrade",t,"Upgrade",()=>buyScreen(t,false));goldLine(w);
+ const q=TAV.stockMap(t),gc=TAV.ensureCopies();
+ w.appendChild(el("div","s4note","Upgrade gear bought here. It uses what's on the shelves."));
+ const hereCopies=[],otherCopies=[];
+ gc.list.forEach(cp=>{const h=TAV.findCopyHolder(cp.uid);if(!h)return;if(cp.tav===t)hereCopies.push({cp,h});else otherCopies.push({cp,h});});
+ if(!hereCopies.length){
+  w.appendChild(el("div","s4note dim","You have no gear bought here in a bag or worn. Buy shop gear in Craft first."));
+ }
+ hereCopies.forEach(({cp,h})=>{
+  const plan=TAV.upgradePlan(cp,t);
+  const card=el("div","s5upcard");card.dataset.upgcopy=String(cp.uid);
+  const top=el("div","s5txtop");
+  withIc(top,cp.id);
+  top.appendChild(el("span","s5txname",TAV.copyLabel(cp.id,cp.uid)));
+  top.appendChild(el("span","s5txstk",(h.where==="equip"?"Equipped":"Bag")+" · "+h.name+" · "+cp.rank+"/"+plan.maxRanks));
+  card.appendChild(top);
+  if(plan.nextRank){
+   const pHave=TAV.poolSum(q,plan.partsPool),jHave=TAV.poolSum(q,plan.junkPool),fHave=TAV.poolSum(q,plan.foodPool);
+   const pNames=plan.partsPool.map(id=>R.ITEMS[id]?R.ITEMS[id].n:id).join("/");
+   const fNames=plan.foodPool.map(id=>R.ITEMS[id]?R.ITEMS[id].n:id).join("/");
+   const jNames=plan.junkPool.map(id=>R.ITEMS[id]?R.ITEMS[id].n:id).join("/");
+   const costs=el("div","s5upcosts");
+   costs.appendChild(el("div","s5upchip"+(live.gold>=plan.gold?" ok":" no"),"Gold "+plan.gold+"g"));
+   costs.appendChild(el("div","s5upchip"+(pHave>=plan.partsCount?" ok":" no"),"Parts "+plan.partsCount+" (Left "+pHave+": "+pNames+")"));
+   if(plan.junkCount)costs.appendChild(el("div","s5upchip"+(jHave>=plan.junkCount?" ok":" no"),"Junk "+plan.junkCount+" (Left "+jHave+": "+jNames+")"));
+   costs.appendChild(el("div","s5upchip"+(fHave>=plan.food?" ok":" no"),"Food "+plan.food+" (Left "+fHave+": "+fNames+")"));
+   card.appendChild(costs);
+   const canRank=live.gold>=plan.gold&&pHave>=plan.partsCount&&(!plan.junkCount||jHave>=plan.junkCount)&&fHave>=plan.food;
+   const rb=el("button","s4opt s5txbtn s5upbtn"+(canRank?"":" off"),"Upgrade to +"+plan.nextRank+" (+"+plan.gainPerRank+" "+plan.gainStat+") · "+plan.gold+"g");
+   rb.type="button";rb.dataset.upgrank=String(cp.uid);
+   rb.addEventListener("click",e=>{e.preventDefault();TAV.upgradeRank(cp.uid,t);upgradeScreen(t);});
+   card.appendChild(rb);
+  }else{
+   card.appendChild(el("div","s4sub","Fully upgraded (+"+cp.rank+" · +"+(cp.rank*plan.gainPerRank)+" "+plan.gainStat+")."));
+  }
+  if(cp.sp){
+   const spObj=TAV.SPECIALS[cp.sp];
+   card.appendChild(el("div","s5spdone","Special: "+(spObj?spObj.name+". "+spObj.desc:cp.sp)));
+  }else if(plan.specials&&plan.specials.length){
+   card.appendChild(el("div","s4sub","One special per item, any rank:"));
+   plan.specials.forEach(sp=>{
+    const rHave=q[sp.rare]||0,canSp=live.gold>=sp.gold&&rHave>=1;
+    const sb=el("button","s4opt s5spbtn"+(canSp?"":" off"));sb.type="button";sb.dataset.upgsp=cp.uid+":"+sp.id;
+    sb.appendChild(el("span","s5spname",sp.name+" · "+sp.gold+"g + 1 "+sp.rareName+" (Left "+rHave+")"));
+    sb.appendChild(el("span","s5spdesc",sp.desc));
+    sb.addEventListener("click",e=>{e.preventDefault();TAV.upgradeSpecial(cp.uid,t,sp.id);upgradeScreen(t);});
+    card.appendChild(sb);
+   });
+  }
+  w.appendChild(card);
+ });
+ if(otherCopies.length)w.appendChild(el("div","s4note dim",otherCopies.length+" piece"+(otherCopies.length===1?"":"s")+" bought at another tavern must be upgraded there."));}
+// Tavern Cook, Craft & Brew screen: draws ingredients/parts from this tavern's stock; also commissions out-of-stock potion tiers.
+let tavCookSel=[];
+function tavernCookScreen(t,mode="cook"){s5init();const w=shopPage("tavern-cook",t,"Cook & Brew",()=>{tavCookSel=[];buyScreen(t,false);});goldLine(w);
+ const q=TAV.stockMap(t);
+ const nav=el("div","s5subnav");
+ [["cook","Cook"],["craft","Brew & Craft"],["commission","Order"]].forEach(([k,lbl])=>{
+  const b=el("button","s4opt s5subtab"+(mode===k?" sel":""),lbl);b.type="button";b.dataset.submode=k;
+  b.addEventListener("click",e=>{e.preventDefault();tavernCookScreen(t,k);});nav.appendChild(b);
+ });
+ w.appendChild(nav);
+ if(mode==="cook"){
+  w.appendChild(el("div","s4note","Cook dishes from the tavern shelves. Pick 2 to 4 ingredients."));
+  const have=Object.keys(q).filter(id=>q[id]>0&&R.ITEMS[id]&&R.ITEMS[id].slot==="ing").sort((a,b)=>R.ITEMS[a].n.localeCompare(R.ITEMS[b].n));
+  const chips=el("div","s5chips");
+  have.forEach(id=>{
+   const x=id.slice(2),n=tavCookSel.filter(y=>y===x).length,b=el("button","s4bi s5chip"+(n?" sel":""),R.ITEMS[id].n+" ×"+q[id]+(n?" ("+n+")":""));
+   b.dataset.taving=x;withIc(b,id);
+   b.addEventListener("click",e=>{e.preventDefault();if(n<q[id]&&tavCookSel.length<4)tavCookSel.push(x);else tavCookSel=tavCookSel.filter(y=>y!==x);tavernCookScreen(t,"cook");});
+   chips.appendChild(b);
+  });
+  if(!have.length)chips.appendChild(el("div","s4note dim","No ingredients on the tavern shelves. Turn in ingredients first."));
+  w.appendChild(chips);
+  const cb=tapBtn("Cook a dish"+(tavCookSel.length?" ("+tavCookSel.map(x=>R.ITEMS["i_"+x].n).join(" + ")+")":""),()=>{
+   const r=TAV.cookFromStock(tavCookSel,t);tavCookSel=[];
+   if(r.err)toast(r.err==="heavy"?"Nobody can carry the dish":"The tavern is short on ingredients");
+   else if(r.fail)toast("That didn't work. The ingredients were used up.");
+   else toast("Cooked "+r.dish.n+" at the tavern"+(r.learnt?"! Recipe learned.":""));
+   tavernCookScreen(t,"cook");
+  },"small");cb.dataset.tavcook="1";if(tavCookSel.length<2)cb.disabled=true;
+  const row=el("div","s4row");row.appendChild(cb);w.appendChild(row);
+  const known=E.DISHES.filter(d=>live.recipes[d.id]);
+  if(known.length){
+   w.appendChild(el("div","s4lab","Known recipes"));
+   known.forEach(d=>{
+    const ok=d.ing.every(x=>(q["i_"+x]||0)>=d.ing.filter(y=>y===x).length);
+    const o=el("button","s4opt"+(ok?"":" off"));o.dataset.tavagain=d.id;
+    o.appendChild(el("span","s4on",d.n+" · "+d.ing.map(x=>R.ITEMS["i_"+x].n+" ("+(q["i_"+x]||0)+")").join(", ")));
+    o.addEventListener("click",e=>{e.preventDefault();if(!ok){toast("The tavern is short");return;}tavCookSel=d.ing.slice();tavernCookScreen(t,"cook");});
+    w.appendChild(o);
+   });
+  }
+ }else if(mode==="craft"){
+  w.appendChild(el("div","s4note","Brew potions and craft items from the tavern shelves."));
+  E.CRAFTS.forEach(cr=>{
+   const ids=E.needList(cr.need),ok=Object.entries(cr.need).every(([id,n])=>(q[id]||0)>=n);
+   const needTxt=Object.entries(cr.need).map(([id,n])=>(R.ITEMS[id]?R.ITEMS[id].n:id)+" "+(q[id]||0)+"/"+n).join(" + ");
+   const card=el("div","s5txcard");
+   const top=el("div","s5txtop");withIc(top,cr.out);top.appendChild(el("span","s5txname",cr.n));top.appendChild(el("span","s5txstk",cr.kind==="potion"?"Potion":"Craft"));card.appendChild(top);
+   card.appendChild(el("div","s4sub",needTxt));
+   const b=el("button","s4opt s5txbtn"+(ok?"":" off"),(cr.kind==="potion"?"Brew ":"Craft ")+cr.n);
+   b.type="button";b.dataset.tavcraft=cr.id;
+   b.addEventListener("click",e=>{e.preventDefault();const r=TAV.craftFromStock(ids,t);if(r.err)toast(r.err==="heavy"?"Nobody can carry that":"The tavern is short");else toast("Made "+cr.n+" at the tavern!");tavernCookScreen(t,"craft");});
+   card.appendChild(b);w.appendChild(card);
+  });
+ }else{
+  w.appendChild(el("div","s4note","Order a potion they're out of. It uses the tavern shelves and costs the shop price."));
+  const tiers=TAV.tiersFor(t);
+  if(!tiers.length){w.appendChild(el("div","s4note dim","Better potions are sold at later taverns."));}
+  tiers.forEach(id=>{
+   const m=TAV.POTION_TIERS[id],pr=TAV.tierPrice(id,t),h=q[id]||0;
+   const needOk=Object.entries(m.need).every(([k,n])=>(q[k]||0)>=n);
+   const needTxt=Object.entries(m.need).map(([k,n])=>(R.ITEMS[k]?R.ITEMS[k].n:k)+" "+(q[k]||0)+"/"+n).join(" + ");
+   const card=el("div","s5txcard");
+   const top=el("div","s5txtop");withIc(top,id);top.appendChild(el("span","s5txname",m.n+" · "+pr+"g"));top.appendChild(el("span","s5txstk","Left "+h));card.appendChild(top);
+   card.appendChild(el("div","s4sub",m.fx+" · Needs: "+needTxt));
+   if(h>0){
+    const b=el("button","s4opt s5txbtn"+(live.gold>=pr?"":" off"),"Buy · "+pr+"g");b.type="button";b.dataset.buy=id;
+    b.addEventListener("click",e=>{e.preventDefault();TAV.buyItem(id,t);tavernCookScreen(t,"commission");});card.appendChild(b);
+   }else{
+    const b=el("button","s4opt s5txbtn"+(live.gold>=pr&&needOk?"":" off"),"Order · "+pr+"g");b.type="button";b.dataset.commission=id;
+    b.addEventListener("click",e=>{e.preventDefault();TAV.commission(id,t);tavernCookScreen(t,"commission");});card.appendChild(b);
+   }
+   w.appendChild(card);
+  });
+ }}
 let campVisit=null;
 // t2262u / t2266u: fixed painted seats, never extra race/class/gender bodies.
 const CAMP_ART=Object.freeze({eating:"art6/camp/camp-eating.webp",injured:"art6/camp/camp-injured.webp",celebrating:"art6/camp/camp-celebrating.webp",arguing:"art6/camp/camp-arguing-weapons.webp"});
@@ -1034,19 +1745,35 @@ function campMood(talk){if(weaponsDrawn(talk))return joinedCompanion("Q")||joine
  return "celebrating";}
 function campBg(talk){return campArt(campMood(talk));}
 
-function campRest(k){s5init();live.party.forEach(c=>{c.hp=R.maxHp(c,hpMul());c.mp=R.maxMp(c);});
+function campArrive(k,why,cooked){flushCampNotes(k);/* t3265u (Jeremy): the camp talk picker fires on its own at camp arrival and at every rest; no Talk tab. Falls back to the old camp chain only where it ran before (a cooked rest); arrival and plain rest stay quiet, as today. */
+ try{const TP=window.TalkPicker;if(TP&&typeof TP.campAuto==="function"&&TP.campAuto(k,why||"arrive"))return;}catch(e){console.error(e);}
+ if(why==="rest"&&cooked)h6("camp",k);}
+function campRest(k){s5init();live.party.forEach(c=>{c.mp=R.maxMp(c);});/* t3078u (Jeremy): sleeping at camp restores mana only; HP is never restored by rest */
  const cooked=campVisit&&campVisit.k===k&&campVisit.cooked;campScreen(k);
- if(cooked){const meal=campVisit.meal;campVisit.cooked=false;if(meal)h6("meal",R.ITEMS["d_"+meal.id],meal.fx);h6("camp",k);}toast("Party rested. Health and mana restored.");}
+ if(cooked){const meal=campVisit.meal;campVisit.cooked=false;if(meal)h6("meal",R.ITEMS["d_"+meal.id],meal.fx);campArrive(k,"rest",true);}else campArrive(k,"rest",false);toast("Party rested. Mana restored. Sleeping does not heal: eat food, drink a health potion, or have Sorrel heal you to recover health.");}
 function campScreen(k){s5init();if(!campVisit||campVisit.k!==k)campVisit={k,cooked:false,meal:null};const w=page("camp");w.classList.add("s5scene","s5camp");w.style.backgroundImage='url("'+campBg()+'")';w.appendChild(head("Camp "+(k+1)));
  if(k===0&&live&&!live.campTut){live.campTut="shown";tutStep=1;}/* t2356u: first-camp lesson, once per save */
  const cb=tapBtn("Craft",()=>{craftReset();craftLast=null;craftPop(k);},"small s5craftb");cb.dataset.craftopen="1";w.appendChild(cb);
  w.appendChild(el("div","s4note",hasTent()?"Tents: "+haveN("tent")+". Each tent is good for 1 save at a camp.":"No tent: you can still cook, craft and rest here. You need a tent to save at camp."));
- sideTabs(w,[["Cook",null,()=>cookScreen("c"+k),"cook"],["Eat",null,()=>eatScreen(k),"eat"],["Rest",null,()=>campRest(k),"rest"],["Save",null,()=>campSave(k),"save"],["Return",null,closeUI,"return"]]);if(k===0)tutDraw();}
+ sideTabs(w,[["Cook",null,()=>cookScreen("c"+k),"cook"],["Eat",null,()=>eatScreen(k),"eat"],["Rest",null,()=>campRest(k),"rest"],["Save",null,()=>campSave(k),"save"],["Return",null,closeUI,"return"]]);if(k===0)tutDraw();portraitDock();}
 // t2778u/t2779u/t2780u: camp Eat tab. A picker of COOKED dishes only (no rations, potions, crafted food or ingredients) from the party's bags,
 // labelled with whose bag when more than one bag has dishes. Picking one takes ONE dish out of that bag and feeds the whole party.
 function buffText(b){const o=[];if(b.str)o.push("+"+b.str+"% strength");if(b.sta)o.push("+"+b.sta+"% stamina");return o.join(", ");}
 function mealLine(c){const b=c.buff;return b&&b.meal?b.n+": "+buffText(b)+" until the next meal or a tavern":"No meal buff";}
 function cookedChoices(){const out=[];live.party.forEach((c,ci)=>E.stacks(c.bag).forEach(s=>{const it=R.ITEMS[s.id];if(it&&it.slot==="dish")out.push({ci,id:s.id,n:s.n});}));return out;}
+/* t3078u (Jeremy): portrait camp + tavern menus. The painted scene (::after, contain, from index.html) is framed whole in a
+   stage between the compact header/note and a bottom action dock, so no button, tab or note sits on the art. Landscape is untouched. */
+function portraitDock(){if(typeof window==="undefined"||typeof innerWidth==="undefined"||typeof innerHeight==="undefined"||typeof document==="undefined"||!document.documentElement||!ov||typeof ov.querySelector!=="function")return;const root=document.documentElement,w=ov.querySelector(".s4page");
+ const camp=ui==="camp"&&w&&w.classList.contains("s5camp"),tav=ui==="tavern"&&w&&w.classList.contains("s5hub");
+ if((!camp&&!tav)||innerWidth>=innerHeight){root.classList.remove("s5pdock");return;}
+ root.classList.add("s5pdock");
+ const set=(k,v)=>w.style.setProperty(k,Math.round(v)+"px");
+ const dock=w.querySelector(camp?".s5tabs":".s5hubnav");
+ if(typeof requestAnimationFrame!=="function"||!dock||typeof dock.getBoundingClientRect!=="function")return;
+ requestAnimationFrame(()=>{if(!dock||!dock.isConnected)return;const dr=dock.getBoundingClientRect();if(!dr.height)return;
+  let top=0;w.querySelectorAll(":scope > .s4head, :scope > .s4note, :scope > .s5craftb, :scope > .s5tut").forEach(e=>{if(typeof e.getBoundingClientRect!=="function")return;const r=e.getBoundingClientRect();if(r.height)top=Math.max(top,r.bottom);});
+  set("--s5dockH",innerHeight-dr.top);document.documentElement.style.setProperty("--s5dockH",Math.round(innerHeight-dr.top)+"px");set("--s5artT",top+8);set("--s5artB",innerHeight-dr.top+8);});}
+if(typeof addEventListener==="function")addEventListener("resize",()=>{if((typeof document!=="undefined"&&document.documentElement&&document.documentElement.classList.contains("s5pdock"))||ui==="camp"||ui==="tavern"){if(ui==="camp"&&$("s5tut"))tutDraw();else portraitDock();}});
 function eatScreen(k){s5init();const w=page("eat");w.classList.add("s5scene","s5camp");w.style.backgroundImage='url("'+campArt("eating")+'")';w.appendChild(head("Eat",()=>campScreen(k)));
  w.appendChild(el("div","s4note","Pick a cooked dish. One dish feeds the whole party. Its buff lasts until the next meal or a tavern."));
  const ls=el("div","s5meals");ls.id="s5meals";live.party.forEach((c,ci)=>{const r=el("div","s4sub s5meal",c.name+" · "+mealLine(c));r.dataset.mealbuff=String(ci);r.dataset.meal=c.buff&&c.buff.meal||"";ls.appendChild(r);});w.appendChild(ls);
@@ -1054,19 +1781,19 @@ function eatScreen(k){s5init();const w=page("eat");w.classList.add("s5scene","s5
  if(!ch.length){const n=el("div","s4note","No cooked dishes in your bags. Cook one first.");n.dataset.nodish="1";w.appendChild(n);return;}
  ch.forEach(x=>{const it=R.ITEMS[x.id],d=E.dish(it.dish),b=tapBtn(it.n+(x.n>1?" ×"+x.n:"")+(bags>1?" ("+live.party[x.ci].name+"'s bag)":"")+" · "+E.fxText(d.fx),()=>eatCooked(k,x.ci,x.id),"wide");b.dataset.eatdish=x.id;b.dataset.bag=String(x.ci);if(typeof withIc==="function")withIc(b,x.id);w.appendChild(b);});}
 function eatCooked(k,ci,id){const c=live.party[ci],it=R.ITEMS[id],j=c&&it&&it.slot==="dish"?c.bag.lastIndexOf(id):-1;if(j<0){toast("That dish is not in that bag.");eatScreen(k);return false;}
- c.bag.splice(j,1);gone(id);partyMeal(id);eatScreen(k);toast("The party ate "+it.n+".");return true;}
+ bagSplice(c,j);gone(id);partyMeal(id);eatScreen(k);toast("The party ate "+it.n+".");return true;}
 // t2446u/t2449u/t2450u: saving at a camp is a choice. Already pitched here (t2356u): free, straight to the slot picker. Otherwise it asks
 // "Use 1 tent to save?" first; without a tent it says how to get one. The tent is only used when a slot is actually written.
 function campPitched(){const p=S.state();return !!(save&&save.at&&save.at.x===p.x&&save.at.y===p.y);}
 function campSave(k,done){if(!live)return;const free=campPitched(),p=S.state();const old=$("s5tentask");if(old)old.remove();
- const refill=()=>{const was=live.party.map(c=>[c.hp,c.mp]);live.party.forEach(c=>{c.hp=R.maxHp(c,hpMul());c.mp=R.maxMp(c);});return ()=>live.party.forEach((c,j)=>{c.hp=was[j][0];c.mp=was[j][1];});};
- const pick=()=>savePicker("save",()=>{campScreen(k);toast("Party rested and game saved at "+placeName(p.x,p.y)+(free?". Tent already pitched here: no tent used.":". 1 tent used."));if(done)done();},()=>campScreen(k),refill);/* t2451u: refill + tent + slot write happen together on picking a slot */
+ const refill=()=>{const was=live.party.map(c=>[c.hp,c.mp]);live.party.forEach(c=>{c.mp=R.maxMp(c);});/* t3078u: tent save restores mana only, never HP */return ()=>live.party.forEach((c,j)=>{c.hp=was[j][0];c.mp=was[j][1];});};
+ const pick=()=>savePicker("save",()=>{campScreen(k);toast("Game saved at "+placeName(p.x,p.y)+". Mana restored; sleeping does not heal"+(free?". Tent already pitched here: no tent used.":". 1 tent used."));if(done)done();},()=>campScreen(k),refill);/* t2451u: refill + tent + slot write happen together on picking a slot */
  if(free){pick();return;}
  const d=el("div","s5pop");d.id="s5tentask";d.setAttribute("role","dialog");
  if(!hasTent()){d.appendChild(el("div","s4note","You need a tent to save at a camp. Make one with Craft: 1 Spider silk + 1 Boar hide. Tavern shops sell them too."));const okb=tapBtn("OK",()=>d.remove(),"small");okb.dataset.tentok="1";d.appendChild(okb);ov.appendChild(d);return;}
  d.appendChild(el("div","s4note","Use 1 tent to save? You have "+haveN("tent")+"."));const r=el("div","s4row");
  const y=tapBtn("Yes, use 1 tent",()=>{d.remove();pick();},"small");y.dataset.tentyes="1";const n=tapBtn("No",()=>d.remove(),"small");n.dataset.tentno="1";r.append(y,n);d.appendChild(r);ov.appendChild(d);}
-function foodTree(back){const out=[];live.party.forEach((c,ci)=>E.stacks(c.bag).forEach(s=>{const it=R.ITEMS[s.id];if(it.slot==="dish"||s.id==="ration")out.push({t:it.n+(s.n>1?" ×"+s.n:"")+" ("+c.name+")",d:{food:s.id},kids:()=>live.party.map(m=>({t:"Feed "+m.name,fn:()=>{const k=c.bag.lastIndexOf(s.id);if(k<0)return;c.bag.splice(k,1);gone(s.id);eatDish(m,s.id);toast(m.name+" ate "+it.n);back();}}))});}));return out.length?out:[{t:"No food",off:true}];}
+function foodTree(back){const out=[];live.party.forEach((c,ci)=>E.stacks(c.bag).forEach(s=>{const it=R.ITEMS[s.id];if(it.slot==="dish"||s.id==="ration")out.push({t:it.n+(s.n>1?" ×"+s.n:"")+" ("+c.name+")",d:{food:s.id},kids:()=>live.party.map(m=>({t:"Feed "+m.name,fn:()=>{const k=c.bag.lastIndexOf(s.id);if(k<0)return;bagSplice(c,k);gone(s.id);eatDish(m,s.id);toast(m.name+" ate "+it.n);back();}}))});}));return out.length?out:[{t:"No food",off:true}];}
 let cookSel=[];
 function cookScreen(where){s5init();const k=where&&where[0]==="c"?+where.slice(1):Math.max(0,campIdx(S.state().x,S.state().y));where="c"+k;const back=()=>campScreen(k);const w=page("cook");w.classList.add("s5scene","s5camp");w.style.backgroundImage='url("'+campArt("eating")+'")';w.appendChild(head("Cooking",()=>{cookSel=[];back();}));
  w.appendChild(tapBtn("Cooking guide",()=>cookbook(()=>cookScreen(where)),"small"));
@@ -1082,7 +1809,7 @@ function cookScreen(where){s5init();const k=where&&where[0]==="c"?+where.slice(1
 // ---- Jeremy t2345u/t2347u/t2348u: camp crafting pop-up (Craft button at the top of every camp, tent or not).
 // 4 boxes, each holds ONE single item. Picking a second copy fills the next empty box. Crafting uses up every box. ----
 let craftBox=[null,null,null,null],craftAt=null,craftPicking=false,craftLast=null,craftK=0;
-function craftable(id){const it=R.ITEMS[id];return !!it&&(it.slot==="part"||it.slot==="ing");}
+function craftable(id){const it=R.ITEMS[id];return !!it&&!it.rare&&(it.slot==="part"||it.slot==="ing");}
 function craftLeft(id){return haveN(id)-craftBox.filter(x=>x===id).length;}
 function craftChoices(){return [...new Set(live.party.flatMap(c=>c.bag))].filter(craftable).map(id=>({id,n:craftLeft(id)})).filter(x=>x.n>0);}
 function craftPut(id){if(!craftable(id)||craftLeft(id)<=0)return -1;const i=craftAt!=null&&!craftBox[craftAt]?craftAt:craftBox.indexOf(null);if(i<0)return -1;craftBox[i]=id;craftAt=null;return i;}
@@ -1093,12 +1820,22 @@ function craftFill(ids){if(ids.length>E.CRAFT_BOXES)return false;const need=E.co
 function craftDish(ids){return ids.length&&ids.every(id=>typeof id==="string"&&id.startsWith("i_"))?E.cook(ids.map(id=>id.slice(2))):null;}
 /* t3335u item 4: an old save may list a dish set as a failed or odd craft mix; drop those so the warning and the odd list stay true */
 function cleanDishMixes(){["failedMixes","oddMixes"].forEach(k=>{const m=live[k];if(!m)return;Object.keys(m).forEach(key=>{if(craftDish(key.split("+")))delete m[key];});});}
-function craftTry(ids){s5init();ids=(ids||[]).filter(Boolean);const need=E.countOf(ids);
+function craftTry(ids,src){s5init();ids=(ids||[]).filter(Boolean);const need=E.countOf(ids),fromStock=src&&src.kind==="stock";
  if(ids.length<2||ids.length>E.CRAFT_BOXES||!ids.every(craftable))return {err:"count"};
- if(!Object.keys(need).every(id=>haveN(id)>=need[id]))return {err:"missing"};
- const cr=E.craftMatch(ids),dish=craftDish(ids);if(cr&&!live.party.some(c=>R.canCarry(c,cr.out)))return {err:"heavy"};
- if(dish&&!live.party.some(c=>R.canCarry(c,"d_"+dish.id)))return {err:"heavy"};
- ids.forEach(id=>takeOne(id));live.crafts=live.crafts||{};live.failedMixes=live.failedMixes||{};live.oddMixes=live.oddMixes||{};const key=E.mixKey(ids);
+ const cr=E.craftMatch(ids),dish=craftDish(ids);
+ if(fromStock){
+  const q=shopCounts(src.t|0);
+  if(!Object.keys(need).every(id=>(q[id]||0)>=need[id]))return {err:"missing"};
+  if(cr&&!live.party.some(c=>R.canCarry(c,cr.out)))return {err:"heavy"};
+  if(dish&&!live.party.some(c=>R.canCarry(c,"d_"+dish.id)))return {err:"heavy"};
+  if(!E.stockTake(q,need))return {err:"missing"};
+ }else{
+  if(!Object.keys(need).every(id=>haveN(id)>=need[id]))return {err:"missing"};
+  if(cr&&!live.party.some(c=>R.canCarry(c,cr.out)))return {err:"heavy"};
+  if(dish&&!live.party.some(c=>R.canCarry(c,"d_"+dish.id)))return {err:"heavy"};
+  ids.forEach(id=>takeOne(id));
+ }
+ live.crafts=live.crafts||{};live.failedMixes=live.failedMixes||{};live.oddMixes=live.oddMixes||{};const key=E.mixKey(ids);
  if(cr){if(cr.out.startsWith("d_"))giveDish(cr.out);else addLoot(cr.out);const learnt=!live.crafts[cr.id];if(learnt)live.crafts[cr.id]="earned";return {craft:cr,kind:cr.id,item:cr.out,learnt};}
  /* t3335u item 4: a cooking recipe's ingredients in the Craft boxes (any order) make that dish, the same as Cook; it is saved in the cookbook */
  if(dish){if(campVisit){campVisit.cooked=true;campVisit.meal=dish;}giveDish("d_"+dish.id);const learnt=!live.recipes[dish.id];if(learnt)live.recipes[dish.id]="earned";return {craft:{id:dish.id,n:dish.n,out:"d_"+dish.id,dish:true},dish,kind:"ration",item:"d_"+dish.id,learnt};}
@@ -1131,7 +1868,7 @@ function craftPop(k){s5init();if(k!=null)craftK=k;campScreen(craftK);const old=$
 // ---- Jeremy t2356u/t2357u: first-camp lesson (Camp 1, once; live.campTut is kept in the save). The player crafts the tent
 // themselves (1 spider silk + 1 boar hide from the starting kit); nothing is handed over. Then Save uses exactly 1 tent. ----
 let tutStep=0;
-function tutDraw(){const old=$("s5tut");if(old)old.remove();{const p0=$("s5craftpop");if(p0&&p0.style)p0.style.maxHeight="";}ov.querySelectorAll(".s5hl").forEach(e=>e.classList.remove("s5hl"));if(!tutStep||!live||ui!=="camp")return;
+function tutDraw(){const old=$("s5tut");if(old)old.remove();{const p0=$("s5craftpop");if(p0&&p0.style){p0.style.maxHeight="";p0.style.top="";}}ov.querySelectorAll(".s5hl").forEach(e=>e.classList.remove("s5hl"));if(!tutStep||!live||ui!=="camp"){portraitDock();return;}/* t3078u: lesson over, the art stage grows back */
  const pop=$("s5craftpop"),t=el("div","s5tut");t.id="s5tut";t.setAttribute("role","dialog");let step,txt,hl=null;
  if(tutStep===4){step=4;txt="You made a tent! You can only save at camping spots, only with a tent in your bag, and each save uses one tent.";}
  else if(!pop){step=1;txt="Tap Craft at the top. Crafting turns monster parts and food into useful things.";hl=ov.querySelector("[data-craftopen]");}
@@ -1141,9 +1878,14 @@ function tutDraw(){const old=$("s5tut");if(old)old.remove();{const p0=$("s5craft
  const row=el("div","s4row");
  if(step===4){const sv=tapBtn("Save",()=>{const cp=$("s5craftpop");if(cp)cp.remove();campSave(0,()=>{tutStep=0;campScreen(0);});},"small");sv.dataset.tutsave="1";row.appendChild(sv);hl=sv;}
  const sk=tapBtn(step===4?"Done":"Skip",()=>{tutStep=0;tutDraw();},"small");sk.dataset.tutskip="1";row.appendChild(sk);t.appendChild(row);
- ov.appendChild(t);if(hl)hl.classList.add("s5hl");
+ const pg=ov.querySelector(":scope > .s5camp"),dockOn=pg&&typeof innerWidth!=="undefined"&&typeof innerHeight!=="undefined"&&innerWidth<innerHeight;/* t3078u: portrait camp puts the lesson in the page flow under the header/note, never on the painting */
+ if(dockOn){const nt=pg.querySelector(":scope > .s4note");if(nt&&nt.after)nt.after(t);else pg.appendChild(t);}else ov.appendChild(t);if(hl)hl.classList.add("s5hl");
  /* t2437u QA: on short screens (360x640) the lesson panel covered the pop-up's Close; the pop-up now ends above the panel and scrolls inside */
- if(pop&&pop.style&&pop.getBoundingClientRect&&t.getBoundingClientRect){const pr=pop.getBoundingClientRect(),tr=t.getBoundingClientRect();if(tr.height&&pr.bottom>tr.top-6){const mh=Math.floor(tr.top-6-pr.top);pop.style.maxHeight=Math.max(120,mh)+"px";const over=pop.getBoundingClientRect().bottom-(tr.top-6);/* padding and border sit outside max-height */if(over>0)pop.style.maxHeight=Math.max(120,mh-Math.ceil(over))+"px";}}}
+ if(dockOn&&pop&&pop.style&&t.getBoundingClientRect){/* portrait: the Craft pop-up starts below the lesson and ends above the bottom dock */
+  const tb=t.getBoundingClientRect().bottom,dk=pg.querySelector(".s5tabs"),db=dk&&dk.getBoundingClientRect?dk.getBoundingClientRect().top:innerHeight;
+  if(tb){pop.style.top=Math.ceil(tb+8)+"px";if(db){const room=Math.floor(db-8-(tb+8));pop.style.maxHeight=Math.max(120,room)+"px";const over=pop.getBoundingClientRect().bottom-(db-8);/* padding and border sit outside max-height */if(over>0)pop.style.maxHeight=Math.max(120,room-Math.ceil(over))+"px";}}}
+ else if(pop&&pop.style&&pop.getBoundingClientRect&&t.getBoundingClientRect){const pr=pop.getBoundingClientRect(),tr=t.getBoundingClientRect();if(tr.height&&pr.bottom>tr.top-6){const mh=Math.floor(tr.top-6-pr.top);pop.style.maxHeight=Math.max(120,mh)+"px";const over=pop.getBoundingClientRect().bottom-(tr.top-6);/* padding and border sit outside max-height */if(over>0)pop.style.maxHeight=Math.max(120,mh-Math.ceil(over))+"px";}}
+ portraitDock();}
 function cookbook(back){s5init();const w=page("cookbook");w.appendChild(head("Cooking guide",back||partyScreen));const n=Object.keys(live.recipes).length;w.appendChild(el("div","s4note",n+" of 20 recipes · ✎ cooked yourself · ◉ bought"));
  const g=el("div","s5book");E.DISHES.forEach((d,i)=>{const how=live.recipes[d.id],c=el("div","s5rc"+(how?" known "+how:""));c.dataset.rc=d.id;
   if(how){c.appendChild(el("b","",(how==="earned"?"✎ ":"◉ ")+d.n));c.appendChild(el("div","s4sub",d.ing.map(x=>R.ITEMS["i_"+x].n).join(" + ")));c.appendChild(el("div","s4sub s5fx",E.fxText(d.fx)+" · "+E.TIERN[d.tier]));c.appendChild(el("div","s4sub dim",how==="earned"?"learned by cooking":"bought at a tavern"));}
@@ -1164,6 +1906,28 @@ const pb=$("partyb");function updBtn(){pb.classList.toggle("need",!live);$("s4hi
 pb.addEventListener("click",e=>{e.preventDefault();if(S.mapOpen&&S.mapOpen())return;if(S.puzzleOpen&&S.puzzleOpen())return;if(ui)return;if(!live)creation();else partyScreen();});
 if(save)restore();
 updBtn();if(localStorage.getItem(DEV_NOFIGHT)!=="1"){const boot=()=>{if(window.SOTA_INTRO_BOOT)window.SOTA_INTRO_BOOT();else if(!live)creation();};if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",boot);else boot();}/* t2103u: intro.js shows the title-only menu first */window.addEventListener("resize",()=>{if(fcv&&ui==="fight")sizeF();closeBranch();});
+const csCSS=el("style");csCSS.textContent=`
+.csgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;width:100%}
+.csCard{position:relative;display:flex;flex-direction:column;align-items:stretch;min-height:44px;padding:6px 6px 8px;margin:0;border-radius:14px 11px 15px 10px;border:2.5px solid #6b4a22;background:linear-gradient(180deg,#2a1c10,#1a110a);color:#f3e2b5;font:700 16px Georgia,serif;box-shadow:0 2px 0 rgba(0,0,0,.55),inset 0 0 10px rgba(0,0,0,.45);touch-action:manipulation;-webkit-tap-highlight-color:transparent;cursor:pointer;overflow:hidden}
+.csCard .csArt{display:block;width:auto;max-width:100%;height:auto;max-height:17vh;aspect-ratio:3/4;object-fit:contain;margin:0 auto;border-radius:9px;background:#120c08;border:1.5px solid #4a3118;box-sizing:border-box}
+.csText{display:flex;flex-direction:column;align-items:center;gap:1px;padding-top:6px;line-height:1.15}
+.csName{font:700 18px Georgia,serif;color:#f6e6bb}
+.csCls{font:italic 15px Georgia,serif;color:#d9b25a}
+.csCard.sel{border-color:#ffe08a;box-shadow:0 0 0 2px #c9a24a,0 0 18px 3px rgba(255,214,110,.75),inset 0 0 10px rgba(0,0,0,.35);background:linear-gradient(180deg,#3a2814,#241708)}
+.csCard.sel .csName{color:#ffe9a6}
+.csTick{position:absolute;top:10px;right:10px;width:30px;height:30px;border-radius:50%;display:flex;align-items:center;justify-content:center;font:700 18px Georgia,serif;color:#2b1a0e;background:radial-gradient(circle at 35% 30%,#ffe9a6,#d9b25a);border:2px solid #6b4a22}
+.csChosen{color:#ffe08a}
+.csSpacer{flex:0 0 auto;height:0;pointer-events:none}
+@media (max-height:880px){.csCard .csArt{max-height:11.5vh}}/* shorter phones (e.g. 390x844): keep all 4 name/class labels above the sticky Confirm bar */
+@media (orientation:landscape) and (min-width:640px){
+.csgrid{grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}.csName{font-size:16px}.csCls{font-size:14px}
+}
+@media (orientation:landscape) and (min-width:640px) and (max-height:520px){
+.s4page.cc{gap:4px;padding-top:4px}.s4page.cc .s4lab{margin-top:2px}
+.csCard{flex-direction:row;align-items:center;gap:8px;padding:5px 6px}.csCard .csArt{flex:0 0 auto;height:52px;max-height:52px;width:39px}
+.csText{flex:1;padding-top:0}.csTick{top:4px;right:4px;width:22px;height:22px;font-size:14px}
+}
+`;document.head.appendChild(csCSS);
 const sceneCSS=el("style");sceneCSS.textContent=`
 .s6tap{display:flex;flex-direction:column;gap:4px;padding:4px 0}.s6tapStats{display:grid;grid-template-columns:1fr 1fr;gap:2px 12px}.s6tapRow{display:flex;justify-content:space-between;gap:6px;border-bottom:1px solid rgba(200,160,90,.22);font-size:14px}.s6tapDesc{font-size:15px;line-height:1.35}
 .s6cmp{position:fixed;inset:0;z-index:45;background:rgba(5,2,12,.62);display:flex;align-items:center;justify-content:center;padding:16px;box-sizing:border-box}
@@ -1180,10 +1944,27 @@ const sceneCSS=el("style");sceneCSS.textContent=`
 html.s6open #s4.tavern .s5hubnav{visibility:hidden;pointer-events:none}
 .s5camp .s5tabs{position:fixed;right:12px;top:calc(74px + env(safe-area-inset-top));width:150px}
 /* t2522u/t2655u owner shop: tabs in a bottom grid (3+2 portrait, 5 in a row landscape), 48px, bottom safe area; header and Gold on top, Back top right compact so the owner name stays on one line at 360 */
-#s4 .s5shop .s5tabs{position:fixed;left:8px;right:8px;top:auto;bottom:calc(8px + env(safe-area-inset-bottom));width:auto;max-width:560px;margin:0 auto;display:grid;grid-template-columns:repeat(6,1fr);gap:6px;align-items:stretch;z-index:5}
-#s4 .s5shop .s5tabs .s5tab{width:auto;min-width:0;min-height:48px;grid-column:span 2}
-#s4 .s5shop .s5tabs .s5tab:nth-child(n+4){grid-column:span 3}
-@media(orientation:landscape){#s4 .s5shop .s5tabs{grid-template-columns:repeat(5,1fr);max-width:none}#s4 .s5shop .s5tabs .s5tab:nth-child(n){grid-column:auto}}
+#s4 .s5shop .s5tabs{position:fixed;left:8px;right:8px;top:auto;bottom:calc(8px + env(safe-area-inset-bottom));width:auto;max-width:560px;margin:0 auto;display:grid;grid-template-columns:repeat(12,1fr);gap:6px;align-items:stretch;z-index:5}
+#s4 .s5shop .s5tabs .s5tab{width:auto;min-width:0;min-height:48px;grid-column:span 3;padding:6px 4px;font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#s4 .s5shop .s5tabs .s5tab:nth-child(n+5){grid-column:span 4}
+@media(orientation:landscape){#s4 .s5shop .s5tabs{grid-template-columns:repeat(7,1fr);max-width:none}#s4 .s5shop .s5tabs .s5tab:nth-child(n){grid-column:auto;font-size:13px}}
+.s5txcard,.s5upcard{box-sizing:border-box;width:100%;max-width:520px;background:rgba(18,11,28,.92);border:1px solid rgba(200,160,90,.48);border-radius:10px;padding:10px;margin:6px 0;display:flex;flex-direction:column;gap:8px;color:#efe0b8}
+.s5txtop{display:flex;align-items:center;gap:8px;flex-wrap:wrap}.s5txname{flex:1 1 140px;font-weight:700;font-size:15px;line-height:1.25;min-width:0;word-break:break-word}
+.s5txstk{font-size:12px;color:#d6be86;background:rgba(200,160,90,.14);border:1px solid rgba(200,160,90,.35);border-radius:6px;padding:2px 7px;white-space:nowrap}
+.s5txacts{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:8px;width:100%}
+.s5txbtn{min-height:48px!important;width:100%!important;box-sizing:border-box;justify-content:center;text-align:center;font-size:14px;padding:8px 10px!important;margin:0!important}
+.s5turn{border-color:rgba(130,196,140,.55)!important;background:rgba(22,36,28,.92)!important}
+.s5upcosts{display:flex;flex-wrap:wrap;gap:6px}.s5upchip{font-size:12px;padding:4px 8px;border-radius:6px;background:rgba(255,255,255,.06);border:1px solid rgba(200,160,90,.3)}
+.s5upchip.ok{border-color:rgba(125,255,138,.45);color:#cfeec8}.s5upchip.no{border-color:rgba(255,138,122,.45);color:#f5b4a8}
+.s5upbtn{border-color:#c8a05a!important;background:rgba(46,31,14,.95)!important;color:#ffebb8!important;font-weight:700}
+.s5spbtn{min-height:48px!important;width:100%!important;box-sizing:border-box;display:flex!important;flex-direction:column!important;align-items:flex-start!important;gap:2px;padding:8px 10px!important;margin:0!important;text-align:left}
+.s5spname{font-weight:700;font-size:14px;color:#f5dca0}.s5spdesc{font-size:12px;color:#d6c8a8;line-height:1.3}
+.s5spdone{font-size:13px;color:#a8e6a3;background:rgba(60,120,70,.2);border:1px solid rgba(125,255,138,.35);border-radius:6px;padding:6px 8px}
+.s5subnav{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;width:100%;max-width:520px;margin:4px 0 8px}
+.s5subtab{min-height:46px!important;width:100%!important;box-sizing:border-box;justify-content:center;text-align:center;padding:6px 4px!important;font-size:13px;margin:0!important}
+.s5subtab.sel{border-color:#f0c975!important;background:rgba(58,38,16,.96)!important;color:#fff1c4!important;font-weight:700}
+.s4sq.upg{border-color:#f0c975!important;box-shadow:inset 0 0 0 1px rgba(240,201,117,.45)}
+.s5upg{position:absolute;top:2px;left:3px;font-size:11px;font-weight:700;background:#3a260f;color:#ffdf8c;border:1px solid #c8a05a;border-radius:4px;padding:0 3px;line-height:1.3}
 .s5scene .s5tabs button{min-height:46px;background:rgba(12,8,18,.95)}
 .s5shop .s4back{position:fixed;right:12px;top:calc(12px + env(safe-area-inset-top));width:auto;min-width:64px;min-height:46px;padding-left:14px;padding-right:14px}
 .s5shop .s4head{margin-right:0;padding-right:88px}.s5shop .s4title{white-space:nowrap}
@@ -1216,6 +1997,20 @@ html:has(.s5craftpop) #s4toast{top:auto;bottom:calc(12px + env(safe-area-inset-b
 @media(max-aspect-ratio:1/1){#s6d:has(.s7lock) .s6pf{display:none}}
 @media(min-aspect-ratio:1/1){#s6d:has(.s7lock) .s6box{left:calc(50% + 8px);right:12px}#s6d:has(.s7lock) .s6wall{left:25%;max-width:calc(50vw - 28px);max-height:calc(100vh - 28px - env(safe-area-inset-top) - env(safe-area-inset-bottom))}}
 @media(max-width:480px){.s5shop .s4head{font-size:14px}.s5camp>.s4note{margin-right:166px}.s5hubnav{gap:6px}}
+/* t3078u portrait camp/tavern: art stage (--s5artT..--s5artB) between compact top header and warm dark-wood/gold bottom dock */
+@media (orientation:portrait){
+html.s5pdock #s4.camp .s5scene.s5camp::after,html.s5pdock #s4.tavern .s5scene.s5hub::after{top:var(--s5artT,64px);bottom:var(--s5artB,150px);left:6px;right:6px;background-size:contain;background-position:center;filter:drop-shadow(0 0 1px #c8a05a) drop-shadow(0 6px 18px rgba(0,0,0,.7))}
+html.s5pdock #s4.camp .s5camp>.s4head,html.s5pdock #s4.tavern .s5hub>.s4head{margin:0 0 6px;padding:8px 12px;background:linear-gradient(180deg,rgba(48,31,18,.94),rgba(22,14,9,.94));border:1px solid rgba(200,160,90,.75);border-radius:10px;box-shadow:0 2px 10px rgba(0,0,0,.5),inset 0 0 0 1px rgba(255,224,138,.12);color:#f3e2b4}
+html.s5pdock #s4.camp .s5camp>.s4head{margin-right:118px;min-height:46px;box-sizing:border-box;display:flex;align-items:center}
+html.s5pdock #s4.camp .s5camp .s5craftb{top:calc(11px + env(safe-area-inset-top));right:12px;left:auto;right:18px;transform:none;min-height:44px}
+html.s5pdock #s4.camp .s5camp>.s4note{margin:0 0 6px;padding:7px 10px;font-size:14px;line-height:1.3;background:linear-gradient(180deg,rgba(40,27,16,.92),rgba(20,13,9,.92));border:1px solid rgba(200,160,90,.5);border-radius:9px}
+html.s5pdock #s4.camp .s5camp .s5tabs{position:fixed;left:8px;right:8px;top:auto;bottom:calc(8px + env(safe-area-inset-bottom));width:auto;display:grid;grid-template-columns:repeat(6,1fr);gap:7px;padding:8px;box-sizing:border-box;border-radius:14px;background:linear-gradient(180deg,#3a2616 0%,#24170d 55%,#180f08 100%);border:1.5px solid #c8a05a;box-shadow:0 -4px 22px rgba(0,0,0,.6),inset 0 0 0 1px rgba(255,224,138,.18),inset 0 1px 0 rgba(255,224,138,.25);z-index:5}
+html.s5pdock #s4.camp .s5camp .s5tabs .s5tab{width:auto;min-width:0;min-height:48px;grid-column:span 2;margin:0;font-size:16px}
+html.s5pdock #s4.camp .s5camp .s5tabs .s5tab:nth-child(n+4){grid-column:span 3}
+html.s5pdock #s4.tavern .s5hubnav{left:8px;right:8px;bottom:calc(8px + env(safe-area-inset-bottom));gap:8px;justify-content:stretch;padding:8px;box-sizing:border-box;border-radius:14px;background:linear-gradient(180deg,#3a2616 0%,#24170d 55%,#180f08 100%);border:1.5px solid #c8a05a;box-shadow:0 -4px 22px rgba(0,0,0,.6),inset 0 0 0 1px rgba(255,224,138,.18),inset 0 1px 0 rgba(255,224,138,.25)}
+html.s5pdock #s4.tavern .s5hubnav button{flex:1 1 0;max-width:none;min-width:0;min-height:48px;margin:0}
+html.s5pdock #s4.camp .s5camp>#s5tut{position:static;left:auto;transform:none;bottom:auto;width:auto;margin:0;box-sizing:border-box}
+}
 `;document.head.appendChild(sceneCSS);
 /* t2721u fix1: watch for the ending's credits, then offer the end-of-game save once the story box closes */
 if(typeof MutationObserver==="function"&&document.body){new MutationObserver(ms=>{for(const m of ms)if(m.target&&m.target.dataset&&m.target.dataset.endScreen==="credits")endSeen=true;}).observe(document.body,{subtree:true,attributes:true,attributeFilter:["data-end-screen"]});
@@ -1228,23 +2023,25 @@ function zoneHere(){const p=S.state();return p.zone||+C.zoneOf[p.y*N+p.x]||1;}
 function clsName(k){return R.CLASSES[k]?R.CLASSES[k].name:k;}
 const SPECIAL_WHAT={g_lockpick:"Skips a room's puzzle. If it fails, the door needs two puzzles.",g_crystal:"Shows the way to the nearest tavern, camp or door you have not found. If it fails, this zone's map is forgotten.",
  g_hide:"No wandering monsters for 5 minutes (monster doors still fight). If it fails, monsters come 3 times as often for 5 minutes.",g_rope:"Takes the party to the last tavern you reached. If it fails, back to the very first square."};
-function specialDesc(id){const g=GEAR&&GEAR.ITEMS[id];if(!g)return "A tool for the road.";const h=live&&live.party[0],mine=!!h&&h.cls===g.cls;
- return "Special gear for a "+clsName(g.cls)+" hero only. "+SPECIAL_WHAT[id]+" Uses "+GEAR.STAT_NAME[g.stat]+(mine?": "+Math.round(GEAR.chance(GEAR.statOf(h,id))*100)+"% chance now.":".")+" Used up either way.";}
+function specialFits(h,g){return !!(h&&g&&(h.cls===g.cls||(g.cls==="warrior"&&(h.cls==="knight"||h.cls==="berserker"))));}/* matches gear.js heroCheck */
+function specialWho(g){if(!g)return "";if(g.cls==="warrior"){const keepW=!!(live&&live.party&&live.party[0]&&live.party[0].cls==="warrior");return keepW?"Warrior, Knight or Berserker":"Knight or Berserker";}return clsName(g.cls);}
+function specialDesc(id){const g=GEAR&&GEAR.ITEMS[id];if(!g)return "A tool for the road.";const h=live&&live.party[0],mine=specialFits(h,g);
+ return "Special gear for a "+specialWho(g)+" hero only. "+SPECIAL_WHAT[id]+" Uses "+GEAR.STAT_NAME[g.stat]+(mine?": "+Math.round(GEAR.chance(GEAR.statOf(h,id))*100)+"% chance now.":".")+" Used up either way.";}
 // shop: every shop lists all four; only the hero's class can buy. The price is the zone's (always above the Tent, the priciest shop item).
 function specialRows(w,t){if(!GEAR||!live)return;const z=zoneHere(),h=live.party[0];w.appendChild(el("div","s4lab","Special gear"));
- GEAR.IDS.forEach(id=>{const g=GEAR.ITEMS[id],p=GEAR.price(z),mine=!!h&&h.cls===g.cls;shopRow(w,g.icon+" "+g.n+" · "+p+"g"+(mine?"":" · "+clsName(g.cls)+" only"),{buy:id,special:id},()=>riskAsk(id,t),!mine||live.gold<p);});
+ GEAR.IDS.forEach(id=>{const g=GEAR.ITEMS[id],p=GEAR.price(z),mine=specialFits(h,g);shopRow(w,g.icon+" "+g.n+" · "+p+"g"+(mine?"":" · "+specialWho(g)+" only"),{buy:id,special:id},()=>riskAsk(id,t),!mine||live.gold<p);});
  w.appendChild(el("div","s4note dim","Hero only. Used up when used, pass or fail."));}
 function closeRisk(){const p=document.getElementById("s7risk");if(p){p.remove();return true;}return false;}
 // t2758u: the warning shows before any gold is taken; gold moves only on Buy
 function riskAsk(id,t){closeRisk();const g=GEAR&&GEAR.ITEMS[id];if(!g||!live)return null;const p=GEAR.price(zoneHere()),h=live.party[0];
- if(!h||h.cls!==g.cls){toast("Only a "+clsName(g.cls)+" hero can use this.");return null;}
+ if(!specialFits(h,g)){toast("Only a "+specialWho(g)+" hero can use this.");return null;}
  const bg=el("div","s6cmp");bg.id="s7risk";bg.dataset.item=id;bg.setAttribute("role","dialog");bg.setAttribute("aria-modal","true");bg.setAttribute("aria-label","Buy "+g.n+"?");
  const card=el("div","s6cmpCard");card.appendChild(el("b","s6cmpName",g.icon+" Buy "+g.n+" for "+p+" gold?"));
  const warn=el("div","s7riskWarn","Use at your own risk");warn.dataset.risk="1";warn.style.cssText="margin:10px 0;padding:8px 10px;border:2px solid #a12119;border-radius:8px;background:#f8e0c8;color:#7a1410;font:700 18px Georgia,serif;text-align:center";card.appendChild(warn);
  card.appendChild(el("div","s4note",specialDesc(id)));
  const btns=el("div","s6cmpBtns"),cn=tapBtn("Cancel",()=>closeRisk(),"small"),ok=tapBtn("Buy",()=>{closeRisk();buySpecial(id,t);shopList(t,"craft");},"small");cn.dataset.riskcancel="1";ok.dataset.riskbuy="1";if(live.gold<p)ok.disabled=true;
  btns.appendChild(cn);btns.appendChild(ok);card.appendChild(btns);card.addEventListener("click",e=>e.stopPropagation());bg.addEventListener("click",e=>{e.preventDefault();closeRisk();});bg.appendChild(card);document.body.appendChild(bg);return bg;}
-function buySpecial(id,t){const g=GEAR&&GEAR.ITEMS[id];if(!g||!live)return false;const h=live.party[0];if(!h||h.cls!==g.cls){toast("Only a "+clsName(g.cls)+" hero can use this.");return false;}
+function buySpecial(id,t){const g=GEAR&&GEAR.ITEMS[id];if(!g||!live)return false;const h=live.party[0];if(!specialFits(h,g)){toast("Only a "+specialWho(g)+" hero can use this.");return false;}
  const p=GEAR.price(zoneHere());if(live.gold<p){toast("Not enough gold");return false;}const who=addLoot(id);if(!who){toast("Nobody can carry that");return false;}live.gold-=p;toast("Bought "+g.n+" ("+who+")");h6("shop");return true;}
 function nearBoss(){const p=S.state();return Math.abs(p.x-M.centre[0])+Math.abs(p.y-M.centre[1])<=2;}
 // rope pass target: the last tavern reached (live.lastTav); old saves fall back to the tavern they were saved at; else none
@@ -1288,11 +2085,13 @@ S.gearLock={total:GEAR?GEAR.LOCK_ROUNDS:2,rounds:rid=>live&&live.lockFail&&live.
  solvedRound:rid=>{if(live&&live.lockFail&&live.lockFail[rid]>0){live.lockFail[rid]--;if(live.lockFail[rid]<=0)delete live.lockFail[rid];}},
  can:rid=>!!GEAR&&!!live&&!specialWhyNot("g_lockpick",{room:rid}),use:rid=>useSpecial("g_lockpick",{room:rid})};
 // test and debug hooks (no network, no secrets)
-S.rpg={syncMazeSlots,tapMazeSlot,assignMazeSlot,clearMazeSlot,clearMazeSlots,mazeSlotChoices,useMazeSlot,s5:{CAMP_ART,partySeats,occupancyArt,tavernBg,campArt,campMood,campBg,tavernLabels,leaveTavern,leaveShop,campRest,zoneOpen,shopCounts,buyScreen,shopList,sellScreen,tavernScreen,campScreen,cookScreen,eatScreen,eatCooked,cookedChoices,partyMeal,clearMealBuffs,migrateMealBuffs,mealLine,cookbook,tentScreen,cookTry,craftPop,craftTry,craftNeedText,craftIdsText,craftPut,craftClear,craftReset,craftFill,craftChoices,craftBoxes:()=>craftBox.slice(),tutStep:()=>tutStep,tutDraw,drawPix,eatFrom,buy,sell,buyRecipe,buildTent,giveDish,checkSpoil,eatDish,haveN,lvlPopup,updHere,tickBuffs,spareJunk},startBoss:()=>{keepFinalLocks();return startFight([R.makeBoss(live.diff)],"boss");},live:()=>live,save:()=>save,closeUI,savePicker,moveItems,moveItem,campSave,frameScenes,saveSlots,loadSlot,activeSlot:()=>activeSlot,spotName,slotName,lossLoad,offerEndSave,endSaveDue,doSave:()=>doSave(false),restore,startFight:(mons)=>startFight(mons,"test"),fightHere,fight:()=>F,ui:()=>ui,creation,partyScreen,statScreen,skillScreen,openSkills,repairJoins,tavReached,skillsOpen:()=>skOpen,equipScreen,bagScreen,fightTimes:()=>ftimes.slice(),
- gear:GEAR_API,itemInfo:{quick:itemQuick,desc:itemDesc,compare:equipCompare,openCompare:cmpPanel,closeCompare:closeCmp},setLive:o=>{live=o;syncMazeSlots();},forceEnd:how=>{if(F){F.over=how;drawMenu();}},branch,closeBranch,charScreen,act:(cmd,arg,t)=>doAct(cmd,arg,t),turn:()=>turnI,
+S.party=Object.assign(S.party||{},{playerChar,effectivePlayerChar,isLegacySave,setPlayerChar,PLAYER_CHARS:PLAYER_CHARS.slice()});
+S.rpg={playerChar,effectivePlayerChar,isLegacySave,setPlayerChar,migrateEconomy,econNextUid,econStockStartPending:()=>econStockStartPending,syncMazeSlots,tapMazeSlot,assignMazeSlot,clearMazeSlot,clearMazeSlots,mazeSlotChoices,useMazeSlot,s5:{CAMP_ART,partySeats,occupancyArt,tavernBg,campArt,campMood,campBg,tavernLabels,leaveTavern,leaveShop,campRest,zoneOpen,shopCounts,buyScreen,shopList,sellScreen,upgradeScreen,tavernCookScreen,tavernScreen,campScreen,TAV,turnIn,upgradeRank,upgradeSpecial,commission,syncAllUpg,cookScreen,eatScreen,eatCooked,cookedChoices,partyMeal,clearMealBuffs,migrateMealBuffs,mealLine,cookbook,tentScreen,cookTry,craftPop,craftTry,craftNeedText,craftIdsText,craftPut,craftClear,craftReset,craftFill,craftChoices,craftBoxes:()=>craftBox.slice(),tutStep:()=>tutStep,tutDraw,drawPix,eatFrom,buy,sell,buyRecipe,buildTent,giveDish,checkSpoil,eatDish,haveN,lvlPopup,updHere,tickBuffs,spareJunk},startBoss:()=>{keepFinalLocks();return startFight([R.makeBoss(live.diff)],"boss");},live:()=>live,save:()=>save,closeUI,savePicker,moveItems,moveItem,campSave,frameScenes,saveSlots,loadSlot,activeSlot:()=>activeSlot,spotName,slotName,lossLoad,offerEndSave,endSaveDue,doSave:()=>doSave(false),restore,startFight:(mons)=>startFight(mons,"test"),fightHere,fight:()=>F,ui:()=>ui,creation,partyScreen,statScreen,skillScreen,openSkills,repairJoins,tavReached,skillsOpen:()=>skOpen,equipScreen,bagScreen,fightTimes:()=>ftimes.slice(),
+ gear:GEAR_API,itemInfo:{quick:itemQuick,desc:itemDesc,compare:equipCompare,openCompare:cmpPanel,closeCompare:closeCmp},setLive:o=>{live=o;maybeMigrateEcon(live);syncAllUpg();syncMazeSlots();},forceEnd:how=>{if(F){F.over=how;drawMenu();}},branch,closeBranch,charScreen,act:(cmd,arg,t)=>doAct(cmd,arg,t),turn:()=>turnI,
  figs:()=>{if(!fcv||!F)return null;const W=fcv.width,H=fcv.height,s=scl(W,H),d=fcv.width/fcv.clientWidth,hh=heroH(W,H);const bx=(l,r,t,b)=>({l:l/d,r:r/d,t:t/d,b:b/d});
   return{w:fcv.clientWidth,h:fcv.clientHeight,s:s/d,mons:F.m.map((m,i)=>{const q=monRect(i,W,H);return bx(q.x-q.w/2,q.x+q.w/2,q.y-q.h-Math.max(10,s*0.1)-Math.max(10,Math.round(s*0.17)),q.y);}),heroes:live.party.map((c,i)=>{const[x,y]=hpos(i,W,H),im=heroArt(c),w=im?hh*im.naturalWidth/im.naturalHeight:hh*0.8;return bx(x-w/2-hh*0.18,x+w/2,y-hh*1.25,y+2);}),bgv:F.bgv,sprites:F.m.map(monKey)};}};
 S.rpg.special={buy:buySpecial,ask:riskAsk,closeAsk:closeRisk,use:useSpecial,whyNot:specialWhyNot,route:()=>live&&live.crystal||null,crystalRoute,ropeTarget,tick:hideTick,desc:specialDesc,zoneHere,
  setRoll:f=>{specialRoll=typeof f==="function"?f:(()=>Math.random());}};
+if(typeof window!=="undefined"){window.turnIn=turnIn;window.upgradeRank=upgradeRank;window.upgradeSpecial=upgradeSpecial;window.commission=commission;}
 syncMazeSlots();
 })();

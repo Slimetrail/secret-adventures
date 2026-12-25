@@ -58,7 +58,17 @@ const T={
  fish_platter:"............|............|............|....KKKKK...|..KKLLLMMK.K|.KLGLLMMMMKA|KLLLMMMMMMAA|.KMMMMMMMDKA|..KKDDDDKK.K|KKKKKKKKKKKK|KWWWWWWWWWWK|.KKKKKKKKKK.",
  omelette_tray:"............|............|............|..KKKKKKKK..|.KLLLLLLMMK.|.KLLALLMMDK.|KKKKKKKKKKKK|KWKGGGGGGKWK|KKKGGGGGGKKK|..KKKKKKKK..|............|............",
  steak_board:"KKK.........|KWWK........|KWWWKKKKK...|.KWKMMMLMK..|..KMMLLWWMK.|..KMLMWWLMDK|..KMMMMWMMDK|..KDMMMMMMDK|...KDMMMMDWK|....KDDDDWWK|.....KKKKKKK|............",
- banquet_stand:"...KKKKKK...|..KAAGAAAK..|.KAAAAAGAAK.|KKKKKKKKKKKK|KLLLLLLLLMDK|.KMMMMMMMDK.|..KKKMDKKK..|....KMDK....|....KLDK....|...KLMMDK...|..KLMMMMDK..|..KKKKKKKK.."
+ banquet_stand:"...KKKKKK...|..KAAGAAAK..|.KAAAAAGAAK.|KKKKKKKKKKKK|KLLLLLLLLMDK|.KMMMMMMMDK.|..KKKMDKKK..|....KMDK....|....KLDK....|...KLMMDK...|..KLMMMMDK..|..KKKKKKKK..",
+ // t3279u new potion tiers (WO-SA-DIALOGUE-ART-REPLACE-ALL): keyed by the TE section 9 item ids; unused until the economy adds them
+ p_gheal:"A..........A|...KKKKKK...|...KAAAAK...|..KKKKKKKK..|...KGGGGK...|..KLLLLLLK..|.KLWLLLLLDK.|KLWLLLLLLLDK|KAAAAAAAAAAK|KLWDLLLLLDDK|.KDDDDDDDDK.|..KKKKKKKK..",
+ p_gmana:".....AA.....|....KAAK....|...KKAAKK...|..KKKKKKKK..|...KGGGGK...|..KLLLLLLK..|.KLWLLLLLDK.|KLWLLLALLLDK|KLLLLAAAALLK|KLWDLLALLDDK|.KDDDDDDDDK.|..KKKKKKKK..",
+ p_grand:"....KAAK....|...KAAAAK...|....KKKK....|.KK.KGGK.KK.|KAAKKGGKKAAK|KAAKLMMMMKAK|.KALWMMMMDK.|.KLMMMAAMMDK|.KMMAAAAAMDK|.KMMMAAAMMDK|..KDMMMMDDK.|...KKKKKK...",
+ p_grevive:"..A......A..|.KKKKKKKKKK.|.KAAAAAAAAK.|.KKKKKKKKKK.|.KGLGGLGGLK.|.KLGGLGGLGK.|.KAAAAAAAAK.|.KALLLLLLAK.|.KAAAAAAAAK.|.KGGLGGLGGK.|..KDDDDDDK..|...KKKKKK...",
+ // t3279u rare parts, keyed by the item ids Hephaestus fixed; unused until the economy adds them
+ r_briar_heart:"K..........K|.KKKK..KKKK.|.KLMMKKMMDK.|KLMMMMMMMMDK|KLMMDDDDMMDK|.KMMDDDDMMK.|KKKMDDDDMKKK|.K.KMDDMK.K.|..K.KMMK.KK.|.....KK..K..|......K.....|............",
+ r_moonlit_fang:"KKKKK.......|KLLLMKK.....|KLMMMMDK....|.KLMMMDK....|.KLMMMDK.KK.|..KLMMDKKLWK|..KLMMDKKLK.|...KLMDKKLWK|...KLMDK.KK.|....KLDK....|....KLK...A.|.....KK.....",
+ r_griffin_talon:"......KKK...|....KKLLLK..|...KLLLMKK..|..KLMMDLK...|.KLMMDLK....|.KLMDMK.....|KLMDMK......|KLMDK.......|.KLDK.......|.KLK........|..KK........|............",
+ r_golem_ember:"....KKKK....|..KKLLLMKK..|.KLLMMMMMDK.|KLMMMMAMMMDK|KLMMMAAAMMDK|KDMMAAGAAMDK|KDMMMAAAMDDK|.KDMMAMMDDK.|..KDMMMMDK..|...KKDDKK...|.....KK.....|............"
 };
 // t2437u bottle (12x14), kept pixel-for-pixel for the Healing potion (red) and Mana potion (blue)
 const BOTTLE="....KKKK....|....KCCK....|....KCCK....|...KKKKKK...|....KGGK....|...KGGGGK...|..KLLLLLLK..|.KLWLLLLLDK.|.KLWLLLLLDK.|.KLLLLLLLDK.|.KLLLLLLLDK.|.KDLLLLLDDK.|..KDDDDDDK..|...KKKKKK...";
@@ -101,7 +111,17 @@ const MISC={
  lockpick:["lockpick","#e6ebef","#a9b4bd","#5f6b75","#e8c070"],rope:["rope","#f0d8a0","#c09a5a","#7a5a2a"],tent:["tent","#f0e0b0","#c8a060","#7a5a2a","#3a2a1a"],
  x_poison:["vial","#c8ffa0","#5ac83a","#2a6a1a","#a8f060","#9a6a3a","#e8e8e8"],x_stink:["bowl","#c8d890","#8a9a3a","#4a5a1a","#a8c040","#6a5a3a"],
  x_badhp:["bowl","#d8b0a0","#9a6a5a","#5a3a30","#8a8a6a","#5a4a3a"],x_badmp:["flask","#a8a0b8","#5a5070","#2a2438","#6a6a5a","#6a5a3a","#8a8a9a"],
- x_badsta:["meat","#c8a898","#8a6a5a","#4a3028","#6a5a4a","#d8d0c0"]};
+ x_badsta:["meat","#c8a898","#8a6a5a","#4a3028","#6a5a4a","#d8d0c0"],
+ // t3279u palettes for the new potion tiers (template = the item id above)
+ p_gheal:["p_gheal","#d8343a","#d8343a","#8e1b22","#f0c040","#ffd2c8","#d9eef0"],
+ p_gmana:["p_gmana","#3a6ee0","#3a6ee0","#1d3b8e","#f0c040","#d6e4ff","#d9eef0"],
+ p_grand:["p_grand","#e8e0ff","#b47ae8","#5a2e8e","#ffe08a","#9a6a3a","#d9eef0"],
+ p_grevive:["p_grevive","#ffffff","#d8d0e8","#8a80a0","#f0c040","#9a6a3a","#f0f4ff"],
+ // t3279u palettes for the rare parts (template = the item id above)
+ r_briar_heart:["r_briar_heart","#8ad890","#2e8a40","#c8304a","#e04a6a","#8a5a2e","#8ad890"],
+ r_moonlit_fang:["r_moonlit_fang","#fff8e6","#d6dcf2","#8a98cc","#fff0a0","#ffffff","#ffffff"],
+ r_griffin_talon:["r_griffin_talon","#fff0a0","#e0b030","#8e6a10","#ffffff","#8a5a2e","#fff0a0"],
+ r_golem_ember:["r_golem_ember","#a8a294","#625e54","#36343c","#f07a28","#ffd08a","#ffe060"]};
 const WOOD="#8a5a2e";
 // t2476u redo (VER 85): gear icons are drawn by small pixel generators, one per item family, so every family has its own
 // silhouette and each family has many shape variants (blade length, guard, head, cut, sleeves, toe, stone, ...).

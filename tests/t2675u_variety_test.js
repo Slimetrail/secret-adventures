@@ -61,7 +61,7 @@ test("old saves get a value once on load, then saved; new games get a fresh cryp
  const p=read("party.js");
  a.match(p,/function freshVseed\(\)\{try\{const a=new Uint32Array\(1\);\(window\.crypto\|\|\{\}\)\.getRandomValues\(a\)/);
  a.match(p,/seed:\(Math\.random\(\)\*1e9\)\|0,vseed:freshVseed\(\),vpools:\{\},vpick:\{\}/);
- a.match(p,/migrateSaltsBoxes\(live\);ensureVseed\(\);(setTimeout\(repairJoins,0\);\/\*[^*]*\*\/)?\}\}/,"boot load");/* t3335u: old-save companion repair runs after the vseed */a.match(p,/wakeLoaded\(\);ensureVseed\(\);if\(!Array\.isArray\(live\.beasts\)\)/,"restore / Load / death restore");
+ a.match(p,/migrateSaltsBoxes\(live\);(?:migrateEconomy\(live\);(?:\/\*[^*]*\*\/)?)?ensureVseed\(\);(setTimeout\(repairJoins,0\);\/\*[^*]*\*\/)?\}\}/,"boot load");/* t3335u: old-save companion repair runs after the vseed */a.match(p,/wakeLoaded\(\);ensureVseed\(\);if\(!Array\.isArray\(live\.beasts\)\)/,"restore / Load / death restore");
  a.match(p,/function ensureVseed\(\)\{if\(!live\|\|\(live\.vseed>>>0\)\)return false;/);a.match(p,/localStorage\.setItem\(SLOT\+activeSlot,JSON\.stringify\(save\)\)/);
  a.ok(V.newSeed()>0);
 });

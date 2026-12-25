@@ -48,8 +48,8 @@ test("the looks come from the p- fight sprites: heroArt uses spr(heroKey(c)) and
 test("look = chest material: robe/cloth, vest/leather, plate/metal for every chest item; no chest = cloth",()=>{
  const C=looks(),R=C.R;let n=0;
  for(const [id,it] of Object.entries(R.ITEMS)){if(it.slot!=="chest")continue;n++;const k=C.SOTA_ICONS._dev.kind(id,it),want={robe:"cloth",vest:"leather",plate:"metal"}[k];
-  a.equal(C.L.gearMaterial(id),want,id);a.equal(C.L.gearMaterial(id),{1:"cloth",2:"leather",3:"metal"}[it.a],id+" armour class");}
- a.equal(n,135);/* WO-SA2 rebalance: +4 shop vests s1_vest..s4_vest (was 131) */
+  a.equal(C.L.gearMaterial(id),want,id);const mm=String(it.mat||it.material||"").toLowerCase(),MATLOOK={cloth:"cloth",leather:"leather",metal:"metal",robe:"cloth",vest:"leather",plate:"metal"};a.equal(C.L.gearMaterial(id),MATLOOK[mm]||{1:"cloth",2:"leather",3:"metal"}[it.a],id+" armour class");}/* WO-SA-PARTY-MERGE: honour it.mat || it.material before the a-based mapping */
+ a.equal(n,139);/* WO-SA2 rebalance: +4 shop vests s1_vest..s4_vest (was 131) */
  for(const [chest,want] of [["robe","cloth"],["leather","leather"],["plate","metal"],[null,"cloth"],["w_leather","leather"],["relic3_plate","metal"],["z5_glow_robe","cloth"]])
   a.equal(C.L.gearLookOf({equip:{chest}}),want,String(chest));
  a.equal(C.L.gearLookOf({equip:{}}),"cloth");a.equal(C.L.gearLookOf({}),"cloth");a.equal(C.L.gearLookOf(null),"cloth");

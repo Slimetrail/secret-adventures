@@ -106,13 +106,13 @@ function wrapCampLast(){if(H.__vjCamp)return;const oC=H.camp;H.camp=function(k){
 if(typeof document!=="undefined"&&document.readyState==="complete")wrapCampLast();else root.addEventListener("load",wrapCampLast);
 // fight start lines: per-save shuffled speaker order and per-speaker line order (replaces the counter modulo). Same overlay as story.js.
 const SHEET={human:"knight",elf:"elf",dwarf:"dwarf",cat:"cat"};
-function fill(t){const out=String(t).replace(/\{([HQSA])\}/g,(_,c)=>{const m=api.who(c);return m?m.name:"friend";});return root.CompanionDisplay?root.CompanionDisplay.rewrite(out,S.rpg.live()):out;}
+function fill(t){const out=String(t).replace(/\{([HQSA])\}/g,(_,c)=>{const m=api.who(c);return m?m.name:"friend";});return root.CompanionDisplay?(root.CompanionDisplay.resolve||root.CompanionDisplay.rewrite)(out,S.rpg.live()):out;}
 function el(t,c,x){const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e;}
 H.fightStart=function(){if(!active())return oFight.apply(this,arguments);const st0=document.querySelector(".s4stage");if(!st0)return;let fl=document.getElementById("s6fl");if(fl)fl.remove();
  const tn=tone(),cs=["Q","S","A"].filter(c=>api.who(c)&&api.who(c).hp>0);if(!cs.length)return;
  const code=walk("fight:who",["Q","S","A"],c=>cs.includes(c)&&!!(D.fight.start[c]&&(D.fight.start[c][tn]||[]).length));if(!code)return;
  const pool=D.fight.start[code][tn],ix=walk("fight:start:"+code+":"+tn,pool.map((_,i)=>String(i)),()=>true);if(ix==null)return;const text=pool[+ix];
- const m=api.who(code);fl=el("div","s6fl");fl.id="s6fl";fl.dataset.phase="start";fl.dataset.who=code;fl.dataset.vix=ix;const im=el("img","s6flp");im.src="art6/"+(SHEET[m.race]||"knight")+"-"+(code==="A"?"angry":"happy")+".webp";im.alt="";
+ const m=api.who(code);fl=el("div","s6fl");fl.id="s6fl";fl.dataset.phase="start";fl.dataset.who=code;fl.dataset.vix=ix;const im=el("img","s6flp");const fpt=root.SA_PORTRAITS&&root.SA_PORTRAITS.portrait(code,SHEET[m.race]||"knight",m.race,code==="A"?"angry":"happy");if(fpt){im.src=fpt.src;im.onerror=()=>{im.onerror=null;if(fpt.calm)im.src=fpt.calm;};}im.alt="";
  fl.appendChild(im);fl.appendChild(el("span","s6fln",(root.CompanionDisplay?root.CompanionDisplay.displayName(m,S.rpg.live()):m.name)+": "));fl.appendChild(el("span","s6flt",fill(text)));st0.appendChild(fl);
  const bot=document.getElementById("fbot");const hide=()=>{if(fl.dataset.phase==="start")fl.remove();};if(bot)bot.addEventListener("pointerdown",hide,{once:true});setTimeout(hide,3200);};
 })(typeof window!=="undefined"?window:globalThis);

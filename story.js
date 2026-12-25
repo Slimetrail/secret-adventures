@@ -22,10 +22,18 @@ let speed=24; // ms per letter
 // ---------- story state (kept inside the save) ----------
 function st(){const l=live();if(!l||!l.party||!l.party.length)return null;let s=l.story;
  if(!s||typeof s!=="object")s=l.story={v:1};["seen","walls","told"].forEach(k=>{if(!s[k]||typeof s[k]!=="object")s[k]={};});
- if(!Array.isArray(s.plan))s.plan=R.planParty(l.party[0],(l.seed|0)>>>0);Object.assign(s,G.naming(s.walls,ROOM_ART));delete s.picnicFirstMotive;if(s.ending===undefined)s.ending=null;return s;}
+ if(!Array.isArray(s.plan))s.plan=R.planParty(l.party[0],(l.seed|0)>>>0);Object.assign(s,G.naming(s.walls,ROOM_ART));delete s.picnicFirstMotive;if(!s.bond||typeof s.bond!=="object"||Array.isArray(s.bond))s.bond={};["Q","S","A"].forEach(c=>{const v=s.bond[c];s.bond[c]=Number.isFinite(v)?Math.max(0,Math.min(6,Math.round(v))):0;});if(!s.treeSeen||typeof s.treeSeen!=="object"||Array.isArray(s.treeSeen))s.treeSeen={};if(!s.treeFlags||typeof s.treeFlags!=="object"||Array.isArray(s.treeFlags))s.treeFlags={};if(s.ending===undefined)s.ending=null;return syncBranchFlags(s);}
+// WO-SA-BRANCH-FLAGS: engine-set branch flags mirrored into s.treeFlags (spec sa-branch-map-t3215u-r2 section 3.3).
+// prog_* are exclusive current states (seal -> crack -> restored, forward only); dad_* are exclusive; brunn_* mirror the frozen s.brunnJoin;
+// wall_<roomId> is additive and never cleared. Recomputed on every st() (load / new game) and at the end of H.wall.
+function syncBranchFlags(s){if(!s)return s;if(!s.treeFlags||typeof s.treeFlags!=="object"||Array.isArray(s.treeFlags))s.treeFlags={};const f=s.treeFlags,w=s.walls&&typeof s.walls==="object"?s.walls:{};
+ const rd=G.reading(w,ROOM_ART);f.prog_restored=!!G.allArt(w,ROOM_ART);f.prog_crack=!f.prog_restored&&rd==="half";f.prog_seal=!f.prog_restored&&!f.prog_crack&&rd==="warning";
+ f.brunn_saveworld=s.brunnJoin==="save";f.brunn_revenge=s.brunnJoin==="died";
+ const pic=!!w[80],bed=!!w[84];f.dad_none=!pic&&!bed;f.dad_picnic=pic&&!bed;f.dad_bedside=bed&&!pic;f.dad_both=pic&&bed;
+ Object.keys(ROOM_ART).forEach(id=>{if(w[id])f["wall_"+id]=true;});return s;}
 function who(code){const l=live();if(!l)return null;if(code==="H")return l.party[0];if(!ROLE[code])return null;
  return l.party.find(c=>c.role===ROLE[code])||(l.party[IDX[code]]&&!l.party[IDX[code]].role?l.party[IDX[code]]:null);}
-function fill(t){const out=t.replace(/\{([HQSA])\}/g,(_,c)=>{const m=who(c);return m?m.name:"friend";});return window.CompanionDisplay?window.CompanionDisplay.rewrite(out,live()):out;}
+function fill(t){const out=t.replace(/\{([HQSA])\}/g,(_,c)=>{const m=who(c);return m?m.name:"friend";});return window.CompanionDisplay?(window.CompanionDisplay.resolve||window.CompanionDisplay.rewrite)(out,live()):out;}
 // t2270u: a talk that has or needs a missing companion does not play at all (never a leftover fragment).
 const COMP_NAME={mira:"Q",sorrel:"S",brunn:"A"};
 function compCode(x){if(!x)return null;x=String(x);return /^[QSA]$/.test(x)?x:COMP_NAME[x.toLowerCase()]||null;}
@@ -48,26 +56,27 @@ function build(){if(box)return box;box=el("div","s6d");box.id="s6d";
  box.innerHTML='<div class="s6bg"></div><img class="s6wall" alt=""><div class="s6box"><div class="s6pf"><img class="s6p" alt=""></div><div class="s6name"></div><div class="s6t"></div><div class="s6more">▼</div><div class="s6btns"></div></div>';
  box.addEventListener("pointerdown",tap);box.addEventListener("click",e=>{e.preventDefault();e.stopPropagation();});document.body.appendChild(box);return box;}
 function q(sel){return box.querySelector(sel);}
-function play(kind,lines,opt){opt=opt||{};if(!PARTIAL_OK[kind]&&!talkPresent(lines,opt.need)){if(opt.done)opt.done();return false;}const L=resolve(lines||[]);if(!L.length){if(opt.done)opt.done();return false;}queue.push({kind,L,opt});if(!cur)nextScene();return true;}
+function play(kind,lines,opt){opt=opt||{};if(!PARTIAL_OK[kind]&&!talkPresent(lines,opt.need)){if(opt.done)opt.done();return false;}const L=resolve(lines||[]);if(!L.length){if(opt.done)opt.done();return false;}if(opt.first)queue.unshift({kind,L,opt});else queue.push({kind,L,opt});if(!cur)nextScene();return true;}
 function nextScene(){const sc=queue.shift();if(!sc){close();return;}build();cur={kind:sc.kind,L:sc.L,opt:sc.opt,i:-1,typing:false};
  box.className="s6d on"+(sc.opt.bg?" hasbg":"")+(sc.opt.wall?" haswall":"")+(sc.kind==="camp"&&/^art6\/camp\//.test(sc.opt.bg||"")?" camp-scene":"");box.dataset.scene=sc.kind;delete box.dataset.endScreen;
  q(".s6bg").style.backgroundImage=sc.opt.bg?'url("'+sc.opt.bg+'")':"none";const w=q(".s6wall");if(sc.opt.wall){w.src=sc.opt.wall;w.style.display="block";}else{w.removeAttribute("src");w.style.display="none";}
  q(".s6btns").innerHTML="";document.documentElement.classList.add("s6open");if(sc.opt.visualOnly){cur.ending=true;cur.typing=false;q(".s6name").textContent="";q(".s6name").style.visibility="hidden";q(".s6pf").className="s6pf none";q(".s6t").textContent="";btns([["Back to the maze",()=>finish(),"back"]]);}else adv();}
 function adv(){if(!cur)return;cur.i++;if(cur.i>=cur.L.length){const sc=cur;cur=null;if(sc.opt.end){cur=sc;cur.i=sc.L.length-1;cur.ending=true;sc.opt.end();return;}
   if(queue.length)nextScene();else close();if(sc.opt.done)sc.opt.done();return;}show();}
-// only the current speaker's mood is loaded; on a load error: PNG (if the sheet has one), then the existing race art, then nothing
+// only the current speaker's mood is loaded; on a load error: the same speaker's approved calm portrait (never the old art), then nothing
 function setPortrait(p,pt,ln){const PT=window.SA_PORTRAITS,tries=[[pt.src,pt.x2?pt.src+" 1x, "+pt.x2+" 2x":null]];if(pt.png)tries.push([pt.png,null]);
- if(pt.kind==="party"&&ln.art){const lg=PT.portrait("?",ln.art,ln.race,ln.e,{PARTY:{},OWNERS:{}});if(lg)tries.push([lg.src,null]);}
+ if(pt.kind==="party"&&pt.calm&&pt.calm!==pt.src)tries.push([pt.calm,null]);
  const key=tries.map(t=>t[0]).join("|");p.dataset.art=pt.sheet;p.dataset.emo=pt.mood;if(p.dataset.tries===key)return;p.dataset.tries=key;let k=0;
  const put=()=>{const t=tries[k];p.setAttribute("srcset",t[1]||t[0]+" 1x");p.setAttribute("src",t[0]);};/* an explicit 1x: Chrome otherwise keeps the 2x density after a fallback */
  p.onerror=()=>{if(p.dataset.tries!==key)return;k++;if(k<tries.length)put();else{p.onerror=null;p.removeAttribute("srcset");p.removeAttribute("src");}};put();}
 function show(){const ln=cur.L[cur.i],pf=q(".s6pf"),p=q(".s6p");box.dataset.line=cur.i;box.dataset.who=ln.w;box.dataset.emo=ln.e;
  const paintedCamp=cur.kind==="camp"&&/^art6\/camp\//.test(cur.opt.bg||"");
  /* t3335u phase 4: the portrait comes from portraits-data.js (mood fallback table, owner slot K1-K4, tall box at the art's ratio, top anchored, WebP then PNG, 2x) */
- const PT=window.SA_PORTRAITS,pt=PT&&!paintedCamp&&(ln.art||/^K[1-4]$/.test(ln.w))?PT.portrait(ln.w,ln.art,ln.race,ln.e):null;
+ /* t3213u: the portrait comes only from the line's hidden tag: speaker role code ln.w (resolved to the party member who fills that role) + mood ln.e */
+ const PT=window.SA_PORTRAITS,pt=PT&&!paintedCamp&&(/^[HQSA]$/.test(ln.w)||/^K[1-4]$/.test(ln.w))?PT.portrait(ln.w,ln.art,ln.race,ln.e):null;
  if(PT){pf.className="s6pf"+(pt?"":ln.w==="D"?" dad":" none");if(pt){const h=PT.boxHeight(pt);pf.dataset.kind=pt.kind;pf.style.height=h+"px";box.style.setProperty("--pfh",h+"px");setPortrait(p,pt,ln);}
   else{delete pf.dataset.kind;pf.style.height="";box.style.removeProperty("--pfh");p.removeAttribute("src");p.removeAttribute("srcset");delete p.dataset.tries;p.dataset.art="";p.dataset.emo="";}}
- else{pf.className="s6pf"+(!paintedCamp&&ln.art?"":ln.w==="D"?" dad":" none");if(ln.art&&!paintedCamp){const src="art6/"+ln.art+"-"+ln.e+".webp";if(p.getAttribute("src")!==src)p.setAttribute("src",src);p.dataset.art=ln.art;p.dataset.emo=ln.e;}else{p.removeAttribute("src");p.dataset.art="";p.dataset.emo="";}}
+ else{pf.className="s6pf"+(ln.w==="D"?" dad":" none");p.removeAttribute("src");p.removeAttribute("srcset");p.dataset.art="";p.dataset.emo="";}/* portraits-data.js missing: no portrait, never the old art */
  pf.classList.remove("flash");void pf.offsetWidth;pf.classList.add("flash");
  q(".s6name").textContent=ln.name;q(".s6name").style.visibility=ln.name?"visible":"hidden";q(".s6more").classList.remove("on");
  const tx=q(".s6t");tx.textContent="";tx.classList.toggle("note",ln.w==="N");cur.typing=true;let k=0;const me=cur;
@@ -117,7 +126,7 @@ function seenFirst(pool,s){return pool.find(sc=>!s.seen[sc.id]&&(!sc.need||who(s
 const H={};
 H.plan=()=>{const s=st();return s?s.plan:null;};
 H.created=()=>{const s=st();if(!s)return;s.seen.opening=1;play("opening",INTRO_LINES,{bg:null});};
-H.joined=(c,t)=>{const s=st();if(!s)return;if(t===3&&!s.brunnJoin)s.brunnJoin=G.brunnAtJoin(s.walls,ROOM_ART);s.seen["join"+t]=1;play("join",D.join[t]||[],{bg:tavBg(t)});};
+H.joined=(c,t)=>{const s=st();if(!s)return;if(t===3&&!s.brunnJoin)s.brunnJoin=G.brunnAtJoin(s.walls,ROOM_ART);if(t===3)syncBranchFlags(s);s.seen["join"+t]=1;play("join",D.join[t]||[],{bg:tavBg(t)});};
 H.tavern=t=>{const s=st(),l=live();if(!s)return;const vk=t+":"+l.steps;if(s.visit===vk)return;s.visit=vk;s.shopN=0;
  const sc=seenFirst(D.tavern[t]||[],s);if(sc){s.seen[sc.id]=1;play("tavern",withMem(sc.lines),{bg:tavBg(t)});}};
 H.shop=()=>{const s=st();if(!s||!s.visit)return;s.shopN=(s.shopN|0)+1;if(s.shopN%3)return;const sc=seenFirst(D.stay[dark()?"dark":"fun"],s);
@@ -130,7 +139,7 @@ H.wall=id=>{const s=st(),r=M.rooms[id];if(!s||!r||!WALLS.includes(r))return;if(!
  const pi=pieceFor(id);if(pi<0)return;const added=window.PackageRooms?window.PackageRooms.lines(id,pc,s,ROOM_ART,who,brunnVer):[];let lines=id===LETTER_KEYS.picnic?(first?picnicLines():[]):id===84?(first?bedsideLines():[]):PIECES[pi].slice();
  if(!window.PackageRooms&&r.z!==3&&who("S")&&pi<DAD_FROM)lines.push(["S","calm",r.z<3?"(Sorrel sulks and scribbles notes.) Hm. Not my zone.":"(Sorrel is lost in study and doesn't hear anyone for a while.)"]);
  s.walls[id]=1;s.wallHeard[id]=[...new Set(s.wallHeard[id]||"")].concat([...pc]).filter((c,i,a)=>a.indexOf(c)===i).join("");if(!Array.isArray(s.order))s.order=[];if(first)s.order.push(id);s.lastPiece=pi;
- Object.assign(s,G.naming(s.walls,ROOM_ART));
+ Object.assign(s,G.naming(s.walls,ROOM_ART));syncBranchFlags(s);
  if(G.namingHeld(id,ROOM_ART)){showArtOnly(id);return;}
  play("wall",pi>=DAD_FROM?lines:withMem(lines),{wall:wallArt(id)});if(window.PackageDialogue&&S.rpg.s6.packageDialogue)S.rpg.s6.packageDialogue.pool("wall-art",{zone:r.z,id},{wall:wallArt(id)});if(added.length)play("art-room",added,{wall:wallArt(id)});};
 H.step=()=>{const s=st();if(!s||s.seen.boss)return;const p=S.state();if(Math.abs(p.x-M.centre[0])+Math.abs(p.y-M.centre[1])>2)return;s.seen.boss=1;bossNote();};
@@ -181,7 +190,7 @@ const LETTER_KEYS={crack:artRoom("zone3-05-crystal-cracked-smoke"),z4:Object.key
  picnic:artRoom("zone5-08-picnic-farthest"),wizard:artRoom("zone5-07-shop-glowing-stones"),council:artRoom("zone5-05-figure-before-council")};
 function letterReading(){const s=st();return s?G.reading(s.walls,ROOM_ART):"warning";}
 function brunnJoinVersion(){const s=st();return s?G.brunnAtJoin(s.walls,ROOM_ART):"died";}
-function brunnVer(){const s=st();if(!s)return "died";if(s.brunnJoin)return s.brunnJoin;const version=brunnJoinVersion();if(who("A"))s.brunnJoin=version;return version;}
+function brunnVer(){const s=st();if(!s)return "died";if(s.brunnJoin)return s.brunnJoin;const version=brunnJoinVersion();if(who("A")){s.brunnJoin=version;syncBranchFlags(s);}return version;}
 function letterLines(){const r=letterReading(),P=LETTER_POOL[r],out=[];const v=r==="warning"?"died":r==="apology"?"save":brunnVer();
  if(who("Q"))out.push(["Q","calm",P.Q]);if(who("S"))out.push(["S","calm",P.S]);if(who("A")&&P.A[v])out.push(["A","angry",P.A[v]]);
  return out.length?out:[["N","calm",P.N]];}
@@ -211,7 +220,7 @@ function fightLine(phase,how){const l=live();if(!l)return;const st0=document.que
  const tone=dark()?"dark":"fun",cs=["Q","S","A"].filter(c=>who(c)&&who(c).hp>0);let code=null,text=null;
  if(phase==="end"&&how==="ran"){code=cs[0]||"H";text=D.fight.ran;}else if(phase==="end"&&how!=="win")return;
  else{if(!cs.length)return;code=cs[(fightNo+(phase==="end"?1:0))%cs.length];const pool=D.fight[phase][code][tone];text=pool[fightNo%pool.length];}
- const m=who(code);fl=el("div","s6fl");fl.id="s6fl";fl.dataset.phase=phase;fl.dataset.who=code;const im=el("img","s6flp");im.src="art6/"+(SHEET[m.race]||"knight")+"-"+(phase==="start"?(code==="A"?"angry":"happy"):"happy")+".webp";im.alt="";
+ const m=who(code);fl=el("div","s6fl");fl.id="s6fl";fl.dataset.phase=phase;fl.dataset.who=code;const im=el("img","s6flp");const fpt=window.SA_PORTRAITS&&window.SA_PORTRAITS.portrait(code,SHEET[m.race]||"knight",m.race,phase==="start"?(code==="A"?"angry":"happy"):"happy");if(fpt){im.src=fpt.src;im.onerror=()=>{im.onerror=null;if(fpt.calm)im.src=fpt.calm;};}im.alt="";
  fl.appendChild(im);fl.appendChild(el("span","s6fln",(window.CompanionDisplay?window.CompanionDisplay.displayName(m,live()):m.name)+": "));fl.appendChild(el("span","s6flt",fill(text)));st0.appendChild(fl);
  if(phase==="start"){const bot=document.getElementById("fbot");const hide=()=>{if(fl.dataset.phase==="start")fl.remove();};if(bot)bot.addEventListener("pointerdown",hide,{once:true});setTimeout(hide,3200);}}
 H.bossWon=()=>{const s=st();if(s)s.golemDefeated=true;showEnding();};
@@ -219,7 +228,7 @@ H.fightStart=()=>{fightNo++;fightLine("start");};
 H.fightEnd=how=>{fightLine("end",how);};
 window.S6H=H;
 S.storyOpen=()=>!!cur;
-S.rpg.s6={talkPresent,play,skipOpening,letterReading,letterLines,brunnVer,brunnJoinVersion,LETTER_KEYS,st,who,explored,endingFor,memUnlocked,WALL_ART_ROOMS,PIECES:()=>PIECES.length,DAD_FROM,pieceFor,roomArt:()=>JSON.parse(JSON.stringify(ROOM_ART)),artRooms:()=>WALLS.map(r=>r.id),TOTAL_P,TOTAL_W,MEM_STEP,showEnding,bossNote,open:()=>!!cur,line:()=>cur?{i:cur.i,typing:cur.typing,kind:cur.kind,who:cur.L[cur.i]&&cur.L[cur.i].w}:null,
+S.rpg.s6={talkPresent,play,finish,fill,skipOpening,letterReading,letterLines,brunnVer,brunnJoinVersion,LETTER_KEYS,st,who,explored,endingFor,memUnlocked,WALL_ART_ROOMS,PIECES:()=>PIECES.length,DAD_FROM,pieceFor,roomArt:()=>JSON.parse(JSON.stringify(ROOM_ART)),artRooms:()=>WALLS.map(r=>r.id),TOTAL_P,TOTAL_W,MEM_STEP,showEnding,bossNote,open:()=>!!cur,line:()=>cur?{i:cur.i,typing:cur.typing,kind:cur.kind,who:cur.L[cur.i]&&cur.L[cur.i].w}:null,
  finalLock:()=>({pz:window.PUZ.clone(FINAL_LOCK.pz),s:window.PUZ.clone(lockState)}),finalLock2:()=>({pz:window.PUZ.clone(FINAL_LOCK2.pz),s:window.PUZ.clone(lockState2)}),finalLock3:()=>({pz:window.PUZ.clone(FINAL_LOCK3.pz),s:window.PUZ.clone(lockState3),sel:lockSel3}),setSpeed:v=>{speed=v;},queue:()=>queue.length,H,pair,picnicLines,bedsideLines,endingLines};
 // styles (portrait only, small name tab)
 const css=document.createElement("style");css.textContent=`
@@ -231,7 +240,7 @@ const css=document.createElement("style");css.textContent=`
 .s6wall{display:none;position:absolute;left:50%;top:calc(12px + env(safe-area-inset-top));transform:translateX(-50%);max-width:88vw;max-height:calc(100vh - 236px - var(--pfh,124px));border:2px solid #6f58b8;border-radius:6px;box-shadow:0 0 24px rgba(0,0,0,.8)}
 .s6box{position:absolute;left:10px;right:10px;bottom:calc(14px + env(safe-area-inset-bottom))}
 .s6pf{width:124px;height:124px;border:2px solid #b89cff;border-radius:10px;overflow:hidden;background:#140c22;box-shadow:0 4px 14px rgba(0,0,0,.7)}
-.s6pf img{width:100%;height:100%;display:block;object-fit:cover;object-position:50% 0}
+.s6pf img{width:100%;height:100%;display:block;object-fit:contain;object-position:50% 100%}
 .s6pf.none{visibility:hidden;height:0;border:0}
 .s6pf.dad img{display:none}.s6pf.dad{background:radial-gradient(circle at 50% 38%,#3a3048 0 17%,transparent 18%),radial-gradient(ellipse at 50% 100%,#3a3048 0 45%,transparent 46%),linear-gradient(#1c1428,#0c0812)}
 .s6pf.flash{animation:s6f .28s ease-out}@keyframes s6f{0%{filter:brightness(1.9);transform:scale(1.05)}100%{filter:none;transform:none}}
@@ -242,6 +251,6 @@ const css=document.createElement("style");css.textContent=`
 .s6btns{display:flex;gap:8px;justify-content:flex-end;margin-top:8px}.s6btns:empty{display:none}
 .s6title{font:700 18px Georgia,serif;color:#ffe3a0;margin-bottom:6px}.s6cnt{font-size:14px;margin-top:4px}.s6cnt.dim{opacity:.7}
 .s6fl{position:absolute;left:8px;right:8px;top:38%;display:flex;align-items:center;gap:8px;padding:6px 10px;background:rgba(20,10,40,.9);border:1px solid #8f74e0;border-radius:10px;font:14px Georgia,serif;color:#efe0b8;z-index:3;pointer-events:none}
-.s6flp{width:36px;height:36px;border-radius:6px;object-fit:cover;flex:none}.s6fln{font-weight:600;flex:none}
+.s6flp{width:36px;height:48px;border-radius:6px;object-fit:contain;object-position:50% 100%;flex:none;background:#140c22}.s6fln{font-weight:600;flex:none}
 `;document.head.appendChild(css);
 })();

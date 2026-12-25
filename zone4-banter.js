@@ -43,7 +43,7 @@ function pick(entries,slot,party,seen){seen=seen||{};const mk=mixKey(party);for(
  if(e)return {tier:k===mk?"exact":k==="hero"?"hero":"subset",key:k,entry:e};}return null;}
 function generic(story,pools,slot,party,turn){const ids=keyIds(mixKey(party));turn=turn|0;const refs=GENERIC[slot]||GENERIC.camp;
  for(let j=0;j<refs.length;j++){const ref=refs[(j+turn)%refs.length];let m=/^pool:([\w-]+):(\w+)$/.exec(ref);
-  if(m&&pools&&pools[m[1]]){const r=pools[m[1]].find(x=>x.id===m[2]&&x.layer==="A"&&x.speaker==="Any");if(r)return {ref,lines:[["H","calm",r.text]]};continue;}
+  if(m&&pools&&pools[m[1]]){const r=pools[m[1]].find(x=>x.id===m[2]&&x.layer==="A"&&x.speaker==="Any");if(r){const PT=root.SA_PORTRAITS;return {ref,lines:[["H",PT&&PT.poolMood?PT.poolMood(r,"H"):"calm",r.text]]};}continue;}
   m=/^camp:(\w+)$/.exec(ref);if(m&&story&&story.camp){const sc=[].concat(story.camp.fun||[],story.camp.dark||[]).find(s=>s.id===m[1]);
    if(sc&&!sc.need&&[...speakers(sc.lines),...tokens(sc.lines)].every(s=>ids.includes(s)))return {ref,lines:sc.lines.map(l=>l.slice())};}}
  return {ref:"none",lines:[]};}

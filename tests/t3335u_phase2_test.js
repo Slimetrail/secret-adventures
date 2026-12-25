@@ -70,7 +70,7 @@ test('taking cards: only offered cards work; a new skill joins the active list w
   for(let l=1;l<=50;l++){c.lvl=l;while(R.picksPending(c)>0){const o=R.pickOptions(c,77);a.equal(o.length,3,cls+' '+pol+' L'+l+' only '+o.length+' cards');
    a.equal(R.takePick(c,{kind:'up',id:'nope'},77),false);const pick=pol==='new'?(o.find(x=>x.kind==='new')||o[0]):pol==='up'?o[0]:o[n%3];a.ok(R.takePick(c,pick,77));n++;}}
   a.equal(n,17);a.equal(R.picksTaken(c),17);a.ok(R.activeOf(c).length<=5);a.ok(c.active.every(id=>c.skills.includes(id)));
-  if(pol==='new'){a.equal(c.skills.length,16,cls+': taking new every time learns all 16 by L50');}}
+  if(pol==='new'){const want=cls==='archer'?16:19;a.equal(c.skills.length,want,cls+': taking new every time learns all '+want+' by L50'+(cls==='archer'?'':' (incl. the free L50 capstone)'));}}
  const c=ch('warrior',15,['cleave','bash','rally','rage','quake']);R.migrateSkills(c);c.pk=4;const o=R.pickOptions(c,1);const nw=o.find(x=>x.kind==='new');R.takePick(c,nw,1);
  a.equal(c.active.length,5);a.ok(c.skills.includes(nw.id));/* t3335u phase 3: Sunder (2.6) is clearly better (>=1.25x) than the weakest active damage skill, Shield Bash (1.4), so it replaces it */a.ok(c.active.includes(nw.id),'clearly better new skill is auto-slotted');a.ok(!c.active.includes('bash'));a.ok(c.active.includes('rally'),'a guard is never auto-replaced');
  const d=ch('warrior',18,['cleave','bash','rally','rage','quake','titan']);R.migrateSkills(d);/* t3335u phase 4 (Eve): all-target skills x2.0 (Earthquake 1.9->3.8, Cleave 1.6->3.2) */a.deepEqual(plain(d.active),['quake','titan','cleave','rage','bash']);d.pk=5;
@@ -98,7 +98,7 @@ test('Vanish (rogue L21, guard) hides her like Smoke Veil: next hit is a sure x2
 test('old sims still work: learn() follows the old skillSlots count below L50 and needs the unlock level',()=>{
  for(const cls of Object.keys(R.SKILLS))for(const lvl of [1,3,9,12,15,18,30,45,49]){const c=ch(cls,lvl);c.skills=[];c.skills.push(R.SKILLS[cls][0].id);
   while(c.skills.length<R.skillSlots(lvl)){const s=R.SKILLS[cls].find(x=>!c.skills.includes(x.id));if(!s)break;a.ok(R.learn(c,s.id),cls+' L'+lvl+' '+s.id);}
-  a.equal(c.skills.length,Math.min(16,R.skillSlots(lvl)));a.equal(R.learn(c,R.SKILLS[cls].find(x=>!c.skills.includes(x.id))?.id),false);}
+  a.equal(c.skills.length,Math.min(cls==='archer'?16:17,R.skillSlots(lvl)));/* approved L42/L48/L50 skills: 17 learned by L49 (archer has none new: 16) */a.equal(R.learn(c,R.SKILLS[cls].find(x=>!c.skills.includes(x.id))?.id),false);}
  const c=ch('mage',14,['bolt','frost','mend','storm']);a.equal(R.learn(c,'flame'),false,'flame unlocks at L15');a.ok(R.learn(c,'nova'));
  for(const lvl of [1,10,30]){const e=ch('rogue',lvl);e.skills=[];while(e.skills.length<R.skillSlots(lvl)){const s=R.SKILLS.rogue.find(x=>!e.skills.includes(x.id));if(!s||!R.learn(e,s.id))break;}a.equal(e.skills.length,R.skillSlots(lvl),'from an empty list (t2721u sims) at L'+lvl);}});
 
@@ -114,7 +114,7 @@ test('migration L24 (VER 109 save, 6 skills): 6th stays learned (not active), 3 
 test('migration fake L30 with 6 skills gives 5 catch-up picks; L1 gives 0; L50 with 6 gives 12; L17 with 6 gives 0',()=>{
  const o=fx('L24');const c0=o.party[0];const mk=(lvl,skills)=>{const x=plain(o);x.party=[Object.assign(plain(c0),{lvl,skills})];delete x.party[0].pk;return migrated(x);};
  const s6=['bolt','frost','mend','storm','nova','rift'];
- for(const [lvl,sk,want] of [[30,s6,5],[1,['bolt'],0],[50,s6,12],[17,s6,0],[12,s6.slice(0,5),0]]){const h=mk(lvl,sk),c=h.r.live().party[0];a.equal(h.R.picksPending(c),want,'L'+lvl+' '+sk.length);a.deepEqual(plain(c.skills),sk);a.equal(c.active.length,Math.min(5,sk.length));}
+ for(const [lvl,sk,want] of [[30,s6,5],[1,['bolt'],0],[50,s6,12],[17,s6,0],[12,s6.slice(0,5),0]]){const h=mk(lvl,sk),c=h.r.live().party[0];a.equal(h.R.picksPending(c),want,'L'+lvl+' '+sk.length);a.deepEqual(plain(c.skills),lvl>=50&&c.cls==='mage'?sk.concat(['starseal']):sk);/* approved: L50 mage is granted the free capstone starseal */a.equal(c.active.length,Math.min(5,sk.length));}
  // and the catch-up picks really work: 5 cards taken, then none
  const h=mk(30,s6),c=h.r.live().party[0];for(let k=0;k<5;k++){const op=h.R.pickOptions(c,9);a.equal(op.length,3);a.ok(h.R.takePick(c,op[1],9));}a.equal(h.R.picksPending(c),0);a.equal(c.skills.length,s6.length+5-0-(0));});
 test('a companion joins with only the start skill active and gets the picks for its level',()=>{

@@ -180,17 +180,25 @@ let pickCol=new Int16Array(1),pickY0=new Int32Array(1),pickY1=new Int32Array(1),
 function ensurePick(w){if(pickCol.length<w){pickCol=new Int16Array(w);pickY0=new Int32Array(w);pickY1=new Int32Array(w);pickArch=new Int8Array(w);}}
 // ---------- renderer (WebGL2 PBR via SOTA_GL with seamless 2D Canvas raycaster fallback) ----------
 const cv=document.getElementById("view");
-const glOk=!!(window.SOTA_GL&&window.SOTA_GL.init(cv,{M,G,solid,bzone,doorRoom,archB,solvedR,mark,mkKind,ZA,ARCH,POST,SEAMS}));
-const ctx=glOk?null:cv.getContext("2d",{alpha:false});
+let glOk=false,ctx=null,rendererInit=false;
 let W=0,H=0,img=null,buf=null,zbuf=null;
+function ensureRenderer(){
+ if(rendererInit)return;
+ rendererInit=true;
+ glOk=!!(window.SOTA_GL&&window.SOTA_GL.init(cv,{M,G,solid,bzone,doorRoom,archB,solvedR,mark,mkKind,ZA,ARCH,POST,SEAMS}));
+ ctx=glOk?null:cv.getContext("2d",{alpha:false});
+ resize();
+}
 function resize(){
+ if(!rendererInit)return;
  if(glOk){window.SOTA_GL.resize();W=cv.width;H=cv.height;zbuf=new Float32Array(W);return;}
  const vw=window.innerWidth,vh=window.innerHeight,asp=vw/vh;const px=window.__SOTA_PIX||110000;
  W=Math.max(120,Math.round(Math.sqrt(px*asp)));H=Math.max(120,Math.round(W/asp));cv.width=W;cv.height=H;img=ctx.createImageData(W,H);buf=new Uint32Array(img.data.buffer);zbuf=new Float32Array(W);}
-window.addEventListener("resize",resize);resize();
+window.addEventListener("resize",resize);
 const fogNow=[...ZA[zoneOf[st.y*N+st.x]].fog];
 const spriteLast=[],archDrawn={ts:0,cols:0};
 function render(t){
+ if(!rendererInit)ensureRenderer();
  const za=ZA[zoneOf[st.y*N+st.x]];for(let i=0;i<3;i++)fogNow[i]+=(za.fog[i]-fogNow[i])*0.06;
  const fr=fogNow[0],fg=fogNow[1],fb=fogNow[2],fd=za.fd,amb=za.amb;
  const flick=0.92+0.05*Math.sin(t*0.011)+0.03*Math.sin(t*0.037+1.3)+(t-bump<120?-0.15:0);
@@ -282,12 +290,14 @@ function frame(t){
  if(anim.on){let k=(t-anim.t0)/anim.dur;if(!(k<1)){k=1;anim.on=false;}const e=k*k*(3-2*k);
   vis.x=anim.fx+(anim.tx-anim.fx)*e;vis.y=anim.fy+(anim.ty-anim.fy)*e;vis.a=anim.fa+(anim.ta-anim.fa)*e;}
  else{vis.x=st.x;vis.y=st.y;vis.a=st.f*Math.PI/2+Math.round((vis.a-st.f*Math.PI/2)/(2*Math.PI))*2*Math.PI;}
- if(window.SOTA&&((SOTA.mapOpen&&SOTA.mapOpen())||(SOTA.puzzleOpen&&SOTA.puzzleOpen()))){lastT=t;requestAnimationFrame(frame);return;}
+ const de=document.documentElement;
+ if((de&&(de.classList.contains("isplash-open")||de.classList.contains("ititle-open")))||(window.SOTA&&((SOTA.mapOpen&&SOTA.mapOpen())||(SOTA.puzzleOpen&&SOTA.puzzleOpen())||(SOTA.intro&&SOTA.intro.titleOpen&&SOTA.intro.titleOpen())))){lastT=t;requestAnimationFrame(frame);return;}
+ if(!rendererInit)ensureRenderer();
  if(st.f!==cmpF)updCompass();const t0=performance.now();render(t);const dt=performance.now()-t0;ft.push(dt);if(ft.length>240)ft.shift();
  lastT=t;requestAnimationFrame(frame);}
 requestAnimationFrame(frame);
 // ---------- HUD + input ----------
-const hud=document.getElementById("hud"),HUD_KEY="sota.hud";let hudOn=true;try{hudOn=localStorage.getItem(HUD_KEY)!=="0";}catch(e){}
+const hud=document.getElementById("hud"),HUD_KEY="sota.hud";let hudOn=false;try{hudOn=localStorage.getItem(HUD_KEY)==="1";}catch(e){}/* WO-SA-DEBUG-HUD-OFF: debug line off unless the player turned it on with #dbg */
 function updHud(){hud.textContent="Zone "+zoneOf[st.y*N+st.x]+"  cell "+st.x+","+st.y+"  facing "+FN[st.f];hud.style.display=hudOn?"block":"none";updCompass();}
 // t2573u/t2574u/t2576u: the round top-right button is a compass. Its rose turns so N always points to the TOP of the 2D map
 // (map top = north, y-1). Facing N it points up, facing E it points left, S down, W right. Clockwise CSS rotate = -facing*90,

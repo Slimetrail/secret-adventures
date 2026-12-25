@@ -64,7 +64,7 @@ test("veil: the Shadow drake shields the others (half damage, own line); beat it
  const sc=R.makeMonster(4,6,38,0,"normal"),mi=R.makeMonster(4,0,38,0,"normal"),G=new R.Fight(P(),[mi,sc],"normal",1);a.match(G.act(0,"attack",null,0),/The Giant scorpion shields it\. Beat the scorpion first!/);
 });
 test("Iron Golem: same fight rules (no run, sweep every third round with a warning) plus iron skin, eye lock and core blaze",()=>{
- const g=R.makeBoss("normal");a.equal(g.n,"Iron Golem");a.equal(g.boss,true);a.equal(g.hp,21000);a.equal(g.max,21000);/* t2732u: 15000 -> 21000 (skills/spells only; plain Attack chips a share of max HP) */a.equal(g.mech,"iron");a.equal(g.zone,5);
+ const g=R.makeBoss("normal");a.equal(g.n,"Iron Golem");a.equal(g.boss,true);a.equal(g.hp,80000);a.equal(g.max,80000);/* WO-SA-FINAL-BOSS-TUNE: 21000 -> 80000; t2732u: 15000 -> 21000 (skills/spells only; plain Attack chips a share of max HP) */a.equal(g.mech,"iron");a.equal(g.zone,5);
  const p=P(),F=new R.Fight(p,[g],"normal",21);a.equal(F.act(0,"run",null,0),"Can't run!");a.match(F.act(0,"attack",null,0),/Iron skin!/);
  F.monstersTurn();const w=F.monstersTurn();a.ok(w.includes("The Golem raises both fists. A sweeping blow is coming — Defend!"));
  const sw=F.monstersTurn();a.equal(sw.filter(t=>/^Iron Golem sweeps /.test(t)).length,4);const lock=sw.find(t=>/eye locks on/.test(t));a.ok(lock,sw.join("|"));
@@ -73,12 +73,13 @@ test("Iron Golem: same fight rules (no run, sweep every third round with a warni
  g.hp=Math.round(g.max*.25);const o=F.monstersTurn();a.ok(o.includes("The Golem's core blazes! It hits harder now. Finish it!"));a.equal(R.monTag(F,g),"enraged");
 });
 test("Iron Golem: defending the eye-locked member halves the smash",()=>{
- const run=def=>{const p=P(),g=R.makeBoss("normal"),F=new R.Fight(p,[g],"normal",77);F.monstersTurn();F.monstersTurn();p.forEach(c=>c.hp=R.maxHp(c,1));F.monstersTurn();const i=F.mark;p.forEach(c=>c.hp=R.maxHp(c,1));if(def)F.guard.add(i);F.monstersTurn();return R.maxHp(p[i],1)-p[i].hp;};
- const open=run(false),guarded=run(true);a.ok(guarded<=Math.ceil(open/2)+1,`${guarded} vs ${open}`);
+ const run=def=>{const p=P(),g=R.makeBoss("normal"),F=new R.Fight(p,[g],"normal",77);F.monstersTurn();F.monstersTurn();p.forEach(c=>c.hp=R.maxHp(c,1));F.monstersTurn();const i=F.mark;p.forEach(c=>c.hp=R.maxHp(c,1));if(def)F.guard.add(i);const out=F.monstersTurn();const line=out.find(t=>t.startsWith("Iron Golem smashes "))||"";return {lost:R.maxHp(p[i],1)-p[i].hp,blow:+((/ for (\d+)/.exec(line)||[0,0])[1])};};
+ const open=run(false),guarded=run(true);/* WO-SA-FINAL-BOSS-TUNE: the tuned smash (1.035 of max HP) is capped at the target's HP, so compare Defend with the uncapped blow in the log; Defend halves it */
+ a.ok(open.blow>0&&guarded.lost<=Math.ceil(open.blow/2)+1,`${guarded.lost} vs uncapped ${open.blow} (HP lost open ${open.lost})`);
 });
 test("attack-only rarely beats the Golem (t2732u: about 5% at L50, tests/t2732u_golem_balance_test.js); the boss door locks and endings are wired (story.js untouched)",()=>{
  let wins=0;for(let s=0;s<400;s++){const p=party(R,50),g=R.makeBoss("normal"),F=new R.Fight(p,[g],"normal",s*101+7);for(let r=0;r<80&&!F.over;r++){p.forEach((c,i)=>{if(!F.over&&c.hp>0)F.act(i,"attack",null,0);});if(!F.over)F.monstersTurn();}wins+=F.over==="win";}
- a.ok(wins>=4&&wins<=40,"attack-only wins "+wins+"/400");
+ a.equal(wins,0,"attack-only wins "+wins+"/400");/* WO-SA-FINAL-BOSS-TUNE: tuned Golem, attack-only wins 0/400 */
  const st=read("story.js");a.ok(st.includes("const FINAL_LOCK=window.PUZ.make(1,5,713507,window.PUZ.BOSS_TIER)"));a.ok(st.includes("FINAL_LOCK2=window.PUZ.make(4,5,731117,window.PUZ.BOSS_TIER),FINAL_LOCK3=window.PUZ.make(3,5,731119,window.PUZ.BOSS_TIER)"));/* t2766u boss tier */
  a.ok(st.includes("S.rpg.startBoss()"));a.ok(st.includes("H.bossWon=()=>{const s=st();if(s)s.golemDefeated=true;showEnding();}"));
  a.ok(read("party.js").includes('if(bossWon)h6("bossWon")'));

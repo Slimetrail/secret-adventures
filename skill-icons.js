@@ -9,7 +9,7 @@
 "use strict";
 const K="#1e140c",W="#e6dcc0";
 const CLS={"warrior":"#b4483a","archer":"#4e7a3a","rogue":"#8c879c","mage":"#416bab"};
-const NEW_IDS=["sunder","whirl","bulwark","crush","earth","lion","steelstorm","colossus","warlord","worldbreaker","gouge","fan","vanish","venomfang","nightblades","heartseeker","shadowdance","deathmark","eclipse","nightfall","piercing","scatter","eagle","longshot","thorns","huntmark","tempest","sunshot","meteor","comet","flame","renew","chain","ward","fallstar","blizzard","greatmend","sunfire","maelstrom","starfall"];
+const NEW_IDS=["sunder","whirl","bulwark","crush","earth","lion","steelstorm","colossus","warlord","worldbreaker","gouge","fan","vanish","venomfang","nightblades","heartseeker","shadowdance","deathmark","eclipse","nightfall","piercing","scatter","eagle","longshot","thorns","huntmark","tempest","sunshot","meteor","comet","flame","renew","chain","ward","fallstar","blizzard","greatmend","sunfire","maelstrom","starfall","ironrend","oathguard","bloodtoll","lastbastion","ruinousend","venommark","fangfinish","nightsend","runebrand","sanctuary","starseal"];
 const OLD_IDS=["cleave","bash","rally","rage","quake","titan","stab","poison","smoke","flurry","shadow","assassin","aimed","volley","pin","hawk","rain","star","bolt","frost","mend","storm","nova","rift"];
 const I={
  sunder:{c:"warrior",k:"phys",p:{"L":"#9a9c98","M":"#646869","D":"#3a3d42","A":"#7a5634"},
@@ -139,7 +139,29 @@ const I={
  nova:{c:"mage",k:"magic",p:{"L":"#a892c4","M":"#6b5992","D":"#3d315e","A":"#5fb0b0"},
   g:"................|........K.......|.......KLK......|.......KMK......|.....K.KMK.K....|....KMKKDKKMK...|.....KMKAKMK....|..KKKKKAAAKKKKK.|.KLMMDAAWAALMMDK|..KKKKKAAAKKKKK.|.....KMKAKMK...K|....KMKKLKKMK.KK|.....K.KMK.K.KCK|.......KMK..KCCK|.......KDK.KCCCK|........K.KKKKKK"},
  rift:{c:"mage",k:"magic",p:{"L":"#a892c4","M":"#6b5992","D":"#3d315e","A":"#5fb0b0"},
-  g:"................|................|........K.......|.......KLK......|.......KMK......|.......KMK......|...K..KAMK.K....|..KLK.KAMKKLK...|..KDK.KLDKKMAK..|..KAKKLMDKKLMK..|..KLKKLMMLLMDK.K|.KLMMKLMMMDDK.KK|.KLMMLMMMDKK.KCK|KDDDDDDDDDDDKCCK|.KKDDDDDDDKKCCCK|...KKKKKKKKKKKKK"}
+  g:"................|................|........K.......|.......KLK......|.......KMK......|.......KMK......|...K..KAMK.K....|..KLK.KAMKKLK...|..KDK.KLDKKMAK..|..KAKKLMDKKLMK..|..KLKKLMMLLMDK.K|.KLMMKLMMMDDK.KK|.KLMMLMMMDKK.KCK|KDDDDDDDDDDDKCCK|.KKDDDDDDDKKCCCK|...KKKKKKKKKKKKK"},
+ ironrend:{c:"warrior",k:"phys",p:{"L":"#9a9c98","M":"#646869","D":"#3a3d42","A":"#7a5634"},
+  g:"................|................|..........KKKK..|.........KLLLLK.|........KLMMMMK.|..KKKKKKKLMMDK..|.KLLLLLLLKMDK...|.KLMMMMMMKK.....|.KLMMKKKKLLLK...|.KLMMDK.KLMMMK..|.KLMDK...KLMDK.K|..KMDK....KMDKKK|...KK......KKKCK|............KCCK|...........KCCCK|..........KKKKKK"},
+ oathguard:{c:"warrior",k:"guard",p:{"L":"#9a9c98","M":"#646869","D":"#3a3d42","A":"#c9a24c"},
+  g:"................|................|................|................|.....KKKKKKKK...|....KLLLLLLLMK..|....KLMAAAAMMK..|....KLMAKKAMMK..|....KLMAKKAMMK..|....KMMAAAAMMDK.|....KDMMMMMMDK.K|.....KDMMMMDK.KK|......KDMMDK.KCK|.......KDDK.KCCK|........KK.KCCCK|..........KKKKKK"},
+ bloodtoll:{c:"warrior",k:"phys",p:{"L":"#b0584a","M":"#7a3028","D":"#481c18","A":"#c9a24c"},
+  g:"................|..........K.....|.........KLK....|........KLMLK...|.......KLMMMDK..|.......KLMMMDK..|......KLMMMMDDK.|......KLMMMMDDK.|.......KMMMMDK..|........KDDDK...|.....KKK.KKK...K|....KLLMKMLMK.KK|....KLMMMMMMKKCK|.....KMMMMMDKCCK|......KMMMDKCCCK|.......KKKKKKKKK"},
+ lastbastion:{c:"warrior",k:"guard",p:{"L":"#a09a86","M":"#6e6656","D":"#443f36","A":"#8b908c"},
+  g:"................|................|................|................|......K.KK.KK...|......KKKKKKKK..|......KLLLLLMK..|......KLMMMMDK..|......KLMDMMDK..|.....KKLMDMMDKK.|....KLLKLMDMKLKK|....KLMMKKKKMMKK|....KLMMMMMMMKCK|.....KMMMMMMKCCK|......KKKKKKCCCK|..........KKKKKK"},
+ ruinousend:{c:"warrior",k:"phys",p:{"L":"#c3c6bd","M":"#8b908c","D":"#50555a","A":"#7e3028"},
+  g:"................|..........KKK...|.........KLLLK..|........KLMMMK..|.......KLMMMDK..|......KLMMMDK...|.....KLMMMDK....|....KLMMMDK.....|...KLMMMDK......|..KAAAAAAK......|...KAAAADK.....K|....KKKKK.....KK|..KK..KK..KK.KCK|.KMMKKMMKKMMKCCK|.KDDDDDDDDDKCCCK|..KKKKKKKKKKKKKK"},
+ venommark:{c:"rogue",k:"phys",p:{"L":"#c3c6bd","M":"#8b908c","D":"#50555a","A":"#a3a23a"},
+  g:"................|..........KK....|.........KLLK...|.........KLMDK..|........KLMDK...|........KLMDK...|.......KLMDK....|.......KLMDK....|......KLMDK.....|.....KKKKKK.....|......KAAK.....K|.....KAAAAK...KK|.....KAAAAK..KCK|......KAAK..KCCK|.......KK..KCCCK|..........KKKKKK"},
+ fangfinish:{c:"rogue",k:"phys",p:{"L":"#cfc4a2","M":"#9a8d6c","D":"#5c533e","A":"#a3a23a"},
+  g:"................|................|.............KA.|............KAAK|............KKK.|..........KKLLK.|........KKLLMMK.|......KKLLMMMDK.|.....KLMMMMMDK..|....KLMMMMDK....|...KLMMMMDK....K|..KLMMMMDK....KK|..KLMMMMDK...KCK|..KLMMMMDK..KCCK|..KDDDDDDK.KCCCK|..KKKKKKKKKKKKKK"},
+ nightsend:{c:"rogue",k:"phys",p:{"L":"#c3c6bd","M":"#8b908c","D":"#50555a","A":"#77709a"},
+  g:"................|................|................|................|........KKKK....|......KKLLLLK...|.....KLLMMMK....|....KLMMDK......|....KLMDK.......|....KLMDK.......|....KLMMDK.....K|.....KLMMMK...KK|......KKLLLK.KCK|........KKKKKCCK|...........KCCCK|..........KKKKKK"},
+ runebrand:{c:"mage",k:"magic",p:{"L":"#9fd2cc","M":"#4f9aa0","D":"#2b5862","A":"#8a72b4"},
+  g:"................|................|................|................|.......KKKKKK...|......KLLLLLMK..|......KLMAAAMK..|......KLMAKAMK..|......KLMAAAMK..|......KLMKAAAK..|......KLMAAKMK.K|......KLMAAAMKKK|......KMMMMMDKCK|.......KDDDDKCCK|........KKKKCCCK|..........KKKKKK"},
+ sanctuary:{c:"mage",k:"guard",p:{"L":"#9fd2cc","M":"#4f9aa0","D":"#2b5862","A":"#c9a24c"},
+  g:"................|................|................|................|........KKKK....|......KKLLLLKK..|.....KLLMMMMDLK.|....KLMMKAAKMDK.|....KLMKAAAAKMDK|....KLMKAWAAKMDK|....KLMKAAAAKMDK|....KLMMKAAKMMKK|....KLMMMMMMMKCK|....KLDDDDDDKCCK|....KKKKKKKKCCCK|..........KKKKKK"},
+ starseal:{c:"mage",k:"magic",p:{"L":"#e8dca0","M":"#c2a85a","D":"#7a6630","A":"#8a72b4"},
+  g:"................|..........K.....|.........KLK....|........KKLKK...|......KKLLLLLKK.|.....KLLKMMMKLLK|.....KLMMKLKMMDK|.....KLMMMKMMMDK|.....KLMMKLKMMDK|.....KLLKMMMKLLK|......KKLLLLLKKK|.......KKKLKKKKK|.........KLK.KCK|..........K.KCCK|...........KCCCK|..........KKKKKK"},
 };
 const PIPS=["KKKKKKK","KWWKWWK","KWWKWWK","KKKKKKK"];
 const PIP_SPOT={x:0,y:0,w:7,h:4};

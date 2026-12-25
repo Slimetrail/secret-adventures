@@ -22,7 +22,7 @@ function chance(v){v=+v||0;const B=BANDS,P=RATES;if(v<=B.low)return P.low;if(v<=
 function band(v){v=+v||0;return v>=BANDS.high?"very high":v>=BANDS.medium?"medium":v<=BANDS.low?"low":"low to medium";}
 function statOf(hero,id){const g=ITEMS[id];return hero&&hero.stats&&g?(hero.stats[g.stat]|0):0;}
 // null = may use; else why not: "gear" (not special gear), "hero" (no hero), "class", "down"
-function heroCheck(party,id){const g=ITEMS[id],h=Array.isArray(party)?party[0]:null;if(!g)return "gear";if(!h)return "hero";if(h.cls!==g.cls)return "class";if(!(h.hp>0))return "down";return null;}
+function heroCheck(party,id){const g=ITEMS[id],h=Array.isArray(party)?party[0]:null;if(!g)return "gear";if(!h)return "hero";if(!(h.cls===g.cls||(g.cls==="warrior"&&(h.cls==="knight"||h.cls==="berserker"))))return "class";/* class-lock: Knight and Berserker use warrior gear (Warrior's rope) */if(!(h.hp>0))return "down";return null;}
 function passes(hero,id,r){const p=chance(statOf(hero,id));return {pass:r<p,p};}
 // crystal ball path: breadth-first over open maze edges from start. Room cells are walls except a target room (last step).
 // noCross(i,d) blocks an edge (tavern archways); isOpen(i) is the zone cap. Returns {to,kind,path:[cells]} or null.

@@ -22,7 +22,10 @@ function pick(pool,ev){const s=state();if(!s)return null;const eligible=pools[po
  const V=root.Variety;if(V&&V.active()&&eligible.length){const all=pools[pool].filter(r=>r.layer==='A').map(r=>String(r.id)),ok=new Set(eligible.map(r=>String(r.id))),unseen=new Set(eligible.filter(r=>!s.seen['pool-'+pool+'-'+r.id]).map(r=>String(r.id)));
   const id=unseen.size?V.walk('pool:'+pool,all,i=>unseen.has(i)):V.walk('pool-r:'+pool,all,i=>ok.has(i));const row=id!=null&&eligible.find(r=>String(r.id)===id);if(row)return row;}
  return eligible.find(r=>!s.seen['pool-'+pool+'-'+r.id])||eligible[Math.floor(Math.random()*eligible.length)];}
-function sayRow(pool,row,opt){if(!row)return false;state().seen['pool-'+pool+'-'+row.id]=1;api.play(pool,[[code[row.speaker],'calm',row.text]],opt||{bg:null});return true;}
+// t3213u: pool rows may carry "mood" (string, or an object keyed by speaker code for speaker "Any"); missing/out-of-set -> that speaker's calm
+function PT0(){return root.SA_PORTRAITS||{validMood:(c,m)=>{return typeof m==='string';}};}
+function rowMood(row,c){const PT=root.SA_PORTRAITS;return PT&&PT.poolMood?PT.poolMood(row,c):"calm";}
+function sayRow(pool,row,opt){if(!row)return false;state().seen['pool-'+pool+'-'+row.id]=1;api.play(pool,[[code[row.speaker],rowMood(row,code[row.speaker]),row.text]],opt||{bg:null});return true;}
 function pool(pool,ev,opt){return sayRow(pool,pick(pool,ev),opt);}
 // Sequential fallback already calls oldCamp; replace that older unapproved fallback only when no sequential is eligible.
 H.camp=k=>{if(api.sequential.select('camp'))return oldCamp(k);const row=pick('camp');return sayRow('camp',row,{bg:S.rpg.s5.campBg(row)});};
@@ -30,7 +33,7 @@ H.tavern=t=>{const s=state(),l=live();if(!s||!l)return;const key=t+':'+l.steps;i
  if(api.sequential.select('tavern'))return oldTavern(t);s.visit=key;s.shopN=0;pool('tavern',{t},{bg:S.rpg.s5.tavernBg(t)});};
 H.craft=(kind,t)=>{if(!['food','armor','ore','weapons'].includes(kind)||!Number.isInteger(t)||t<0)return;if(api.sequential.select('craft-wait'))return oldCraft(kind,t);return pool('tavern',{craft:true,t},{bg:S.rpg.s5.tavernBg(t)});};
 H.joined=(c,t)=>{const s=state();if(!s)return;if(t!==3)return oldJoined(c,t);if(!s.brunnJoin)s.brunnJoin=api.brunnJoinVersion();s.seen['join'+t]=1;
- const ids=s.brunnJoin==='save'?['82','84']:['83','85'];let lines=ids.map(id=>pools.tavern.find(r=>r.id===id)).filter(present).map(r=>[code[r.speaker],'calm',r.text]);if(root.Variety&&root.Variety.variantFor){const v=root.Variety.variantFor('join-brunn-'+s.brunnJoin,lines);if(!v.base)lines=v.lines.filter(l=>l[0]==='H'||l[0]==='N'||api.who(l[0])).map(l=>[l[0],'calm',l[2]]);}api.play('join',lines,{bg:S.rpg.s5.tavernBg(3)});};
+ const ids=s.brunnJoin==='save'?['82','84']:['83','85'];let lines=ids.map(id=>pools.tavern.find(r=>r.id===id)).filter(present).map(r=>[code[r.speaker],rowMood(r,code[r.speaker]),r.text]);if(root.Variety&&root.Variety.variantFor){const v=root.Variety.variantFor('join-brunn-'+s.brunnJoin,lines);if(!v.base)lines=v.lines.filter(l=>l[0]==='H'||l[0]==='N'||api.who(l[0])).map(l=>{const r=ids.map(id=>pools.tavern.find(x=>x.id===id)).find(x=>x&&x.text===l[2]);return [l[0],r?rowMood(r,l[0]):(PT0().validMood(l[0],l[1])?l[1]:'calm'),l[2]];});}api.play('join',lines,{bg:S.rpg.s5.tavernBg(3)});};
 // Fight-end overlays are silent; one post-victory slot is due every 5..10 wins, persisted in save.
 H.fightEnd=()=>{};
 H.fightContinue=snapshot=>{const s=state();if(!s)return false;if(!Number.isInteger(s.afterGap))s.afterGap=rand();s.afterCount=(s.afterCount|0)+1;if(s.afterCount<s.afterGap)return false;s.afterCount=0;const prev=s.afterGap;do{s.afterGap=rand();}while(s.afterGap===prev);
@@ -54,7 +57,7 @@ H.ateMeal=(id,fx)=>{const s=state();if(!s||!fx)return false;s.favMeal=s.favMeal&
  let row=null;for(const k of earned){const rows=pools.camp.filter(r=>r.layer==='A'&&code[r.speaker]===k&&/favored buff meal several times$/.test(r.condition)&&gate(r));row=rows.find(r=>!s.seen['pool-camp-'+r.id])||rows[0]||null;if(row)break;}
  if(!row&&s.staMealRun===FAV_N){const r7=pools.camp.find(r=>r.id==='7');if(r7&&gate(r7))row=r7;}
  return row?sayRow('camp',row,{bg:S.rpg.s5.campBg(row)}):false;};
-api.packageDialogue={gate,pick,pool,rand,favors};
+api.packageDialogue={gate,pick,pool,rand,favors,validatePoolMoods:()=>{const PT=root.SA_PORTRAITS;return PT&&PT.validatePoolMoods?PT.validatePoolMoods(pools):null;}};
 }
 root.PackageDialogue={install};if(typeof module!=='undefined')module.exports={install};if(root.SOTA&&root.SOTA.rpg&&root.SOTA.rpg.s6)install(root.SOTA,root.RPG,root.S6H,root.MAZE);
 })(typeof window!=='undefined'?window:globalThis);

@@ -20,7 +20,7 @@ const at=(h,x,y,f=0)=>Object.assign(h.pos,{x,y,f});
 const SPECIAL=['g_lockpick','g_crystal','g_hide','g_rope'];
 const TAV=[ [0,14,49], [1,19,24], [2,51,15], [3,46,48] ];
 const WORN=['w_sword','w_dagger','w_bow','w_staff','w_leather','w_helm','w_buckler'];
-const TIER_GEAR=[1,2,3,4].map(n=>['sword','dagger','bow','staff','vest','shield','cap'].map(k=>'s'+n+'_'+k));
+const TIER_GEAR=[1,2,3,4].map(n=>['sword','dagger','bow','staff','vest','shield','cap','light_vest'].map(k=>'s'+n+'_'+k));
 
 test('shop stock and Craft list: no plain lockpick or rope; special gear, tents and tiered shop gear stay; worn gear off the shelves',()=>{
  const h=harness();const E=h.c.window.ECON,I=h.c.window.RPG.ITEMS;
@@ -39,8 +39,8 @@ test('shop stock and Craft list: no plain lockpick or rope; special gear, tents 
   a.ok(!st.gear.some(id=>WORN.includes(id)),'no worn gear on the shelf');
  }
  for(const id of WORN)a.ok(I[id]&&I[id].worn,'worn '+id+' kept for old saves');
- a.equal(new Set(TIER_GEAR.flat()).size,28,'28 tiered s1-s4 shop items');
- a.ok(TIER_GEAR.flat().every(id=>I[id]),'all 28 tiered items exist');
+ a.equal(new Set(TIER_GEAR.flat()).size,32,'32 tiered s1-s4 shop items');
+ a.ok(TIER_GEAR.flat().every(id=>I[id]),'all 32 tiered items exist');
  for(const [t,x,y] of TAV){
   at(h,x,y);h.r.live().gold=5000;h.r.s5.shopList(t,'craft');
   const buys=qa(h,'[data-buy]').map(r=>r.dataset.buy);
