@@ -5,7 +5,7 @@
 "use strict";
 // use: "lockpick" = used on a puzzle door (puzzle screen), "bag" = used from the backpack
 const ITEMS={
- g_lockpick:{n:"Rogue's lockpick",cls:"rogue",stat:"sta",w:0.1,use:"lockpick",icon:"\u{1F5DD}\uFE0F"},
+ g_lockpick:{n:"Thief's lockpick",cls:"rogue",stat:"sta",w:0.1,use:"lockpick",icon:"\u{1F5DD}\uFE0F"},
  g_crystal:{n:"Mage's crystal ball",cls:"mage",stat:"man",w:0.5,use:"bag",icon:"\u{1F52E}"},
  g_hide:{n:"Archer's hide smell",cls:"archer",stat:"sta",w:0.2,use:"bag",icon:"\u{1F33F}"},
  g_rope:{n:"Warrior's rope",cls:"warrior",stat:"str",w:1,use:"bag",icon:"\u{1FAA2}"}};

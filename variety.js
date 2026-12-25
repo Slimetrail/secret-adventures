@@ -113,6 +113,6 @@ H.fightStart=function(){if(!active())return oFight.apply(this,arguments);const s
  const code=walk("fight:who",["Q","S","A"],c=>cs.includes(c)&&!!(D.fight.start[c]&&(D.fight.start[c][tn]||[]).length));if(!code)return;
  const pool=D.fight.start[code][tn],ix=walk("fight:start:"+code+":"+tn,pool.map((_,i)=>String(i)),()=>true);if(ix==null)return;const text=pool[+ix];
  const m=api.who(code);fl=el("div","s6fl");fl.id="s6fl";fl.dataset.phase="start";fl.dataset.who=code;fl.dataset.vix=ix;const im=el("img","s6flp");const fpt=root.SA_PORTRAITS&&root.SA_PORTRAITS.portrait(code,SHEET[m.race]||"knight",m.race,code==="A"?"angry":"happy");if(fpt){im.src=fpt.src;im.onerror=()=>{im.onerror=null;if(fpt.calm)im.src=fpt.calm;};}im.alt="";
- fl.appendChild(im);fl.appendChild(el("span","s6fln",(root.CompanionDisplay?root.CompanionDisplay.displayName(m,S.rpg.live()):m.name)+": "));fl.appendChild(el("span","s6flt",fill(text)));st0.appendChild(fl);
+ fl.appendChild(im);fl.appendChild(el("span","s6fln",(root.CompanionDisplay?(root.CompanionDisplay.speakerLabel||root.CompanionDisplay.displayName)(m,S.rpg.live()):m.name)+": "));fl.appendChild(el("span","s6flt",fill(text)));st0.appendChild(fl);
  const bot=document.getElementById("fbot");const hide=()=>{if(fl.dataset.phase==="start")fl.remove();};if(bot)bot.addEventListener("pointerdown",hide,{once:true});setTimeout(hide,3200);};
 })(typeof window!=="undefined"?window:globalThis);

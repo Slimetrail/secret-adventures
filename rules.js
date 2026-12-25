@@ -8,7 +8,7 @@ function cost(v){return v<=5?1:v<=10?2:v<=15?3:4;}
 function spendCost(from,to){let c=0;for(let v=from;v<to;v++)c+=cost(v);return c;}
 const CLASSES={
  warrior:{name:"Warrior",main:"str",magic:false,weapons:["sword","axe","mace"],armor:3},
- rogue:{name:"Rogue",main:"sta",magic:false,weapons:["dagger","sword"],armor:2},
+ rogue:{name:"Thief",main:"sta",magic:false,weapons:["dagger","sword"],armor:2},
  archer:{name:"Archer",main:"sta",magic:false,weapons:["bow","dagger"],armor:2},
  mage:{name:"Mage",main:"man",magic:true,weapons:["staff","dagger"],armor:1},
  /* WO-SA-CS-CLASS-LOCK (t3199s9814): Knight and Berserker split from warrior. Same main stat, weapons and armour as warrior. */

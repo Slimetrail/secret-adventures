@@ -251,6 +251,14 @@ function swapNames(text,ctx,ci){
  if(ci)return text.replace(/\b(Mira|Sorrel|Brunn)\b/gi,n=>{const dn=displayName(n[0].toUpperCase()+n.slice(1).toLowerCase(),ctx);return n===n.toLowerCase()?dn.toLowerCase():dn;});
  return text.replace(/\b(Mira|Sorrel|Brunn)\b/g,n=>displayName(n,ctx));
 }
+/* EGL-63 fix 5: speaker label on the player's own lines. When the pick is Mira, Sorrel or Brunn and the player's name is the default "Hero" (or empty),
+   the label shows that character's name. A typed custom name is kept. A Hero pick and legacy saves (no playerChar) are unchanged. Display only; saved names are not touched. */
+const PLAYER_LABEL={mira:"Mira",sorrel:"Sorrel",brunn:"Brunn"};
+function speakerLabel(c,ctx){const base=displayName(c,ctx);const k=context(ctx),p=k&&typeof k==="object"?(k.party||k)[0]:null;
+ if(!c||typeof c!=="object"||!p||c!==p)return base;
+ const s=root.SOTA,pc=s&&s.party&&typeof s.party.effectivePlayerChar==="function"?s.party.effectivePlayerChar():readPlayerChar(k);
+ const nm=PLAYER_LABEL[pc];if(!nm)return base;
+ const cur=String(p.name==null?"":p.name).trim();return (cur===""||cur==="Hero")?nm:base;}
 function playerName(ctx){ctx=context(ctx);return typeof ctx==="string"?"Hero":(ctx.party||ctx)[0]?.name||"Hero";}
 function resolve(text,ctx,lineKey){
  if(typeof text!=="string")return text;
@@ -273,5 +281,5 @@ function resolve(text,ctx,lineKey){
  }
  return out.replace(/\{H\}|\bHero\b/g,()=>playerName(c));
 }
-const api={displayName,resolve,rewrite:resolve,playerChar:readPlayerChar};root.CompanionDisplay=api;if(typeof module!=="undefined")module.exports=api;
+const api={displayName,speakerLabel,resolve,rewrite:resolve,playerChar:readPlayerChar};root.CompanionDisplay=api;if(typeof module!=="undefined")module.exports=api;
 })(typeof window!=="undefined"?window:globalThis);

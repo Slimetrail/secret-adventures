@@ -10,9 +10,9 @@ const SCRIPTS=[
  "package-pools-data.js?v=2",
  "package-rooms.js?v=5",
  "story-gates.js?v=2",
- "story.js?v=28",
+ "story.js?v=29",
  "dialogue-variants.js?v=1",
- "variety.js?v=2",
+ "variety.js?v=3",
  "dialogue-art-data.js?v=1",
  "dialogue-art.js?v=4",
  "batch1-talks.js?v=6",
@@ -50,7 +50,7 @@ const SCRIPTS=[
  "t3338u-talks-storyart-path.js?v=1",
  "t3338u-talks-storyart-z1z2.js?v=1",
  "t3338u-talks-tavern-talks-z1z2.js?v=1",
- "talk-picker.js?v=4",
+ "talk-picker.js?v=5",
  "dialogue-tree.js?v=2"
 ];
 let resolveReady=null,started=false,timer=0;

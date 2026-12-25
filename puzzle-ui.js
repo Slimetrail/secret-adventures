@@ -92,7 +92,7 @@ function open(id,cmd){const g=gen(id);const ks=kept.get(gk(id));/* t2768u: a kep
 // t2759u Rogue's lockpick on this door: only a rogue hero carrying one, on a normal (not doubled, not solved) room door. Never the boss door
 // (the boss locks are story.js FINAL_LOCK puzzles, not room puzzles, so they never open this screen).
 let lockB=null;function lockBtn(){const g=GL(),ok=!!(cur&&g&&g.can&&g.can(cur.id)&&!P.solved(cur.pz,cur.s));
- if(!lockB&&ok&&document.createElement){lockB=document.createElement("button");lockB.id="plock";lockB.className="pz plock";lockB.textContent="\u{1F5DD}\uFE0F Use Rogue's lockpick";lockB.style.cssText="position:absolute;left:50%;transform:translateX(-50%);bottom:10px;min-height:44px;padding:0 14px;font:700 16px Georgia,serif;border-radius:12px 9px 13px 8px;z-index:3";
+ if(!lockB&&ok&&document.createElement){lockB=document.createElement("button");lockB.id="plock";lockB.className="pz plock";lockB.textContent="\u{1F5DD}\uFE0F Use Thief's lockpick";lockB.style.cssText="position:absolute;left:50%;transform:translateX(-50%);bottom:10px;min-height:44px;padding:0 14px;font:700 16px Georgia,serif;border-radius:12px 9px 13px 8px;z-index:3";
   lockB.addEventListener("pointerdown",e=>{e.preventDefault();e.stopPropagation();if(!cur)return;const id=cur.id,r=GL().use(id);if(!r||!r.ok)return;
    if(r.pass){S.markSolved(id);close();if(S.enterDoor)S.enterDoor(id);}else open(id,cur.cmd);});el.appendChild(lockB);}
  if(lockB)lockB.style.display=ok?"block":"none";el.dataset.lockpick=ok?"1":"0";}

@@ -740,10 +740,17 @@ function moveItems(st,back){if(inFight()){toast("Not during a fight.");return fa
 function addLoot(id,uid=0){for(const c of live.party)if(R.canCarry(c,id)){bagPush(c,id,uid);return c.name;}return null;}
 // ---------- fights ----------
 let F=null,fx=[],turnI=0,fcv=null,fctx=null,raf=0,motionEnd=0;
+/* EGL-63 combat grammar: "A rat appears!" / "2 rats appear!" / "A rat and 2 cave bats appear!". Groups identical monsters, lower-cases names, plural rules below. */
+const MON_PLURAL={wolf:"wolves",werewolf:"werewolves",fairy:"fairies",harpy:"harpies",man:"men",crayfish:"crayfish"};
+function monPlural(n){const w=String(n).toLowerCase().split(" "),last=w[w.length-1];w[w.length-1]=MON_PLURAL[last]||(/[^aeiou]y$/.test(last)?last.slice(0,-1)+"ies":/(s|x|z|ch|sh)$/.test(last)?last+"es":last+"s");return w.join(" ");}
+function appearLine(mons){const order=[],cnt=new Map();(mons||[]).forEach(m=>{const n=String(m&&m.n||m||"");if(!n)return;if(!cnt.has(n)){cnt.set(n,0);order.push(n);}cnt.set(n,cnt.get(n)+1);});
+ if(!order.length)return "";const parts=order.map(n=>{const k=cnt.get(n),low=n.toLowerCase();return k===1?(/^[aeiou]/.test(low)?"an ":"a ")+low:k+" "+monPlural(n);});
+ const total=order.reduce((t,n)=>t+cnt.get(n),0),txt=parts.length===1?parts[0]:parts.slice(0,-1).join(", ")+" and "+parts[parts.length-1];
+ return txt.charAt(0).toUpperCase()+txt.slice(1)+(total===1?" appears!":" appear!");}
 function startFight(mons,why){if(live){syncAllUpg();if(!Array.isArray(live.beasts))live.beasts=[];(mons||[]).forEach(m=>{const file=MON_FILE[m.n];if(file&&/^z[1-4]-/.test(file)&&!live.beasts.includes(file))live.beasts.push(file);});}F=new R.Fight(live.party,mons,live.diff,(live.seed+(++fightNo)*7919)|0);F.why=why;{const q=S.state&&S.state();F.bgv=q?((q.x*7+q.y*13+(why==="room"?3:0))%6+6)%6:fightNo%6;}FIGHT_ART.forEach(u=>spr(u.slice(11,-4)));turnI=0;nextAlive();fx=[];deaths=[];deathDone.clear();motionEnd=0;openUI("fight");ov.innerHTML="";ov.dataset.result="";
  const w=el("div","s4fight");const top=el("div","s4stage");fcv=el("canvas");fcv.id="fcv";top.appendChild(fcv);const log=el("div","s4log","");log.id="flog";top.appendChild(log);w.appendChild(top);
  const bot=el("div","s4fbot");bot.id="fbot";const en=el("div","s4enemies");en.id="fen";bot.appendChild(en);const pr=el("div","s4party");pr.id="fparty";bot.appendChild(pr);const mn=el("div","s4menu");mn.id="fmenu";bot.appendChild(mn);w.appendChild(bot);
- ov.appendChild(w);fctx=fcv.getContext("2d");sizeF();say(mons.map(m=>m.n).join(", ")+" appear!");drawMenu();h6("fightStart");cancelAnimationFrame(raf);raf=requestAnimationFrame(loop);}
+ ov.appendChild(w);fctx=fcv.getContext("2d");sizeF();say(appearLine(mons));drawMenu();h6("fightStart");cancelAnimationFrame(raf);raf=requestAnimationFrame(loop);}
 function sizeF(){const d=Math.min(2,window.devicePixelRatio||1),w=Math.round(fcv.clientWidth*d),h=Math.round(fcv.clientHeight*d);if(w&&h&&(fcv.width!==w||fcv.height!==h)){fcv.width=w;fcv.height=h;}}
 function say(t){const l=$("flog");if(l)l.textContent=displayText(t);}
 function nextAlive(){while(turnI<live.party.length&&live.party[turnI].hp<=0)turnI++;}
@@ -2025,24 +2032,25 @@ function clsName(k){return R.CLASSES[k]?R.CLASSES[k].name:k;}
 const SPECIAL_WHAT={g_lockpick:"Skips a room's puzzle. If it fails, the door needs two puzzles.",g_crystal:"Shows the way to the nearest tavern, camp or door you have not found. If it fails, this zone's map is forgotten.",
  g_hide:"No wandering monsters for 5 minutes (monster doors still fight). If it fails, monsters come 3 times as often for 5 minutes.",g_rope:"Takes the party to the last tavern you reached. If it fails, back to the very first square."};
 function specialFits(h,g){return !!(h&&g&&(h.cls===g.cls||(g.cls==="warrior"&&(h.cls==="knight"||h.cls==="berserker"))));}/* matches gear.js heroCheck */
-function specialWho(g){if(!g)return "";if(g.cls==="warrior"){const keepW=!!(live&&live.party&&live.party[0]&&live.party[0].cls==="warrior");return keepW?"Warrior, Knight or Berserker":"Knight or Berserker";}return clsName(g.cls);}
+function legacyClassText(){return isLegacySave()||!!(live&&Array.isArray(live.party)&&live.party.some(c=>c&&c.cls==="archer"));}/* EGL-63: legacy saves (or a party with an archer) keep the old class text */
+function specialWho(g){if(!g)return "";if(g.cls==="warrior"){const keepW=!!(live&&live.party&&live.party[0]&&live.party[0].cls==="warrior");return keepW?"Warrior, Knight or Berserker":"Knight or Berserker";}if(g.cls==="archer"&&!legacyClassText())return "";/* EGL-63: archer is hidden for new games; no current class can use Archer's hide smell (gear.js heroCheck) */return clsName(g.cls);}
 function specialDesc(id){const g=GEAR&&GEAR.ITEMS[id];if(!g)return "A tool for the road.";const h=live&&live.party[0],mine=specialFits(h,g);
- return "Special gear for a "+specialWho(g)+" hero only. "+SPECIAL_WHAT[id]+" Uses "+GEAR.STAT_NAME[g.stat]+(mine?": "+Math.round(GEAR.chance(GEAR.statOf(h,id))*100)+"% chance now.":".")+" Used up either way.";}
+ const sw=specialWho(g);return (sw?"Special gear for a "+sw+" hero only. ":"Special gear. ")+SPECIAL_WHAT[id]+" Uses "+GEAR.STAT_NAME[g.stat]+(mine?": "+Math.round(GEAR.chance(GEAR.statOf(h,id))*100)+"% chance now.":".")+" Used up either way.";}
 // shop: every shop lists all four; only the hero's class can buy. The price is the zone's (always above the Tent, the priciest shop item).
 function specialRows(w,t){if(!GEAR||!live)return;const z=zoneHere(),h=live.party[0];w.appendChild(el("div","s4lab","Special gear"));
- GEAR.IDS.forEach(id=>{const g=GEAR.ITEMS[id],p=GEAR.price(z),mine=specialFits(h,g);shopRow(w,g.icon+" "+g.n+" · "+p+"g"+(mine?"":" · "+specialWho(g)+" only"),{buy:id,special:id},()=>riskAsk(id,t),!mine||live.gold<p);});
+ GEAR.IDS.forEach(id=>{const g=GEAR.ITEMS[id],p=GEAR.price(z),mine=specialFits(h,g);shopRow(w,g.icon+" "+g.n+" · "+p+"g"+(mine||!specialWho(g)?"":" · "+specialWho(g)+" only"),{buy:id,special:id},()=>riskAsk(id,t),!mine||live.gold<p);});
  w.appendChild(el("div","s4note dim","Hero only. Used up when used, pass or fail."));}
 function closeRisk(){const p=document.getElementById("s7risk");if(p){p.remove();return true;}return false;}
 // t2758u: the warning shows before any gold is taken; gold moves only on Buy
 function riskAsk(id,t){closeRisk();const g=GEAR&&GEAR.ITEMS[id];if(!g||!live)return null;const p=GEAR.price(zoneHere()),h=live.party[0];
- if(!specialFits(h,g)){toast("Only a "+specialWho(g)+" hero can use this.");return null;}
+ if(!specialFits(h,g)){toast((specialWho(g)?"Only a "+specialWho(g)+" hero can use this.":"Your hero can't use this."));return null;}
  const bg=el("div","s6cmp");bg.id="s7risk";bg.dataset.item=id;bg.setAttribute("role","dialog");bg.setAttribute("aria-modal","true");bg.setAttribute("aria-label","Buy "+g.n+"?");
  const card=el("div","s6cmpCard");card.appendChild(el("b","s6cmpName",g.icon+" Buy "+g.n+" for "+p+" gold?"));
  const warn=el("div","s7riskWarn","Use at your own risk");warn.dataset.risk="1";warn.style.cssText="margin:10px 0;padding:8px 10px;border:2px solid #a12119;border-radius:8px;background:#f8e0c8;color:#7a1410;font:700 18px Georgia,serif;text-align:center";card.appendChild(warn);
  card.appendChild(el("div","s4note",specialDesc(id)));
  const btns=el("div","s6cmpBtns"),cn=tapBtn("Cancel",()=>closeRisk(),"small"),ok=tapBtn("Buy",()=>{closeRisk();buySpecial(id,t);shopList(t,"craft");},"small");cn.dataset.riskcancel="1";ok.dataset.riskbuy="1";if(live.gold<p)ok.disabled=true;
  btns.appendChild(cn);btns.appendChild(ok);card.appendChild(btns);card.addEventListener("click",e=>e.stopPropagation());bg.addEventListener("click",e=>{e.preventDefault();closeRisk();});bg.appendChild(card);document.body.appendChild(bg);return bg;}
-function buySpecial(id,t){const g=GEAR&&GEAR.ITEMS[id];if(!g||!live)return false;const h=live.party[0];if(!specialFits(h,g)){toast("Only a "+specialWho(g)+" hero can use this.");return false;}
+function buySpecial(id,t){const g=GEAR&&GEAR.ITEMS[id];if(!g||!live)return false;const h=live.party[0];if(!specialFits(h,g)){toast((specialWho(g)?"Only a "+specialWho(g)+" hero can use this.":"Your hero can't use this."));return false;}
  const p=GEAR.price(zoneHere());if(live.gold<p){toast("Not enough gold");return false;}const who=addLoot(id);if(!who){toast("Nobody can carry that");return false;}live.gold-=p;toast("Bought "+g.n+" ("+who+")");h6("shop");return true;}
 function nearBoss(){const p=S.state();return Math.abs(p.x-M.centre[0])+Math.abs(p.y-M.centre[1])<=2;}
 // rope pass target: the last tavern reached (live.lastTav); old saves fall back to the tavern they were saved at; else none
@@ -2056,7 +2064,7 @@ function crystalRoute(){if(!GEAR||!S.map||!S.map.isFound||!C.mask||!S.roomAt)ret
   noCross:(i,d)=>!!S.archAhead&&S.archAhead(X(i),Y(i),d)>=0,isOpen:i=>!S.contentCap||S.contentCap.isOpen(X(i),Y(i))});}
 function crystalDone(){const r=live&&live.crystal;if(!r||!S.map||!S.map.isFound)return;if(S.map.isFound(r.to%N,(r.to/N)|0)){delete live.crystal;toast("You found it! The crystal ball's path fades.");}}
 function specialWhyNot(id,opt){const g=GEAR&&GEAR.ITEMS[id];if(!g||!live)return "That is not special gear.";if(!live.party.some(c=>c.bag.includes(id)))return "You don't have one.";
- const why=GEAR.heroCheck(live.party,id);if(why==="class")return "Only a "+clsName(g.cls)+" hero can use this.";if(why==="down")return "Your hero is knocked out.";if(why)return "Only your hero can use this.";
+ const why=GEAR.heroCheck(live.party,id);if(why==="class")return (g.cls==="archer"&&!legacyClassText()?"Your hero can't use this.":"Only a "+clsName(g.cls)+" hero can use this.");if(why==="down")return "Your hero is knocked out.";if(why)return "Only your hero can use this.";
  if(inFight())return "Not during a fight.";if(S.storyOpen&&S.storyOpen())return "Not now.";
  if(g.use==="lockpick"){const rid=opt&&opt.room;if(!(rid>=0)||!M.rooms[rid])return "Use it on a puzzle door.";if(C.solvedR[rid])return "That door is already open.";if(live.lockFail&&live.lockFail[rid]>0)return "This lock is jammed. Solve the puzzles.";}
  if(id==="g_crystal"&&nearBoss())return "It doesn't work on the boss door.";

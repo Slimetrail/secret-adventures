@@ -45,7 +45,7 @@ function buildTitle(){if(tt)return tt;tt=el("div","ititle");tt.id="ititle";tt.da
  tt.appendChild(controls);
  /* t2446u/t2449u/t2450u: visible Continue / Load Game / New Game buttons; the hidden hold-to-continue (and tap) gestures stay, but no button press reaches them */
  /* WO-SA-VERSION-FOOTER / WO-SA-CREDITS-LINE: small version + credit footer on the title (Build/Version per M-717287) */
- const foot=el("div","ititle-foot");foot.id="ititle-foot";foot.appendChild(el("div","ititle-foot-v","Build 115 · Version 1 (v121)"));foot.appendChild(el("div","ititle-foot-c","Designed and created by SlimeTrail Productions"));foot.style.pointerEvents="none";tt.appendChild(foot);
+ const foot=el("div","ititle-foot");foot.id="ititle-foot";foot.appendChild(el("div","ititle-foot-v","Build 115 · Version 2 (v122)"));foot.appendChild(el("div","ititle-foot-c","Designed and created by SlimeTrail Productions"));foot.style.pointerEvents="none";tt.appendChild(foot);
  const menu=el("div","ititle-menu");menu.id="ititle-menu";for(const type of ["pointerdown","pointerup","pointercancel","click"])menu.addEventListener(type,e=>e.stopPropagation());tt.appendChild(menu);
  let t0=0,tm=0,fired=false;
  tt.addEventListener("pointerdown",e=>{e.preventDefault();t0=performance.now();fired=false;clearTimeout(tm);tm=setTimeout(()=>{fired=true;longPress();},LONG_MS);});

@@ -132,6 +132,18 @@ function matches(t,ctx,mk,moment){if(t.slot!==ctx.slot||t.mix!==mk)return false;
  if(t.flags&&!matchFlags(t.flags,ctx.treeFlags))return false;
  if(ctx.slot==="after-food"&&!mealAllowed(t,ctx))return false;
  return true;}
+// EGL-63 monster gate: fight talks carry no monster field, so a talk that names a monster (e.g. the Glowworm start talk) could be drawn for any
+// fight in its zone and mix. A talk that names monsters is eligible only when every monster it names is in the current fight; talks naming none stay generic.
+const MON_NAMES=["Rat","Slime","Big bug","Cave bat","Giant spider","Mud toad","Fungus creeper","Cave crayfish","Glowworm","Blind cave mole","Goblin","Orc","Fairy","Kobold","Wild boar","Pixie swarm","Hobgoblin brute","Hollow treant","Giant wasp","Strangle vine","Centaur","Werewolf","Skeleton","Ghoul","Harpy","Dire wolf","Wraith","Pale banshee","Grave mimic","Bone crawler","Minotaur","Griffin","Lizard man","Stone gargoyle","Manticore","Ogre warlord","Giant scorpion","Lamia","Ember hellhound","Bronze cyclops","Basilisk","Dragon","Hydra","Wyvern","Chimera","Salamander","Shadow drake","Ash phoenix","Gorgon","Grave behemoth","Iron Golem"];
+const MON_ALIAS={"bats":"Cave bat","bat":"Cave bat","toad":"Mud toad","toads":"Mud toad","crayfish":"Cave crayfish","spider":"Giant spider","spiders":"Giant spider","mole":"Blind cave mole","moles":"Blind cave mole","bug":"Big bug","bugs":"Big bug","wasp":"Giant wasp","wasps":"Giant wasp","vine":"Strangle vine","vines":"Strangle vine","treant":"Hollow treant","pixies":"Pixie swarm","pixie":"Pixie swarm","boar":"Wild boar","boars":"Wild boar","banshee":"Pale banshee","mimic":"Grave mimic","crawler":"Bone crawler","gargoyle":"Stone gargoyle","scorpion":"Giant scorpion","hellhound":"Ember hellhound","cyclops":"Bronze cyclops","drake":"Shadow drake","phoenix":"Ash phoenix","behemoth":"Grave behemoth","golem":"Iron Golem","wolves":"Dire wolf"};
+function monForms(n){const low=n.toLowerCase(),w=low.split(" "),last=w[w.length-1];const pl=last==="wolf"?"wolves":last==="werewolf"?"werewolves":last==="fairy"?"fairies":last==="harpy"?"harpies":last==="man"?"men":last==="crayfish"?"crayfish":/[^aeiou]y$/.test(last)?last.slice(0,-1)+"ies":/(s|x|z|ch|sh)$/.test(last)?last+"es":last+"s";
+ return [low,w.slice(0,-1).concat(pl).join(" ")];}
+const MON_TERMS=(()=>{const out=[];MON_NAMES.forEach(n=>monForms(n).forEach(f=>out.push([f,n])));Object.keys(MON_ALIAS).forEach(a=>out.push([a,MON_ALIAS[a]]));return out.sort((a,b)=>b[0].length-a[0].length);})();
+function talkMonsters(t){let txt=(t&&Array.isArray(t.lines)?t.lines.map(l=>String(l[2]||"")).join(" "):"").toLowerCase();const found=new Set();
+ for(const [f,n] of MON_TERMS){const re=new RegExp("(^|[^a-z])"+f.replace(/ /g,"\\s+")+"(?![a-z])","g");let m,hit=false;while((m=re.exec(txt))){const before=txt.slice(0,m.index+m[1].length);if(/\bnext\s+$/.test(before))continue;/* "Next spider is mine!" looks ahead, not at this fight */hit=true;}
+  if(hit){found.add(n);txt=txt.replace(new RegExp("(^|[^a-z])"+f.replace(/ /g,"\\s+")+"(?![a-z])","g"),"$1 ");}}
+ return [...found];}
+function monsterOk(t,ctx){if(!ctx||ctx.slot!=="fight"||!Array.isArray(ctx.monsters))return true;const need=talkMonsters(t);if(!need.length)return true;const have=new Set(ctx.monsters.map(n=>String(n).toLowerCase()));return need.every(n=>have.has(n.toLowerCase()));}
 function speakable(t,ctx){return t.lines.every(l=>l[0]==="N"||!ctx.can||ctx.can(l[0]));}
 // pools to try, in order: [{key, tier, mix, list}] (list = every talk of the pool; the bag holds them all, ok() skips the unplayable)
 function pools(talks,ctx){const mk=mixKey(ctx.mix),out=[];
@@ -145,14 +157,14 @@ function pools(talks,ctx){const mk=mixKey(ctx.mix),out=[];
 // pick with the two stores: dev = {v,seed,pools}, save = live.vpools (or {}). Returns {talk,key,tier} or null. Both stores get the new state.
 function pick(talks,ctx,dev,save){for(const p of pools(talks,ctx)){const by={};p.list.forEach(t=>{by[t.id]=t;});
   const src=dev.pools[p.key]||save&&save[p.key]||{};const st=JSON.parse(JSON.stringify(src));
-  const id=draw(st,p.list.map(t=>t.id),dev.seed,p.key,i=>speakable(by[i],ctx));if(id==null)continue;
+  const id=draw(st,p.list.map(t=>t.id),dev.seed,p.key,i=>speakable(by[i],ctx)&&monsterOk(by[i],ctx));if(id==null)continue;
   dev.pools[p.key]=st;if(save)save[p.key]=JSON.parse(JSON.stringify(st));return {talk:by[id],key:p.key,tier:p.tier,mix:p.mix};}
  return null;}
 function freshDevice(seed){return {v:1,seed:(seed>>>0)||V0.newSeed(),pools:{}};}
 function loadDevice(storage){try{const o=JSON.parse(storage.getItem(DEVICE_KEY)||"null");if(o&&o.v===1&&(o.seed>>>0)&&o.pools&&typeof o.pools==="object")return o;}catch(e){}return null;}
 function saveDevice(storage,dev){try{storage.setItem(DEVICE_KEY,JSON.stringify(dev));return true;}catch(e){return false;}}
 function gap(seed,purpose,lo,hi,prev){const r=V0.stream(seed>>>0,purpose);let g;do{g=lo+Math.floor(r()*(hi-lo+1));}while(g===prev&&hi>lo);return g;}
-const CORE={DEVICE_KEY,SLOTS,MOMENTS,MEAL_TYPES,MIXES,TAVERN_MIXES,FIXED_ROOMS,MOODS,CLASS_RACE,SPOILER,matchFlags,normDish,mealSpeaker,exactOnly,mixKey,subsetMixes,validate,recentK,guardStart,draw,pools,pick,freshDevice,loadDevice,saveDevice,gap,placeKey};
+const CORE={talkMonsters,monsterOk,DEVICE_KEY,SLOTS,MOMENTS,MEAL_TYPES,MIXES,TAVERN_MIXES,FIXED_ROOMS,MOODS,CLASS_RACE,SPOILER,matchFlags,normDish,mealSpeaker,exactOnly,mixKey,subsetMixes,validate,recentK,guardStart,draw,pools,pick,freshDevice,loadDevice,saveDevice,gap,placeKey};
 if(typeof module!=="undefined"&&module.exports){module.exports=CORE;return;}
 // ================= browser =================
 const S=root.SOTA,H=root.S6H;const API=Object.assign({},CORE);root.TalkPicker=API;if(!S||!S.rpg||!S.rpg.s6||!H||!V0)return;const api=S.rpg.s6;
@@ -218,22 +230,23 @@ const SHEET={human:"knight",elf:"elf",dwarf:"dwarf",cat:"cat"};
 function fill(x){const out=String(x).replace(/\{([HQSA])\}/g,(_,c)=>{const m=api.who(c);return m?m.name:"friend";});return root.CompanionDisplay?(root.CompanionDisplay.resolve||root.CompanionDisplay.rewrite)(out,live()):out;}
 function el(t,c,x){const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e;}
 function lineRow(l){const row=el("div","t38row");if(l[0]!=="N"){const m=api.who(l[0]);if(m){row.dataset.emo=PT.portrait(l[0],SHEET[m.race]||"knight",m.race,l[1]).mood;
-   row.appendChild(el("span","s6fln",(root.CompanionDisplay?root.CompanionDisplay.displayName(m,live()):m.name)+": "));}}row.appendChild(el("span","s6flt",fill(l[2])));return row;}
+   row.appendChild(el("span","s6fln",(root.CompanionDisplay?(root.CompanionDisplay.speakerLabel||root.CompanionDisplay.displayName)(m,live()):m.name)+": "));}}row.appendChild(el("span","s6flt",fill(l[2])));return row;}
 function overlay(phase,tk){const st0=document.querySelector(".s4stage");if(!st0)return false;let fl=document.getElementById("s6fl");if(fl)fl.remove();fl=el("div","s6fl t38fl");fl.id="s6fl";fl.dataset.phase=phase;fl.dataset.t38=tk.id;
  tk.lines.forEach(l=>fl.appendChild(lineRow(l)));st0.appendChild(fl);const bot=document.getElementById("fbot");const hide=()=>{if(fl.dataset.phase===phase)fl.remove();};if(bot)bot.addEventListener("pointerdown",hide,{once:true});setTimeout(hide,3200);return true;}
 function awake(c){if(c==="N")return true;const m=api.who(c);return !!m&&m.hp>0;}
 let fightState={low:false,lowOk:false};
-const oStart=H.fightStart;H.fightStart=function(){const t=t38(),l=live();fightState={low:false,lowOk:false};if(t&&l){if(!Number.isInteger(t.lowGap))t.lowGap=gap(l.vseed,"t38:lowgap:0",2,4);t.lowN=(t.lowN|0)+1;fightState.lowOk=t.lowN>=t.lowGap;}
- const tk=t?choose({slot:"fight",moment:"start",mix:present(false),can:awake}):null;if(tk&&overlay("start",tk))return;return oStart?oStart.apply(this,arguments):undefined;};
+let fightMons=null;function fightMonsters(){try{const F=S.rpg.fight&&S.rpg.fight();if(F&&Array.isArray(F.m)&&F.m.length)fightMons=F.m.map(m=>m.n);}catch(e){}return fightMons||[];}/* EGL-63: remembered, because F is cleared before the after-fight talk */
+const oStart=H.fightStart;H.fightStart=function(){fightMonsters();const t=t38(),l=live();fightState={low:false,lowOk:false};if(t&&l){if(!Number.isInteger(t.lowGap))t.lowGap=gap(l.vseed,"t38:lowgap:0",2,4);t.lowN=(t.lowN|0)+1;fightState.lowOk=t.lowN>=t.lowGap;}
+ const tk=t?choose({monsters:fightMonsters(),slot:"fight",moment:"start",mix:present(false),can:awake}):null;if(tk&&overlay("start",tk))return;return oStart?oStart.apply(this,arguments):undefined;};
 // low-hp / down: at most 1 per fight, about 1 in 3 fights (seeded gap 2-4), never on a monster-warning round; the speaker is awake and not the one hurt
 H.fightLow=function(ev){const t=t38(),l=live();if(!t||!l||!ev||fightState.low||!fightState.lowOk||ev.warn)return false;const hurt=l.party[ev.i];const code=hurt===l.party[0]?"H":["Q","S","A"].find(c=>api.who(c)===hurt)||null;
- const tk=choose({slot:"fight",moment:ev.kind==="down"?"down":"low-hp",mix:present(false),can:c=>awake(c)&&c!==code});if(!tk)return false;
+ const tk=choose({monsters:fightMonsters(),slot:"fight",moment:ev.kind==="down"?"down":"low-hp",mix:present(false),can:c=>awake(c)&&c!==code});if(!tk)return false;
  if(!overlay(ev.kind,tk))return false;fightState.low=true;t.lowN=0;const p=t.lowGap;t.lowK=(t.lowK|0)+1;t.lowGap=gap(l.vseed,"t38:lowgap:"+t.lowK,2,4,p);return true;};
 // win: one line on the Victory panel every 3-5 wins (seeded), never on the Golem win, never on the same win as the after-fight talk
 function afterDue(s){const pk=Number.isInteger(s.afterGap)&&(s.afterCount|0)+1>=s.afterGap;const z4=zone()===4&&((s.z4Wins|0)+1)%3===0;return pk||z4;}
 const oEnd=H.fightEnd;H.fightEnd=function(how){const r=oEnd?oEnd.apply(this,arguments):undefined;const t=t38(),l=live(),s=api.st(),F=S.rpg.fight&&S.rpg.fight();
  if(how!=="win"||!t||!l||!s||!F||F.m.some(m=>m.boss))return r;if(!Number.isInteger(t.winGap))t.winGap=gap(l.vseed,"t38:wingap:0",3,5);t.winN=(t.winN|0)+1;
- if(t.winN<t.winGap||afterDue(s))return r;const tk=choose({slot:"fight",moment:"win",mix:present(false),can:awake});if(!tk)return r;
+ if(t.winN<t.winGap||afterDue(s))return r;const tk=choose({monsters:fightMonsters(),slot:"fight",moment:"win",mix:present(false),can:awake});if(!tk)return r;
  const mn=document.getElementById("fmenu");if(!mn)return r;const box=el("div","s4note t38win");box.dataset.t38=tk.id;tk.lines.forEach(x=>box.appendChild(lineRow(x)));const go=document.getElementById("fdone");mn.insertBefore(box,go||null);
  t.winN=0;const p=t.winGap;t.winK=(t.winK|0)+1;t.winGap=gap(l.vseed,"t38:wingap:"+t.winK,3,5,p);return r;};
 // after: exact mix only; stickers over live game with no backdrop. A1-A6 scenes and due after-talks never suppress each other.
@@ -248,7 +261,7 @@ function afterSceneDone(fn){if(!busy()){fn();return;}
 const oCont=H.fightContinue;H.fightContinue=function(snap){const s=api.st();if(!s||!Number.isInteger(s.afterGap)||(s.afterCount|0)+1<s.afterGap||busy())return oCont?oCont.apply(this,arguments):false;
  const seqA=api.sequential&&typeof api.sequential.select==="function"?api.sequential.select("after-fight",snap):null;
  const isAScene=!!(seqA&&/^A[1-6]$/.test(seqA.id));
- const tk=choose({slot:"fight",moment:"after",mix:present(true),can:awake});
+ const tk=choose({monsters:fightMonsters(),slot:"fight",moment:"after",mix:present(true),can:awake});
  if(isAScene){const r=oCont?oCont.apply(this,arguments):false;if(tk)afterSceneDone(()=>playAfterStickers(tk));return r||!!tk;}
  if(!tk)return oCont?oCont.apply(this,arguments):false;
  s.afterCount=0;const prev=s.afterGap,pd=api.packageDialogue;do{s.afterGap=pd&&pd.rand?pd.rand():5+Math.floor(Math.random()*6);}while(s.afterGap===prev);if(zone()===4)s.z4Wins=(s.z4Wins|0)+1;
@@ -278,7 +291,7 @@ function campAuto(k,why){const t=t38(),l=live(),s=api.st();if(!t||!l||!s||busy()
  const n=pickOne.tree;s.treeSeen=s.treeSeen||{};s.treeSeen[n.id]=(s.treeSeen[n.id]|0)+1;t.rest=(t.rest|0)+1;t.campStep=step;
  if(root.Variety&&typeof root.Variety.flushJournal==="function"){try{root.Variety.flushJournal(k);}catch(e){}}
  last.push({slot:"camp",id:n.id,auto:why||"arrive"});return stickerTalk(n.id,n.opener,n);}
-function stkName(code){const m=api.who(code);if(!m)return "";return code==="H"?m.name:(root.CompanionDisplay?root.CompanionDisplay.displayName(m,live()):m.name);}
+function stkName(code){const m=api.who(code);if(!m)return "";return code==="H"?(root.CompanionDisplay&&root.CompanionDisplay.speakerLabel?root.CompanionDisplay.speakerLabel(m,live()):m.name):(root.CompanionDisplay?root.CompanionDisplay.displayName(m,live()):m.name);/* EGL-63 fix 5 */}
 function stkPortrait(code,mood){const m=api.who(code);if(!m)return null;return PT.portrait(code,SHEET[m.race]||"knight",m.race,mood);}
 function closeStickers(){const o=document.getElementById("t38camp");if(o)o.remove();}
 function stickerTalk(id,opener,node){closeStickers();
