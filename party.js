@@ -423,13 +423,13 @@ function ccConfirm(){const nmEl=$("ccname");if(nmEl)cc.name=nmEl.value;if(!cc.na
 function gearText(c){const n=s=>c.equip[s]&&R.ITEMS[c.equip[s]].n;const a=[n("weapon"),n("offhand")].filter(Boolean),b=[n("helmet"),n("chest"),n("gloves"),n("boots"),n("acc1"),n("acc2")].filter(Boolean);return [a.join(", ")||"No weapon",b.join(", ")||"No armor"];}
 function partyScreen(){const w=page("party");w.appendChild(head("Party",closeUI));
  w.appendChild(el("div","s4note","Gold "+live.gold+"  ·  "+R.DIFF[live.diff].name+"  ·  last save: "+(save.at.name||"?")));
- const g=el("div","s4roster");live.party.forEach((c,i)=>{const card=el("div","s4rc");card.dataset.card=i;card.setAttribute("role","button");card.appendChild(pimg(c));const info=el("div","s4ri");
+ const g=el("div","s4roster");live.party.forEach((c,i)=>{const card=el("div","s4rc");card.dataset.card=i;card.setAttribute("role","button");card.appendChild(sheetSprite(c,"roster"));const info=el("div","s4ri");
   const top=el("div","s4rn");top.appendChild(el("b","",c.name));top.appendChild(el("span","s4sub","Lv "+c.lvl+" "+R.RACES[c.race].name+" "+R.CLASSES[c.cls].name));info.appendChild(top);
   const mx=R.maxHp(c,hpMul());const h=el("div","s4hpl");h.appendChild(el("span","s4k","HP"));h.appendChild(bar(c.hp,mx,"hp"));h.appendChild(el("span","s4v",c.hp+"/"+mx));info.appendChild(h);
   const m=el("div","s4hpl");m.appendChild(el("span","s4k","MP"));m.appendChild(bar(c.mp,R.maxMp(c),"mp"));m.appendChild(el("span","s4v",c.mp+"/"+R.maxMp(c)));info.appendChild(m);
   const sl=statLine(c);info.appendChild(el("div","s4sub","STR "+c.stats.str+" · STA "+c.stats.sta+" · CON "+R.conOf(c)+" · MAN "+c.stats.man+" · ATK "+sl.atk+" · DEF "+sl.def));
   gearText(c).forEach(x=>info.appendChild(el("div","s4gear",x)));
-  const flags=[];if(R.pointsEarned(c.lvl)-c.spent>0)flags.push("stat points");{const pp=R.picksPending(c);/* t3335u: catch-up and level-up skill picks */if(pp)flags.push(pp+" skill pick"+(pp>1?"s":""));}if(flags.length)info.appendChild(el("div","s4sub glowt",flags.join(" · ")+" ready"));
+  const flags=[];if(pointsLeft(c)>0)flags.push(pointsLeft(c)+" unspent stat point"+(pointsLeft(c)>1?"s":""));{const pp=R.picksPending(c);/* t3335u: catch-up and level-up skill picks */if(pp)flags.push(pp+" skill pick"+(pp>1?"s":""));}if(flags.length)info.appendChild(el("div","s4sub glowt",flags.join(" · ")+" ready"));
   card.appendChild(info);card.addEventListener("click",e=>{e.preventDefault();charScreen(i);});g.appendChild(card);});w.appendChild(g);w.appendChild(el("div","s4note dim","Tap a character to open the character sheet."));const cg=tapBtn("Cooking guide",()=>cookbook(partyScreen),"small");cg.dataset.guide="1";w.appendChild(cg);}
 // t2615u: minus on the level-up stat screen, same look as character creation. Floors are the stats when this session began.
 // Points lock when the skills page shows, the character menu closes (any closeUI path), or openUI opens a page outside the character menu (party/equip/stats/move-items/cookbook/skill). After that there is no minus. Back from the sheet to the party list does not lock.
@@ -438,14 +438,15 @@ function beginStatSess(c){if(!statSess.has(c))statSess.set(c,{str:c.stats.str,st
 function lockStats(){statSess=new Map();}
 function applyStatVitals(c,mh,mm){if(c.hp>0){c.hp+=R.maxHp(c,hpMul())-mh;if(c.hp<1)c.hp=1;}c.mp+=R.maxMp(c)-mm;if(c.mp<0)c.mp=0;capVitals(c);}
 function statScreen(i){const c=live.party[i];beginStatSess(c);const floor=statSess.get(c);const w=page("stats");w.appendChild(head(c.name+" - stats",()=>charScreen(i)));
- w.appendChild(el("div","s4lab","Points left: "+(R.pointsEarned(c.lvl)-c.spent)));
+ w.appendChild(el("div","s4lab","Unspent points: "+pointsLeft(c)));
+ w.appendChild(el("div","s4note","Any points you do not spend carry over to the next level."));
  const SN={str:"Strength",sta:"Stamina",con:"Constitution",man:"Mana"};
  for(const k of["str","sta","con","man"]){const row=el("div","s4stat");row.appendChild(el("span","s4sn",SN[k]));
   const canDown=c.stats[k]>floor[k],minus=tapBtn("-",()=>{const mh=R.maxHp(c,hpMul()),mm=R.maxMp(c);if(R.lower(c,k,floor[k]))applyStatVitals(c,mh,mm);statScreen(i);},"s4pm"+(canDown?"":" off"));minus.dataset.dec=k;row.appendChild(minus);
   row.appendChild(el("span","s4sv",String(c.stats[k])));
   const blocked=c.race==="dwarf"&&k==="man",need=R.cost(c.stats[k]),left=R.pointsEarned(c.lvl)-c.spent,canUp=!blocked&&left>=need;
   const pl=tapBtn("+",()=>{const mh=R.maxHp(c,hpMul()),mm=R.maxMp(c);if(R.raise(c,k))applyStatVitals(c,mh,mm);statScreen(i);},"s4pm"+(canUp?"":" off"));pl.dataset.raise=k;row.appendChild(pl);
-  row.appendChild(el("span","s4cost","costs "+need));w.appendChild(row);}}
+  row.appendChild(el("span","s4cost","costs "+need));w.appendChild(row);} const done=tapBtn(pointsLeft(c)>0?"Save remaining points for later":"Done",()=>charScreen(i),"wide");done.dataset.statsDone=String(i);w.appendChild(done);}
 /* t3335u item 1: skill picks. Each pick shows 3 cards (1 upgrade + 2 new, RPG.pickOptions fill rule). Taking a card spends the pick;
    Back keeps it pending. The cards are seeded from the save, so reopening shows the same cards. */
 function pickSeed(){return ((live&&live.seed)>>>0)^0x51ed27;}
@@ -610,11 +611,54 @@ function gear4Exists(p){return GEAR4_VARIANTS.has(p);}
 function heroArt(c){const g4=gear4Hero(c);if(g4)return g4;const k=heroKey(c),im=spr(k);if(!im)return null;const look=gearLookOf(c);return look==="cloth"?im:(heroLook(k,look,im)||im);}
 const GEAR_API={looks:GEAR_LOOKS,material:gearMaterial,lookOf:gearLookOf,family:gearFamily,kind:gearKind,heroArt,heroKey:c=>heroKey(c),lookCanvas:(k,look)=>{const im=spr(k);return im?(look==="cloth"?im:heroLook(k,look,im)):null;},
  data:HERO_LOOK_DATA,ramp:HERO_LOOK_RAMP,lookPixels:heroLookPixels,stats:()=>Object.assign({cached:HERO_LOOKS.size},HERO_LOOK_STATS)};
-function figure(c){const cv=document.createElement("canvas");cv.className="s4fig";cv.width=240;cv.height=300;cv.dataset.look=gearLookOf(c);const g=cv.getContext("2d");
- const rg=g.createRadialGradient(120,110,10,120,150,190);rg.addColorStop(0,"#3a2a4a");rg.addColorStop(1,"#0a0610");g.fillStyle=rg;g.fillRect(0,0,240,300);
- const tg=g.createRadialGradient(40,40,2,40,40,160);tg.addColorStop(0,"rgba(255,170,80,.35)");tg.addColorStop(1,"rgba(255,170,80,0)");g.fillStyle=tg;g.fillRect(0,0,240,300);
- g.fillStyle="rgba(0,0,0,.45)";g.beginPath();g.ellipse(120,282,62,10,0,0,7);g.fill();drawHero(g,Object.assign({},c,{hp:1}),120,286,175,0,false);
- g.strokeStyle="rgba(200,160,90,.5)";g.lineWidth=2;g.strokeRect(3,3,234,294);return cv;}
+// vc15: character menus use the same equipped fight sprite as combat.
+function sheetSprite(c,kind){
+ const main=kind==="main",cv=document.createElement("canvas");
+ cv.className=main?"s4fig s4fightfig":kind==="roster"?"s4por s4fightthumb":"s4pkp s4fightthumb";
+ cv.width=main?480:160;cv.height=main?600:160;
+ cv.dataset.look=gearLookOf(c);cv.dataset.hero=heroKey(c);
+ cv.setAttribute("role","img");cv.setAttribute("aria-label",c.name+" fight sprite");
+ const g=cv.getContext("2d");let last=null,drawn=false;
+ function paint(){
+  const im=heroArt(c);if(drawn&&im===last)return;last=im;drawn=true;
+  const W=cv.width,H=cv.height;
+  g.save();g.clearRect(0,0,W,H);
+  const rg=g.createRadialGradient(W*.5,H*.38,4,W*.5,H*.5,H*.65);
+  rg.addColorStop(0,"#49365e");rg.addColorStop(.65,"#21182f");rg.addColorStop(1,"#0c0812");
+  g.fillStyle=rg;g.fillRect(0,0,W,H);
+  if(im){
+   const v=visibleArt(im),iw=im.naturalWidth||im.width,ih=im.naturalHeight||im.height;
+   const sw=(v.r-v.l)*iw,sh=(v.b-v.t)*ih;
+   const maxH=main?H*.84:H*.88,maxW=main?W*.88:W*.88;
+   const k=Math.min(maxH/sh,maxW/sw),w=sw*k,h=sh*k;
+   const feet=main?H*.92:H*.94,x=(W-w)/2,y=feet-h;
+   if(main){
+    g.fillStyle="rgba(200,160,90,.16)";g.strokeStyle="rgba(230,190,120,.48)";g.lineWidth=2;
+    g.beginPath();g.ellipse(W/2,feet,W*.38,H*.035,0,0,Math.PI*2);g.fill();g.stroke();
+   }
+   g.fillStyle="rgba(0,0,0,.45)";g.beginPath();g.ellipse(W/2,feet-1,Math.max(8,w*.32),Math.max(3,H*.012),0,0,Math.PI*2);g.fill();
+   g.imageSmoothingEnabled=false;
+   g.drawImage(im,v.l*iw,v.t*ih,sw,sh,Math.round(x),Math.round(y),Math.round(w),Math.round(h));
+   cv.dataset.sprite=im.dataset&&im.dataset.gear4?im.dataset.gear4:(im.dataset&&im.dataset.src)||heroKey(c);
+  }
+  if(main){
+   g.strokeStyle="rgba(220,180,110,.7)";g.lineWidth=3;g.strokeRect(5,5,W-10,H-10);
+   g.strokeStyle="rgba(220,180,110,.25)";g.lineWidth=1;g.strokeRect(12,12,W-24,H-24);
+  }
+  g.restore();
+ }
+ paint();
+ if(typeof setTimeout==="function"){
+  let tries=0;
+  const timer=setInterval(()=>{
+   tries++;
+   if((tries>1&&cv.isConnected===false)||tries>60){clearInterval(timer);return;}
+   paint();
+  },100);
+ }
+ return cv;
+}
+function figure(c){return sheetSprite(c,"main");}
 // ---- t2657u tap an item: its short description and quick stats show right away in the info box (no extra button). ----
 const ITEM_SLOT_NAME={weapon:"Weapon",offhand:"Off-hand",helmet:"Helmet",chest:"Chest armour",gloves:"Gloves",boots:"Boots",acc:"Ring or charm",use:"Potion",dish:"Meal",ing:"Ingredient",part:"Monster part",junk:"Junk",gear:"Tool",craft:"Crafted item"};
 function tavHere(){try{const p=S.state&&S.state();return p?tavIdx(p.x,p.y):-1;}catch(e){return -1;}}
@@ -661,7 +705,7 @@ function cmpPanel(c,i,id,slot){closeCmp();const it=R.ITEMS[id];if(!it)return nul
  btns.appendChild(cn);btns.appendChild(cf);card.appendChild(btns);card.addEventListener("click",e=>e.stopPropagation());bg.addEventListener("click",e=>{e.preventDefault();closeCmp();});bg.appendChild(card);document.body.appendChild(bg);return bg;}
 let sheetSel=null; // {slot} or {bag:index}
 function charScreen(i,pick){closeCmp();const c=live.party[i];if(pick)sheetSel={slot:pick};const w=page("equip");w.classList.add("sheet");w.appendChild(head(c.name,()=>{sheetSel=null;partyScreen();}));
- const strip=el("div","s4pick");live.party.forEach((m,k)=>{const b=el("button","s4pk"+(k===i?" sel":""));b.dataset.pick=k;b.appendChild(pimg(m,"s4pkp"));const t=el("span","s4pkt");t.appendChild(el("b","",m.name));t.appendChild(el("span","",R.CLASSES[m.cls].name+" Lv "+m.lvl));b.appendChild(t);b.addEventListener("click",e=>{e.preventDefault();sheetSel=null;charScreen(k);});strip.appendChild(b);});w.appendChild(strip);
+ const strip=el("div","s4pick");live.party.forEach((m,k)=>{const b=el("button","s4pk"+(k===i?" sel":""));b.dataset.pick=k;b.appendChild(sheetSprite(m,"pick"));const t=el("span","s4pkt");t.appendChild(el("b","",m.name));t.appendChild(el("span","",R.CLASSES[m.cls].name+" Lv "+m.lvl));b.appendChild(t);b.addEventListener("click",e=>{e.preventDefault();sheetSel=null;charScreen(k);});strip.appendChild(b);});w.appendChild(strip);
  const sl=statLine(c),sel=sheetSel,selItem=sel&&sel.bag!=null?c.bag[sel.bag]:null;
  const colA=el("div","s4colA"),colB=el("div","s4colB");
  // figure with slot squares down both sides
@@ -672,8 +716,14 @@ function charScreen(i,pick){closeCmp();const c=live.party[i];if(pick)sheetSel={s
  const pot=el("div","s4sq belt");pot.appendChild(icon("use"));pot.appendChild(el("span","s4sqn","Potions "+c.bag.filter(x=>R.ITEMS[x].slot==="use").length));Rr.appendChild(pot);
  doll.appendChild(L);doll.appendChild(figure(c));doll.appendChild(Rr);colA.appendChild(doll);
  const st=el("div","s4status");[["HP",c.hp+"/"+sl.hp],["MP",c.mp+"/"+R.maxMp(c)],["Level",c.lvl],["XP next",c.lvl>=R.CAP?"max":Math.max(0,R.xpNeed(c.lvl)-c.xp)],["STR",c.stats.str],["STA",c.stats.sta],["CON",R.conOf(c)],["MAN",c.stats.man],["CRIT",R.critChance(c)?Math.round(R.critChance(c)*100)+"%":"none"],["ATK",sl.atk],["MAG",sl.mag],["DEF",sl.def],["Armor",["","light","medium","any"][R.armorCap(c)]],["Race",R.RACES[c.race].name]].forEach(([k,v])=>{const r=el("div","s4st");r.appendChild(el("span","s4k",k));r.appendChild(el("span","s4v",String(v)));st.appendChild(r);});
+ const acts=el("div","s4row");const pts=pointsLeft(c);const fl=statSess.get(c);const above=!!fl&&["str","sta","con","man"].some(k=>c.stats[k]>fl[k]);
+ const bank=el("div","s4bank"+(pts>0?" ready":""));bank.dataset.unspent=String(pts);
+ const bankText=el("div","s4banktext");bankText.appendChild(el("b","s4bankn","Unspent points: "+pts));
+ bankText.appendChild(el("span","s4banknote",pts>0?"Spend now or save them for later. Unspent points carry over to the next level.":"New points are added when this character levels up."));
+ bank.appendChild(bankText);
+ if(pts>0||above){const b=tapBtn(pts>0?"Spend points":"Change points",()=>statScreen(i),"small");b.dataset.stats=i;bank.appendChild(b);}
+ colA.appendChild(bank);
  colA.appendChild(st);
- const acts=el("div","s4row");const pts=R.pointsEarned(c.lvl)-c.spent;const fl=statSess.get(c);const above=!!fl&&["str","sta","con","man"].some(k=>c.stats[k]>fl[k]);if(pts>0||above){const b=tapBtn(pts>0?"Spend "+pts+" points":"Change points",()=>statScreen(i),"small");b.dataset.stats=i;acts.appendChild(b);}
  {const pp=R.picksPending(c);/* t3335u: skill picks replace the old learn button */if(pp){const b=tapBtn("Pick skill ("+pp+")",()=>skillScreen(i),"small");b.dataset.learn=i;acts.appendChild(b);}}
  if(c.poison&&c.poison.f>0){const pz=el("div","s4sub","Weapon poisoned: +"+Math.round(c.poison.b*100)+"% damage, "+c.poison.f+" fight"+(c.poison.f>1?"s":"")+" left");pz.dataset.poisoned=c.poison.f;colA.appendChild(pz);}
  {/* t3335u: paper Skills tab beside the side line (active 5 only); tap opens the panel */const wr=el("div","skwrap"),ln=el("div","sktabrow"),pp0=R.picksPending(c),tb=el("button","sktab"+(skOpen?" open":"")+(pp0?" picks":""));tb.type="button";tb.appendChild(el("span","sktabl","Skills"));tb.addEventListener("click",e=>{e.preventDefault();skOpen=!skOpen;skSwap=null;charScreen(i);});tb.dataset.sktab=i;tb.setAttribute("aria-expanded",skOpen?"true":"false");
@@ -779,8 +829,19 @@ function drawMenu(){drawParty();const mn=$("fmenu");if(!mn)return;mn.innerHTML="
 // Presentation events use the engine's actual target indices, never names or a second RNG roll.
 function motionTime(){return Math.max(performance.now(),motionEnd);}
 function doAct(cmd,arg,targ,ally){closeBranch();const c=live.party[turnI],before=F.m.map(m=>m.hp),s=cmd==="skill"&&R.SKILLS[c.cls].find(x=>x.id===arg),valid=s&&R.activeOf(c).includes(arg)&&c.mp>=R.skillMp(c,s);
+ const chosenTarget=F.m[targ]&&F.m[targ].hp>0?targ:F.m.findIndex(m=>m.hp>0);
+ const actualSkill=cmd==="skill"?R.skillDef(c,arg):null;
+ const actualValid=actualSkill&&R.activeOf(c).includes(arg)&&c.mp>=R.skillMp(c,actualSkill);
+ const offensive=cmd==="attack"||(cmd==="skill"&&(!actualValid||["phys","magic","burn"].includes(actualSkill.k)));
  const text=F.act(turnI,cmd,arg,targ,ally),t0=motionTime();let animated=false;
  F.m.forEach((m,i)=>{if(m.hp<before[i]){fx.push({i,hero:turnI,t0,dur:850,k:valid?(s.k==="magic"?"magic":"skill"):"hit"});animated=true;}});
+ if(offensive&&text&&chosenTarget>=0){
+  const damaged=F.m.map((m,i)=>m.hp<before[i]?i:-1).filter(i=>i>=0);
+  const target=damaged.length&&!damaged.includes(chosenTarget)?damaged[0]:chosenTarget;
+  F.heroSteps=(F.heroSteps||[]).filter(e=>t0<e.t0+e.dur);
+  F.heroSteps.push({hero:turnI,i:target,t0,dur:850});
+  animated=true;
+ }
  if(valid&&s.k==="heal"){fx.push({ally:true,t0,dur:850,k:"heal"});animated=true;}if(animated)motionEnd=t0+850;
  say(text);turnI++;nextAlive();if(!F.over&&turnI>=live.party.length){const hp0=live.party.map(m=>m.hp),out=F.monstersTurn(),fight=F;
   /* t3335u phase 4: fightLow = a member went down (KO) or crossed below 25% max HP in this monster turn; talk-picker.js limits it (1 per fight, ~1 in 3 fights, not on a warning round) */
@@ -863,7 +924,7 @@ function foeFeet(m){
  const k=monKey(m),n=Object.keys(MON_FILE).find(n=>MON_FILE[n]===k);
  return FOE_FEET[n]||6;
 }
-function heroFeet(c){
+function cameraHeroFeet(c){
  if(!c)return 6;
  const party=live&&live.party||[];
  if(c===party[0]||(!c.companion&&party[0]&&c.name===party[0].name&&c.race===party[0].race&&c.cls===party[0].cls)){
@@ -885,6 +946,10 @@ function heroFeet(c){
  if(c.race==="elf")return 5.7;
  return 6;
 }
+// vc15: every party member shares one base height; only formation depth changes their size.
+const PARTY_BASE_FEET=6;
+function heroFeet(c){return PARTY_BASE_FEET;}
+function partyDepth(i,n){return n<=1?1:.86+.18*i/(n-1);}
 function fightUnit(W){return fcv&&fcv.clientWidth?W/fcv.clientWidth:Math.max(1,W/390);}
 function fitBox(im,bw,bh){if(!im)return[bw*.8,bh*.8];const k=Math.min(bw/im.naturalWidth,bh/im.naturalHeight);return[im.naturalWidth*k,im.naturalHeight*k];}
 
@@ -893,7 +958,8 @@ function combatLayout(W,H){
  const party=live&&live.party||[],mons=F&&F.m||[];
  const mi=mons.map(m=>spr(monKey(m))),hi=party.map(c=>heroArt(c));
  const d=fightUnit(W);
- const feetH=party.map(heroFeet),feetM=mons.map(foeFeet);
+ // Preserve the vc14 encounter camera and monster placement.
+ const feetH=party.map(cameraHeroFeet),feetM=mons.map(foeFeet);
  const sig=[W,H,d,feetH.join(","),feetM.join(","),mons.map(m=>m.n).join(",")].join("|");
  const old=combatLayoutCache;
  if(old&&old.F===F&&old.sig===sig&&old.mi.length===mi.length&&old.hi.length===hi.length&&old.mi.every((v,i)=>v===mi[i])&&old.hi.every((v,i)=>v===hi[i]))return old;
@@ -998,7 +1064,38 @@ function combatLayout(W,H){
   }
   cursor=feet+gap+between;
  });
- combatLayoutCache={F,sig,mi,hi,p,view,tallest,mons:out,heroes:L.heroes,u,fs,left:L.left,right:L.right};
+ // Equal base heights with a smooth back-to-front depth gradient.
+ const heroes=[];
+ let spacing=Math.max(18*u,Math.min(25*u,p*1.3));
+ const depths=party.map((c,i)=>partyDepth(i,party.length));
+ const sum=depths.reduce((a,v)=>a+v,0)*PARTY_BASE_FEET*p;
+ const room=bottom-(H*.31+17*u);
+ let fit=1;
+ if(party.length){
+  const gaps=spacing*Math.max(0,party.length-1);
+  if(sum+gaps>room){
+   spacing=Math.max(14*u,(room-sum)/Math.max(1,party.length-1));
+   if(sum+spacing*Math.max(0,party.length-1)>room)fit=Math.max(.1,(room-spacing*Math.max(0,party.length-1))/sum);
+  }
+ }
+ // Keep the party column to the right of the monsters without changing the encounter camera.
+ const monsterRight=out.length?Math.max(...out.map(m=>m.x+m.w/2)):margin;
+ const rightEdge=W-margin;
+ party.forEach((c,i)=>{
+  const h=PARTY_BASE_FEET*p*depths[i],w=h*ha[i];
+  const available=rightEdge-monsterRight-6*u;
+  if(out.length&&available>0&&w>available)fit=Math.min(fit,available/w);
+ });
+ let hy=bottom;
+ for(let i=party.length-1;i>=0;i--){
+  const h=PARTY_BASE_FEET*p*depths[i]*fit,w=h*ha[i];
+  // The rear of the column recedes very slightly; all members remain inside the right edge.
+  const inset=party.length>1?(party.length-1-i)/(party.length-1)*3*u:0;
+  const safeInset=Math.max(0,Math.min(inset,rightEdge-w-(monsterRight+6*u)));
+  heroes[i]={x:rightEdge-safeInset-w/2,y:hy,w,h,depth:depths[i]};
+  hy-=h+spacing;
+ }
+ combatLayoutCache={F,sig,mi,hi,p,view,tallest,mons:out,heroes,u,fs,left:L.left,right:L.right};
  return combatLayoutCache;
 }
 function monRect(i,W,H){return combatLayout(W,H).mons[i];}
@@ -1041,11 +1138,119 @@ function drawMon(g,m,i,W,H,t,flash){const q=monPose(i,W,H,t),{r,dx,dy,rot,sx,sy}
  g.save();g.translate(r.x+dx,r.y+dy);g.rotate(rot);g.scale(sx,sy);g.translate(-r.x,-r.y);
  drawCombatSprite(g,im,r.x,r.y+bob,r.w,r.h,flash);
  if(m.boss){g.save();g.globalCompositeOperation="lighter";const p=0.5+0.5*Math.sin(t/300),cx=r.x+r.w*0.0,cy=r.y-r.h*0.72,rg=g.createRadialGradient(cx,cy,1,cx,cy,r.w*0.22);rg.addColorStop(0,"rgba(190,120,255,"+(0.35*p+0.15)+")");rg.addColorStop(1,"rgba(120,60,255,0)");g.fillStyle=rg;g.fillRect(cx-r.w*.3,cy-r.w*.3,r.w*.6,r.w*.6);g.restore();}g.restore();return r;}
+// vc15: offensive actions step toward the chosen monster, grow slightly, and return.
+function combatHit(a,b,pad=0){
+ const ox=Math.min(a.x+a.w/2,b.x+b.w/2)-Math.max(a.x-a.w/2,b.x-b.w/2);
+ const oy=Math.min(a.y,b.y)-Math.max(a.y-a.h,b.y-b.h);
+ return ox+pad>0&&oy+pad>0;
+}
+function combatDistance(a,b){
+ const dx=Math.max(0,Math.max(a.x-a.w/2,b.x-b.w/2)-Math.min(a.x+a.w/2,b.x+b.w/2));
+ const dy=Math.max(0,Math.max(a.y-a.h,b.y-b.h)-Math.min(a.y,b.y));
+ return Math.hypot(dx,dy);
+}
+function attackPlan(e,i,W,H){
+ const L=combatLayout(W,H);
+ if(e.plan&&e.plan.L===L)return e.plan;
+ const home=L.heroes[i],target=L.mons[e.i],u=L.u;
+ if(!home||!target)return null;
+ const grow=1.12+Math.max(0,1.04-(home.depth||1))*.25;
+ const obstacles=[];
+ L.mons.forEach((m,j)=>{
+  if(F.m[j].hp<=0&&j!==e.i)return;
+  obstacles.push(m);
+  const tw=Math.max(34*u,Math.min(m.w*.8,W*.3),String(F.m[j].n||"").length*L.fs*.53);
+  obstacles.push({x:m.x,y:m.y-m.h-4*u,w:tw,h:22*u});
+ });
+ L.heroes.forEach((h,j)=>{if(j!==i)obstacles.push(h);});
+ const pose=(x,y,k)=>({x,y,w:home.w*(1+(grow-1)*k),h:home.h*(1+(grow-1)*k)});
+ const inside=q=>q.x-q.w/2>=4*u&&q.x+q.w/2<=W-4*u&&q.y-q.h>=H*.30&&q.y<=H-5*u;
+ const clear=(q,pad=2*u)=>inside(q)&&!obstacles.some(o=>combatHit(o,q,pad));
+ const endH=home.h*grow,endW=home.w*grow;
+ const candidates=[];
+ const add=(x,y)=>{
+  const q=pose(x,y,1);
+  if(!clear(q,3*u))return;
+  const moved=Math.hypot(x-home.x,y-home.y);
+  if(moved<Math.min(28*u,home.h*.3))return;
+  const before=combatDistance(home,target),after=combatDistance(q,target);
+  const centerBefore=Math.hypot(home.x-target.x,(home.y-home.h/2)-(target.y-target.h/2));
+  const centerAfter=Math.hypot(x-target.x,(y-endH/2)-(target.y-target.h/2));
+  if(centerAfter>=centerBefore-8*u)return;
+  const leftSide=x<target.x?35*u:0;
+  const score=after*2.2+Math.abs(y-target.y)*.22+centerAfter*.12+moved*.06+leftSide+Math.max(0,after-before);
+  candidates.push({x,y,score});
+ };
+ const gap=8*u;
+ for(const dy of [0,-.15,.15,-.3,.3,-.5,.5]){
+  add(target.x+target.w/2+gap+endW/2,target.y+dy*endH);
+ }
+ for(let y=H*.30+endH;y<=H-5*u;y+=12*u)
+  for(let x=4*u+endW/2;x<=W-4*u-endW/2;x+=12*u)add(x,y);
+ candidates.sort((a,b)=>a.score-b.score);
+
+ function sample(points,k){
+  if(k<=0)return pose(home.x,home.y,0);
+  if(k>=1){const p=points[points.length-1];return pose(p.x,p.y,1);}
+  let total=0;const lens=[];
+  for(let j=1;j<points.length;j++){const l=Math.hypot(points[j].x-points[j-1].x,points[j].y-points[j-1].y);lens.push(l);total+=l;}
+  let at=k*total;
+  for(let j=0;j<lens.length;j++){
+   if(at<=lens[j]||j===lens.length-1){
+    const f=lens[j]?Math.min(1,at/lens[j]):1;
+    return pose(points[j].x+(points[j+1].x-points[j].x)*f,points[j].y+(points[j+1].y-points[j].y)*f,k);
+   }
+   at-=lens[j];
+  }
+  return pose(home.x,home.y,0);
+ }
+ function routeClear(points){
+  for(let n=1;n<=24;n++)if(!clear(sample(points,n/24),0))return false;
+  return true;
+ }
+ let chosen=null;
+ const partyLeft=Math.min(...L.heroes.map(h=>h.x-h.w/2));
+ for(const c of candidates.slice(0,45)){
+  const start={x:home.x,y:home.y},end={x:c.x,y:c.y};
+  const routes=[[start,end],
+   [start,{x:c.x,y:home.y},end],
+   [start,{x:partyLeft-endW/2-6*u,y:home.y},{x:partyLeft-endW/2-6*u,y:c.y},end],
+   [start,{x:home.x,y:c.y},end]];
+  for(const r of routes){if(routeClear(r)){chosen=r;break;}}
+  if(chosen)break;
+ }
+ if(!chosen&&candidates.length){
+  // Crowded encounters: use the best free destination and a direct route.
+  chosen=[{x:home.x,y:home.y},{x:candidates[0].x,y:candidates[0].y}];
+ }
+ if(!chosen){
+  const x=Math.max(endW/2+4*u,home.x-Math.min(45*u,Math.max(0,home.x-(target.x+target.w/2+endW/2+gap))));
+  chosen=[{x:home.x,y:home.y},{x,y:home.y}];
+ }
+ e.plan={L,points:chosen,sample:k=>sample(chosen,k)};
+ return e.plan;
+}
+function heroAttackPose(i,W,H,t){
+ if(!F||!F.heroSteps)return null;
+ const e=F.heroSteps.find(e=>e.hero===i&&t>=e.t0&&t<e.t0+e.dur);
+ if(!e)return null;
+ const plan=attackPlan(e,i,W,H);if(!plan)return null;
+ const p=(t-e.t0)/e.dur;
+ const ease=v=>{v=Math.max(0,Math.min(1,v));return v*v*(3-2*v);};
+ const k=p<.32?ease(p/.32):p<=.62?1:1-ease((p-.62)/.38);
+ return Object.assign(plan.sample(k),{k,target:e.i});
+}
 function drawHero(g,c,x,y,hh,t,act,i,combat=false){const im=heroArt(c),dead=c.hp<=0,hit=fx.find(e=>e.k==="enemy"&&e.hero===i&&t>=e.t0&&t<e.t0+e.dur),p=hit?(t-hit.t0)/hit.dur:0,impact=hit&&p>.38&&p<.8;
  const action=fx.find(e=>e.hero===i&&e.k!=="enemy"&&t>=e.t0&&t<e.t0+e.dur);g.save();if(dead&&!hit){g.globalAlpha=0.5;g.translate(x,y);g.rotate(-1.35);g.translate(-x,-y);}
  const lunge=action?-hh*.3*Math.sin((t-action.t0)/action.dur*Math.PI):act?-hh*(combat?.04:.18):0;
  if(!dead&&F&&!F.over){x+=Math.sin(t/570+(i||0))*hh*.025;y+=Math.sin(t/430+(i||0))*hh*.018;}if(impact)x+=hh*.13*Math.sin(p*25);
- if(im){if(combat){drawCombatSprite(g,im,x+lunge,y,hh*visibleAspect(im),hh,impact);}else{const w=hh*im.naturalWidth/im.naturalHeight;drawSprite(g,im,x+lunge,y,w,hh,impact);}}g.restore();}
+ if(im){if(combat){
+  const W=fcv.width,H=fcv.height,step=!dead?heroAttackPose(i,W,H,t):null;
+  if(step){
+   const home=combatLayout(W,H).heroes[i],fade=1-step.k;
+   drawCombatSprite(g,im,step.x+(x+lunge-home.x)*fade,step.y+(y-home.y)*fade,step.w,step.h,impact);
+  }else drawCombatSprite(g,im,x+lunge,y,hh*visibleAspect(im),hh,impact);
+ }else{const w=hh*im.naturalWidth/im.naturalHeight;drawSprite(g,im,x+lunge,y,w,hh,impact);}}g.restore();}
 // Different silhouettes and contact marks: single slash, crushing double arc, orbiting spell rings.
 function motionMarks(g,e,W,H,t){const p=(t-e.t0)/e.dur;if(p<0||p>1)return;const r=monRect(e.i,W,H),s=scl(W,H);g.save();g.globalAlpha=Math.sin(p*Math.PI);g.lineWidth=Math.max(2,s*.045);
  if(e.k==="enemy"){const [x,y]=hpos(e.hero,W,H),q=monPose(e.i,W,H,t),sx=r.x+q.dx+r.w*.28,sy=r.y+q.dy-r.h*.45;
@@ -2395,7 +2600,7 @@ S.party=Object.assign(S.party||{},{playerChar,effectivePlayerChar,isLegacySave,s
 S.rpg={playerChar,effectivePlayerChar,isLegacySave,setPlayerChar,migrateEconomy,econNextUid,econStockStartPending:()=>econStockStartPending,syncMazeSlots,tapMazeSlot,assignMazeSlot,clearMazeSlot,clearMazeSlots,mazeSlotChoices,useMazeSlot,s5:{CAMP_ART,partySeats,occupancyArt,tavernBg,campArt,campMood,campBg,tavernLabels,leaveTavern,leaveShop,campRest,zoneOpen,shopCounts,buyScreen,shopList,sellScreen,upgradeScreen,tavernCookScreen,tavernScreen,campScreen,TAV,turnIn,upgradeRank,upgradeSpecial,commission,syncAllUpg,cookScreen,eatScreen,eatCooked,cookedChoices,partyMeal,clearMealBuffs,migrateMealBuffs,mealLine,cookbook,tentScreen,cookTry,craftPop,craftTry,craftNeedText,craftIdsText,craftPut,craftClear,craftReset,craftFill,craftChoices,craftBoxes:()=>craftBox.slice(),tutStep:()=>tutStep,tutDraw,drawPix,eatFrom,buy,sell,buyRecipe,buildTent,giveDish,checkSpoil,eatDish,haveN,lvlPopup,updHere,tickBuffs,spareJunk},startBoss:()=>{keepFinalLocks();return startFight([R.makeBoss(live.diff)],"boss");},live:()=>live,save:()=>save,closeUI,savePicker,moveItems,moveItem,campSave,frameScenes,saveSlots,loadSlot,activeSlot:()=>activeSlot,spotName,slotName,lossLoad,offerEndSave,endSaveDue,doSave:()=>doSave(false),restore,startFight:(mons)=>startFight(mons,"test"),fightHere,fight:()=>F,ui:()=>ui,creation,partyScreen,statScreen,skillScreen,openSkills,repairJoins,tavReached,skillsOpen:()=>skOpen,equipScreen,bagScreen,fightTimes:()=>ftimes.slice(),
  gear:GEAR_API,itemInfo:{quick:itemQuick,desc:itemDesc,compare:equipCompare,openCompare:cmpPanel,closeCompare:closeCmp},setLive:o=>{live=o;maybeMigrateEcon(live);syncAllUpg();syncMazeSlots();},forceEnd:how=>{if(F){F.over=how;drawMenu();}},branch,closeBranch,charScreen,act:(cmd,arg,t)=>doAct(cmd,arg,t),turn:()=>turnI,
  figs:()=>{if(!fcv||!F)return null;const W=fcv.width,H=fcv.height,s=scl(W,H),d=fcv.width/fcv.clientWidth,hh=heroH(W,H);const bx=(l,r,t,b)=>({l:l/d,r:r/d,t:t/d,b:b/d});
-  const L=combatLayout(W,H);return{w:fcv.clientWidth,h:fcv.clientHeight,s:s/d,view:L.view,pxPerFoot:L.p/d,tallestFeet:L.tallest,mons:F.m.map((m,i)=>{const q=monRect(i,W,H);return Object.assign(bx(q.x-q.w/2,q.x+q.w/2,q.y-q.h,q.y),{name:m.n,feet:foeFeet(m)});}),heroes:live.party.map((c,i)=>{const q=L.heroes[i];return Object.assign(bx(q.x-q.w/2,q.x+q.w/2,q.y-q.h,q.y),{name:c.name,feet:heroFeet(c)});}),bgv:F.bgv,sprites:F.m.map(monKey)};}};
+  const L=combatLayout(W,H);return{w:fcv.clientWidth,h:fcv.clientHeight,s:s/d,view:L.view,pxPerFoot:L.p/d,tallestFeet:L.tallest,mons:F.m.map((m,i)=>{const q=monRect(i,W,H);return Object.assign(bx(q.x-q.w/2,q.x+q.w/2,q.y-q.h,q.y),{name:m.n,feet:foeFeet(m)});}),heroes:live.party.map((c,i)=>{const q=L.heroes[i];return Object.assign(bx(q.x-q.w/2,q.x+q.w/2,q.y-q.h,q.y),{name:c.name,feet:heroFeet(c)});}),bgv:F.bgv,sprites:F.m.map(monKey),attack:live.party.map((c,i)=>{const q=c.hp>0?heroAttackPose(i,W,H,performance.now()):null;return q?Object.assign(bx(q.x-q.w/2,q.x+q.w/2,q.y-q.h,q.y),{name:c.name,k:q.k,target:q.target}):null;})};}};
 S.rpg.special={buy:buySpecial,ask:riskAsk,closeAsk:closeRisk,use:useSpecial,whyNot:specialWhyNot,route:()=>live&&live.crystal||null,crystalRoute,ropeTarget,tick:hideTick,desc:specialDesc,zoneHere,
  setRoll:f=>{specialRoll=typeof f==="function"?f:(()=>Math.random());}};
 if(typeof window!=="undefined"){window.turnIn=turnIn;window.upgradeRank=upgradeRank;window.upgradeSpecial=upgradeSpecial;window.commission=commission;}

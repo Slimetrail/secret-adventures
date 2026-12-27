@@ -45,7 +45,7 @@ function buildTitle(){if(tt)return tt;tt=el("div","ititle");tt.id="ititle";tt.da
  tt.appendChild(controls);
  /* t2446u/t2449u/t2450u: visible Continue / Load Game / New Game buttons; the hidden hold-to-continue (and tap) gestures stay, but no button press reaches them */
  /* WO-SA-VERSION-FOOTER / WO-SA-CREDITS-LINE: small version + credit footer on the title (Build/Version per M-717287) */
- const foot=el("div","ititle-foot");foot.id="ititle-foot";foot.appendChild(el("div","ititle-foot-v","Build 115 · Version 9 (v130)"));foot.appendChild(el("div","ititle-foot-c","Designed and created by SlimeTrail Productions"));foot.style.pointerEvents="none";tt.appendChild(foot);
+ const foot=el("div","ititle-foot");foot.id="ititle-foot";foot.appendChild(el("div","ititle-foot-v","Build 115 · Version 10 (v131)"));foot.appendChild(el("div","ititle-foot-c","Designed and created by SlimeTrail Productions"));foot.style.pointerEvents="none";tt.appendChild(foot);
  const menu=el("div","ititle-menu");menu.id="ititle-menu";for(const type of ["pointerdown","pointerup","pointercancel","click"])menu.addEventListener(type,e=>e.stopPropagation());tt.appendChild(menu);
  let t0=0,tm=0,fired=false;
  tt.addEventListener("pointerdown",e=>{e.preventDefault();t0=performance.now();fired=false;clearTimeout(tm);tm=setTimeout(()=>{fired=true;longPress();},LONG_MS);});
@@ -69,7 +69,7 @@ function whenPlayReady(fn){
  if(window.SOTA_PLAY_NOW)window.SOTA_PLAY_NOW();
  p.then(()=>{pendingStart=false;fn();});
 }
-function showTitle(){loOn=false;buildTitle().classList.add("on");titleMenu();tOpen=true;document.documentElement.classList.add("ititle-open");}
+function showTitle(){if(!tOpen&&loOn)loFlush();loOn=false;buildTitle().classList.add("on");titleMenu();tOpen=true;document.documentElement.classList.add("ititle-open");}
 function hideTitle(){if(tt)tt.classList.remove("on");tOpen=false;document.documentElement.classList.remove("ititle-open");}
 function shortTap(){if(!tOpen)return;whenPlayReady(()=>{if(!tOpen)return;hideTitle();loOn=true;S.rpg.creation();});}            // opening creation never writes the save; only Confirm does
 /* WO-SA-LONGPRESS-RESUME (t3142u, QA Themis M-913936): long-press resumes the exact spot the player left off.
@@ -90,15 +90,42 @@ function loSaveChar(){try{const sv=S.rpg.save&&S.rpg.save();return sv&&LO_CHARS.
 function loChar(){try{if(S.party&&S.party.playerChar)return S.party.playerChar()||null;}catch(e){}try{const l=S.rpg.live();return l&&LO_CHARS.includes(l.playerChar)?l.playerChar:null;}catch(e){return null;}}
 function loWrite(){loPend=false;if(!loPlaying())return;
  try{const m=S.mazeSnap?S.mazeSnap():null;if(!m)return;const p=S.state();
-  const o={v:LO_V,x:p.x,y:p.y,f:p.f,zone:p.zone,ref:loRef(),t:Date.now(),maze:m};const lc=loChar();if(lc)o.playerChar=lc;const js=JSON.stringify(o);
+  const o={v:LO_V,x:p.x,y:p.y,f:p.f,zone:p.zone,ref:loRef(),t:Date.now(),maze:m};const lc=loChar();if(lc)o.playerChar=lc;
+   const live=S.rpg.live();
+   if(live&&Array.isArray(live.party))o.progression=live.party.map(loProgress);
+   const js=JSON.stringify(o);
   const cmp=JSON.stringify(Object.assign({},o,{t:0}));if(cmp===loLast)return;localStorage.setItem(LO_KEY,js);loLast=cmp;loWrites++;}catch(e){}}
+// Progression is kept only in the separate left-off snapshot; manual saves are unchanged.
+const LO_PROGRESS=["lvl","xp","stats","spent","skills","active","ranks","pk","slotv","hp","mp"];
+function loProgress(c){
+ const q={name:c.name,race:c.race,cls:c.cls};
+ for(const k of LO_PROGRESS)if(c[k]!==undefined)q[k]=c[k];
+ return JSON.parse(JSON.stringify(q));
+}
+function loRestoreProgress(o){
+ const live=S.rpg.live();
+ if(!live||!Array.isArray(live.party)||!o||!Array.isArray(o.progression))return;
+ o.progression.forEach((q,i)=>{
+  const c=live.party[i];
+  if(!c||!q||c.name!==q.name||c.race!==q.race||c.cls!==q.cls)return;
+  if(!Number.isInteger(q.lvl)||q.lvl<1||q.lvl>R.CAP||!Number.isFinite(q.xp)||q.xp<0||!Number.isFinite(q.spent)||q.spent<0||q.spent>R.pointsEarned(q.lvl))return;
+  if(!q.stats||!["str","sta","con","man"].every(k=>Number.isFinite(q.stats[k]))||!Array.isArray(q.skills))return;
+  const copy=JSON.parse(JSON.stringify(q));
+  for(const k of LO_PROGRESS)if(copy[k]!==undefined)c[k]=copy[k];
+  R.clampPoints(c);R.migrateSkills(c);
+ });
+}
 function loQueue(){if(loPend||!loOn)return;loPend=true;setTimeout(()=>{if(loPend)loWrite();},0);} // coalesced, after the move's own work
 function loFlush(){loPend=false;loWrite();}
 function loWrap(name){const f=S[name];if(typeof f!=="function")return;S[name]=function(){const r=f.apply(this,arguments);loQueue();return r;};}
+for(const name of ["act","closeUI","forceEnd","charScreen","statScreen","skillScreen","partyScreen"]){
+ const f=S.rpg[name];if(typeof f==="function")S.rpg[name]=function(){const r=f.apply(this,arguments);loQueue();return r;};
+}
 loWrap("act");loWrap("seamExit");loWrap("teleport");loWrap("wipeZone");loWrap("applyMaze"); // applyMaze: map travel; boot restore runs before intro.js, and title/loOn guards skip loads
 // the maze buttons and keys call game.js's own act() directly, so also record after those inputs
 document.addEventListener("pointerdown",e=>{const t=e.target;if(t&&t.closest&&t.closest("[data-cmd],#mtgo"))loQueue();},true);
 addEventListener("keydown",e=>{if(["ArrowUp","w","ArrowDown","s","ArrowLeft","a","ArrowRight","d"].includes(e.key))loQueue();},true);
+document.addEventListener("click",()=>loQueue());
 document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="hidden")loFlush();});
 addEventListener("pagehide",loFlush);
 addEventListener("freeze",loFlush);
@@ -112,7 +139,8 @@ function loRead(){try{const o=JSON.parse(localStorage.getItem(LO_KEY)||"null");i
   o.playerCharUsed=loSaveChar();// the save owns the character; the snapshot only records it
   return o;}catch(e){return null;}}
 function longPress(){if(!tOpen)return;if(!hasSave()){shortTap();return;}whenPlayReady(()=>{if(!tOpen)return;hideTitle();if(S.armMazeQuiet)S.armMazeQuiet(); // continue the existing save as loaded
- const o=loRead();if(o&&S.applyMaze){try{S.applyMaze(o.maze);}catch(e){}} // then go to the exact left-off spot
+ const o=loRead();if(o&&S.applyMaze){try{S.applyMaze(o.maze);}catch(e){}}
+ if(o)loRestoreProgress(o); // then go to the exact left-off spot
  loOn=true;});}
 window.SOTA_INTRO_BOOT=showTitle;
 // ---------- creation / party screen extras ----------
