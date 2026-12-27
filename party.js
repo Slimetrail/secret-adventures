@@ -747,7 +747,7 @@ function appearLine(mons){const order=[],cnt=new Map();(mons||[]).forEach(m=>{co
  if(!order.length)return "";const parts=order.map(n=>{const k=cnt.get(n),low=n.toLowerCase();return k===1?(/^[aeiou]/.test(low)?"an ":"a ")+low:k+" "+monPlural(n);});
  const total=order.reduce((t,n)=>t+cnt.get(n),0),txt=parts.length===1?parts[0]:parts.slice(0,-1).join(", ")+" and "+parts[parts.length-1];
  return txt.charAt(0).toUpperCase()+txt.slice(1)+(total===1?" appears!":" appear!");}
-function startFight(mons,why){if(live){syncAllUpg();if(!Array.isArray(live.beasts))live.beasts=[];(mons||[]).forEach(m=>{const file=MON_FILE[m.n];if(file&&/^z[1-4]-/.test(file)&&!live.beasts.includes(file))live.beasts.push(file);});}F=new R.Fight(live.party,mons,live.diff,(live.seed+(++fightNo)*7919)|0);F.why=why;{const q=S.state&&S.state();F.bgv=q?((q.x*7+q.y*13+(why==="room"?3:0))%6+6)%6:fightNo%6;}FIGHT_ART.forEach(u=>spr(u.slice(11,-4)));turnI=0;nextAlive();fx=[];deaths=[];deathDone.clear();motionEnd=0;openUI("fight");ov.innerHTML="";ov.dataset.result="";
+function startFight(mons,why){if(live){syncAllUpg();if(!Array.isArray(live.beasts))live.beasts=[];(mons||[]).forEach(m=>{const file=MON_FILE[m.n];if(file&&/^z[1-4]-/.test(file)&&!live.beasts.includes(file))live.beasts.push(file);});}F=new R.Fight(live.party,mons,live.diff,(live.seed+(++fightNo)*7919)|0);F.why=why;{const q=S.state&&S.state();F.bgv=q?((q.x*7+q.y*13+(why==="room"?3:0))%6+6)%6:fightNo%6;}fightBgImage(fightBgKey());FIGHT_ART.forEach(u=>spr(u.slice(11,-4)));turnI=0;nextAlive();fx=[];deaths=[];deathDone.clear();motionEnd=0;openUI("fight");ov.innerHTML="";ov.dataset.result="";
  const w=el("div","s4fight");const top=el("div","s4stage");fcv=el("canvas");fcv.id="fcv";top.appendChild(fcv);const log=el("div","s4log","");log.id="flog";top.appendChild(log);w.appendChild(top);
  const bot=el("div","s4fbot");bot.id="fbot";const en=el("div","s4enemies");en.id="fen";bot.appendChild(en);const pr=el("div","s4party");pr.id="fparty";bot.appendChild(pr);const mn=el("div","s4menu");mn.id="fmenu";bot.appendChild(mn);w.appendChild(bot);
  ov.appendChild(w);fctx=fcv.getContext("2d");sizeF();say(appearLine(mons));drawMenu();h6("fightStart");cancelAnimationFrame(raf);raf=requestAnimationFrame(loop);}
@@ -916,6 +916,70 @@ function bg(g,W,H,z,v){v=v||0;const k=W+"x"+H+"z"+z+"v"+v;let c=BGC.get(k);if(!c
  const t=performance.now();[0.2,0.8].forEach((p,i)=>{const x=W*p,y=H*0.35,f=1+Math.sin(t/90+i*2)*0.06+Math.sin(t/37+i)*0.04,rg=g.createRadialGradient(x,y,2,x,y,H*0.45*f);
   rg.addColorStop(0,"rgba(255,170,80,.34)");rg.addColorStop(0.4,"rgba(255,120,40,.1)");rg.addColorStop(1,"rgba(255,120,40,0)");g.fillStyle=rg;g.fillRect(0,0,W,H);
   const q=Math.max(2,Math.round(W/130));g.fillStyle="rgba(255,210,120,.95)";g.fillRect(Math.round(x-q),Math.round(y-q*4*f),q*2,Math.round(q*4*f));g.fillStyle="rgba(255,250,220,.95)";g.fillRect(Math.round(x-q/2),Math.round(y-q*2),q,q*2);});}
+// ---- vc13: detailed fight backgrounds; combat sprites and their drawing remain unchanged ----
+const FIGHT_BG={
+ 1:{name:"zone1",base:"#21170e",mote:"255,207,130"},
+ 2:{name:"zone2",base:"#101d12",mote:"190,240,140"},
+ 3:{name:"zone3",base:"#0d182b",mote:"170,220,255"},
+ 4:{name:"zone4",base:"#24100f",mote:"255,145,85"},
+ 5:{name:"zone5",base:"#190f29",mote:"210,165,255"},
+ boss:{name:"final-boss",base:"#170d27",mote:"235,155,255"}
+};
+const FIGHT_BG_IMG={};
+function fightBgKey(){if(F&&F.m&&F.m.some(m=>m.boss))return "boss";const z=F&&F.m&&F.m[0]?Number(F.m[0].zone):1;return z>=1&&z<=5&&FIGHT_BG[z]?z:1;}
+function fightBgImage(key){let im=FIGHT_BG_IMG[key];if(!im){im=new Image();im.decoding="async";im.src="art6/fight-bg/"+FIGHT_BG[key].name+".webp";FIGHT_BG_IMG[key]=im;}return im;}
+function fightBgPaint(W,H,key,im){
+ const cv=document.createElement("canvas");cv.width=W;cv.height=H;const o=cv.getContext("2d");
+ // Uniform cover scale preserves the artwork's proportions on every portrait screen.
+ const iw=im.naturalWidth,ih=im.naturalHeight,k=Math.max(W/iw,H/ih),dw=iw*k,dh=ih*k;
+ o.imageSmoothingEnabled=false;
+ o.drawImage(im,(W-dw)/2,(H-dh)/2,dw,dh);
+ const shade=o.createLinearGradient(0,0,0,H);
+ shade.addColorStop(0,"rgba(8,5,14,.30)");
+ shade.addColorStop(.28,"rgba(8,5,14,.12)");
+ shade.addColorStop(.52,"rgba(8,5,14,.08)");
+ shade.addColorStop(.62,key===1?"rgba(8,5,14,.38)":"rgba(8,5,14,.24)");
+ shade.addColorStop(1,key===1?"rgba(8,5,14,.40)":"rgba(8,5,14,.30)");
+ o.fillStyle=shade;o.fillRect(0,0,W,H);
+ // Lift the darkest frozen floor slightly so dark sprites remain distinct.
+ if(key===3){
+  const lift=o.createLinearGradient(0,H*.60,0,H);
+  lift.addColorStop(0,"rgba(75,110,155,0)");
+  lift.addColorStop(.45,"rgba(75,110,155,.10)");
+  lift.addColorStop(1,"rgba(75,110,155,.18)");
+  o.fillStyle=lift;o.fillRect(0,H*.60,W,H*.40);
+ }
+ o.strokeStyle="#0a0610";o.lineWidth=Math.max(3,W/120);o.strokeRect(0,0,W,H);
+ o.strokeStyle="rgba(200,160,90,.35)";o.lineWidth=1;o.strokeRect(W/120+2,W/120+2,W-W/60-4,H-W/60-4);
+ return cv;
+}
+function fightBg(g,W,H,z,v){
+ if(!W||!H)return;
+ const key=fightBgKey(),def=FIGHT_BG[key],im=fightBgImage(key);
+ if(!im.complete||!im.naturalWidth){
+  if(im.complete){bg(g,W,H,z,v);return;}
+  g.fillStyle=def.base;g.fillRect(0,0,W,H);return;
+ }
+ const ck="new:"+W+"x"+H+":"+key;let c=BGC.get(ck);
+ if(!c){if(BGC.size>=2)BGC.clear();c=fightBgPaint(W,H,key,im);BGC.set(ck,c);}
+ g.drawImage(c,0,0);
+ if(fcv&&fcv.dataset.fightBg!==def.name)fcv.dataset.fightBg=def.name;
+ // Subtle ambient motes; independent of combat and maze random generators.
+ const t=performance.now()/1000,q=Math.max(1,Math.round(W/390));
+ g.save();
+ for(let i=0;i<18;i++){
+  const phase=(i*.61803398875)%1,up=(phase+t*(.008+(i%5)*.002))%1;
+  const x=W*((i*.381966+.08)%1)+Math.sin(t*.45+i*1.7)*W*.012;
+  const y=H*(.08+.78*(1-up));
+  const a=.12+.22*(.5+.5*Math.sin(t*1.1+i*2.3));
+  g.fillStyle="rgba("+def.mote+","+a.toFixed(3)+")";g.fillRect(Math.round(x),Math.round(y),q,q);
+ }
+ g.restore();
+}
+if(typeof window.addEventListener==="function"&&typeof Image==="function"){
+ const warmFightBg=()=>setTimeout(()=>{Object.keys(FIGHT_BG).forEach(fightBgImage);},1500);
+ if(document.readyState==="complete")warmFightBg();else window.addEventListener("load",warmFightBg,{once:true});
+}
 // ---- v114 WO-SA-MONSTER-DEATH-FX: procedural Shadow-Smoke Shatter on a monster's lethal blow (no image files) ----
 // Beats: 0-110 ms hit-stop (silhouette flash + shudder) | 110-~420 ms shard fracture | 140-end rising shadow smoke.
 // Normal kills ~650 ms; m.boss ~850 ms, 2x shards, more and deeper violet-charcoal smoke. Presentation only: never touches F, rewards or menus.
@@ -965,7 +1029,7 @@ function deathDraw(g,d,t,x,y,bob,dpr){
  g.restore();}
 function deathNameAlpha(d,t){if(!d)return 1;const e=t-d.t0;if(e<110)return 1;return Math.max(0,1-(e-110)/200);}
 let lastT=0;const ftimes=[];
-function loop(t){if(!F||!fcv){return;}sizeF();const t0=performance.now(),g=fctx,W=fcv.width,H=fcv.height,z=F.m[0].zone;bg(g,W,H,z,F.bgv);
+function loop(t){if(!F||!fcv){return;}sizeF();const t0=performance.now(),g=fctx,W=fcv.width,H=fcv.height,z=F.m[0].zone;fightBg(g,W,H,z,F.bgv);
  const s=scl(W,H),hh=heroH(W,H);
  // back-to-front so lower (nearer) foes overlap the ones behind
  const order=F.m.map((m,i)=>i).sort((a,b)=>monRect(a,W,H).y-monRect(b,W,H).y);
