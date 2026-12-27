@@ -824,17 +824,186 @@ const SPR={};function spr(n){let im=SPR[n];if(!im){im=new Image();im.src="art6/f
 function monKey(m){if(m.boss)return "boss-golem";return MON_FILE[m.n]||MON_FILE[(R.MONSTERS[m.zone]||[])[m.kind]]||"z1-rat";}
 function artCls(cls){return cls==="knight"||cls==="berserker"?"warrior":cls;}/* WO-SA-CS-CLASS-LOCK: Knight/Berserker use the warrior fight art (BALANCE.md 1.5) */
 function heroKey(c){const r=c.race==="human"||!c.race?"human":c.race,k="p-"+r+"-"+artCls(c.cls);return FIGHT_ART.includes("art6/fight/"+k+".png")?k:"p-human-"+artCls(c.cls);}
-// layout: feet point + fit box (fractions of the canvas) per pack size; Iron Golem fills most of the left half
-const SLOTS={1:[[.3,.86,.56,.40]],2:[[.2,.70,.40,.30],[.43,.93,.42,.30]],3:[[.17,.66,.33,.24],[.45,.78,.34,.24],[.22,.95,.34,.24]],4:[[.16,.66,.30,.20],[.45,.74,.30,.20],[.19,.88,.30,.20],[.47,.97,.30,.20]]};
+// ---- vc14: real-world heights and one camera scale shared by everyone in an encounter ----
+const FOE_FEET={
+ "Rat":3,"Slime":2.8,"Big bug":3.2,"Cave bat":2.8,"Giant spider":3.8,"Mud toad":3.8,"Fungus creeper":5.5,
+ "Cave crayfish":2.6,"Glowworm":3.2,"Blind cave mole":3.4,
+ "Goblin":4.2,"Orc":6.5,"Fairy":2.5,"Kobold":3.8,"Wild boar":4,"Pixie swarm":2.8,"Hobgoblin brute":7.2,
+ "Hollow treant":10,"Giant wasp":3.2,"Strangle vine":6.2,
+ "Centaur":7.8,"Werewolf":7.2,"Skeleton":5.8,"Ghoul":5.3,"Harpy":5.6,"Dire wolf":4.5,"Wraith":6,
+ "Pale banshee":5.8,"Grave mimic":3.8,"Bone crawler":2.8,
+ "Minotaur":8.1,"Griffin":8.4,"Lizard man":6.3,"Stone gargoyle":8.1,"Manticore":8,"Ogre warlord":9.6,
+ "Giant scorpion":5,"Lamia":7,"Ember hellhound":4.8,"Bronze cyclops":10,
+ "Basilisk":6.2,"Dragon":12,"Hydra":11,"Wyvern":10.5,"Chimera":8.4,"Salamander":3.8,"Shadow drake":11.5,
+ "Ash phoenix":8.5,"Gorgon":6.8,"Grave behemoth":12.5,"Iron Golem":22.5
+};
+const VISIBLE_ART=new WeakMap();
+function visibleArt(im){
+ if(!im)return {l:0,t:0,r:1,b:1};
+ const hit=VISIBLE_ART.get(im);if(hit)return hit;
+ let v={l:0,t:0,r:1,b:1};
+ try{
+  const w=im.naturalWidth||im.width,h=im.naturalHeight||im.height;
+  const cv=document.createElement("canvas");cv.width=w;cv.height=h;
+  const c=cv.getContext("2d",{willReadFrequently:true});c.drawImage(im,0,0);
+  const d=c.getImageData(0,0,w,h).data;let l=w,t=h,r=-1,b=-1;
+  for(let y=0;y<h;y++)for(let x=0;x<w;x++)if(d[(y*w+x)*4+3]>40){if(x<l)l=x;if(x>r)r=x;if(y<t)t=y;if(y>b)b=y;}
+  if(r>=l&&b>=t)v={l:l/w,t:t/h,r:(r+1)/w,b:(b+1)/h};
+ }catch(e){}
+ VISIBLE_ART.set(im,v);return v;
+}
+function visibleAspect(im,fallback=.8){
+ if(!im)return fallback;
+ const v=visibleArt(im),w=im.naturalWidth||im.width,h=im.naturalHeight||im.height;
+ return (w*(v.r-v.l))/(h*(v.b-v.t));
+}
+function foeFeet(m){
+ if(m.boss)return FOE_FEET["Iron Golem"];
+ if(FOE_FEET[m.n])return FOE_FEET[m.n];
+ const k=monKey(m),n=Object.keys(MON_FILE).find(n=>MON_FILE[n]===k);
+ return FOE_FEET[n]||6;
+}
+function heroFeet(c){
+ if(!c)return 6;
+ const party=live&&live.party||[];
+ if(c===party[0]||(!c.companion&&party[0]&&c.name===party[0].name&&c.race===party[0].race&&c.cls===party[0].cls)){
+  const pc=playerChar();
+  if(pc==="mira")return 5.4;
+  if(pc==="sorrel")return 5.7;
+  if(pc==="brunn")return 4.4;
+  if(pc==="hero"&&(!c.race||c.race==="human"))return 6;
+ }
+ if(c.companion&&window.CompanionDisplay){
+  const shown=window.CompanionDisplay.displayName?window.CompanionDisplay.displayName(c):null;
+  if(shown==="Alden")return 6;
+ }
+ if(c.companion&&c.role==="quirky")return 5.4;
+ if(c.companion&&c.role==="scholar")return 5.7;
+ if(c.companion&&c.role==="angry")return 4.4;
+ if(c.race==="dwarf")return 4.4;
+ if(c.race==="cat")return 5.4;
+ if(c.race==="elf")return 5.7;
+ return 6;
+}
+function fightUnit(W){return fcv&&fcv.clientWidth?W/fcv.clientWidth:Math.max(1,W/390);}
 function fitBox(im,bw,bh){if(!im)return[bw*.8,bh*.8];const k=Math.min(bw/im.naturalWidth,bh/im.naturalHeight);return[im.naturalWidth*k,im.naturalHeight*k];}
-function monRect(i,W,H){const n=Math.min(4,F.m.length),m=F.m[i];if(m.boss){const im=spr("boss-golem"),[w,h]=fitBox(im,W*.70,Math.min(H*.56,W*1.15));return{x:Math.max(w*.5+2,W*.27),y:H*.80,w,h};}
- const sl=SLOTS[n][i%4]||SLOTS[4][i%4],fy=H*0.6,y=fy+(H*0.985-fy)*((sl[1]-0.6)/0.4),im=spr(monKey(m)),late=(m.zone||0)>=4,big=BIG_FOE[m.n]||(late?1:0),k=big||1;let[w,h]=fitBox(im,W*sl[2]*k,Math.min(H*sl[3],W*sl[2]*1.25)*k);
- if(!big){const c=heroH(W,H)*1.1;if(h>c){w*=c/h;h=c;}}
- const x=Math.max(w*.5+2,W*sl[0]),yy=late?Math.max(fy+H*.07,y-H*.10):Math.min(H*.985,y+H*.015);return{x,y:yy,w,h};}
-// t1985u-t1987u: zones 1-3 regular foes is drawn at about companion height; zone 4-5 foes stay large and stand mid-screen; Dragon and Manticore a little larger than before
-const BIG_FOE={Manticore:1.2,Dragon:1.2};
-function heroH(W,H){return Math.max(30,Math.min(H*.078,W*.15));}
-function hpos(i,W,H){const fy=H*0.6;return[W*(0.735+0.06*i),fy+(H-fy)*(0.30+0.19*i)];}
+
+let combatLayoutCache=null;
+function combatLayout(W,H){
+ const party=live&&live.party||[],mons=F&&F.m||[];
+ const mi=mons.map(m=>spr(monKey(m))),hi=party.map(c=>heroArt(c));
+ const d=fightUnit(W);
+ const feetH=party.map(heroFeet),feetM=mons.map(foeFeet);
+ const sig=[W,H,d,feetH.join(","),feetM.join(","),mons.map(m=>m.n).join(",")].join("|");
+ const old=combatLayoutCache;
+ if(old&&old.F===F&&old.sig===sig&&old.mi.length===mi.length&&old.hi.length===hi.length&&old.mi.every((v,i)=>v===mi[i])&&old.hi.every((v,i)=>v===hi[i]))return old;
+ const boss=mons.some(m=>m.boss),tallest=Math.max(0,...feetM);
+ const view=boss||tallest>10?"wide":tallest>6?"medium":"close";
+ // CSS pixels per foot on a 390 px wide portrait screen.
+ const base=view==="close"?18:view==="medium"?15.7:14.3;
+ const screenScale=Math.min(W/390,H/844);
+ let desired=base*screenScale;
+ const u=Math.max(.75*d,Math.min(d*1.25,screenScale));
+ const margin=10*u,bottom=H-14*u,labelH=25*u,gap=10*u;
+ const ma=mi.map(im=>visibleAspect(im,1)),ha=hi.map(im=>visibleAspect(im,.8));
+ const fs=Math.round(10.5*u);
+ const labelWidths=mons.map(m=>Math.max(38*u,String(m.n||"").length*fs*.53));
+
+ function partyFixed(p){
+  const out=[];let y=bottom;
+  const spacing=Math.max(20*u,Math.min(30*u,p*1.45));
+  for(let i=party.length-1;i>=0;i--){
+   const h=feetH[i]*p,w=h*ha[i];
+   const inset=i%2===0?(boss?4:16)*u:0;
+   out[i]={x:W-margin-inset-w/2,y,w,h};
+   y-=h+spacing;
+  }
+  return out;
+ }
+ const n=mons.length;
+ const candidates=[];
+ if(boss)candidates.push(mons.map((_,i)=>[i]));
+ else if(n<=1)candidates.push(n?[[0]]:[]);
+ else{
+  const ids=mons.map((_,i)=>i);
+  // Pair monsters when possible so the whole encounter stands lower on the floor.
+  if(n===3)candidates.push([[0,1],[2]],[[0],[1,2]],[[0,2],[1]]);
+  candidates.push(ids.map(i=>[i]));
+  if(n===2)candidates.push([[0,1]]);
+  if(n>=4){
+   const rows=[];for(let i=0;i<n;i+=2)rows.push(ids.slice(i,i+2));
+   candidates.unshift(rows);
+   if(n===4)candidates.push([[0],[1,2],[3]],[[0,1],[2],[3]],[[0],[1],[2,3]]);
+  }
+ }
+ const top=H*.365;
+ function measure(rows,p){
+  const heroes=partyFixed(p);
+  const right=heroes.length?Math.min(...heroes.map(h=>h.x-h.w/2))-12*u:W-margin;
+  const left=margin,available=right-left;
+  let ok=heroes.every(h=>h.y-h.h-17*u>=H*.31&&h.x-h.w/2>=margin);
+  let total=0;
+  const rowData=rows.map(row=>{
+   const widths=row.map(i=>row.length>1?Math.max(feetM[i]*p*ma[i],labelWidths[i]):feetM[i]*p*ma[i]);
+   const width=widths.reduce((a,b)=>a+b,0)+Math.max(0,row.length-1)*gap;
+   const height=Math.max(...row.map(i=>feetM[i]*p));
+   if(width>available+.01)ok=false;
+   total+=height+labelH;
+   return {row,widths,width,height};
+  });
+  total+=Math.max(0,rows.length-1)*gap;
+  if(total>bottom-top+.01)ok=false;
+  return {ok,heroes,right,left,available,rowData,total};
+ }
+ let best=null;
+ for(const rows of candidates){
+  let p=desired;
+  if(!measure(rows,p).ok){
+   let lo=.1,hiP=desired;
+   for(let k=0;k<22;k++){const mid=(lo+hiP)/2;if(measure(rows,mid).ok)lo=mid;else hiP=mid;}
+   p=lo;
+  }
+  if(!best||p>best.p+.001)best={rows,p};
+  if(p>=desired-.001)break;
+ }
+ if(!best)best={rows:[],p:desired};
+ const p=best.p,L=measure(best.rows,p),out=[];
+ const free=Math.max(0,bottom-top-L.total);
+ // Spread rows gently and anchor the formation toward the lower floor.
+ const between=best.rows.length>1?Math.min(free/(best.rows.length-1), (view==="close"?42:34)*u):0;
+ const used=L.total+between*Math.max(0,best.rows.length-1);
+ let cursor=bottom-used;
+ if(boss)cursor=Math.max(top,Math.min(cursor,H*.88-(L.rowData[0]?L.rowData[0].height+labelH:0)));
+ if(!boss&&best.rows.length===1)cursor=Math.max(top,H*.82-(L.rowData[0]?L.rowData[0].height+labelH:0));
+ L.rowData.forEach((rd,ri)=>{
+  const feet=cursor+labelH+rd.height;
+  if(rd.row.length===1){
+   const i=rd.row[0],h=feetM[i]*p,w=h*ma[i];
+   let x;
+   if(boss)x=L.left+w/2;
+   else{
+    const fraction=L.rowData.length===1?.50:(ri%2===0?.32:.64);
+    x=L.left+w/2+Math.max(0,L.available-w)*fraction;
+   }
+   const halfLabel=Math.min(L.available,Math.max(w,labelWidths[i]))/2;
+   x=Math.max(L.left+halfLabel,Math.min(L.right-halfLabel,x));
+   out[i]={x,y:feet,w,h};
+  }else{
+   const spare=Math.max(0,L.available-rd.width);
+   let x=L.left+spare/2;
+   rd.row.forEach((i,j)=>{
+    const h=feetM[i]*p,w=h*ma[i],slot=rd.widths[j];
+    out[i]={x:x+slot/2,y:feet,w,h};x+=slot+gap;
+   });
+  }
+  cursor=feet+gap+between;
+ });
+ combatLayoutCache={F,sig,mi,hi,p,view,tallest,mons:out,heroes:L.heroes,u,fs,left:L.left,right:L.right};
+ return combatLayoutCache;
+}
+function monRect(i,W,H){return combatLayout(W,H).mons[i];}
+function heroH(W,H){return combatLayout(W,H).p*6;}
+function hpos(i,W,H){const r=combatLayout(W,H).heroes[i];return r?[r.x,r.y]:[W*.85,H*.8];}
 function mpos(i,W,H){const r=monRect(i,W,H);return[r.x,r.y-r.h*0.5];}
 function scl(W,H){return Math.min(W/8.5,H/3.4);}
 // t1996u: contact shadow under the sprite's real lowest pixels (cached per image), flattened on the floor
@@ -844,6 +1013,20 @@ function footOf(im){if(FOOT.has(im))return FOOT.get(im);let f={c:.5,s:.84,b:1};t
 function drawSprite(g,im,x,y,w,h,flash,sy){g.save();/* v114 new monsters: 512 px RGBA sprites are high-detail art, so smooth them when scaled (high-DPI canvas); 98 px pixel-art foes, boss and heroes keep nearest-neighbour */const hd=Math.max(im.naturalWidth||im.width||0,im.naturalHeight||im.height||0)>=256;g.imageSmoothingEnabled=hd;if(hd)g.imageSmoothingQuality="high";g.fillStyle="rgba(0,0,0,.42)";g.beginPath();
  if(sy==null)g.ellipse(x,y-h*0.02,w*0.42,Math.max(3,h*0.05),0,0,7);else{const f=footOf(im),gy=sy;g.ellipse(x-w/2+w*f.c,gy-h*(1-f.b)-1,w*f.s*0.55+2,Math.max(2,w*f.s*0.09),0,0,7);}g.fill();
  g.drawImage(im,Math.round(x-w/2),Math.round(y-h),Math.round(w),Math.round(h));if(flash){g.globalCompositeOperation="lighter";g.globalAlpha=0.5;g.drawImage(im,Math.round(x-w/2),Math.round(y-h),Math.round(w),Math.round(h));}g.restore();}
+// Draw the original sprite using its visible bounds, keeping the feet on the floor.
+function drawCombatSprite(g,im,x,y,w,h,flash){
+ const v=visibleArt(im),iw=im.naturalWidth||im.width,ih=im.naturalHeight||im.height;
+ g.save();
+ const hd=Math.max(iw,ih)>=256;g.imageSmoothingEnabled=hd;if(hd)g.imageSmoothingQuality="high";
+ const f=footOf(im),fx0=x-w/2+w*(f.c-v.l)/(v.r-v.l);
+ g.fillStyle="rgba(0,0,0,.42)";g.beginPath();
+ g.ellipse(fx0,y-1,Math.max(3,w*f.s/(v.r-v.l)*.55),Math.max(2,Math.min(w*.12,h*.10)),0,0,Math.PI*2);g.fill();
+ const sx=v.l*iw,sy=v.t*ih,sw=(v.r-v.l)*iw,sh=(v.b-v.t)*ih;
+ const dx=Math.round(x-w/2),dy=Math.round(y-h),dw=Math.round(w),dh=Math.round(h);
+ g.drawImage(im,sx,sy,sw,sh,dx,dy,dw,dh);
+ if(flash){g.globalCompositeOperation="lighter";g.globalAlpha=.5;g.drawImage(im,sx,sy,sw,sh,dx,dy,dw,dh);}
+ g.restore();
+}
 // All offsets are temporary transforms around the approved, unchanged rest rectangles.
 function activeMotion(i,t){return fx.find(e=>e.i===i&&t>=e.t0&&t<e.t0+e.dur);}
 function monPose(i,W,H,t){const r=monRect(i,W,H),e=activeMotion(i,t),p=e?(t-e.t0)/e.dur:0,a=Math.sin(p*Math.PI);let dx=0,dy=0,rot=0,sx=1,sy=1;
@@ -851,23 +1034,23 @@ function monPose(i,W,H,t){const r=monRect(i,W,H),e=activeMotion(i,t),p=e?(t-e.t0
    dx=(hx-r.x-r.w*.32)*reach*(F.m[i].boss?.32:1);dy=(hy-r.y)*reach;rot=-.09*Math.sin(p*6.283);}
   else if(e.k==="magic"){dy=-r.h*.12*a;rot=Math.sin(p*18)*.045*a;sx=1-.06*a;sy=1+.06*a;}
   else if(e.k==="skill"){dy=r.h*.035*a;sx=1+.14*a;sy=1-.13*a;rot=Math.sin(p*12)*.05*a;}
-  else{dx=-r.w*.16*a;rot=-.17*a;}}
+  else{dx=F.m[i].boss?0:-r.w*.10*a;rot=F.m[i].boss?-.025*a:-.12*a;}}
  else if(!F.over){dx=Math.sin(t/630+i*1.7)*Math.min(3,W*.004);sy=1+Math.sin(t/490+i)*.012;}
  return {r,e,p,dx,dy,rot,sx,sy};}
 function drawMon(g,m,i,W,H,t,flash){const q=monPose(i,W,H,t),{r,dx,dy,rot,sx,sy}=q,im=spr(monKey(m)),bob=Math.round(Math.sin(t/(m.boss?650:420)+i)*Math.max(1,r.h*0.012));if(!im)return r;
  g.save();g.translate(r.x+dx,r.y+dy);g.rotate(rot);g.scale(sx,sy);g.translate(-r.x,-r.y);
- if(m.boss)drawSprite(g,im,r.x,r.y+bob,r.w,r.h,flash);else drawSprite(g,im,r.x,r.y+bob,r.w,r.h,flash,r.y);
+ drawCombatSprite(g,im,r.x,r.y+bob,r.w,r.h,flash);
  if(m.boss){g.save();g.globalCompositeOperation="lighter";const p=0.5+0.5*Math.sin(t/300),cx=r.x+r.w*0.0,cy=r.y-r.h*0.72,rg=g.createRadialGradient(cx,cy,1,cx,cy,r.w*0.22);rg.addColorStop(0,"rgba(190,120,255,"+(0.35*p+0.15)+")");rg.addColorStop(1,"rgba(120,60,255,0)");g.fillStyle=rg;g.fillRect(cx-r.w*.3,cy-r.w*.3,r.w*.6,r.w*.6);g.restore();}g.restore();return r;}
-function drawHero(g,c,x,y,hh,t,act,i){const im=heroArt(c),dead=c.hp<=0,hit=fx.find(e=>e.k==="enemy"&&e.hero===i&&t>=e.t0&&t<e.t0+e.dur),p=hit?(t-hit.t0)/hit.dur:0,impact=hit&&p>.38&&p<.8;
+function drawHero(g,c,x,y,hh,t,act,i,combat=false){const im=heroArt(c),dead=c.hp<=0,hit=fx.find(e=>e.k==="enemy"&&e.hero===i&&t>=e.t0&&t<e.t0+e.dur),p=hit?(t-hit.t0)/hit.dur:0,impact=hit&&p>.38&&p<.8;
  const action=fx.find(e=>e.hero===i&&e.k!=="enemy"&&t>=e.t0&&t<e.t0+e.dur);g.save();if(dead&&!hit){g.globalAlpha=0.5;g.translate(x,y);g.rotate(-1.35);g.translate(-x,-y);}
- const lunge=action?-hh*.3*Math.sin((t-action.t0)/action.dur*Math.PI):act?-hh*.18:0;
+ const lunge=action?-hh*.3*Math.sin((t-action.t0)/action.dur*Math.PI):act?-hh*(combat?.04:.18):0;
  if(!dead&&F&&!F.over){x+=Math.sin(t/570+(i||0))*hh*.025;y+=Math.sin(t/430+(i||0))*hh*.018;}if(impact)x+=hh*.13*Math.sin(p*25);
- if(im){const w=hh*im.naturalWidth/im.naturalHeight;drawSprite(g,im,x+lunge,y,w,hh,impact);}g.restore();}
+ if(im){if(combat){drawCombatSprite(g,im,x+lunge,y,hh*visibleAspect(im),hh,impact);}else{const w=hh*im.naturalWidth/im.naturalHeight;drawSprite(g,im,x+lunge,y,w,hh,impact);}}g.restore();}
 // Different silhouettes and contact marks: single slash, crushing double arc, orbiting spell rings.
 function motionMarks(g,e,W,H,t){const p=(t-e.t0)/e.dur;if(p<0||p>1)return;const r=monRect(e.i,W,H),s=scl(W,H);g.save();g.globalAlpha=Math.sin(p*Math.PI);g.lineWidth=Math.max(2,s*.045);
  if(e.k==="enemy"){const [x,y]=hpos(e.hero,W,H),q=monPose(e.i,W,H,t),sx=r.x+q.dx+r.w*.28,sy=r.y+q.dy-r.h*.45;
-  if(p>.25&&p<.8){g.strokeStyle=e.pulse?"#bf9aff":"#ffe3a1";g.beginPath();g.moveTo(sx,sy);g.quadraticCurveTo((sx+x)/2,y-s*.45,x,y-heroH(W,H)*.5);g.stroke();
-   g.beginPath();g.arc(x,y-heroH(W,H)*.5,s*.16,0,7);g.stroke();}}
+  if(p>.25&&p<.8){g.strokeStyle=e.pulse?"#bf9aff":"#ffe3a1";g.beginPath();g.moveTo(sx,sy);g.quadraticCurveTo((sx+x)/2,y-s*.45,x,y-(combatLayout(W,H).heroes[e.hero]?.h||heroH(W,H))*.5);g.stroke();
+   g.beginPath();g.arc(x,y-(combatLayout(W,H).heroes[e.hero]?.h||heroH(W,H))*.5,s*.16,0,7);g.stroke();}}
  else{const x=r.x,y=r.y-r.h*.5;
   if(e.k==="magic"){g.strokeStyle="#bda0ff";for(let k=0;k<3;k++){g.beginPath();g.ellipse(x,y+(k-1)*r.h*.23,r.w*(.35+.12*Math.sin(p*9+k)),r.h*.1,p*3+k,0,7);g.stroke();}if(p>.4)burst(g,x,y,s*.65,(p-.4)/.6,"magic");}
   else if(e.k==="skill"){g.strokeStyle="#6ff5e0";for(let k=0;k<2;k++){g.beginPath();g.arc(x,y,r.w*(.3+k*.15),p*9+k, p*9+k+Math.PI*1.35);g.stroke();}g.beginPath();g.moveTo(x-r.w*.35,y-r.h*.35);g.lineTo(x,y+r.h*.2);g.lineTo(x+r.w*.35,y-r.h*.35);g.stroke();}
@@ -918,12 +1101,12 @@ function bg(g,W,H,z,v){v=v||0;const k=W+"x"+H+"z"+z+"v"+v;let c=BGC.get(k);if(!c
   const q=Math.max(2,Math.round(W/130));g.fillStyle="rgba(255,210,120,.95)";g.fillRect(Math.round(x-q),Math.round(y-q*4*f),q*2,Math.round(q*4*f));g.fillStyle="rgba(255,250,220,.95)";g.fillRect(Math.round(x-q/2),Math.round(y-q*2),q,q*2);});}
 // ---- vc13: detailed fight backgrounds; combat sprites and their drawing remain unchanged ----
 const FIGHT_BG={
- 1:{name:"zone1",base:"#21170e",mote:"255,207,130"},
- 2:{name:"zone2",base:"#101d12",mote:"190,240,140"},
- 3:{name:"zone3",base:"#0d182b",mote:"170,220,255"},
- 4:{name:"zone4",base:"#24100f",mote:"255,145,85"},
- 5:{name:"zone5",base:"#190f29",mote:"210,165,255"},
- boss:{name:"final-boss",base:"#170d27",mote:"235,155,255"}
+ 1:{name:"zone1",floor:0.585,base:"#21170e",mote:"255,207,130"},
+ 2:{name:"zone2",floor:0.655,base:"#101d12",mote:"190,240,140"},
+ 3:{name:"zone3",floor:0.575,base:"#0d182b",mote:"170,220,255"},
+ 4:{name:"zone4",floor:0.515,base:"#24100f",mote:"255,145,85"},
+ 5:{name:"zone5",floor:0.595,base:"#190f29",mote:"210,165,255"},
+ boss:{name:"final-boss",floor:0.575,base:"#170d27",mote:"235,155,255"}
 };
 const FIGHT_BG_IMG={};
 function fightBgKey(){if(F&&F.m&&F.m.some(m=>m.boss))return "boss";const z=F&&F.m&&F.m[0]?Number(F.m[0].zone):1;return z>=1&&z<=5&&FIGHT_BG[z]?z:1;}
@@ -962,7 +1145,35 @@ function fightBg(g,W,H,z,v){
  }
  const ck="new:"+W+"x"+H+":"+key;let c=BGC.get(ck);
  if(!c){if(BGC.size>=2)BGC.clear();c=fightBgPaint(W,H,key,im);BGC.set(ck,c);}
- g.drawImage(c,0,0);
+ // Camera framing: close views zoom in slightly; the floor rises only as far as needed
+ // to keep every combatant's feet on the ground.
+ const L=combatLayout(W,H),view=L.view,zoom=view==="close"?1.06:view==="medium"?1.03:1;
+ const iw=im.naturalWidth,ih=im.naturalHeight,k=Math.max(W/iw,H/ih),dh=ih*k;
+ const originalFloor=(H-dh)/2+dh*def.floor;
+ const zoomedFloor=H+(originalFloor-H)*zoom;
+ const feet=L.heroes.concat(L.mons).map(r=>r.y);
+ const highest=feet.length?Math.min(...feet):H;
+ const floor=Math.max(H*.34,Math.min(zoomedFloor,highest-12*L.u));
+ if(floor<zoomedFloor-1){
+  g.save();g.imageSmoothingEnabled=false;
+  // Pan the upper scenery upward without changing its proportions.
+  const shift=zoomedFloor-floor;
+  const srcFloor=originalFloor;
+  const upperH=Math.max(1,Math.round(floor));
+  // Map destination coordinates back into the cached, unzoomed background.
+  const srcX=(x)=>(x-W*(1-zoom)/2)/zoom;
+  const srcY=(y)=>H+(y-H)/zoom;
+  const sx=srcX(0),sw=W/zoom;
+  g.drawImage(c,sx,srcY(shift),sw,upperH/zoom,0,0,W,upperH);
+  g.drawImage(c,sx,srcFloor,sw,H-srcFloor,0,upperH,W,H-upperH);
+  g.strokeStyle="#0a0610";g.lineWidth=Math.max(3,W/120);g.strokeRect(0,0,W,H);
+  g.strokeStyle="rgba(200,160,90,.35)";g.lineWidth=1;g.strokeRect(W/120+2,W/120+2,W-W/60-4,H-W/60-4);
+  g.restore();
+ }else if(zoom===1)g.drawImage(c,0,0);else{
+  g.save();g.imageSmoothingEnabled=false;g.drawImage(c,W*(1-zoom)/2,H*(1-zoom),W*zoom,H*zoom);
+  g.strokeStyle="#0a0610";g.lineWidth=Math.max(3,W/120);g.strokeRect(0,0,W,H);
+  g.strokeStyle="rgba(200,160,90,.35)";g.lineWidth=1;g.strokeRect(W/120+2,W/120+2,W-W/60-4,H-W/60-4);g.restore();
+ }
  if(fcv&&fcv.dataset.fightBg!==def.name)fcv.dataset.fightBg=def.name;
  // Subtle ambient motes; independent of combat and maze random generators.
  const t=performance.now()/1000,q=Math.max(1,Math.round(W/390));
@@ -987,7 +1198,7 @@ let deaths=[],deathDone=new Set();
 function deathRnd(s){return function(){s=(s+0x6D2B79F5)|0;let t=Math.imul(s^(s>>>15),1|s);t=(t+Math.imul(t^(t>>>7),61|t))^t;return ((t^(t>>>14))>>>0)/4294967296;};}
 function deathNew(im,w,h,boss,seed){
  const cv=document.createElement("canvas");cv.width=w;cv.height=h;const c=cv.getContext("2d",{willReadFrequently:true});
- const hd=Math.max(im.naturalWidth||0,im.naturalHeight||0)>=256;c.imageSmoothingEnabled=hd;if(hd)c.imageSmoothingQuality="high";c.drawImage(im,0,0,w,h);
+ const hd=Math.max(im.naturalWidth||0,im.naturalHeight||0)>=256;c.imageSmoothingEnabled=hd;if(hd)c.imageSmoothingQuality="high";const vb=visibleArt(im);c.drawImage(im,vb.l*im.naturalWidth,vb.t*im.naturalHeight,(vb.r-vb.l)*im.naturalWidth,(vb.b-vb.t)*im.naturalHeight,0,0,w,h);
  const rnd=deathRnd(seed|0),A=c.getImageData(0,0,w,h).data,solid=(x,y)=>{x=Math.floor(x);y=Math.floor(y);return x>=0&&y>=0&&x<w&&y<h&&A[(y*w+x)*4+3]>40;};
  const tint=(col)=>{const o=document.createElement("canvas");o.width=w;o.height=h;const q=o.getContext("2d");q.drawImage(cv,0,0);q.globalCompositeOperation="source-atop";q.fillStyle=col;q.fillRect(0,0,w,h);return o;};
  const fl=tint("#fff1f1"),cr=tint("rgba(216,32,58,.85)"),dk=tint(boss?"rgba(30,16,46,.62)":"rgba(28,20,38,.55)");
@@ -1031,8 +1242,22 @@ function deathNameAlpha(d,t){if(!d)return 1;const e=t-d.t0;if(e<110)return 1;ret
 let lastT=0;const ftimes=[];
 function loop(t){if(!F||!fcv){return;}sizeF();const t0=performance.now(),g=fctx,W=fcv.width,H=fcv.height,z=F.m[0].zone;fightBg(g,W,H,z,F.bgv);
  const s=scl(W,H),hh=heroH(W,H);
+ const talk=document.getElementById("s6fl"),hud=document.getElementById("fparty");
+ if(talk&&hud&&fcv){
+  const cr=fcv.getBoundingClientRect(),hr=hud.getBoundingClientRect(),lr=document.getElementById("flog");
+  const upper=Math.max(hr.bottom,lr?lr.getBoundingClientRect().bottom:0)-cr.top+8;
+  const L=combatLayout(W,H),d=fightUnit(W);
+  const tops=L.mons.map(r=>(r.y-r.h-25*L.u)/d).concat(L.heroes.map(r=>(r.y-r.h-17*L.u)/d));
+  const lowestTop=tops.length?Math.min(...tops):cr.height;
+  const th=talk.offsetHeight;
+  const preferred=cr.height*.38;
+  const y=preferred+th<=lowestTop-4?preferred:Math.max(8,Math.min(upper,lowestTop-th-4));
+  const val=Math.round(y)+"px";
+  if(talk.style.top!==val)talk.style.top=val;
+ }
  // back-to-front so lower (nearer) foes overlap the ones behind
  const order=F.m.map((m,i)=>i).sort((a,b)=>monRect(a,W,H).y-monRect(b,W,H).y);
+ const labels=[];
  deaths=deaths.filter(d=>{if(t<d.t0+d.dur+50)return true;deathDone.add(d.i);return false;});
  order.forEach(i=>{const m=F.m[i];let dth=null;
   if(m.hp<=0){if(deathDone.has(i))return;dth=deaths.find(d=>d.i===i)||null;
@@ -1041,13 +1266,21 @@ function loop(t){if(!F||!fcv){return;}sizeF();const t0=performance.now(),g=fctx,
    else if(!fx.some(e=>e.i===i&&e.k!=="enemy"&&t<e.t0+e.dur))return;}
   let r;
   if(!dth){const f=fx.find(e=>e.i===i&&e.k!=="enemy"&&t>=e.t0&&t-e.t0<120);g.save();r=drawMon(g,m,i,W,H,t,!!f);g.restore();}else r=monRect(i,W,H);
-  const na=deathNameAlpha(dth,t);if(na<=0)return;g.save();g.globalAlpha=na;
-  const ty=r.y-r.h-Math.max(10,s*0.1),bw=Math.min(r.w*0.8,W*0.3),fs=Math.max(10,Math.round(s*0.17));
-  g.font="700 "+fs+"px Georgia,serif";g.textAlign="center";g.fillStyle="rgba(0,0,0,.7)";g.fillText(m.n,r.x+1,ty-fs*0.3+1);g.fillStyle="#f3d9b0";g.fillText(m.n,r.x,ty-fs*0.3);g.textAlign="start";
-  g.fillStyle="#22152e";g.fillRect(r.x-bw/2,ty,bw,Math.max(3,s*0.07));g.fillStyle="#c04060";g.fillRect(r.x-bw/2,ty,bw*m.hp/m.max,Math.max(3,s*0.07));g.restore();});
- live.party.forEach((c,i)=>{const [x,y]=hpos(i,W,H);drawHero(g,c,x,y,hh,t,i===turnI&&!F.over,i);if(i===turnI&&!F.over&&c.hp>0){const ay=y-hh*1.2+Math.sin(t/180)*s*0.05;g.fillStyle="#ffe08a";g.shadowColor="rgba(255,220,120,.9)";g.shadowBlur=s*0.15;g.beginPath();g.moveTo(x-s*0.1,ay);g.lineTo(x+s*0.1,ay);g.lineTo(x,ay+s*0.13);g.closePath();g.fill();g.shadowBlur=0;}});
+  const na=deathNameAlpha(dth,t);if(na>0)labels.push({m,r,na});});
+ labels.forEach(({m,r,na})=>{g.save();g.globalAlpha=na;
+  const L=combatLayout(W,H),u=L.u,fs=L.fs;
+  g.font="700 "+fs+"px Georgia,serif";g.textAlign="center";
+  const tw=g.measureText(m.n).width,bw=Math.max(34*u,Math.min(r.w*.8,W*.3));
+  const half=Math.max(tw,bw)/2;
+  const lx=Math.max(6*u+half,Math.min(W-6*u-half,r.x));
+  const ty=r.y-r.h-9*u;
+  g.lineJoin="round";g.lineWidth=3*u;g.strokeStyle="rgba(8,5,14,.9)";g.strokeText(m.n,lx,ty-4*u);
+  g.fillStyle="#f3d9b0";g.fillText(m.n,lx,ty-4*u);g.textAlign="start";
+  g.fillStyle="#22152e";g.fillRect(lx-bw/2,ty,bw,Math.max(3,4*u));
+  g.fillStyle="#c04060";g.fillRect(lx-bw/2,ty,bw*Math.max(0,m.hp/m.max),Math.max(3,4*u));g.restore();});
+ live.party.forEach((c,i)=>{const L=combatLayout(W,H),r=L.heroes[i],x=r.x,y=r.y,u=L.u;drawHero(g,c,x,y,r.h,t,i===turnI&&!F.over,i,true);if(i===turnI&&!F.over&&c.hp>0){const ay=y-r.h-15*u+Math.sin(t/180)*1.5*u;g.fillStyle="#ffe08a";g.shadowColor="rgba(255,220,120,.9)";g.shadowBlur=s*0.15;g.beginPath();g.moveTo(x-5*u,ay);g.lineTo(x+5*u,ay);g.lineTo(x,ay+7*u);g.closePath();g.fill();g.shadowBlur=0;}});
  fx=fx.filter(e=>t<e.t0+e.dur);fx.forEach(e=>{if(t<e.t0)return;const p=(t-e.t0)/e.dur;
-  if(e.k==="heal"){live.party.forEach((c,i)=>{if(c.hp>0)burst(g,hpos(i,W,H)[0],hpos(i,W,H)[1]-hh*0.5,s*0.6,p,"heal");});}
+  if(e.k==="heal"){live.party.forEach((c,i)=>{if(c.hp>0)burst(g,hpos(i,W,H)[0],hpos(i,W,H)[1]-combatLayout(W,H).heroes[i].h*.5,s*0.6,p,"heal");});}
   else motionMarks(g,e,W,H,t);});
  if(window.__S4_MAGIC_HOLD&&F.m.length>1){burst(g,mpos(1,W,H)[0],mpos(1,W,H)[1],s,0.35,"magic");}else if(window.__S4_MAGIC_HOLD){burst(g,mpos(0,W,H)[0],mpos(0,W,H)[1],s,0.35,"magic");}
  ftimes.push(performance.now()-t0);if(ftimes.length>240)ftimes.shift();raf=requestAnimationFrame(loop);}
@@ -2162,7 +2395,7 @@ S.party=Object.assign(S.party||{},{playerChar,effectivePlayerChar,isLegacySave,s
 S.rpg={playerChar,effectivePlayerChar,isLegacySave,setPlayerChar,migrateEconomy,econNextUid,econStockStartPending:()=>econStockStartPending,syncMazeSlots,tapMazeSlot,assignMazeSlot,clearMazeSlot,clearMazeSlots,mazeSlotChoices,useMazeSlot,s5:{CAMP_ART,partySeats,occupancyArt,tavernBg,campArt,campMood,campBg,tavernLabels,leaveTavern,leaveShop,campRest,zoneOpen,shopCounts,buyScreen,shopList,sellScreen,upgradeScreen,tavernCookScreen,tavernScreen,campScreen,TAV,turnIn,upgradeRank,upgradeSpecial,commission,syncAllUpg,cookScreen,eatScreen,eatCooked,cookedChoices,partyMeal,clearMealBuffs,migrateMealBuffs,mealLine,cookbook,tentScreen,cookTry,craftPop,craftTry,craftNeedText,craftIdsText,craftPut,craftClear,craftReset,craftFill,craftChoices,craftBoxes:()=>craftBox.slice(),tutStep:()=>tutStep,tutDraw,drawPix,eatFrom,buy,sell,buyRecipe,buildTent,giveDish,checkSpoil,eatDish,haveN,lvlPopup,updHere,tickBuffs,spareJunk},startBoss:()=>{keepFinalLocks();return startFight([R.makeBoss(live.diff)],"boss");},live:()=>live,save:()=>save,closeUI,savePicker,moveItems,moveItem,campSave,frameScenes,saveSlots,loadSlot,activeSlot:()=>activeSlot,spotName,slotName,lossLoad,offerEndSave,endSaveDue,doSave:()=>doSave(false),restore,startFight:(mons)=>startFight(mons,"test"),fightHere,fight:()=>F,ui:()=>ui,creation,partyScreen,statScreen,skillScreen,openSkills,repairJoins,tavReached,skillsOpen:()=>skOpen,equipScreen,bagScreen,fightTimes:()=>ftimes.slice(),
  gear:GEAR_API,itemInfo:{quick:itemQuick,desc:itemDesc,compare:equipCompare,openCompare:cmpPanel,closeCompare:closeCmp},setLive:o=>{live=o;maybeMigrateEcon(live);syncAllUpg();syncMazeSlots();},forceEnd:how=>{if(F){F.over=how;drawMenu();}},branch,closeBranch,charScreen,act:(cmd,arg,t)=>doAct(cmd,arg,t),turn:()=>turnI,
  figs:()=>{if(!fcv||!F)return null;const W=fcv.width,H=fcv.height,s=scl(W,H),d=fcv.width/fcv.clientWidth,hh=heroH(W,H);const bx=(l,r,t,b)=>({l:l/d,r:r/d,t:t/d,b:b/d});
-  return{w:fcv.clientWidth,h:fcv.clientHeight,s:s/d,mons:F.m.map((m,i)=>{const q=monRect(i,W,H);return bx(q.x-q.w/2,q.x+q.w/2,q.y-q.h-Math.max(10,s*0.1)-Math.max(10,Math.round(s*0.17)),q.y);}),heroes:live.party.map((c,i)=>{const[x,y]=hpos(i,W,H),im=heroArt(c),w=im?hh*im.naturalWidth/im.naturalHeight:hh*0.8;return bx(x-w/2-hh*0.18,x+w/2,y-hh*1.25,y+2);}),bgv:F.bgv,sprites:F.m.map(monKey)};}};
+  const L=combatLayout(W,H);return{w:fcv.clientWidth,h:fcv.clientHeight,s:s/d,view:L.view,pxPerFoot:L.p/d,tallestFeet:L.tallest,mons:F.m.map((m,i)=>{const q=monRect(i,W,H);return Object.assign(bx(q.x-q.w/2,q.x+q.w/2,q.y-q.h,q.y),{name:m.n,feet:foeFeet(m)});}),heroes:live.party.map((c,i)=>{const q=L.heroes[i];return Object.assign(bx(q.x-q.w/2,q.x+q.w/2,q.y-q.h,q.y),{name:c.name,feet:heroFeet(c)});}),bgv:F.bgv,sprites:F.m.map(monKey)};}};
 S.rpg.special={buy:buySpecial,ask:riskAsk,closeAsk:closeRisk,use:useSpecial,whyNot:specialWhyNot,route:()=>live&&live.crystal||null,crystalRoute,ropeTarget,tick:hideTick,desc:specialDesc,zoneHere,
  setRoll:f=>{specialRoll=typeof f==="function"?f:(()=>Math.random());}};
 if(typeof window!=="undefined"){window.turnIn=turnIn;window.upgradeRank=upgradeRank;window.upgradeSpecial=upgradeSpecial;window.commission=commission;}
