@@ -33,7 +33,7 @@ function syncBranchFlags(s){if(!s)return s;if(!s.treeFlags||typeof s.treeFlags!=
  Object.keys(ROOM_ART).forEach(id=>{if(w[id])f["wall_"+id]=true;});return s;}
 function who(code){const l=live();if(!l)return null;if(code==="H")return l.party[0];if(!ROLE[code])return null;
  return l.party.find(c=>c.role===ROLE[code])||(l.party[IDX[code]]&&!l.party[IDX[code]].role?l.party[IDX[code]]:null);}
-function fill(t){const out=t.replace(/\{([HQSA])\}/g,(_,c)=>{const m=who(c);return m?m.name:"friend";});return window.CompanionDisplay?(window.CompanionDisplay.resolve||window.CompanionDisplay.rewrite)(out,live()):out;}
+function fill(t){const cd=window.CompanionDisplay;const out=t.replace(cd?/\{([QSA])\}/g:/\{([HQSA])\}/g,(_,c)=>{const m=who(c);return m?m.name:"friend";});return cd?(cd.resolve||cd.rewrite)(out,live()):out;}
 // t2270u: a talk that has or needs a missing companion does not play at all (never a leftover fragment).
 const COMP_NAME={mira:"Q",sorrel:"S",brunn:"A"};
 function compCode(x){if(!x)return null;x=String(x);return /^[QSA]$/.test(x)?x:COMP_NAME[x.toLowerCase()]||null;}
@@ -85,7 +85,7 @@ function tap(e){e.preventDefault();e.stopPropagation();if(!cur||cur.typing||cur.
 function close(){if(box){box.className="s6d";box.dataset.scene="";}document.documentElement.classList.remove("s6open");}
 window.addEventListener("keydown",e=>{if(!cur)return;e.preventDefault();e.stopImmediatePropagation();if((e.key==="Enter"||e.key===" ")&&!cur.typing&&!cur.ending)adv();},true);
 function btns(list){const b=q(".s6btns");b.innerHTML="";q(".s6more").classList.remove("on");list.forEach(([t,fn,id,off])=>{const x=el("button","ink s4b small",t);x.dataset.s6b=id;x.disabled=!!off;x.addEventListener("pointerdown",e=>{e.preventDefault();e.stopPropagation();fn();});b.appendChild(x);});}
-function finish(){const sc=cur;cur=null;if(queue.length)nextScene();else close();if(sc&&sc.opt.done)sc.opt.done();}
+function finish(){const sc=cur;cur=null;if(queue.length)nextScene();else{close();if(S.onStoryDone)S.onStoryDone();}if(sc&&sc.opt.done)sc.opt.done();}
 function skipOpening(){if(!cur||cur.kind!=="opening")return false;if(cur.tm)clearTimeout(cur.tm);finish();return true;}
 // Local scripted scenes: Dialogue Lead's checked intro / reveal-and-endings sheets.
 // Sequential pairs only; the locked STORY data and all picker pools remain untouched.
@@ -192,7 +192,8 @@ function letterReading(){const s=st();return s?G.reading(s.walls,ROOM_ART):"warn
 function brunnJoinVersion(){const s=st();return s?G.brunnAtJoin(s.walls,ROOM_ART):"died";}
 function brunnVer(){const s=st();if(!s)return "died";if(s.brunnJoin)return s.brunnJoin;const version=brunnJoinVersion();if(who("A")){s.brunnJoin=version;syncBranchFlags(s);}return version;}
 function letterLines(){const r=letterReading(),P=LETTER_POOL[r],out=[];const v=r==="warning"?"died":r==="apology"?"save":brunnVer();
- if(who("Q"))out.push(["Q","calm",P.Q]);if(who("S"))out.push(["S","calm",P.S]);if(who("A")&&P.A[v])out.push(["A","angry",P.A[v]]);
+ const qm=r==="warning"?"scared":r==="apology"?"sad":"thinking",sm="thinking",am=r==="apology"?"sad":"angry";
+ if(who("Q"))out.push(["Q",qm,P.Q]);if(who("S"))out.push(["S",sm,P.S]);if(who("A")&&P.A[v])out.push(["A",am,P.A[v]]);
  return out.length?out:[["N","calm",P.N]];}
 function bossNote(){const s=st();if(!s)return;if(!s.finalLock&&window.PUZ.solved(FINAL_LOCK.pz,lockState))lockState=window.PUZ.clone(FINAL_LOCK.s);if(!s.finalLock2&&window.PUZ.solved(FINAL_LOCK2.pz,lockState2))lockState2=window.PUZ.clone(FINAL_LOCK2.s);if(!s.finalLock3&&window.PUZ.solved(FINAL_LOCK3.pz,lockState3)){lockState3=window.PUZ.clone(FINAL_LOCK3.s);lockSel3=0;}play("boss",letterLines(),{wall:"art6/letter-note-before-you-enter.webp",end:bossChoices});}
 function showEnding(){const s=st();if(!s)return;const k=endingFor(),E=D.ending[k];s.ending=k;

@@ -1,0 +1,71 @@
+# Independent cross-checks by QA Functional Testing, 2026-12-18 23:06:32 EST (read-only; helper scripts kept in /tmp)
+
+## ether restore via rules.js useEffect (all classes, L1/L10/L25/L50)
+ITEMS.ether = {"n":"Mana potion","slot":"use","w":0,"mana":0.5,"mp":0.5,"v":10}
+ECON.useText(ether) = "+50% mana"
+warrior L1 maxMp 20 | from 0 -> 10 (expect 10 ) | from 5 -> 15 | from 19 -> 20 (cap 20 )
+warrior L10 maxMp 38 | from 0 -> 19 (expect 19 ) | from 9 -> 28 | from 37 -> 38 (cap 38 )
+warrior L25 maxMp 68 | from 0 -> 34 (expect 34 ) | from 17 -> 51 | from 67 -> 68 (cap 68 )
+warrior L50 maxMp 118 | from 0 -> 59 (expect 59 ) | from 29 -> 88 | from 117 -> 118 (cap 118 )
+rogue L1 maxMp 20 | from 0 -> 10 (expect 10 ) | from 5 -> 15 | from 19 -> 20 (cap 20 )
+rogue L10 maxMp 38 | from 0 -> 19 (expect 19 ) | from 9 -> 28 | from 37 -> 38 (cap 38 )
+rogue L25 maxMp 68 | from 0 -> 34 (expect 34 ) | from 17 -> 51 | from 67 -> 68 (cap 68 )
+rogue L50 maxMp 118 | from 0 -> 59 (expect 59 ) | from 29 -> 88 | from 117 -> 118 (cap 118 )
+archer L1 maxMp 20 | from 0 -> 10 (expect 10 ) | from 5 -> 15 | from 19 -> 20 (cap 20 )
+archer L10 maxMp 38 | from 0 -> 19 (expect 19 ) | from 9 -> 28 | from 37 -> 38 (cap 38 )
+archer L25 maxMp 68 | from 0 -> 34 (expect 34 ) | from 17 -> 51 | from 67 -> 68 (cap 68 )
+archer L50 maxMp 118 | from 0 -> 59 (expect 59 ) | from 29 -> 88 | from 117 -> 118 (cap 118 )
+mage L1 maxMp 26 | from 0 -> 13 (expect 13 ) | from 6 -> 19 | from 25 -> 26 (cap 26 )
+mage L10 maxMp 44 | from 0 -> 22 (expect 22 ) | from 11 -> 33 | from 43 -> 44 (cap 44 )
+mage L25 maxMp 74 | from 0 -> 37 (expect 37 ) | from 18 -> 55 | from 73 -> 74 (cap 74 )
+mage L50 maxMp 124 | from 0 -> 62 (expect 62 ) | from 31 -> 93 | from 123 -> 124 (cap 124 )
+Fight exported: function
+tavern 1 basic stock: ["ration","potion","ether","salts","tent"] salts: true
+tavern 2 basic stock: ["ration","potion","ether","salts","tent"] salts: true
+tavern 3 basic stock: ["ration","potion","ether","salts","tent"] salts: true
+tavern 4 basic stock: ["ration","potion","ether","salts","tent"] salts: true
+
+## combat: R.Fight act(item, ether)
+warrior combat ether from 0 -> mp 10 / 20 bag left 1 log: "H uses Mana potion"
+mage combat ether from 0 -> mp 13 / 26 bag left 1 log: "H uses Mana potion"
+
+## party.js itemQuick / itemDesc (real party.js slice in vm)
+ether itemQuick: [["Type","Potion"],["Mana","50% MP"],["Weight","0 kg"],["Sells for","4 gold"]] Mana rows: 1
+ether itemDesc: "Use it to feel better: +50% mana"
+potion itemQuick: [["Type","Potion"],["Heals","45% HP"],["Weight","0 kg"],["Sells for","4 gold"]] Mana rows: 0
+potion itemDesc: "Use it to feel better: +45% health"
+salts itemQuick: [["Type","Potion"],["Revives","25% HP"],["Weight","0.2 kg"],["Sells for","7 gold"]] Mana rows: 0
+salts itemDesc: "Brings a fallen hero back. Use it in battle."
+other items with mp field: ["c_elixir"]
+
+## source lines
+158: potion:{n:"Healing potion",slot:"use",w:0/* t2734u: potions weigh nothing (was 0.5) */,heal:0.45,v:8},ether:{n:"Mana potion",slot:"use",w:0/* t2734u (was 0.5) */,mana:0.5,mp:0.5,v:10},salts:{n:"Smelling salts",slot:
+ if(it.heal)o.push(["Heals",it.heal>=1?"full":Math.round(it.heal*100)+"% HP"]);if(it.mana)o.push(["Mana",Math.round(it.mana*100)+"% MP"]);if(it.mp&&!it.mana&&it.slot!=="acc")o.push(["Mana",it.mp>=1?"full":Math.round(it.mp*100)+"% MP"]);/* WO-SA2-CLEANUP-1: ether carries mp:0.5 plus the mana:0.5 alias; show one Mana row */
+
+## version pins
+const VER="112",CACHE="sota-s1-v"+VER;
+game.js index=game.js?v=28  sw=game.js?v=28 
+party.js index=party.js?v=50  sw=party.js?v=50 
+rules.js index=rules.js?v=30  sw=rules.js?v=30 
+econ.js index=econ.js?v=21  sw=econ.js?v=21 
+gear.js index=gear.js?v=1  sw=gear.js?v=1 
+maze-gl.js index=maze-gl.js?v=2  sw=maze-gl.js?v=2 
+maze-pbr.js index=maze-pbr.js?v=2  sw=maze-pbr.js?v=2 
+map.js index=map.js?v=18  sw=map.js?v=18 
+
+## wiring test later assertions (not reached because line 46 fails first), evaluated directly
+  gear.js?v=1 index=1 sw=1
+  econ.js?v=21 index=1 sw=1
+  party.js?v=50 index=1 sw=1
+  game.js?v=27 index=0 sw=0
+  map.js?v=18 index=1 sw=1
+  puzzle-ui.js?v=23 index=1 sw=1
+  wait text occurrences in game.js: 1
+  story-data.js unchanged vs 33306be
+  art6/seam/tints.json unchanged vs 33306be
+  econ-held-crafts.js unchanged vs 33306be
+
+## t2295u line 96 art whitelist: changed/untracked image files outside the whitelist
+     37 art6/camp
+     38 assets-v2/camp-relight
+     53 assets-v2/maze-pbr

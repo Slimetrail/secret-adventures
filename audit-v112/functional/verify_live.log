@@ -1,0 +1,179 @@
+# cmd: python3 /workspace/scratch/wo-sa2-impl/verify_live.py
+# started: 2026-12-18 23:05:17 EST
+== inputs ==
+  ok   locked spec sha256 34fe521d0ea755a4e4fce34749342eb80555ef5542e6b8eff0e7e7903a218bf9
+  ok   pre-edit backup base/rules.js sha256 f3ea60b14c50
+  ok   pre-edit backup base/econ.js sha256 7e72fc545d5a
+  ok   pre-edit backup base/gear.js sha256 2d7c99b44818
+  ok   LIVE rules.js sha256 a6f18cc6a0c4d019aedaf2ca110b99ddcc9623df29c24b5bb42960b949b8e527 == locked expected a6f18cc6a0c4
+  ok   LIVE econ.js sha256 2371f10343008bfcb827df266c4db50aea83d2afa72e77fe685068426bdee573 == locked expected 2371f1034300
+  ok   LIVE gear.js sha256 5f1ceb842a2579b78f90507cc13de4d75d4b197612d58768a8de7ffb0fd23361 == locked expected 5f1ceb842a25
+  ok   live rules.js passes node --check
+  ok   live econ.js passes node --check
+  ok   live gear.js passes node --check
+live files: rules.js 741L a6f18cc6a0c4, econ.js 143L 2371f1034300, gear.js 42L 5f1ceb842a25
+
+== static checks on LIVE files ==
+  ok   Fix 1 ether mp=0.5 mana(alias)=0.5 restored 24/48 (50%)
+  ok   Fix 2 salts in basic stock of taverns 1-4
+  ok   worn w_* removed from all shelves (ids kept for saves)
+  ok   28 tiered s1-s4 shop gear ids on shelves: 28
+  ok   zero-profit buy/sell: 77 priced items + class gear x5 zones, violations=0
+  ok   craft/cook sell arbitrage: baseline 15 -> live 0 []
+  ok   ZONE_TOUGH hp/atk strictly increasing Z1..Z5: [[1, 1], [1.05, 1.05], [1.1, 1.1], [1.15, 1.15], [1.2, 1.2]]
+  ok   same-level monster HP and ATK rise from each zone to the next: pl10 z1 [106.6, 24.6] -> z2 [316.1, 44.1]; pl20 z2 [584.6, 79.7] -> z3 [1024.9, 87.5]; pl30 z3 [1495.3, 126.6] -> z4 [1594.3, 148]; pl40 z4 [2096, 193.7] -> z5 [2214.4, 202]
+  ok   Fix 3a Z1 chest weapons/chests beat starter kit by >= 33%: min gain 33% over 24 items (baseline +0 items: 21)
+  ok   slot coverage helmet/gloves/boots/offhand in every zone chest pool
+  ok   R10 slot-gap item z1_cave_leather_cap defined and listed in its zone equipment
+  ok   R10 slot-gap item z2_forest_hood defined and listed in its zone equipment
+  ok   R10 slot-gap item z3_bone_wraps defined and listed in its zone equipment
+  ok   R10 slot-gap item z4_runic_helm defined and listed in its zone equipment
+  ok   R10 slot-gap item z5_crystal_helm defined and listed in its zone equipment
+  ok   R2 rank MP = mp + floor(mp*0.05*(r-1))
+  ok   R6 Monster Room profiles 1.5/1.05, 1.15/1.20, 1.45/1.15
+  ok   R7 Monster Room gold x2
+  ok   Fix 4 dominated skills (effect-aware): baseline 8 -> live 0
+  ok   Fix 4 rank 1->3 power/MP strictly improves for every skill (drops: 0)
+  ok   Fix 4 L45 skills cost 16 MP rank 1: {'warrior': 16, 'rogue': 16, 'archer': 16, 'mage': 16}
+  ok   Bulwark/Vanish carry distinct effects
+  ok   Iron Golem BOSS unchanged (hit() formula unchanged): {"n": "Iron Golem", "role": "crystal sentinel", "hp": 21000, "atk": 230, "def": 600, "boss": true}
+  ok   class gear prices [110, 200, 330, 500, 720], tent buy 65
+
+== Monte Carlo (engine simulate(), Normal, 4 hero classes x 40 seeds per cell) ==
+z tag set | soloTTK soloTTD oneShot (live-before TTK/TTD) | partyWin%% rounds (before win/rounds)
+1 entry kit | 0.79 22.50 0 (0.79/22.50) | 98.1 1.63 (98.1/1.63)
+1 entry zone | 0.69 70.02 0 (0.75/49.07) | 100.0 1.7 (100.0/1.71)
+1 cap kit | 0.72 9.54 0 (0.72/9.54) | 100.0 0.77 (100.0/0.77)
+1 cap zone | 0.63 22.30 0 (0.67/12.92) | 100.0 0.63 (100.0/0.68)
+2 entry kit | 2.14 4.09 0 (0.97/4.58) | 97.5 1.84 (100.0/0.53)
+2 entry zone | 1.60 7.58 0 (0.73/8.33) | 100.0 1.11 (100.0/0.19)
+2 cap kit | 1.63 3.35 0 (0.75/3.75) | 96.9 1.52 (100.0/0.53)
+2 cap zone | 1.34 4.73 0 (0.62/5.22) | 100.0 1.05 (100.0/0.3)
+3 entry kit | 2.88 3.03 0 (1.12/1.97) | 96.3 1.94 (100.0/0.55)
+3 entry zone | 2.10 5.61 0 (0.82/3.14) | 100.0 1.11 (100.0/0.13)
+3 cap kit | 3.01 2.78 0 (1.18/1.82) | 98.8 1.81 (100.0/0.36)
+3 cap zone | 2.37 4.27 0 (0.92/2.55) | 100.0 1.21 (100.0/0)
+4 entry kit | 3.31 2.42 0 (1.56/2.29) | 81.9 2.63 (99.4/0.97)
+4 entry zone | 2.36 4.46 0 (1.11/4.04) | 100.0 1.44 (100.0/0.38)
+4 cap kit | 2.93 2.31 0 (1.36/2.18) | 86.3 2.41 (100.0/0.69)
+4 cap zone | 2.22 3.69 0 (1.03/3.39) | 100.0 1.46 (100.0/0.38)
+5 entry kit | 3.09 2.07 0 (1.63/1.25) | 93.1 2.09 (100.0/0.78)
+5 entry zone | 2.19 3.41 0 (1.15/1.88) | 100.0 0.84 (100.0/0.1)
+5 cap kit | 1.86 2.01 0 (0.98/1.21) | 89.4 1.56 (95.0/0.74)
+5 cap zone | 1.39 3.04 0 (0.73/1.72) | 100.0 0.76 (100.0/0.37)
+
+== acceptance bands (live) ==
+  ok   Z1 entry solo zone TTK = 0.69 in [0.5, 3.0]
+  ok   Z1 entry solo zone TTD = 70.02 in [2.8, 80]
+  ok   Z1 entry solo zone one-shot kinds = 0
+  ok   Z1 entry party zone win% = 100 in [95, 100]
+  ok   Z1 entry party kit win% = 98.1 in [80, 100]
+  ok   Z1 cap solo zone TTK = 0.63 in [0.5, 3.0]
+  ok   Z1 cap solo zone TTD = 22.3 in [2.8, 80]
+  ok   Z1 cap solo zone one-shot kinds = 0
+  ok   Z1 cap party zone win% = 100 in [95, 100]
+  ok   Z1 cap party kit win% = 100 in [80, 100]
+  ok   Z2 entry solo zone TTK = 1.6 in [1.0, 3.0]
+  ok   Z2 entry solo zone TTD = 7.58 in [2.8, 80]
+  ok   Z2 entry solo zone one-shot kinds = 0
+  ok   Z2 entry party zone win% = 100 in [95, 100]
+  ok   Z2 entry party kit win% = 97.5 in [80, 100]
+  ok   Z2 entry party zone rounds = 1.11 in [0.7, 3.0]
+  ok   Z2 cap solo zone TTK = 1.34 in [1.0, 3.0]
+  ok   Z2 cap solo zone TTD = 4.73 in [2.8, 80]
+  ok   Z2 cap solo zone one-shot kinds = 0
+  ok   Z2 cap party zone win% = 100 in [95, 100]
+  ok   Z2 cap party kit win% = 96.9 in [80, 100]
+  ok   Z2 cap party zone rounds = 1.05 in [0.7, 3.0]
+  ok   Z3 entry solo zone TTK = 2.1 in [1.0, 3.0]
+  ok   Z3 entry solo zone TTD = 5.61 in [2.8, 80]
+  ok   Z3 entry solo zone one-shot kinds = 0
+  ok   Z3 entry party zone win% = 100 in [95, 100]
+  ok   Z3 entry party kit win% = 96.3 in [80, 100]
+  ok   Z3 entry party zone rounds = 1.11 in [0.7, 3.0]
+  ok   Z3 cap solo zone TTK = 2.37 in [1.0, 3.0]
+  ok   Z3 cap solo zone TTD = 4.27 in [2.8, 80]
+  ok   Z3 cap solo zone one-shot kinds = 0
+  ok   Z3 cap party zone win% = 100 in [95, 100]
+  ok   Z3 cap party kit win% = 98.8 in [80, 100]
+  ok   Z3 cap party zone rounds = 1.21 in [0.7, 3.0]
+  ok   Z4 entry solo zone TTK = 2.36 in [1.0, 3.0]
+  ok   Z4 entry solo zone TTD = 4.46 in [2.8, 80]
+  ok   Z4 entry solo zone one-shot kinds = 0
+  ok   Z4 entry party zone win% = 100 in [95, 100]
+  ok   Z4 entry party kit win% = 81.9 in [80, 100]
+  ok   Z4 entry party zone rounds = 1.44 in [0.7, 3.0]
+  ok   Z4 cap solo zone TTK = 2.22 in [1.0, 3.0]
+  ok   Z4 cap solo zone TTD = 3.69 in [2.8, 80]
+  ok   Z4 cap solo zone one-shot kinds = 0
+  ok   Z4 cap party zone win% = 100 in [95, 100]
+  ok   Z4 cap party kit win% = 86.3 in [80, 100]
+  ok   Z4 cap party zone rounds = 1.46 in [0.7, 3.0]
+  ok   Z5 entry solo zone TTK = 2.19 in [1.0, 3.0]
+  ok   Z5 entry solo zone TTD = 3.41 in [2.8, 80]
+  ok   Z5 entry solo zone one-shot kinds = 0
+  ok   Z5 entry party zone win% = 100 in [95, 100]
+  ok   Z5 entry party kit win% = 93.1 in [80, 100]
+  ok   Z5 entry party zone rounds = 0.84 in [0.7, 3.0]
+  ok   Z5 cap solo zone TTK = 1.39 in [1.0, 3.0]
+  ok   Z5 cap solo zone TTD = 3.04 in [2.8, 80]
+  ok   Z5 cap solo zone one-shot kinds = 0
+  ok   Z5 cap party zone win% = 100 in [95, 100]
+  ok   Z5 cap party kit win% = 89.4 in [80, 100]
+  ok   Z5 cap party zone rounds = 0.76 in [0.7, 3.0]
+  ok   Z1 entry Monster Room one-shot hits, Normal, zone+kit gear = 0 (before 0); Hard kit+zone = 0 (before 0)
+  ok   Z1 cap Monster Room one-shot hits, Normal, zone+kit gear = 0 (before 0); Hard kit+zone = 0 (before 0)
+  ok   Z2 entry Monster Room one-shot hits, Normal, zone+kit gear = 0 (before 0); Hard kit+zone = 0 (before 0)
+  ok   Z2 cap Monster Room one-shot hits, Normal, zone+kit gear = 0 (before 0); Hard kit+zone = 0 (before 0)
+  ok   Z3 entry Monster Room one-shot hits, Normal, zone+kit gear = 0 (before 21); Hard kit+zone = 0 (before 187)
+  ok   Z3 cap Monster Room one-shot hits, Normal, zone+kit gear = 0 (before 57); Hard kit+zone = 0 (before 249)
+  ok   Z4 entry Monster Room one-shot hits, Normal, zone+kit gear = 0 (before 2); Hard kit+zone = 15 (before 108)
+  ok   Z4 cap Monster Room one-shot hits, Normal, zone+kit gear = 0 (before 15); Hard kit+zone = 42 (before 134)
+  ok   Z5 entry Monster Room one-shot hits, Normal, zone+kit gear = 0 (before 171); Hard kit+zone = 72 (before 367)
+  ok   Z5 cap Monster Room one-shot hits, Normal, zone+kit gear = 0 (before 213); Hard kit+zone = 79 (before 375)
+  ok   Z1 entry Monster Room Hard, zone gear one-shot hits = 0 (before 0); Hard kit-only gear = 0 (before 0)
+  ok   Z1 cap Monster Room Hard, zone gear one-shot hits = 0 (before 0); Hard kit-only gear = 0 (before 0)
+  ok   Z2 entry Monster Room Hard, zone gear one-shot hits = 0 (before 0); Hard kit-only gear = 0 (before 0)
+  ok   Z2 cap Monster Room Hard, zone gear one-shot hits = 0 (before 0); Hard kit-only gear = 0 (before 0)
+  ok   Z3 entry Monster Room Hard, zone gear one-shot hits = 0 (before 57); Hard kit-only gear = 0 (before 130)
+  ok   Z3 cap Monster Room Hard, zone gear one-shot hits = 0 (before 94); Hard kit-only gear = 0 (before 155)
+  ok   Z4 entry Monster Room Hard, zone gear one-shot hits = 0 (before 6); Hard kit-only gear = 15 (before 102)
+  ok   Z4 cap Monster Room Hard, zone gear one-shot hits = 0 (before 15); Hard kit-only gear = 42 (before 119)
+  ok   Z5 entry Monster Room Hard, zone gear one-shot hits = 0 (before 153); Hard kit-only gear = 72 (before 214)
+  ok   Z5 cap Monster Room Hard, zone gear one-shot hits = 0 (before 159); Hard kit-only gear = 79 (before 216)
+
+== Iron Golem (party auto-play, Normal) ==
+L40 kit: live win 0.0% turns None | before win 0.0% turns None
+L40 zone: live win 0.0% turns None | before win 0.0% turns None
+L45 kit: live win 0.0% turns None | before win 0.0% turns None
+L45 zone: live win 0.0% turns None | before win 0.0% turns None
+L50 kit: live win 31.3% turns 8.36 | before win 0.6% turns 10
+L50 zone: live win 100.0% turns 4.04 | before win 86.9% turns 7.46
+  ok   Golem L50 zone win% = 100 in [80, 100]
+  ok   Golem L50 zone turns (auto-play) = 4.04 in [3, 15]
+  ok   Golem L50 kit win% = 31.3 in [0, 100]
+  ok   Golem L40 kit arrival win % live 0 == before 0
+  ok   Golem L40 zone arrival win % live 0 == before 0
+  ok   Golem L45 kit arrival win % live 0 == before 0
+  ok   Golem L45 zone arrival win % live 0 == before 0
+
+== economy: fights to afford (price / EV gold per fight incl. sell value of drops) ==
+z | EV | potion20 | ether25 | salts30 | tent65 | shopWeapon | classGear
+1 | 12.73 | 1.57 | 1.96 | 2.36 | 5.11 | 4.32 | 8.64
+2 | 27.71 | 0.72 | 0.90 | 1.08 | 2.35 | 4.33 | 7.22
+3 | 53.56 | 0.37 | 0.47 | 0.56 | 1.21 | 4.11 | 6.16
+4 | 99.29 | 0.20 | 0.25 | 0.30 | 0.65 | 3.53 | 5.04
+5 | 155.07 | 0.13 | 0.16 | 0.19 | 0.42 | - | 4.64
+  ok   Z1 fights per tent = 5.11 in [3.0, 6.0]
+  ok   Z1 fights per class gear = 8.64 in [6.0, 10.0]
+  ok   Z2 fights per class gear = 7.22 in [3.0, 8.0]
+  ok   Z3 fights per class gear = 6.16 in [3.0, 8.0]
+  ok   Z4 fights per class gear = 5.04 in [3.0, 8.0]
+  ok   Z5 fights per class gear = 4.64 in [3.0, 8.0]
+  ok   live rules.js unchanged during verification
+  ok   live econ.js unchanged during verification
+  ok   live gear.js unchanged during verification
+
+runtime 2.20s
+errors=0; PASS
+# exit_code=0

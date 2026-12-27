@@ -1,0 +1,151 @@
+{
+ "intro_cleared": true,
+ "gear_requests_ingame": [
+  "art6/gear/anchors.json"
+ ],
+ "charscreen_figs": [
+  "IMG:s4pkp::44x44",
+  "CANVAS:s4fig:leather:240x300"
+ ],
+ "sheet": [
+  {
+   "pk": "human-warrior",
+   "gear4": "human-warrior|helm|plate|gauntlet|boot|sword|buckler"
+  },
+  {
+   "pk": "human-rogue",
+   "gear4": "human-rogue|hood|plate|gauntlet|boot|dagger|dagger"
+  },
+  {
+   "pk": "human-archer",
+   "gear4": "human-archer|helm|plate|gauntlet|boot|bow|buckler"
+  },
+  {
+   "pk": "human-mage",
+   "gear4": "human-mage|helm|robe|gauntlet|boot|staff|tome"
+  },
+  {
+   "pk": "elf-warrior",
+   "gear4": "elf-warrior|helm|plate|gauntlet|boot|sword|buckler"
+  },
+  {
+   "pk": "elf-rogue",
+   "gear4": "elf-rogue|hood|plate|gauntlet|boot|dagger|dagger"
+  },
+  {
+   "pk": "elf-archer",
+   "gear4": "elf-archer|helm|plate|gauntlet|boot|bow|buckler"
+  },
+  {
+   "pk": "elf-mage",
+   "gear4": "elf-mage|helm|robe|gauntlet|boot|staff|tome"
+  },
+  {
+   "pk": "dwarf-warrior",
+   "gear4": "dwarf-warrior|helm|plate|gauntlet|boot|sword|buckler"
+  },
+  {
+   "pk": "dwarf-rogue",
+   "gear4": "dwarf-rogue|hood|plate|gauntlet|boot|dagger|dagger"
+  },
+  {
+   "pk": "dwarf-archer",
+   "gear4": "dwarf-archer|helm|plate|gauntlet|boot|bow|buckler"
+  },
+  {
+   "pk": "cat-warrior",
+   "gear4": "cat-warrior|helm|plate|gauntlet|boot|sword|buckler"
+  },
+  {
+   "pk": "cat-rogue",
+   "gear4": "cat-rogue|hood|plate|gauntlet|boot|dagger|dagger"
+  },
+  {
+   "pk": "cat-mage",
+   "gear4": "cat-mage|helm|robe|gauntlet|boot|staff|tome"
+  }
+ ],
+ "monster_sheet": [
+  {
+   "n": "z1-crayfish",
+   "w": 512,
+   "h": 229
+  },
+  {
+   "n": "z1-glowworm",
+   "w": 271,
+   "h": 512
+  },
+  {
+   "n": "z1-mole",
+   "w": 512,
+   "h": 341
+  },
+  {
+   "n": "z2-treant",
+   "w": 298,
+   "h": 512
+  },
+  {
+   "n": "z2-wasp",
+   "w": 512,
+   "h": 341
+  },
+  {
+   "n": "z2-vine",
+   "w": 511,
+   "h": 512
+  },
+  {
+   "n": "z3-banshee",
+   "w": 342,
+   "h": 512
+  },
+  {
+   "n": "z3-mimic",
+   "w": 512,
+   "h": 436
+  },
+  {
+   "n": "z3-bonecrawler",
+   "w": 512,
+   "h": 237
+  },
+  {
+   "n": "z4-lamia",
+   "w": 348,
+   "h": 512
+  },
+  {
+   "n": "z4-hellhound",
+   "w": 512,
+   "h": 335
+  },
+  {
+   "n": "z4-cyclops",
+   "w": 379,
+   "h": 512
+  },
+  {
+   "n": "z5-ashphoenix",
+   "w": 359,
+   "h": 512
+  },
+  {
+   "n": "z5-gorgon",
+   "w": 305,
+   "h": 512
+  },
+  {
+   "n": "z5-behemoth",
+   "w": 512,
+   "h": 344
+  }
+ ],
+ "net": {
+  "console": [],
+  "page": [],
+  "http": [],
+  "failed": []
+ }
+}

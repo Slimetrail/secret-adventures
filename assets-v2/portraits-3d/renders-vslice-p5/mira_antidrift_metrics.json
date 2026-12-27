@@ -1,0 +1,26 @@
+{
+  "face_roi": [
+    230,
+    105,
+    370,
+    230
+  ],
+  "changed_bbox": [
+    235,
+    119,
+    364,
+    210
+  ],
+  "metrics": {
+    "happy": {
+      "iou": 1.0,
+      "mean_diff": 0.0,
+      "max_diff": 0.0
+    },
+    "angry": {
+      "iou": 1.0,
+      "mean_diff": 0.0,
+      "max_diff": 0.0
+    }
+  }
+}

@@ -1,0 +1,675 @@
+ D art-intro/journal/page.webp
+ D art-intro/journal/tab-equipment.webp
+ D art-intro/journal/tab-found-art.webp
+ D art-intro/journal/tab-inventory.webp
+ D art-intro/journal/tab-journal.webp
+ D art-intro/journal/tab-map.webp
+ D art-intro/journal/tab-recipes.webp
+ D art-intro/moods/intro/l1-dad-cat.webp
+ D art-intro/moods/intro/l1-dad-dwarf.webp
+ D art-intro/moods/intro/l1-dad-elf.webp
+ D art-intro/moods/intro/l1-dad-human.webp
+ D art-intro/moods/intro/l10-dad-cat.webp
+ D art-intro/moods/intro/l10-dad-dwarf.webp
+ D art-intro/moods/intro/l10-dad-elf.webp
+ D art-intro/moods/intro/l10-dad-human.webp
+ D art-intro/moods/intro/l11-dad-cat.webp
+ D art-intro/moods/intro/l11-dad-dwarf.webp
+ D art-intro/moods/intro/l11-dad-elf.webp
+ D art-intro/moods/intro/l11-dad-human.webp
+ D art-intro/moods/intro/l12-dad-cat.webp
+ D art-intro/moods/intro/l12-dad-dwarf.webp
+ D art-intro/moods/intro/l12-dad-elf.webp
+ D art-intro/moods/intro/l12-dad-human.webp
+ D art-intro/moods/intro/l2-dad-cat.webp
+ D art-intro/moods/intro/l2-dad-dwarf.webp
+ D art-intro/moods/intro/l2-dad-elf.webp
+ D art-intro/moods/intro/l2-dad-human.webp
+ D art-intro/moods/intro/l3-dad-cat.webp
+ D art-intro/moods/intro/l3-dad-dwarf.webp
+ D art-intro/moods/intro/l3-dad-elf.webp
+ D art-intro/moods/intro/l3-dad-human.webp
+ D art-intro/moods/intro/l4-dad-cat.webp
+ D art-intro/moods/intro/l4-dad-dwarf.webp
+ D art-intro/moods/intro/l4-dad-elf.webp
+ D art-intro/moods/intro/l4-dad-human.webp
+ D art-intro/moods/intro/l5-dad-cat.webp
+ D art-intro/moods/intro/l5-dad-dwarf.webp
+ D art-intro/moods/intro/l5-dad-elf.webp
+ D art-intro/moods/intro/l5-dad-human.webp
+ D art-intro/moods/intro/l6-dad-cat.webp
+ D art-intro/moods/intro/l6-dad-dwarf.webp
+ D art-intro/moods/intro/l6-dad-elf.webp
+ D art-intro/moods/intro/l6-dad-human.webp
+ D art-intro/moods/intro/l7-dad-cat.webp
+ D art-intro/moods/intro/l7-dad-dwarf.webp
+ D art-intro/moods/intro/l7-dad-elf.webp
+ D art-intro/moods/intro/l7-dad-human.webp
+ D art-intro/moods/intro/l8-dad-cat.webp
+ D art-intro/moods/intro/l8-dad-dwarf.webp
+ D art-intro/moods/intro/l8-dad-elf.webp
+ D art-intro/moods/intro/l8-dad-human.webp
+ D art-intro/moods/intro/l9-dad-cat.webp
+ D art-intro/moods/intro/l9-dad-dwarf.webp
+ D art-intro/moods/intro/l9-dad-elf.webp
+ D art-intro/moods/intro/l9-dad-human.webp
+ D art-intro/sickdad/backdrop.webp
+ D art-intro/sickdad/dad-cat.webp
+ D art-intro/sickdad/dad-dwarf.webp
+ D art-intro/sickdad/dad-elf.webp
+ D art-intro/sickdad/dad-human.webp
+ D art-intro/sickdad/hero-cat-mage.webp
+ D art-intro/sickdad/hero-cat-rogue.webp
+ D art-intro/sickdad/hero-cat-warrior.webp
+ D art-intro/sickdad/hero-dwarf-archer.webp
+ D art-intro/sickdad/hero-dwarf-rogue.webp
+ D art-intro/sickdad/hero-dwarf-warrior.webp
+ D art-intro/sickdad/hero-elf-archer.webp
+ D art-intro/sickdad/hero-elf-mage.webp
+ D art-intro/sickdad/hero-elf-rogue.webp
+ D art-intro/sickdad/hero-elf-warrior.webp
+ D art-intro/sickdad/hero-human-archer.webp
+ D art-intro/sickdad/hero-human-mage.webp
+ D art-intro/sickdad/hero-human-rogue.webp
+ D art-intro/sickdad/hero-human-warrior.webp
+ D art-intro/sickdad/scene-cat-mage.webp
+ D art-intro/sickdad/scene-cat-rogue.webp
+ D art-intro/sickdad/scene-cat-warrior.webp
+ D art-intro/sickdad/scene-dwarf-archer.webp
+ D art-intro/sickdad/scene-dwarf-rogue.webp
+ D art-intro/sickdad/scene-dwarf-warrior.webp
+ D art-intro/sickdad/scene-elf-archer.webp
+ D art-intro/sickdad/scene-elf-mage.webp
+ D art-intro/sickdad/scene-elf-rogue.webp
+ D art-intro/sickdad/scene-elf-warrior.webp
+ D art-intro/sickdad/scene-human-archer.webp
+ D art-intro/sickdad/scene-human-mage.webp
+ D art-intro/sickdad/scene-human-rogue.webp
+ D art-intro/sickdad/scene-human-warrior.webp
+ D art6/gear/armour/cat/arm-cat-boot-L-boot-64.png
+ D art6/gear/armour/cat/arm-cat-boot-L-softboot-64.png
+ D art6/gear/armour/cat/arm-cat-boot-R-boot-64.png
+ D art6/gear/armour/cat/arm-cat-boot-R-softboot-64.png
+ D art6/gear/armour/cat/arm-cat-chest-plate-64.png
+ D art6/gear/armour/cat/arm-cat-chest-plate-crouch-64.png
+ D art6/gear/armour/cat/arm-cat-chest-robe-64.png
+ D art6/gear/armour/cat/arm-cat-chest-robe-crouch-64.png
+ D art6/gear/armour/cat/arm-cat-chest-vest-64.png
+ D art6/gear/armour/cat/arm-cat-chest-vest-crouch-64.png
+ D art6/gear/armour/cat/arm-cat-glove-main-gauntlet-64.png
+ D art6/gear/armour/cat/arm-cat-glove-main-wraps-64.png
+ D art6/gear/armour/cat/arm-cat-glove-off-gauntlet-64.png
+ D art6/gear/armour/cat/arm-cat-glove-off-wraps-64.png
+ D art6/gear/armour/cat/arm-cat-helmet-helm-64.png
+ D art6/gear/armour/cat/arm-cat-helmet-hood-64.png
+ D art6/gear/armour/cat/arm-cat-helmet-hood@cat-rogue-64.png
+ D art6/gear/armour/dw/arm-dw-boot-L-boot-64.png
+ D art6/gear/armour/dw/arm-dw-boot-L-softboot-64.png
+ D art6/gear/armour/dw/arm-dw-boot-R-boot-64.png
+ D art6/gear/armour/dw/arm-dw-boot-R-softboot-64.png
+ D art6/gear/armour/dw/arm-dw-chest-plate-64.png
+ D art6/gear/armour/dw/arm-dw-chest-plate-crouch-64.png
+ D art6/gear/armour/dw/arm-dw-chest-plate@dwarf-archer-64.png
+ D art6/gear/armour/dw/arm-dw-chest-robe-64.png
+ D art6/gear/armour/dw/arm-dw-chest-robe-crouch-64.png
+ D art6/gear/armour/dw/arm-dw-chest-vest-64.png
+ D art6/gear/armour/dw/arm-dw-chest-vest-crouch-64.png
+ D art6/gear/armour/dw/arm-dw-glove-main-gauntlet-64.png
+ D art6/gear/armour/dw/arm-dw-glove-main-wraps-64.png
+ D art6/gear/armour/dw/arm-dw-glove-off-gauntlet-64.png
+ D art6/gear/armour/dw/arm-dw-glove-off-wraps-64.png
+ D art6/gear/armour/dw/arm-dw-helmet-helm-64.png
+ D art6/gear/armour/dw/arm-dw-helmet-hood-64.png
+ D art6/gear/armour/hm/arm-hm-boot-L-boot-64.png
+ D art6/gear/armour/hm/arm-hm-boot-L-softboot-64.png
+ D art6/gear/armour/hm/arm-hm-boot-R-boot-64.png
+ D art6/gear/armour/hm/arm-hm-boot-R-softboot-64.png
+ D art6/gear/armour/hm/arm-hm-boots-boot-64.png
+ D art6/gear/armour/hm/arm-hm-boots-softboot-64.png
+ D art6/gear/armour/hm/arm-hm-chest-plate-64.png
+ D art6/gear/armour/hm/arm-hm-chest-plate-crouch-64.png
+ D art6/gear/armour/hm/arm-hm-chest-robe-64.png
+ D art6/gear/armour/hm/arm-hm-chest-robe-crouch-64.png
+ D art6/gear/armour/hm/arm-hm-chest-vest-64.png
+ D art6/gear/armour/hm/arm-hm-chest-vest-crouch-64.png
+ D art6/gear/armour/hm/arm-hm-glove-main-gauntlet-64.png
+ D art6/gear/armour/hm/arm-hm-glove-main-wraps-64.png
+ D art6/gear/armour/hm/arm-hm-glove-off-gauntlet-64.png
+ D art6/gear/armour/hm/arm-hm-glove-off-wraps-64.png
+ D art6/gear/armour/hm/arm-hm-gloves-gauntlet-64.png
+ D art6/gear/armour/hm/arm-hm-gloves-wraps-64.png
+ D art6/gear/armour/hm/arm-hm-helmet-helm-64.png
+ D art6/gear/armour/hm/arm-hm-helmet-hood-64.png
+ D art6/gear/bases/base-cat-mage-64.png
+ D art6/gear/bases/base-cat-rogue-64.png
+ D art6/gear/bases/base-cat-warrior-64.png
+ D art6/gear/bases/base-dwarf-archer-64.png
+ D art6/gear/bases/base-dwarf-rogue-64.png
+ D art6/gear/bases/base-dwarf-warrior-64.png
+ D art6/gear/bases/base-elf-archer-64.png
+ D art6/gear/bases/base-elf-mage-64.png
+ D art6/gear/bases/base-elf-rogue-64.png
+ D art6/gear/bases/base-elf-warrior-64.png
+ D art6/gear/bases/base-human-archer-64.png
+ D art6/gear/bases/base-human-mage-64.png
+ D art6/gear/bases/base-human-rogue-64.png
+ D art6/gear/bases/base-human-warrior-64.png
+ D art6/gear/held/held-axe-32.png
+ D art6/gear/held/held-axe-r90-32.png
+ D art6/gear/held/held-bow-32x48.png
+ D art6/gear/held/held-buckler-32.png
+ D art6/gear/held/held-dagger-32.png
+ D art6/gear/held/held-dagger-r90-32.png
+ D art6/gear/held/held-mace-32.png
+ D art6/gear/held/held-mace-r90-32.png
+ D art6/gear/held/held-staff-32.png
+ D art6/gear/held/held-sword-32.png
+ D art6/gear/held/held-sword-r90-32.png
+ D art6/gear/held/held-tome-32.png
+ D art6/gear/held/held-tower-32.png
+ D music/maze_base.mp3
+ M art-dialogue/A1/backdrop.webp
+ M art-dialogue/A1/l1-mira.webp
+ M art-dialogue/A1/l1-sorrel.webp
+ M art-dialogue/A1/l2-mira.webp
+ M art-dialogue/A1/l2-sorrel.webp
+ M art-dialogue/A1/l3-mira.webp
+ M art-dialogue/A1/l3-sorrel.webp
+ M art-dialogue/A1/l4-mira.webp
+ M art-dialogue/A1/l4-sorrel.webp
+ M art-dialogue/A2/backdrop.webp
+ M art-dialogue/A2/l1-brunn.webp
+ M art-dialogue/A2/l1-mira.webp
+ M art-dialogue/A2/l2-brunn.webp
+ M art-dialogue/A2/l2-mira.webp
+ M art-dialogue/A2/l3-brunn.webp
+ M art-dialogue/A2/l3-mira.webp
+ M art-dialogue/A2/l4-brunn.webp
+ M art-dialogue/A2/l4-mira.webp
+ M art-dialogue/A3/backdrop.webp
+ M art-dialogue/A3/l1-brunn.webp
+ M art-dialogue/A3/l1-sorrel.webp
+ M art-dialogue/A3/l2-brunn.webp
+ M art-dialogue/A3/l2-sorrel.webp
+ M art-dialogue/A3/l3-brunn.webp
+ M art-dialogue/A3/l3-sorrel.webp
+ M art-dialogue/A3/l4-brunn.webp
+ M art-dialogue/A3/l4-sorrel.webp
+ M art-dialogue/A4/backdrop.webp
+ M art-dialogue/A4/l1-mira.webp
+ M art-dialogue/A4/l1-sorrel.webp
+ M art-dialogue/A4/l2-mira.webp
+ M art-dialogue/A4/l2-sorrel.webp
+ M art-dialogue/A4/l3-mira.webp
+ M art-dialogue/A4/l3-sorrel.webp
+ M art-dialogue/A4/l4-mira.webp
+ M art-dialogue/A4/l4-sorrel.webp
+ M art-dialogue/A5/backdrop.webp
+ M art-dialogue/A5/l1-brunn.webp
+ M art-dialogue/A5/l1-mira.webp
+ M art-dialogue/A5/l2-brunn.webp
+ M art-dialogue/A5/l2-mira.webp
+ M art-dialogue/A5/l3-brunn.webp
+ M art-dialogue/A5/l3-mira.webp
+ M art-dialogue/A6/backdrop-l4.webp
+ M art-dialogue/A6/backdrop.webp
+ M art-dialogue/A6/l1-brunn.webp
+ M art-dialogue/A6/l1-sorrel.webp
+ M art-dialogue/A6/l2-brunn.webp
+ M art-dialogue/A6/l2-sorrel.webp
+ M art-dialogue/A6/l3-brunn.webp
+ M art-dialogue/A6/l3-sorrel.webp
+ M art-dialogue/A6/l4-brunn.webp
+ M art-dialogue/A6/l4-sorrel.webp
+ M art-dialogue/C1/backdrop.webp
+ M art-dialogue/C1/l1-mira.webp
+ M art-dialogue/C1/l1-sorrel.webp
+ M art-dialogue/C1/l2-mira.webp
+ M art-dialogue/C1/l2-sorrel.webp
+ M art-dialogue/C1/l3-mira.webp
+ M art-dialogue/C1/l3-sorrel.webp
+ M art-dialogue/C1/l4-mira.webp
+ M art-dialogue/C1/l4-sorrel.webp
+ M art-dialogue/C2/backdrop.webp
+ M art-dialogue/C2/l1-brunn.webp
+ M art-dialogue/C2/l1-mira.webp
+ M art-dialogue/C2/l2-brunn.webp
+ M art-dialogue/C2/l2-mira.webp
+ M art-dialogue/C2/l3-brunn.webp
+ M art-dialogue/C2/l3-mira.webp
+ M art-dialogue/C2/l4-brunn.webp
+ M art-dialogue/C2/l4-mira.webp
+ M art-dialogue/C3/backdrop.webp
+ M art-dialogue/C3/l1-brunn.webp
+ M art-dialogue/C3/l1-sorrel.webp
+ M art-dialogue/C3/l2-brunn.webp
+ M art-dialogue/C3/l2-sorrel.webp
+ M art-dialogue/C3/l3-brunn.webp
+ M art-dialogue/C3/l3-sorrel.webp
+ M art-dialogue/C3/l4-brunn.webp
+ M art-dialogue/C3/l4-sorrel.webp
+ M art-dialogue/C4/backdrop.webp
+ M art-dialogue/C4/l1-mira.webp
+ M art-dialogue/C4/l1-sorrel.webp
+ M art-dialogue/C4/l2-mira.webp
+ M art-dialogue/C4/l2-sorrel.webp
+ M art-dialogue/C4/l3-mira.webp
+ M art-dialogue/C4/l3-sorrel.webp
+ M art-dialogue/C4/l4-mira.webp
+ M art-dialogue/C4/l4-sorrel.webp
+ M art-dialogue/C5/backdrop-l4.webp
+ M art-dialogue/C5/backdrop.webp
+ M art-dialogue/C5/l1-brunn.webp
+ M art-dialogue/C5/l1-mira.webp
+ M art-dialogue/C5/l2-brunn.webp
+ M art-dialogue/C5/l2-mira.webp
+ M art-dialogue/C5/l3-brunn.webp
+ M art-dialogue/C5/l3-mira.webp
+ M art-dialogue/C5/l4-brunn.webp
+ M art-dialogue/C5/l4-mira.webp
+ M art-dialogue/C6/backdrop.webp
+ M art-dialogue/C6/l1-mira.webp
+ M art-dialogue/C6/l1-sorrel.webp
+ M art-dialogue/C6/l2-mira.webp
+ M art-dialogue/C6/l2-sorrel.webp
+ M art-dialogue/C6/l3-mira.webp
+ M art-dialogue/C6/l3-sorrel.webp
+ M art-dialogue/C6/l4-mira.webp
+ M art-dialogue/C6/l4-sorrel.webp
+ M art-dialogue/closecall/backdrop-l3.webp
+ M art-dialogue/closecall/backdrop.webp
+ M art-dialogue/closecall/l1-mira.webp
+ M art-dialogue/closecall/l1-sorrel.webp
+ M art-dialogue/closecall/l2-mira.webp
+ M art-dialogue/closecall/l2-sorrel.webp
+ M art-dialogue/closecall/l3-mira.webp
+ M art-dialogue/closecall/l3-sorrel.webp
+ M art-dialogue/painting/backdrop.webp
+ M art-dialogue/painting/l1-mira.webp
+ M art-dialogue/painting/l1-sorrel.webp
+ M art-dialogue/painting/l2-mira.webp
+ M art-dialogue/painting/l2-sorrel.webp
+ M art-dialogue/painting/l3-mira.webp
+ M art-dialogue/painting/l3-sorrel.webp
+ M art-dialogue/painting/l4-mira.webp
+ M art-dialogue/painting/l4-sorrel.webp
+ M art-dialogue/tavern/backdrop.webp
+ M art-dialogue/tavern/l1-brunn.webp
+ M art-dialogue/tavern/l1-mira.webp
+ M art-dialogue/tavern/l2-brunn.webp
+ M art-dialogue/tavern/l2-mira.webp
+ M art-dialogue/tavern/l3-brunn.webp
+ M art-dialogue/tavern/l3-mira.webp
+ M art-dialogue/tavern/l4-brunn.webp
+ M art-dialogue/tavern/l4-mira.webp
+ M art-intro/cave/back-cat-mage.webp
+ M art-intro/cave/back-cat-rogue.webp
+ M art-intro/cave/back-cat-warrior.webp
+ M art-intro/cave/back-dwarf-archer.webp
+ M art-intro/cave/back-dwarf-rogue.webp
+ M art-intro/cave/back-dwarf-warrior.webp
+ M art-intro/cave/back-elf-archer.webp
+ M art-intro/cave/back-elf-mage.webp
+ M art-intro/cave/back-elf-rogue.webp
+ M art-intro/cave/back-elf-warrior.webp
+ M art-intro/cave/back-human-archer.webp
+ M art-intro/cave/back-human-mage.webp
+ M art-intro/cave/back-human-rogue.webp
+ M art-intro/cave/back-human-warrior.webp
+ M art-intro/cave/backdrop.webp
+ M art-intro/endings/high-backdrop.webp
+ M art-intro/endings/low-backdrop.webp
+ M art-intro/endings/mid-backdrop.webp
+ M art-intro/journal/book-open-zone1.webp
+ M art-intro/journal/book-open-zone2.webp
+ M art-intro/journal/book-open-zone3.webp
+ M art-intro/journal/book-open-zone4.webp
+ M art-intro/journal/book-open-zone5.webp
+ M art-intro/journal/book-zone1.webp
+ M art-intro/journal/book-zone2.webp
+ M art-intro/journal/book-zone3.webp
+ M art-intro/journal/book-zone4.webp
+ M art-intro/journal/book-zone5.webp
+ M art-intro/journal/monsters/z1-bat.webp
+ M art-intro/journal/monsters/z1-bigbug.webp
+ M art-intro/journal/monsters/z1-fungus.webp
+ M art-intro/journal/monsters/z1-rat.webp
+ M art-intro/journal/monsters/z1-slime.webp
+ M art-intro/journal/monsters/z1-spider.webp
+ M art-intro/journal/monsters/z1-toad.webp
+ M art-intro/journal/monsters/z2-boar.webp
+ M art-intro/journal/monsters/z2-fairy.webp
+ M art-intro/journal/monsters/z2-goblin.webp
+ M art-intro/journal/monsters/z2-hobgoblin.webp
+ M art-intro/journal/monsters/z2-kobold.webp
+ M art-intro/journal/monsters/z2-orc.webp
+ M art-intro/journal/monsters/z2-pixies.webp
+ M art-intro/menu/title-wall.webp
+ M art-intro/moods/C1/l1-mira.webp
+ M art-intro/moods/C1/l2-mira.webp
+ M art-intro/moods/C1/l3-mira.webp
+ M art-intro/moods/C1/l4-mira.webp
+ M art-intro/moods/C2/l1-sorrel.webp
+ M art-intro/moods/C2/l2-sorrel.webp
+ M art-intro/moods/C2/l3-sorrel.webp
+ M art-intro/moods/C3a/l1-brunn.webp
+ M art-intro/moods/C3a/l2-brunn.webp
+ M art-intro/moods/C3a/l3-brunn.webp
+ M art-intro/moods/C3b/l1-brunn.webp
+ M art-intro/moods/C3b/l2-brunn.webp
+ M art-intro/moods/C3b/l3-brunn.webp
+ M art-intro/moods/D2-alt/l1-brunn.webp
+ M art-intro/moods/D2-alt/l1-mira.webp
+ M art-intro/moods/D2-alt/l2-brunn.webp
+ M art-intro/moods/D2-alt/l2-mira.webp
+ M art-intro/moods/D2-alt2/l1-brunn.webp
+ M art-intro/moods/D2-alt2/l1-sorrel.webp
+ M art-intro/moods/D2-alt2/l2-brunn.webp
+ M art-intro/moods/D2-alt2/l2-sorrel.webp
+ M art-intro/moods/D2/l1-mira.webp
+ M art-intro/moods/D2/l1-sorrel.webp
+ M art-intro/moods/D2/l2-mira.webp
+ M art-intro/moods/D2/l2-sorrel.webp
+ M art-intro/moods/D2/l3-mira.webp
+ M art-intro/moods/D2/l3-sorrel.webp
+ M art-intro/moods/D3/l1-brunn.webp
+ M art-intro/moods/D3/l1-mira.webp
+ M art-intro/moods/D3/l2-brunn.webp
+ M art-intro/moods/D3/l2-mira.webp
+ M art-intro/moods/F1/l1-mira.webp
+ M art-intro/moods/F1/l2-mira.webp
+ M art-intro/moods/F1/l3-mira.webp
+ M art-intro/moods/F1/l4-mira.webp
+ M art-intro/moods/F2/l1-sorrel.webp
+ M art-intro/moods/F2/l2-sorrel.webp
+ M art-intro/moods/F2/l3-sorrel.webp
+ M art-intro/moods/F3/l1-brunn.webp
+ M art-intro/moods/F3/l2-brunn.webp
+ M art-intro/moods/F3/l3-brunn.webp
+ M art-intro/sickdad/sickdad-cat.webp
+ M art-intro/sickdad/sickdad-dwarf.webp
+ M art-intro/sickdad/sickdad-elf.webp
+ M art-intro/sickdad/sickdad-human.webp
+ M art6/camp/camp-arguing-weapons-cat.webp
+ M art6/camp/camp-arguing-weapons-dwarf-cat.webp
+ M art6/camp/camp-arguing-weapons-dwarf-elf-cat.webp
+ M art6/camp/camp-arguing-weapons-elf-cat.webp
+ M art6/camp/camp-arguing-weapons-human-cat.webp
+ M art6/camp/camp-arguing-weapons-human-elf-cat.webp
+ M art6/camp/camp-arguing-weapons.webp
+ M art6/camp/camp-celebrating-cat.webp
+ M art6/camp/camp-celebrating-dwarf-cat.webp
+ M art6/camp/camp-celebrating-dwarf-elf-cat.webp
+ M art6/camp/camp-celebrating-dwarf.webp
+ M art6/camp/camp-celebrating-elf-cat.webp
+ M art6/camp/camp-celebrating-elf.webp
+ M art6/camp/camp-celebrating-human-cat.webp
+ M art6/camp/camp-celebrating-human-elf-cat.webp
+ M art6/camp/camp-celebrating-human.webp
+ M art6/camp/camp-celebrating.webp
+ M art6/camp/camp-eating-cat.webp
+ M art6/camp/camp-eating-dwarf-cat.webp
+ M art6/camp/camp-eating-dwarf-elf-cat.webp
+ M art6/camp/camp-eating-dwarf.webp
+ M art6/camp/camp-eating-elf-cat.webp
+ M art6/camp/camp-eating-elf.webp
+ M art6/camp/camp-eating-human-cat.webp
+ M art6/camp/camp-eating-human-elf-cat.webp
+ M art6/camp/camp-eating-human.webp
+ M art6/camp/camp-eating.webp
+ M art6/camp/camp-injured-cat.webp
+ M art6/camp/camp-injured-dwarf-cat.webp
+ M art6/camp/camp-injured-dwarf-elf-cat.webp
+ M art6/camp/camp-injured-dwarf.webp
+ M art6/camp/camp-injured-elf-cat.webp
+ M art6/camp/camp-injured-elf.webp
+ M art6/camp/camp-injured-human-cat.webp
+ M art6/camp/camp-injured-human-elf-cat.webp
+ M art6/camp/camp-injured-human.webp
+ M art6/camp/camp-injured.webp
+ M art6/gear/anchors.json
+ M art6/letter-note-before-you-enter.webp
+ M art6/shop/owner-1.webp
+ M art6/shop/owner-2.webp
+ M art6/shop/owner-3.webp
+ M art6/shop/owner-4.webp
+ M art6/tavern/tavern-1-cat.webp
+ M art6/tavern/tavern-1-dwarf-cat.webp
+ M art6/tavern/tavern-1-dwarf-elf-cat.webp
+ M art6/tavern/tavern-1-dwarf.webp
+ M art6/tavern/tavern-1-elf-cat.webp
+ M art6/tavern/tavern-1-elf.webp
+ M art6/tavern/tavern-1-human-cat.webp
+ M art6/tavern/tavern-1-human-elf-cat.webp
+ M art6/tavern/tavern-1-human.webp
+ M art6/tavern/tavern-2-cat.webp
+ M art6/tavern/tavern-2-dwarf-cat.webp
+ M art6/tavern/tavern-2-dwarf-elf-cat.webp
+ M art6/tavern/tavern-2-dwarf.webp
+ M art6/tavern/tavern-2-elf-cat.webp
+ M art6/tavern/tavern-2-elf.webp
+ M art6/tavern/tavern-2-human-cat.webp
+ M art6/tavern/tavern-2-human-elf-cat.webp
+ M art6/tavern/tavern-2-human.webp
+ M art6/tavern/tavern-3-cat.webp
+ M art6/tavern/tavern-3-dwarf-cat.webp
+ M art6/tavern/tavern-3-dwarf-elf-cat.webp
+ M art6/tavern/tavern-3-dwarf.webp
+ M art6/tavern/tavern-3-elf-cat.webp
+ M art6/tavern/tavern-3-elf.webp
+ M art6/tavern/tavern-3-human-cat.webp
+ M art6/tavern/tavern-3-human-elf-cat.webp
+ M art6/tavern/tavern-3-human.webp
+ M art6/tavern/tavern-4-cat.webp
+ M art6/tavern/tavern-4-dwarf-cat.webp
+ M art6/tavern/tavern-4-dwarf-elf-cat.webp
+ M art6/tavern/tavern-4-dwarf.webp
+ M art6/tavern/tavern-4-elf-cat.webp
+ M art6/tavern/tavern-4-elf.webp
+ M art6/tavern/tavern-4-human-cat.webp
+ M art6/tavern/tavern-4-human-elf-cat.webp
+ M art6/tavern/tavern-4-human.webp
+ M art6/tavern/tavern-5-cat.webp
+ M art6/tavern/tavern-5-dwarf-cat.webp
+ M art6/tavern/tavern-5-dwarf-elf-cat.webp
+ M art6/tavern/tavern-5-dwarf.webp
+ M art6/tavern/tavern-5-elf-cat.webp
+ M art6/tavern/tavern-5-elf.webp
+ M art6/tavern/tavern-5-human-cat.webp
+ M art6/tavern/tavern-5-human-elf-cat.webp
+ M art6/tavern/tavern-5-human.webp
+ M art6/treasure-room.webp
+ M batch1-talks.js
+ M batch10-talks.js
+ M batch11-talks.js
+ M batch12-talks.js
+ M batch13-talks.js
+ M batch14-talks.js
+ M batch2-talks.js
+ M batch3-talks.js
+ M batch4-talks.js
+ M batch5-talks.js
+ M batch6-talks.js
+ M batch7-talks.js
+ M batch8-talks.js
+ M batch9-talks.js
+ M boot.js
+ M dialogue-variants.js
+ M index.html
+ M intro-art-data.js
+ M intro.js
+ M maze-gl.js
+ M music/art_room.mp3
+ M music/camping.mp3
+ M music/credits.mp3
+ M music/death.mp3
+ M music/decision_pulse.mp3
+ M music/fighting.mp3
+ M music/final_boss.mp3
+ M music/maze_zone1.mp3
+ M music/maze_zone2.mp3
+ M music/maze_zone3.mp3
+ M music/maze_zone4.mp3
+ M music/maze_zone5.mp3
+ M music/menu.mp3
+ M music/partial_fix.mp3
+ M music/sacrifice.mp3
+ M music/sick_father.mp3
+ M music/tavern.mp3
+ M music/title_intro.mp3
+ M music/true_ending.mp3
+ M music/victory.mp3
+ M package-story-data.js
+ M party.js
+ M rules.js
+ M story-data.js
+ M sw.js
+ M tests/leveling_exp_test.js
+ M tests/shop_trim_t2793u_test.js
+ M tests/stage4_tests.py
+ M tests/stage7_tests.py
+ M tests/t2370u_zone3_test.js
+ M tests/t2419u_zone4_test.js
+ M tests/t2645u_looks_test.js
+ M tests/t2721u_zone5_test.js
+ M tests/t2759u_special_gear_party_test.js
+ M tests/t2759u_special_gear_rules_test.js
+ M variety.js
+ M zone4-banter.js
+?? art6/fight/z1-crayfish.png
+?? art6/fight/z1-glowworm.png
+?? art6/fight/z1-mole.png
+?? art6/fight/z2-treant.png
+?? art6/fight/z2-vine.png
+?? art6/fight/z2-wasp.png
+?? art6/fight/z3-banshee.png
+?? art6/fight/z3-bonecrawler.png
+?? art6/fight/z3-mimic.png
+?? art6/fight/z4-cyclops.png
+?? art6/fight/z4-hellhound.png
+?? art6/fight/z4-lamia.png
+?? art6/fight/z5-ashphoenix.png
+?? art6/fight/z5-behemoth.png
+?? art6/fight/z5-gorgon.png
+?? art6/gear/armour/cat/arm-cat-boot-L-boot.png
+?? art6/gear/armour/cat/arm-cat-boot-L-softboot.png
+?? art6/gear/armour/cat/arm-cat-boot-R-boot.png
+?? art6/gear/armour/cat/arm-cat-boot-R-softboot.png
+?? art6/gear/armour/cat/arm-cat-chest-plate-crouch.png
+?? art6/gear/armour/cat/arm-cat-chest-plate.png
+?? art6/gear/armour/cat/arm-cat-chest-robe-crouch.png
+?? art6/gear/armour/cat/arm-cat-chest-robe.png
+?? art6/gear/armour/cat/arm-cat-chest-vest-crouch.png
+?? art6/gear/armour/cat/arm-cat-chest-vest.png
+?? art6/gear/armour/cat/arm-cat-glove-main-gauntlet.png
+?? art6/gear/armour/cat/arm-cat-glove-main-wraps.png
+?? art6/gear/armour/cat/arm-cat-glove-off-gauntlet.png
+?? art6/gear/armour/cat/arm-cat-glove-off-wraps.png
+?? art6/gear/armour/cat/arm-cat-helmet-helm.png
+?? art6/gear/armour/cat/arm-cat-helmet-hood.png
+?? art6/gear/armour/cat/arm-cat-helmet-hood@cat-rogue.png
+?? art6/gear/armour/dw/arm-dw-boot-L-boot.png
+?? art6/gear/armour/dw/arm-dw-boot-L-softboot.png
+?? art6/gear/armour/dw/arm-dw-boot-R-boot.png
+?? art6/gear/armour/dw/arm-dw-boot-R-softboot.png
+?? art6/gear/armour/dw/arm-dw-chest-plate-crouch.png
+?? art6/gear/armour/dw/arm-dw-chest-plate.png
+?? art6/gear/armour/dw/arm-dw-chest-plate@dwarf-archer.png
+?? art6/gear/armour/dw/arm-dw-chest-robe-crouch.png
+?? art6/gear/armour/dw/arm-dw-chest-robe.png
+?? art6/gear/armour/dw/arm-dw-chest-vest-crouch.png
+?? art6/gear/armour/dw/arm-dw-chest-vest.png
+?? art6/gear/armour/dw/arm-dw-glove-main-gauntlet.png
+?? art6/gear/armour/dw/arm-dw-glove-main-wraps.png
+?? art6/gear/armour/dw/arm-dw-glove-off-gauntlet.png
+?? art6/gear/armour/dw/arm-dw-glove-off-wraps.png
+?? art6/gear/armour/dw/arm-dw-helmet-helm.png
+?? art6/gear/armour/dw/arm-dw-helmet-hood.png
+?? art6/gear/armour/hm/arm-hm-boot-L-boot.png
+?? art6/gear/armour/hm/arm-hm-boot-L-softboot.png
+?? art6/gear/armour/hm/arm-hm-boot-R-boot.png
+?? art6/gear/armour/hm/arm-hm-boot-R-softboot.png
+?? art6/gear/armour/hm/arm-hm-boots-boot.png
+?? art6/gear/armour/hm/arm-hm-boots-softboot.png
+?? art6/gear/armour/hm/arm-hm-chest-plate-crouch.png
+?? art6/gear/armour/hm/arm-hm-chest-plate.png
+?? art6/gear/armour/hm/arm-hm-chest-robe-crouch.png
+?? art6/gear/armour/hm/arm-hm-chest-robe.png
+?? art6/gear/armour/hm/arm-hm-chest-vest-crouch.png
+?? art6/gear/armour/hm/arm-hm-chest-vest.png
+?? art6/gear/armour/hm/arm-hm-glove-main-gauntlet.png
+?? art6/gear/armour/hm/arm-hm-glove-main-wraps.png
+?? art6/gear/armour/hm/arm-hm-glove-off-gauntlet.png
+?? art6/gear/armour/hm/arm-hm-glove-off-wraps.png
+?? art6/gear/armour/hm/arm-hm-gloves-gauntlet.png
+?? art6/gear/armour/hm/arm-hm-gloves-wraps.png
+?? art6/gear/armour/hm/arm-hm-helmet-helm.png
+?? art6/gear/armour/hm/arm-hm-helmet-hood.png
+?? art6/gear/bases/base-cat-mage.png
+?? art6/gear/bases/base-cat-rogue.png
+?? art6/gear/bases/base-cat-warrior.png
+?? art6/gear/bases/base-dwarf-archer.png
+?? art6/gear/bases/base-dwarf-rogue.png
+?? art6/gear/bases/base-dwarf-warrior.png
+?? art6/gear/bases/base-elf-archer.png
+?? art6/gear/bases/base-elf-mage.png
+?? art6/gear/bases/base-elf-rogue.png
+?? art6/gear/bases/base-elf-warrior.png
+?? art6/gear/bases/base-human-archer.png
+?? art6/gear/bases/base-human-mage.png
+?? art6/gear/bases/base-human-rogue.png
+?? art6/gear/bases/base-human-warrior.png
+?? art6/gear/held/held-axe-r90.png
+?? art6/gear/held/held-axe.png
+?? art6/gear/held/held-bow.png
+?? art6/gear/held/held-buckler.png
+?? art6/gear/held/held-dagger-r90.png
+?? art6/gear/held/held-dagger.png
+?? art6/gear/held/held-mace-r90.png
+?? art6/gear/held/held-mace.png
+?? art6/gear/held/held-staff.png
+?? art6/gear/held/held-sword-r90.png
+?? art6/gear/held/held-sword.png
+?? art6/gear/held/held-tome.png
+?? art6/gear/held/held-tower.png
+?? assets-v2/2d-polish-batch/
+?? assets-v2/2d-polish-vslice/
+?? assets-v2/camp-relight/
+?? assets-v2/intro-art-fixes/
+?? assets-v2/maze-pbr/SHA256SUMS.txt
+?? assets-v2/maze-pbr/camp_hearth_stone_albedo.png
+?? assets-v2/maze-pbr/camp_hearth_stone_normal.png
+?? assets-v2/maze-pbr/camp_hearth_stone_rme.png
+?? assets-v2/maze-pbr/door_open_threshold_albedo.png
+?? assets-v2/maze-pbr/door_open_threshold_normal.png
+?? assets-v2/maze-pbr/door_open_threshold_rme.png
+?? assets-v2/maze-pbr/door_runes_atlas.png
+?? assets-v2/maze-pbr/door_runes_atlas.webp
+?? assets-v2/maze-pbr/door_z1_albedo.png
+?? assets-v2/maze-pbr/door_z1_normal.png
+?? assets-v2/maze-pbr/door_z1_rme.png
+?? assets-v2/maze-pbr/door_z2_albedo.png
+?? assets-v2/maze-pbr/door_z2_normal.png
+?? assets-v2/maze-pbr/door_z2_rme.png
+?? assets-v2/maze-pbr/door_z3_albedo.png
+?? assets-v2/maze-pbr/door_z3_normal.png
+?? assets-v2/maze-pbr/door_z3_rme.png
+?? assets-v2/maze-pbr/door_z4_albedo.png
+?? assets-v2/maze-pbr/door_z4_normal.png
+?? assets-v2/maze-pbr/door_z4_rme.png
+?? assets-v2/maze-pbr/door_z5_albedo.png
+?? assets-v2/maze-pbr/door_z5_normal.png
+?? assets-v2/maze-pbr/door_z5_rme.png
+?? assets-v2/maze-pbr/manifest_maze_pbr.json
+?? assets-v2/maze-pbr/sa_maze_pbr_contact_sheet.png
+?? assets-v2/maze-pbr/tavern_sign_emblem.png
+?? assets-v2/maze-pbr/tavern_timber_albedo.png
+?? assets-v2/maze-pbr/tavern_timber_normal.png
+?? assets-v2/maze-pbr/tavern_timber_rme.png
+?? assets-v2/new-monsters-all15/
+?? assets-v2/new-monsters-vslice/
+?? assets-v2/portraits-3d/
+?? assets-v2/voice-casting/
+?? audit-v112/
+?? game-export/
+?? specs/

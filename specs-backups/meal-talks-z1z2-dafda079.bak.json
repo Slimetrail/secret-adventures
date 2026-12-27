@@ -1,0 +1,1367 @@
+{
+  "version": 1,
+  "brief": "t3338u",
+  "batch": "meal-t3215u-z1z2",
+  "talks": [
+    {
+      "id": "T38-after-food-z1-mira-01",
+      "slot": "after-food",
+      "place": null,
+      "room_id": null,
+      "zones": [
+        1
+      ],
+      "mix": "mira",
+      "brunn": null,
+      "visit": null,
+      "teller": null,
+      "moment": null,
+      "mealType": "boast",
+      "dish": "Berry mash",
+      "lines": [
+        [
+          "Q",
+          "happy",
+          "Berry mash! Okay, {H}, you officially know the way to my heart."
+        ],
+        [
+          "Q",
+          "laugh",
+          "Sweet, sticky, and all mine. Nobody touches the last spoonful."
+        ],
+        [
+          "Q",
+          "happy",
+          "Cook this again and I'll carry your pack. Maybe. If it's light."
+        ]
+      ],
+      "journal": null
+    },
+    {
+      "id": "T38-after-food-z1-mira-02",
+      "slot": "after-food",
+      "place": null,
+      "room_id": null,
+      "zones": [
+        1
+      ],
+      "mix": "mira",
+      "brunn": null,
+      "visit": null,
+      "teller": null,
+      "moment": null,
+      "mealType": "boast",
+      "dish": "Berry mash",
+      "lines": [
+        [
+          "Q",
+          "shock",
+          "Wait. Is that berry mash? For us? Right now?"
+        ],
+        [
+          "Q",
+          "happy",
+          "Best camp ever. I'm calling it: {Q}'s favorite, served by the best cook around."
+        ],
+        [
+          "Q",
+          "laugh",
+          "Don't let it cool. Compliments first, eating second. No, eating first!"
+        ]
+      ],
+      "journal": null
+    },
+    {
+      "id": "T38-after-food-z1-mira-03",
+      "slot": "after-food",
+      "place": null,
+      "room_id": null,
+      "zones": [
+        1
+      ],
+      "mix": "mira",
+      "brunn": null,
+      "visit": null,
+      "teller": null,
+      "moment": null,
+      "mealType": "boast",
+      "dish": "Berry mash",
+      "lines": [
+        [
+          "Q",
+          "happy",
+          "Berry mash! Okay, everybody, clear a path. This bowl has my name on it."
+        ],
+        [
+          "Q",
+          "laugh",
+          "I'd trade a whole bag of rations for one more spoonful, {H}."
+        ],
+        [
+          "Q",
+          "thinking",
+          "Whoever thought of mashing berries with honey deserves a statue. A sticky statue."
+        ]
+      ],
+      "journal": null
+    },
+    {
+      "id": "T38-after-food-z1-mira-04",
+      "slot": "after-food",
+      "place": null,
+      "room_id": null,
+      "zones": [
+        1
+      ],
+      "mix": "mira",
+      "brunn": null,
+      "visit": null,
+      "teller": null,
+      "moment": null,
+      "mealType": "boast",
+      "dish": "Berry mash",
+      "lines": [
+        [
+          "Q",
+          "laugh",
+          "Sniff sniff. That's berry mash. That's MY berry mash."
+        ],
+        [
+          "Q",
+          "happy",
+          "Sweet berries, honey, campfire crackle. What more could anyone want?"
+        ],
+        [
+          "Q",
+          "calm",
+          "Thanks, {H}. Seriously. You made this whole long walk worth it."
+        ]
+      ],
+      "journal": null
+    },
+    {
+      "id": "T38-after-food-z1-mira-05",
+      "slot": "after-food",
+      "place": null,
+      "room_id": null,
+      "zones": [
+        1
+      ],
+      "mix": "mira",
+      "brunn": null,
+      "visit": null,
+      "teller": null,
+      "moment": null,
+      "mealType": "boast",
+      "dish": "Berry mash",
+      "lines": [
+        [
+          "Q",
+          "happy",
+          "Berry mash again! You're spoiling me, {H}, and I'm letting you."
+        ],
+        [
+          "Q",
+          "laugh",
+          "Look at that color. Like treasure, except you can eat it."
+        ],
+        [
+          "Q",
+          "thinking",
+          "Okay, new rule: berry mash nights are {Q} nights. Agreed? Agreed."
+        ]
+      ],
+      "journal": null
+    },
+    {
+      "id": "T38-after-food-z1-mira-06",
+      "slot": "after-food",
+      "place": null,
+      "room_id": null,
+      "zones": [
+        1
+      ],
+      "mix": "mira",
+      "brunn": null,
+      "visit": null,
+      "teller": null,
+      "moment": null,
+      "mealType": "boast",
+      "dish": "Berry mash",
+      "lines": [
+        [
+          "Q",
+          "happy",
+          "Berry mash on the menu! Bright, sweet, and exactly what I hoped for."
+        ],
+        [
+          "Q",
+          "laugh",
+          "I take back every mean thing I ever said about camp cooking."
+        ],
+        [
+          "Q",
+          "happy",
+          "Save me the honeiest spoonful, {H}. That's the best part."
+        ]
+      ],
+      "journal": null
+    },
+    {
+      "id": "T38-after-food-z1-mira-07",
+      "slot": "after-food",
+      "place": null,
+      "room_id": null,
+      "zones": [
+        1
+      ],
+      "mix": "mira",
+      "brunn": null,
+      "visit": null,
+      "teller": null,
+      "moment": null,
+      "mealType": "boast",
+      "dish": "Berry mash",
+      "lines": [
+        [
+          "Q",
+          "laugh",
+          "Berry mash! Did you see my face? That was my happy dance face."
+        ],
+        [
+          "Q",
+          "happy",
+          "Honey and berries, sweet and bright. This is the good stuff."
+        ],
+        [
+          "Q",
+          "laugh",
+          "You're the best, {H}. Don't tell anyone I said that. Okay, tell everyone."
+        ]
+      ],
+      "journal": null
+    },
+    {
+      "id": "T38-after-food-z1-mira-08",
+      "slot": "after-food",
+      "place": null,
+      "room_id": null,
+      "zones": [
+        1
+      ],
+      "mix": "mira",
+      "brunn": null,
+      "visit": null,
+      "teller": null,
+      "moment": null,
+      "mealType": "boast",
+      "dish": "Berry mash",
+      "lines": [
+        [
+          "Q",
+          "shock",
+          "Berry mash! With the honey swirled all the way through!"
+        ],
+        [
+          "Q",
+          "happy",
+          "Sweet, simple, perfect. I'd eat this every night."
+        ],
+        [
+          "Q",
+          "laugh",
+          "Is there more in the pot? Please say there's more in the pot."
+        ]
+      ],
+      "journal": null
+    },
+    {
+      "id": "T38-after-food-z1-mira-09",
+      "slot": "after-food",
+      "place": null,
+      "room_id": null,
+      "zones": [
+        1
+      ],
+      "mix": "mira",
+      "brunn": null,
+      "visit": null,
+      "teller": null,
+      "moment": null,
+      "mealType": "boast",
+      "dish": "Berry mash",
+      "lines": [
+        [
+          "Q",
+          "happy",
+          "Is that berry mash? Somebody pinch me. Gently."
+        ],
+        [
+          "Q",
+          "laugh",
+          "Sweet berries, honey, and a whole bowl of it. I'm in heaven."
+        ],
+        [
+          "Q",
+          "happy",
+          "Next time I'll help pick the berries. Promise. Probably."
+        ]
+      ],
+      "journal": null
+    },
+    {
+      "id": "T38-after-food-z1-mira-10",
+      "slot": "after-food",
+      "place": null,
+      "room_id": null,
+      "zones": [
+        1
+      ],
+      "mix": "mira",
+      "brunn": null,
+      "visit": null,
+      "teller": null,
+      "moment": null,
+      "mealType": "boast",
+      "dish": "Berry mash",
+      "lines": [
+        [
+          "Q",
+          "happy",
+          "Berry mash and a warm fire! Purple, glossy, and amazing."
+        ],
+        [
+          "Q",
+          "laugh",
+          "Okay, berries, you win this round. Tasty little things."
+        ],
+        [
+          "Q",
+          "happy",
+          "Good pick, {H}. I'll remember this the next time I complain."
+        ]
+      ],
+      "journal": null
+    },
+    {
+      "id": "T38-after-food-z1-mira-11",
+      "slot": "after-food",
+      "place": null,
+      "room_id": null,
+      "zones": [
+        1
+      ],
+      "mix": "mira",
+      "brunn": null,
+      "visit": null,
+      "teller": null,
+      "moment": null,
+      "mealType": "complaint",
+      "dish": "Herb broth",
+      "lines": [
+        [
+          "Q",
+          "tired",
+          "Herb broth. Again. It's just warm water with leaves in it, {H}."
+        ],
+        [
+          "Q",
+          "angry",
+          "Where's the good stuff? Where's the berries? Where's the honey?"
+        ],
+        [
+          "Q",
+          "tired",
+          "Fine, I'll drink it. But I'm sighing the whole time."
+        ]
+      ],
+      "journal": null
+    },
+    {
+      "id": "T38-after-food-z1-mira-12",
+      "slot": "after-food",
+      "place": null,
+      "room_id": null,
+      "zones": [
+        1
+      ],
+      "mix": "mira",
+      "brunn": null,
+      "visit": null,
+      "teller": null,
+      "moment": null,
+      "mealType": "complaint",
+      "dish": "Mushroom skewer",
+      "lines": [
+        [
+          "Q",
+          "tired",
+          "Mushroom skewer? Ugh. So... squishy."
+        ],
+        [
+          "Q",
+          "sad",
+          "I know mushrooms are good for us. I still don't have to like mushrooms."
+        ],
+        [
+          "Q",
+          "angry",
+          "Next time, can we cook literally anything with honey in it?"
+        ]
+      ],
+      "journal": null
+    },
+    {
+      "id": "T38-after-food-z1-mira-13",
+      "slot": "after-food",
+      "place": null,
+      "room_id": null,
+      "zones": [
+        1
+      ],
+      "mix": "mira",
+      "brunn": null,
+      "visit": null,
+      "teller": null,
+      "moment": null,
+      "mealType": "complaint",
+      "dish": "Herb broth",
+      "lines": [
+        [
+          "Q",
+          "angry",
+          "Who decided herb broth counts as dinner? I'd like a word."
+        ],
+        [
+          "Q",
+          "sad",
+          "It tastes like licking a damp bush. A very polite damp bush."
+        ],
+        [
+          "Q",
+          "tired",
+          "Okay, okay. I'll finish it. Don't look so hopeful, {H}."
+        ]
+      ],
+      "journal": null
+    },
+    {
+      "id": "T38-after-food-z1-mira-14",
+      "slot": "after-food",
+      "place": null,
+      "room_id": null,
+      "zones": [
+        1
+      ],
+      "mix": "mira",
+      "brunn": null,
+      "visit": null,
+      "teller": null,
+      "moment": null,
+      "mealType": "complaint",
+      "dish": "Ration",
+      "lines": [
+        [
+          "Q",
+          "tired",
+          "Rations again. Dry, crumbly, and sad. So sad, {H}."
+        ],
+        [
+          "Q",
+          "angry",
+          "We have a cooking pot! We have berries! Why are we chewing bricks?"
+        ],
+        [
+          "Q",
+          "tired",
+          "My jaw is tired. My soul is tired. Everything's tired."
+        ]
+      ],
+      "journal": null
+    },
+    {
+      "id": "T38-after-food-z1-mira-15",
+      "slot": "after-food",
+      "place": null,
+      "room_id": null,
+      "zones": [
+        1
+      ],
+      "mix": "mira",
+      "brunn": null,
+      "visit": null,
+      "teller": null,
+      "moment": null,
+      "mealType": "complaint",
+      "dish": "Mushroom skewer",
+      "lines": [
+        [
+          "Q",
+          "sad",
+          "Mushroom skewer. It's fine. It's just... squishy."
+        ],
+        [
+          "Q",
+          "tired",
+          "I'd rather have something sweet. Something with berries and honey."
+        ],
+        [
+          "Q",
+          "calm",
+          "Still, thanks for cooking, {H}. I'll eat it. Slowly."
+        ]
+      ],
+      "journal": null
+    },
+    {
+      "id": "T38-after-food-z1-mira-16",
+      "slot": "after-food",
+      "place": null,
+      "room_id": null,
+      "zones": [
+        1
+      ],
+      "mix": "mira",
+      "brunn": null,
+      "visit": null,
+      "teller": null,
+      "moment": null,
+      "mealType": "complaint",
+      "dish": "Herb broth",
+      "lines": [
+        [
+          "Q",
+          "shock",
+          "Herb broth? That's the surprise? Really?"
+        ],
+        [
+          "Q",
+          "angry",
+          "I got my hopes up for berry mash and got leaf water instead."
+        ],
+        [
+          "Q",
+          "tired",
+          "It's healthy. I know. Let me be dramatic about it."
+        ]
+      ],
+      "journal": null
+    },
+    {
+      "id": "T38-after-food-z1-mira-17",
+      "slot": "after-food",
+      "place": null,
+      "room_id": null,
+      "zones": [
+        1
+      ],
+      "mix": "mira",
+      "brunn": null,
+      "visit": null,
+      "teller": null,
+      "moment": null,
+      "mealType": "complaint",
+      "dish": "Mushroom skewer",
+      "lines": [
+        [
+          "Q",
+          "tired",
+          "Another mushroom skewer. The mushrooms are winning, {H}."
+        ],
+        [
+          "Q",
+          "sad",
+          "Every bite is a little squishy disappointment."
+        ],
+        [
+          "Q",
+          "angry",
+          "Tomorrow I pick dinner. And tomorrow is berry mash."
+        ]
+      ],
+      "journal": null
+    },
+    {
+      "id": "T38-after-food-z1-mira-18",
+      "slot": "after-food",
+      "place": null,
+      "room_id": null,
+      "zones": [
+        1
+      ],
+      "mix": "mira",
+      "brunn": null,
+      "visit": null,
+      "teller": null,
+      "moment": null,
+      "mealType": "complaint",
+      "dish": "Ration",
+      "lines": [
+        [
+          "Q",
+          "angry",
+          "Rations? We walked all day for rations?"
+        ],
+        [
+          "Q",
+          "sad",
+          "Crunchy in the wrong way. Like eating a dry stick."
+        ],
+        [
+          "Q",
+          "tired",
+          "Can we at least toast one over the fire? Please?"
+        ]
+      ],
+      "journal": null
+    },
+    {
+      "id": "T38-after-food-z1-mira-19",
+      "slot": "after-food",
+      "place": null,
+      "room_id": null,
+      "zones": [
+        1
+      ],
+      "mix": "mira",
+      "brunn": null,
+      "visit": null,
+      "teller": null,
+      "moment": null,
+      "mealType": "complaint",
+      "dish": "Herb broth",
+      "lines": [
+        [
+          "Q",
+          "sad",
+          "Herb broth. My bowl looks like a sad little pond."
+        ],
+        [
+          "Q",
+          "tired",
+          "I'd trade it for toasted bread in a heartbeat. Two heartbeats."
+        ],
+        [
+          "Q",
+          "calm",
+          "Okay. Down it goes. See, {H}? I'm being brave."
+        ]
+      ],
+      "journal": null
+    },
+    {
+      "id": "T38-after-food-z1-mira-20",
+      "slot": "after-food",
+      "place": null,
+      "room_id": null,
+      "zones": [
+        1
+      ],
+      "mix": "mira",
+      "brunn": null,
+      "visit": null,
+      "teller": null,
+      "moment": null,
+      "mealType": "complaint",
+      "dish": "Ration",
+      "lines": [
+        [
+          "Q",
+          "tired",
+          "Rations again? It's good for the road, just not for my mood."
+        ],
+        [
+          "Q",
+          "sad",
+          "Where's the sweetness? Where's the honey? I want honey."
+        ],
+        [
+          "Q",
+          "calm",
+          "Fine. Next meal's mine to pick, deal, {H}?"
+        ]
+      ],
+      "journal": null
+    },
+    {
+      "id": "T38-after-food-z2-mira-01",
+      "slot": "after-food",
+      "place": null,
+      "room_id": null,
+      "zones": [
+        2
+      ],
+      "mix": "mira",
+      "brunn": null,
+      "visit": null,
+      "teller": null,
+      "moment": null,
+      "mealType": "boast",
+      "dish": "Berry mash",
+      "lines": [
+        [
+          "Q",
+          "happy",
+          "Berry mash! After all those creepy halls, this is the best thing ever."
+        ],
+        [
+          "Q",
+          "laugh",
+          "Sweet, sticky, perfect. I'm licking the bowl. Don't judge me, {H}."
+        ],
+        [
+          "Q",
+          "calm",
+          "Whoever packed those berries, thank you. Whoever did the cooking, extra thank you."
+        ]
+      ],
+      "journal": null
+    },
+    {
+      "id": "T38-after-food-z2-mira-02",
+      "slot": "after-food",
+      "place": null,
+      "room_id": null,
+      "zones": [
+        2
+      ],
+      "mix": "mira",
+      "brunn": null,
+      "visit": null,
+      "teller": null,
+      "moment": null,
+      "mealType": "boast",
+      "dish": "Spiced porridge",
+      "lines": [
+        [
+          "Q",
+          "happy",
+          "Spiced porridge! Warm, sweet, and a little bit fancy."
+        ],
+        [
+          "Q",
+          "laugh",
+          "Okay, oats, I underestimated you. You're delicious."
+        ],
+        [
+          "Q",
+          "happy",
+          "Can we have this every camp from now on, {H}? Asking nicely."
+        ]
+      ],
+      "journal": null
+    },
+    {
+      "id": "T38-after-food-z2-mira-03",
+      "slot": "after-food",
+      "place": null,
+      "room_id": null,
+      "zones": [
+        2
+      ],
+      "mix": "mira",
+      "brunn": null,
+      "visit": null,
+      "teller": null,
+      "moment": null,
+      "mealType": "boast",
+      "dish": "Hunter's jerky",
+      "lines": [
+        [
+          "Q",
+          "shock",
+          "Hunter's jerky! Here? After everything we fought today?"
+        ],
+        [
+          "Q",
+          "happy",
+          "Salty, chewy, and it keeps me going for ages. Exactly what I needed."
+        ],
+        [
+          "Q",
+          "laugh",
+          "I'm saving the last strip. No, I'm eating the last strip."
+        ]
+      ],
+      "journal": null
+    },
+    {
+      "id": "T38-after-food-z2-mira-04",
+      "slot": "after-food",
+      "place": null,
+      "room_id": null,
+      "zones": [
+        2
+      ],
+      "mix": "mira",
+      "brunn": null,
+      "visit": null,
+      "teller": null,
+      "moment": null,
+      "mealType": "boast",
+      "dish": "Berry mash",
+      "lines": [
+        [
+          "Q",
+          "laugh",
+          "Berry mash! Look at me, I'm grinning like a fool."
+        ],
+        [
+          "Q",
+          "happy",
+          "Honey and berries, my favorite. You remembered, {H}!"
+        ],
+        [
+          "Q",
+          "laugh",
+          "Best dinner. Best camp. Best cook. That's the review."
+        ]
+      ],
+      "journal": null
+    },
+    {
+      "id": "T38-after-food-z2-mira-05",
+      "slot": "after-food",
+      "place": null,
+      "room_id": null,
+      "zones": [
+        2
+      ],
+      "mix": "mira",
+      "brunn": null,
+      "visit": null,
+      "teller": null,
+      "moment": null,
+      "mealType": "boast",
+      "dish": "Spiced porridge",
+      "lines": [
+        [
+          "Q",
+          "happy",
+          "Spiced porridge! Warm and cozy, like a hug in a bowl."
+        ],
+        [
+          "Q",
+          "laugh",
+          "Okay, oats can be amazing. A little spice makes everything better."
+        ],
+        [
+          "Q",
+          "calm",
+          "Spoon, sigh, smile. That's my whole plan tonight, {H}."
+        ]
+      ],
+      "journal": null
+    },
+    {
+      "id": "T38-after-food-z2-mira-06",
+      "slot": "after-food",
+      "place": null,
+      "room_id": null,
+      "zones": [
+        2
+      ],
+      "mix": "mira",
+      "brunn": null,
+      "visit": null,
+      "teller": null,
+      "moment": null,
+      "mealType": "boast",
+      "dish": "Berry mash",
+      "lines": [
+        [
+          "Q",
+          "shock",
+          "Is that berry mash? My favorite? No way!"
+        ],
+        [
+          "Q",
+          "happy",
+          "I'm so happy I could bounce off the cave walls."
+        ],
+        [
+          "Q",
+          "laugh",
+          "Save some for later? Ha. No. Eating it all now."
+        ]
+      ],
+      "journal": null
+    },
+    {
+      "id": "T38-after-food-z2-mira-07",
+      "slot": "after-food",
+      "place": null,
+      "room_id": null,
+      "zones": [
+        2
+      ],
+      "mix": "mira",
+      "brunn": null,
+      "visit": null,
+      "teller": null,
+      "moment": null,
+      "mealType": "boast",
+      "dish": "Spiced porridge",
+      "lines": [
+        [
+          "Q",
+          "happy",
+          "Spiced porridge! It smells like spice and comfort."
+        ],
+        [
+          "Q",
+          "laugh",
+          "Warm oats, sweet milk, a little spice. I'm converted."
+        ],
+        [
+          "Q",
+          "happy",
+          "Good call, {H}. This hits the spot after a long march."
+        ]
+      ],
+      "journal": null
+    },
+    {
+      "id": "T38-after-food-z2-mira-08",
+      "slot": "after-food",
+      "place": null,
+      "room_id": null,
+      "zones": [
+        2
+      ],
+      "mix": "mira",
+      "brunn": null,
+      "visit": null,
+      "teller": null,
+      "moment": null,
+      "mealType": "boast",
+      "dish": "Hunter's jerky",
+      "lines": [
+        [
+          "Q",
+          "happy",
+          "Hunter's jerky! Peppery, smoky, perfect for the road."
+        ],
+        [
+          "Q",
+          "laugh",
+          "I'd fight a goblin for another strip. A small goblin."
+        ],
+        [
+          "Q",
+          "happy",
+          "Thanks, {H}. Jerky like this makes a rough day feel easy."
+        ]
+      ],
+      "journal": null
+    },
+    {
+      "id": "T38-after-food-z2-mira-09",
+      "slot": "after-food",
+      "place": null,
+      "room_id": null,
+      "zones": [
+        2
+      ],
+      "mix": "mira",
+      "brunn": null,
+      "visit": null,
+      "teller": null,
+      "moment": null,
+      "mealType": "boast",
+      "dish": "Spiced porridge",
+      "lines": [
+        [
+          "Q",
+          "happy",
+          "Spiced porridge, steaming hot! Okay, that's pretty great."
+        ],
+        [
+          "Q",
+          "laugh",
+          "Look at that creamy swirl of oats. Beautiful. Delicious."
+        ],
+        [
+          "Q",
+          "happy",
+          "I'll take a second bowl if nobody else wants one, {H}."
+        ]
+      ],
+      "journal": null
+    },
+    {
+      "id": "T38-after-food-z2-mira-10",
+      "slot": "after-food",
+      "place": null,
+      "room_id": null,
+      "zones": [
+        2
+      ],
+      "mix": "mira",
+      "brunn": null,
+      "visit": null,
+      "teller": null,
+      "moment": null,
+      "mealType": "boast",
+      "dish": "Berry mash",
+      "lines": [
+        [
+          "Q",
+          "happy",
+          "Berry mash! Finally, something sweet and bright down here."
+        ],
+        [
+          "Q",
+          "laugh",
+          "My favorite food in my favorite bowl. Well, any bowl."
+        ],
+        [
+          "Q",
+          "happy",
+          "You're officially my favorite cook, {H}. For tonight, anyway."
+        ]
+      ],
+      "journal": null
+    },
+    {
+      "id": "T38-after-food-z2-mira-11",
+      "slot": "after-food",
+      "place": null,
+      "room_id": null,
+      "zones": [
+        2
+      ],
+      "mix": "mira",
+      "brunn": null,
+      "visit": null,
+      "teller": null,
+      "moment": null,
+      "mealType": "complaint",
+      "dish": "Toasted bread",
+      "lines": [
+        [
+          "Q",
+          "tired",
+          "Toasted bread. It's fine, but it's just bread, {H}."
+        ],
+        [
+          "Q",
+          "angry",
+          "Where's the berry mash? Where's the jerky? Where's the good stuff?"
+        ],
+        [
+          "Q",
+          "tired",
+          "I wanted something that keeps me going. Something with a real kick."
+        ]
+      ],
+      "journal": null
+    },
+    {
+      "id": "T38-after-food-z2-mira-12",
+      "slot": "after-food",
+      "place": null,
+      "room_id": null,
+      "zones": [
+        2
+      ],
+      "mix": "mira",
+      "brunn": null,
+      "visit": null,
+      "teller": null,
+      "moment": null,
+      "mealType": "complaint",
+      "dish": "Herb broth",
+      "lines": [
+        [
+          "Q",
+          "sad",
+          "Herb broth again. Still tastes like a damp bush."
+        ],
+        [
+          "Q",
+          "angry",
+          "We've gone deeper and the soup hasn't improved at all."
+        ],
+        [
+          "Q",
+          "tired",
+          "Fine. I'll drink it. Slowly. With complaints."
+        ]
+      ],
+      "journal": null
+    },
+    {
+      "id": "T38-after-food-z2-mira-13",
+      "slot": "after-food",
+      "place": null,
+      "room_id": null,
+      "zones": [
+        2
+      ],
+      "mix": "mira",
+      "brunn": null,
+      "visit": null,
+      "teller": null,
+      "moment": null,
+      "mealType": "complaint",
+      "dish": "Root stew",
+      "lines": [
+        [
+          "Q",
+          "tired",
+          "Root stew. Just roots. In water. With salt."
+        ],
+        [
+          "Q",
+          "sad",
+          "Where's the fun? Where's the sweetness? Where's the honey?"
+        ],
+        [
+          "Q",
+          "angry",
+          "Next camp, I pick the menu, {H}. Deal?"
+        ]
+      ],
+      "journal": null
+    },
+    {
+      "id": "T38-after-food-z2-mira-14",
+      "slot": "after-food",
+      "place": null,
+      "room_id": null,
+      "zones": [
+        2
+      ],
+      "mix": "mira",
+      "brunn": null,
+      "visit": null,
+      "teller": null,
+      "moment": null,
+      "mealType": "complaint",
+      "dish": "Fish pie",
+      "lines": [
+        [
+          "Q",
+          "sad",
+          "Fish pie. It smells like the river. A muddy river."
+        ],
+        [
+          "Q",
+          "tired",
+          "I know it's filling. I still don't want it."
+        ],
+        [
+          "Q",
+          "angry",
+          "Can we trade this for berry mash? Anyone? {H}?"
+        ]
+      ],
+      "journal": null
+    },
+    {
+      "id": "T38-after-food-z2-mira-15",
+      "slot": "after-food",
+      "place": null,
+      "room_id": null,
+      "zones": [
+        2
+      ],
+      "mix": "mira",
+      "brunn": null,
+      "visit": null,
+      "teller": null,
+      "moment": null,
+      "mealType": "complaint",
+      "dish": "Sage tea",
+      "lines": [
+        [
+          "Q",
+          "angry",
+          "Sage tea again? My tongue filed a complaint."
+        ],
+        [
+          "Q",
+          "tired",
+          "It's so herby I can taste the garden it came from."
+        ],
+        [
+          "Q",
+          "sad",
+          "Please tell me there's spiced porridge for after, {H}."
+        ]
+      ],
+      "journal": null
+    },
+    {
+      "id": "T38-after-food-z2-mira-16",
+      "slot": "after-food",
+      "place": null,
+      "room_id": null,
+      "zones": [
+        2
+      ],
+      "mix": "mira",
+      "brunn": null,
+      "visit": null,
+      "teller": null,
+      "moment": null,
+      "mealType": "complaint",
+      "dish": "Root stew",
+      "lines": [
+        [
+          "Q",
+          "tired",
+          "Root stew. It's just roots in water, and I'm so bored of roots."
+        ],
+        [
+          "Q",
+          "sad",
+          "It's bland. So bland. Where's the honey?"
+        ],
+        [
+          "Q",
+          "calm",
+          "Berry mash next time? Please, {H}?"
+        ]
+      ],
+      "journal": null
+    },
+    {
+      "id": "T38-after-food-z2-mira-17",
+      "slot": "after-food",
+      "place": null,
+      "room_id": null,
+      "zones": [
+        2
+      ],
+      "mix": "mira",
+      "brunn": null,
+      "visit": null,
+      "teller": null,
+      "moment": null,
+      "mealType": "complaint",
+      "dish": "Root stew",
+      "lines": [
+        [
+          "Q",
+          "sad",
+          "Root stew again. The roots are winning, {H}."
+        ],
+        [
+          "Q",
+          "tired",
+          "Every spoonful is brown and boring."
+        ],
+        [
+          "Q",
+          "angry",
+          "I'd rather have porridge. Or mash. Or toast. Anything else."
+        ]
+      ],
+      "journal": null
+    },
+    {
+      "id": "T38-after-food-z2-mira-18",
+      "slot": "after-food",
+      "place": null,
+      "room_id": null,
+      "zones": [
+        2
+      ],
+      "mix": "mira",
+      "brunn": null,
+      "visit": null,
+      "teller": null,
+      "moment": null,
+      "mealType": "complaint",
+      "dish": "Ration",
+      "lines": [
+        [
+          "Q",
+          "angry",
+          "Rations? After all that walking? Rations?"
+        ],
+        [
+          "Q",
+          "sad",
+          "Dry, crumbly, joyless. Like eating a cracker made of sadness."
+        ],
+        [
+          "Q",
+          "tired",
+          "We've got ingredients. Let's cook something real next time."
+        ]
+      ],
+      "journal": null
+    },
+    {
+      "id": "T38-after-food-z2-mira-19",
+      "slot": "after-food",
+      "place": null,
+      "room_id": null,
+      "zones": [
+        2
+      ],
+      "mix": "mira",
+      "brunn": null,
+      "visit": null,
+      "teller": null,
+      "moment": null,
+      "mealType": "complaint",
+      "dish": "Fish pie",
+      "lines": [
+        [
+          "Q",
+          "tired",
+          "Fish pie. It's okay. It's just okay."
+        ],
+        [
+          "Q",
+          "sad",
+          "I'd trade it for berry mash without thinking twice."
+        ],
+        [
+          "Q",
+          "calm",
+          "Okay, okay. Fork stays in my hand till the plate's clean, {H}."
+        ]
+      ],
+      "journal": null
+    },
+    {
+      "id": "T38-after-food-z2-mira-20",
+      "slot": "after-food",
+      "place": null,
+      "room_id": null,
+      "zones": [
+        2
+      ],
+      "mix": "mira",
+      "brunn": null,
+      "visit": null,
+      "teller": null,
+      "moment": null,
+      "mealType": "complaint",
+      "dish": "Herb broth",
+      "lines": [
+        [
+          "Q",
+          "shock",
+          "Herb broth? That's dinner? Again?"
+        ],
+        [
+          "Q",
+          "angry",
+          "I was promised adventure. Nobody said anything about leaf soup."
+        ],
+        [
+          "Q",
+          "tired",
+          "Okay. Drinking it. Complaining the whole time."
+        ]
+      ],
+      "journal": null
+    }
+  ]
+}

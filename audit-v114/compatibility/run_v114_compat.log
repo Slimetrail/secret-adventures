@@ -1,0 +1,45 @@
+01_title: shown=5 clipped=0 overlaps=0 brokenImgs=0 imgs=1 state={'ui': None, 'story': False, 'pos': {'x': 0, 'y': 64, 'f': 0, 'zone': 1}, 'party': None}
+02a_creation_initial: shown=20 clipped=0 overlaps=2 brokenImgs=0 imgs=2 state={'ui': 'create', 'story': False, 'pos': {'x': 0, 'y': 64, 'f': 0, 'zone': 1}, 'party': None}
+02b_creation_scrolled: shown=20 clipped=0 overlaps=2 brokenImgs=0 imgs=2 state={'ui': 'create', 'story': False, 'pos': {'x': 0, 'y': 64, 'f': 0, 'zone': 1}, 'party': None}
+02d_creation_bottom: shown=27 clipped=1 overlaps=0 brokenImgs=0 imgs=1 state={'ui': 'create', 'story': False, 'pos': {'x': 0, 'y': 64, 'f': 0, 'zone': 1}, 'party': None}
+02_intro: shown=2 clipped=0 overlaps=0 brokenImgs=0 imgs=1 state={'ui': None, 'story': True, 'pos': {'x': 0, 'y': 64, 'f': 0, 'zone': 1}, 'party': ['Hero']}
+intro advanced with 22 taps; storyOpen=False
+02c_cave_tap_to_begin: shown=1 clipped=0 overlaps=0 brokenImgs=0 imgs=3 state={'ui': None, 'story': False, 'pos': {'x': 0, 'y': 64, 'f': 0, 'zone': 1}, 'party': ['Hero']}
+03a_maze_entrance: shown=13 clipped=0 overlaps=0 brokenImgs=0 imgs=1 state={'ui': None, 'story': False, 'pos': {'x': 0, 'y': 46, 'f': 0, 'zone': 1}, 'party': ['Hero']}
+03_maze_camp: shown=14 clipped=0 overlaps=0 brokenImgs=0 imgs=1 state={'ui': None, 'story': False, 'pos': {'x': 0, 'y': 45, 'f': 2, 'zone': 1}, 'party': ['Hero']}
+04a_camp_screen: shown=8 clipped=0 overlaps=0 brokenImgs=0 imgs=1 state={'ui': 'camp', 'story': False, 'pos': {'x': 0, 'y': 45, 'f': 2, 'zone': 1}, 'party': ['Hero']}
+04_dialogue: shown=14 clipped=0 overlaps=0 brokenImgs=0 imgs=1 state={'ui': None, 'story': False, 'pos': {'x': 14, 'y': 49, 'f': 0, 'zone': 1}, 'party': ['Hero', 'Mira']}
+tavern 0: story taps 0, ui=None, party=["Hero","Mira"]
+tavern screen ui=tavern
+07_tavern_shop: shown=2 clipped=0 overlaps=0 brokenImgs=0 imgs=2 state={'ui': 'tavern', 'story': True, 'pos': {'x': 14, 'y': 49, 'f': 0, 'zone': 1}, 'party': ['Hero', 'Mira']}
+shop open via: Shop; ui=buy
+07b_shop: shown=10 clipped=0 overlaps=0 brokenImgs=0 imgs=2 state={'ui': 'buy', 'story': True, 'pos': {'x': 14, 'y': 49, 'f': 0, 'zone': 1}, 'party': ['Hero', 'Mira']}
+tavern 1: story taps 17, ui=None, party=["Hero","Mira","Sorrel"]
+tavern 2: story taps 6, ui=tavern, party=["Hero","Mira","Sorrel"]
+tavern 3: story taps 2, ui=None, party=["Hero","Mira","Sorrel","Brunn"]
+party after taverns: ["Hero","Mira","Sorrel","Brunn"]
+party screen ui=party
+06a_party: shown=13 clipped=0 overlaps=0 brokenImgs=0 imgs=5 state={'ui': 'party', 'story': False, 'pos': {'x': 0, 'y': 50, 'f': 0, 'zone': 1}, 'party': ['Hero', 'Mira', 'Sorrel', 'Brunn']}
+gear via None; ui=equip
+06_inventory_gear: shown=25 clipped=0 overlaps=0 brokenImgs=0 imgs=5 state={'ui': 'equip', 'story': False, 'pos': {'x': 0, 'y': 50, 'f': 0, 'zone': 1}, 'party': ['Hero', 'Mira', 'Sorrel', 'Brunn']}
+fight ui=fight fight=True
+05_combat: shown=5 clipped=0 overlaps=0 brokenImgs=0 imgs=1 state={'ui': 'fight', 'story': False, 'pos': {'x': 0, 'y': 50, 'f': 0, 'zone': 1}, 'party': ['Hero', 'Mira', 'Sorrel', 'Brunn']}
+{
+ "console_errors": [],
+ "page_errors": [],
+ "http_4xx_5xx": [],
+ "failed_requests": [],
+ "canvas2d_warnings": [],
+ "console_warnings_all": [
+  "The resource http://127.0.0.1:54297/art6/treasure-room.webp was preloaded using link preload but not used within a few seconds from the window's load event. Please make sure it has an appropriate `as` value and it is preloaded intentionally.",
+  "The resource http://127.0.0.1:54297/art6/treasure-room.webp was preloaded using link preload but not used within a few seconds from the window's load event. Please make sure it has an appropriate `as` value and it is preloaded intentionally.",
+  "The resource http://127.0.0.1:54297/art6/treasure-room.webp was preloaded using link preload but not used within a few seconds from the window's load event. Please make sure it has an appropriate `as` value and it is preloaded intentionally.",
+  "The resource http://127.0.0.1:54297/art6/treasure-room.webp was preloaded using link preload but not used within a few seconds from the window's load event. Please make sure it has an appropriate `as` value and it is preloaded intentionally.",
+  "The resource http://127.0.0.1:54297/art6/treasure-room.webp was preloaded using link preload but not used within a few seconds from the window's load event. Please make sure it has an appropriate `as` value and it is preloaded intentionally.",
+  "The resource http://127.0.0.1:54297/art6/treasure-room.webp was preloaded using link preload but not used within a few seconds from the window's load event. Please make sure it has an appropriate `as` value and it is preloaded intentionally.",
+  "The resource http://127.0.0.1:54297/art6/treasure-room.webp was preloaded using link preload but not used within a few seconds from the window's load event. Please make sure it has an appropriate `as` value and it is preloaded intentionally.",
+  "The resource http://127.0.0.1:54297/art6/treasure-room.webp was preloaded using link preload but not used within a few seconds from the window's load event. Please make sure it has an appropriate `as` value and it is preloaded intentionally.",
+  "The resource http://127.0.0.1:54297/art6/treasure-room.webp was preloaded using link preload but not used within a few seconds from the window's load event. Please make sure it has an appropriate `as` value and it is preloaded intentionally.",
+  "The resource http://127.0.0.1:54297/art6/treasure-room.webp was preloaded using link preload but not used within a few seconds from the window's load event. Please make sure it has an appropriate `as` value and it is preloaded intentionally.",
+  "The resource http://127.0.0.1:54297/art6/treasure-room.webp was preloaded using link preload but not used within a few seconds from the window's load event. Please make sure it has an appropriate `as` value and it is preloaded intentionally.",
+  "The resource http://127.0.0.1:54297/art6/treasure-room.webp was preloaded using link preload but not used within a few seconds from the w

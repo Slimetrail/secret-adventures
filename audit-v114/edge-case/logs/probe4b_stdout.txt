@@ -1,0 +1,66 @@
+{
+ "loaded": {
+  "state": {
+   "x": 46,
+   "y": 47,
+   "f": 0,
+   "zone": 4
+  },
+  "party": [
+   "Tess",
+   "Mira",
+   "Sorrel"
+  ]
+ },
+ "camp_ui": "camp",
+ "first_line": null,
+ "rounds_opened": 0,
+ "spam_taps": 0,
+ "paced_taps": 0,
+ "stuck_rounds": [],
+ "distinct_line_states": 0,
+ "after_churn": {
+  "ui": null,
+  "story": false,
+  "boxes": 0
+ },
+ "save_invalid_json": [],
+ "saved_story_seen": {
+  "opening": 1,
+  "c8": 1
+ },
+ "slots_written": [
+  "sota.party.slot0"
+ ],
+ "active": "0",
+ "after_reload": {
+  "state": {
+   "x": 46,
+   "y": 47,
+   "f": 0,
+   "zone": 4
+  },
+  "party": [
+   "Tess",
+   "Mira",
+   "Sorrel"
+  ],
+  "story": false,
+  "seen": [
+   "opening",
+   "c8"
+  ]
+ },
+ "turn_responsive": [
+  0,
+  1
+ ],
+ "mon": {
+  "console_errors": [],
+  "pageerrors": [],
+  "http_ge_400": [],
+  "requestfailed": []
+ }
+}
+[{"round": 0, "opened": false, "spam": 0, "paced": 0, "still_open": false, "boxes": 0, "ui": "save-picker", "seen_count": 2, "seen": ["opening", "c8"]}, {"round": 1, "opened": false, "spam": 0, "paced": 0, "still_open": false, "boxes": 0, "ui": "save-picker", "seen_count": 2, "seen": ["opening", "c8"]}, {"round": 2, "opened": false, "spam": 0, "paced": 0, "still_open": false, "boxes": 0, "ui": "save-picker", "seen_count": 2, "seen": ["opening", "c8"]}, {"round": 3, "opened": false, "spam": 0, "paced": 0, "still_open": false, "boxes": 0, "ui": "save-picker", "seen_count": 2, "seen": ["opening", "c8"]}, {"round": 4, "opened": false, "spam": 0, "paced": 0, "still_open": false, "boxes": 0, "ui": "save-picker", "seen_count": 2, "seen": ["opening", "c8"]}, {"round": 5, "opened": false, "spam": 0, "paced": 0, "still_open": false, "boxes": 0, "ui": "save-picker", "seen_count": 2, "seen": ["opening", "c8"]}, {"round": 6, "opened": false, "spam": 0, "paced": 0, "still_open": false, "boxes": 0, "ui": "save-picker", "seen_count": 2, "seen": ["opening", "c8"]}, {"round": 7, "opened": false, "spam": 0, "paced": 0, "still_open": false, "boxes": 0, "ui": "save-picker", "seen_count": 2, "seen": ["opening", "c8"]}, {"round": 8, "opened": false, "spam": 0, "paced": 0, "still_open": false, "boxes": 0, "ui": "save-picker", "seen_count": 2, "seen": ["opening", "c8"]}, {"round": 9, "opened": false, "spam": 0, "paced": 0, "still_open": false, "boxes": 0, "ui": "save-picker", "seen_count": 2, "seen": ["opening", "c8"]}]
+exit 0

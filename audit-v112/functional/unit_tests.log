@@ -1,0 +1,77 @@
+===== node --test tests/shop_trim_t2793u_test.js  (2026-12-18 23:05:28 EST)
+✔ shop stock and Craft list: no plain lockpick or rope; special gear, tents and tiered shop gear stay; worn gear off the shelves (19.878043ms)
+✔ old save holding plain lockpick and rope loads, and they can be sold (15.210972ms)
+✔ VER 109 pins: econ v21, party v45; wait text and locked files unchanged (0.618642ms)
+ℹ tests 3
+ℹ suites 0
+ℹ pass 3
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 90.058311
+exit_code=0
+===== node --test tests/t2645u_looks_test.js  (2026-12-18 23:05:28 EST)
+✔ VER 100, party.js?v=50 and item-icons.js?v=4 pinned; the offline cache lists nothing from art6/gear (1.118534ms)
+✔ per-piece layering and the gearImg repaint path are gone; nothing in party.js points at art6/gear or arm-* files (1.222626ms)
+✔ the looks come from the p- fight sprites: heroArt uses spr(heroKey(c)) and every hero draw site uses heroArt (11.029139ms)
+✔ look = chest material: robe/cloth, vest/leather, plate/metal for every chest item; no chest = cloth (5.649612ms)
+✔ non-chest pieces never change the look (5.090526ms)
+✔ an explicit item mat/material field wins; odd values fall back to armour class then name (5.490035ms)
+✔ palette swap on the real p- sprites: cloth unchanged; skin, face, hair and weapon boxes unchanged; only listed outfit colours move; alpha untouched (101.059467ms)
+✔ leather lands on browns and metal on steel greys (3.958129ms)
+✔ item colour variety: tints recolour existing shapes only; missing or bad tint = plain icon; built once per item (240.341051ms)
+✔ tint only touches the material colours (outline, accent, gem, wood stay) (4.546428ms)
+✔ tap an item: description and quick stats for every slot type (6.7922ms)
+✔ Equip compare numbers: empty slot (all plus), better, worse, mixed; the real hero is not changed (5.349504ms)
+✔ tap view and Equip compare are wired into the character screen; Confirm equips through tryEquip, Cancel only closes (0.896789ms)
+✔ wait wording is unchanged (0.151643ms)
+ℹ tests 14
+ℹ suites 0
+ℹ pass 14
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 466.30455
+exit_code=0
+===== node --test tests/t2759u_special_gear_rules_test.js  (2026-12-18 23:05:29 EST)
+✔ four items, one per class, each tied to its own stat (rope STR, crystal ball MAN, lockpick STA, hide smell STA) (2.169318ms)
+✔ fixed bands: low <= 8 = 25%, medium 15 = 50%, very high >= 30 = 75%; a smooth line between; capped at 75% (1.698793ms)
+✔ only the special stat counts: level, other stats and gear never change the chance (0.353695ms)
+✔ sample odds from real typical heroes (half of level points into the stat) at L1/L10/L25/L50 (0.331633ms)
+✔ prices: in every zone the gear costs more than anything else in that zone's shop (Tent 100 is the priciest today) (1.150737ms)
+✔ crystal ball route: nearest unfound tavern/camp/door along open edges, never through a room door on the way or a tavern archway (2.198075ms)
+✔ crystal ball fail helper forgets only the chosen zone, never the cell you stand on (1.172241ms)
+✔ hide smell mode: pass or fail only while time is left; 5 minutes (0.225831ms)
+✔ hero check: only party[0], only its class, not knocked out (0.277451ms)
+ℹ tests 9
+ℹ suites 0
+ℹ pass 9
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 92.370481
+exit_code=0
+===== node --test tests/t2759u_special_gear_party_test.js  (2026-12-18 23:05:29 EST)
+✔ shop: Special gear lists all four in every tavern; the price is the zone's and above every other shop item; other classes are greyed (58.944607ms)
+✔ buying: the small "Use at your own risk" warning shows before any gold is taken; Cancel keeps the gold; Buy takes the zone price (8.997646ms)
+✔ hero only and class only; a refused use keeps the item; a companion of the right class cannot use it (7.635612ms)
+✔ the roll uses only the item stat: STR 8 = 25%, 15 = 50%, 30+ = 75% (capped); pass or fail, the item is used up (28.401691ms)
+✔ hide smell pass: no random fights for its time; monster doors still fight; fail = the same x3 path as Stinky stew, never stacked (41.476356ms)
+✔ hide smell timer: 5 minutes of maze time; paused while a screen is open; kept in a save and back on load; old saves have none (11.416006ms)
+✔ rope: the last tavern reached is remembered; a pass goes there and arrives (t3335u: no save, the tavern opens); a fail goes to the first square and keeps everything (5.743217ms)
+✔ rope on an old save: no lastTav falls back to the tavern it was saved at; with no tavern known it is refused and kept (15.687077ms)
+✔ crystal ball: pass keeps a path to the nearest unfound place (saved, no time limit, gone once found); fail wipes the current zone; refused at the boss door (21.201852ms)
+✔ lockpick: only on a room puzzle door, only the rogue hero; pass opens; fail doubles (two rounds, saved); never in a fight (19.893106ms)
+✔ old saves (33306be shape, no new fields) load and play: same save keys; new fields default to nothing (8.923443ms)
+ℹ tests 11
+ℹ suites 0
+ℹ pass 11
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 303.175681
+exit_code=0

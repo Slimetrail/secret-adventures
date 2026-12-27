@@ -1,0 +1,208 @@
+{
+ "probe": "1b offline reload then Continue into game (partial and full)",
+ "cases": {
+  "partial": {
+   "status_before_offline": {
+    "cached": 136,
+    "total": 421,
+    "percent": 32,
+    "downloading": false,
+    "paused": true,
+    "done": false,
+    "error": null,
+    "loaded": true
+   },
+   "caches": {
+    "sa-code-v114": 64,
+    "sa-media-v1": 302
+   },
+   "reload_title": true,
+   "controller": true,
+   "continue_buttons": [
+    {
+     "vis": false,
+     "x": 0,
+     "y": 0
+    },
+    {
+     "vis": true,
+     "x": 74.2421875,
+     "y": 797
+    }
+   ],
+   "title_after_continue": false,
+   "state": {
+    "x": 46,
+    "y": 47,
+    "f": 0,
+    "zone": 4
+   },
+   "party": [
+    "Tess",
+    "Mira",
+    "Sorrel"
+   ],
+   "shot_after_continue": "shots/p1b_partial_offline_after_continue.png",
+   "state_after_turn_fwd": {
+    "x": 47,
+    "y": 47,
+    "f": 1,
+    "zone": 4
+   },
+   "shot_after_walk": "shots/p1b_partial_offline_after_walk.png",
+   "ui_party": "party",
+   "shot_party": "shots/p1b_partial_offline_party.png",
+   "save_compare": {
+    "sota.items": "same",
+    "sota.party": "same",
+    "sota.party.active": "same",
+    "sota.party.slot0": "same",
+    "sota.rooms": "same",
+    "sota.stage1.save": "changed"
+   },
+   "save_diffs": {
+    "sota.stage1.save": {
+     "f": [
+      0,
+      1
+     ],
+     "v": [
+      "str",
+      "str"
+     ],
+     "t": [
+      {
+       "s": 3101,
+       "m": ""
+      },
+      {
+       "s": 3101,
+       "m": "1"
+      }
+     ],
+     "x": [
+      46,
+      47
+     ]
+    }
+   },
+   "save_json_valid": true,
+   "broken_images": [],
+   "canvas_count": 2,
+   "mon": {
+    "console_errors": [
+     {
+      "text": "Failed to load resource: net::ERR_FAILED",
+      "url": "http://127.0.0.1:51775/art6/gear/anchors.json",
+      "offline": true
+     }
+    ],
+    "pageerrors": [],
+    "http_ge_400": [],
+    "requestfailed": [
+     {
+      "url": "http://127.0.0.1:51775/art6/gear/anchors.json",
+      "err": "net::ERR_FAILED",
+      "offline": true
+     }
+    ]
+   }
+  },
+  "full": {
+   "status_before_offline": {
+    "cached": 421,
+    "total": 421,
+    "percent": 100,
+    "downloading": false,
+    "paused": false,
+    "done": true,
+    "error": null,
+    "loaded": true
+   },
+   "caches": {
+    "sa-code-v114": 64,
+    "sa-media-v1": 587
+   },
+   "reload_title": true,
+   "controller": true,
+   "continue_buttons": [
+    {
+     "vis": false,
+     "x": 0,
+     "y": 0
+    },
+    {
+     "vis": true,
+     "x": 74.2421875,
+     "y": 797
+    }
+   ],
+   "title_after_continue": false,
+   "state": {
+    "x": 46,
+    "y": 47,
+    "f": 0,
+    "zone": 4
+   },
+   "party": [
+    "Tess",
+    "Mira",
+    "Sorrel"
+   ],
+   "shot_after_continue": "shots/p1b_full_offline_after_continue.png",
+   "state_after_turn_fwd": {
+    "x": 47,
+    "y": 47,
+    "f": 1,
+    "zone": 4
+   },
+   "shot_after_walk": "shots/p1b_full_offline_after_walk.png",
+   "ui_party": "party",
+   "shot_party": "shots/p1b_full_offline_party.png",
+   "save_compare": {
+    "sota.items": "same",
+    "sota.party": "same",
+    "sota.party.active": "same",
+    "sota.party.slot0": "same",
+    "sota.rooms": "same",
+    "sota.stage1.save": "changed"
+   },
+   "save_diffs": {
+    "sota.stage1.save": {
+     "f": [
+      0,
+      1
+     ],
+     "v": [
+      "str",
+      "str"
+     ],
+     "t": [
+      {
+       "s": 3101,
+       "m": ""
+      },
+      {
+       "s": 3101,
+       "m": "1"
+      }
+     ],
+     "x": [
+      46,
+      47
+     ]
+    }
+   },
+   "save_json_valid": true,
+   "broken_images": [],
+   "canvas_count": 2,
+   "mon": {
+    "console_errors": [],
+    "pageerrors": [],
+    "http_ge_400": [],
+    "requestfailed": []
+   }
+  }
+ }
+}
+exit 0

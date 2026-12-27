@@ -1,0 +1,443 @@
+P4 {
+ "loaded": {
+  "state": {
+   "x": 46,
+   "y": 47,
+   "f": 0,
+   "zone": 4
+  },
+  "party": [
+   [
+    "Tess",
+    "human",
+    "warrior"
+   ],
+   [
+    "Mira",
+    "cat",
+    "rogue"
+   ],
+   [
+    "Sorrel",
+    "elf",
+    "mage"
+   ]
+  ]
+ },
+ "camp_ui": "camp",
+ "after_first_save_dom": [
+  [
+   "{\"cmd\":\"fwd\"}",
+   ""
+  ],
+  [
+   "{\"cmd\":\"back\"}",
+   ""
+  ],
+  [
+   "{\"slot\":\"0\"}",
+   ""
+  ],
+  [
+   "{\"slot\":\"1\"}",
+   ""
+  ],
+  [
+   "{\"slot\":\"2\"}",
+   ""
+  ],
+  [
+   "{\"slot\":\"3\"}",
+   ""
+  ],
+  [
+   "{\"cmd\":\"left\"}",
+   ""
+  ],
+  [
+   "{\"cmd\":\"right\"}",
+   ""
+  ],
+  [
+   "{}",
+   "Back"
+  ],
+  [
+   "{\"saveSlot\":\"0\"}",
+   "Slot 1 \u00b7 Tess \u00b7 Camp 26"
+  ],
+  [
+   "{\"saveSlot\":\"1\"}",
+   "Slot 2 \u00b7 Empty"
+  ],
+  [
+   "{\"saveSlot\":\"2\"}",
+   "Slot 3 \u00b7 Empty"
+  ],
+  [
+   "{\"saveSlot\":\"3\"}",
+   "Slot 4 \u00b7 Empty"
+  ]
+ ],
+ "camp_rounds_opened": 0,
+ "total_spam_taps": 0,
+ "stuck_rounds": [],
+ "lines_seen_sample": [],
+ "distinct_lines": 0,
+ "ui_after_camp_churn": null,
+ "story_after_camp_churn": false,
+ "save_keys_after": [
+  "sota.items",
+  "sota.party",
+  "sota.party.active",
+  "sota.party.slot0",
+  "sota.rooms",
+  "sota.stage1.save"
+ ],
+ "save_invalid_json": [],
+ "story_seen_count": 2,
+ "party_valid_v": 1,
+ "after_reload": {
+  "state": {
+   "x": 46,
+   "y": 47,
+   "f": 0,
+   "zone": 4
+  },
+  "party": [
+   "Tess",
+   "Mira",
+   "Sorrel"
+  ],
+  "story": false,
+  "ui": null
+ },
+ "turn_responsive": [
+  0,
+  1
+ ],
+ "mon": {
+  "console_errors": [],
+  "pageerrors": [],
+  "http_ge_400": [],
+  "requestfailed": []
+ }
+}
+P4 rounds [{"round": 0, "banter_opened": false, "spam_taps": 0, "paced_taps": 0, "still_open_after": false, "ui": "save-picker", "line": null}, {"round": 1, "banter_opened": false, "spam_taps": 0, "paced_taps": 0, "still_open_after": false, "ui": "save-picker", "line": null}, {"round": 2, "banter_opened": false, "spam_taps": 0, "paced_taps": 0, "still_open_after": false, "ui": "save-picker", "line": null}, {"round": 3, "banter_opened": false, "spam_taps": 0, "paced_taps": 0, "still_open_after": false, "ui": "save-picker", "line": null}, {"round": 4, "banter_opened": false, "spam_taps": 0, "paced_taps": 0, "still_open_after": false, "ui": "save-picker", "line": null}, {"round": 5, "banter_opened": false, "spam_taps": 0, "paced_taps": 0, "still_open_after": false, "ui": "save-picker", "line": null}, {"round": 6, "banter_opened": false, "spam_taps": 0, "paced_taps": 0, "still_open_after": false, "ui": "save-picker", "line": null}, {"round": 7, "banter_opened": false, "spam_taps": 0, "paced_taps": 0, "still_open_after": false, "ui": "save-picker", "line": null}]
+P3 {
+ "loaded": {
+  "state": {
+   "x": 46,
+   "y": 47,
+   "f": 0,
+   "zone": 4
+  },
+  "party": [
+   "Tess",
+   "Mira",
+   "Sorrel"
+  ]
+ },
+ "heap_start": 113137302,
+ "sequential_kills": [
+  {
+   "over": null,
+   "m": [
+    [
+     "Minotaur",
+     0,
+     50,
+     false
+    ],
+    [
+     "Griffin",
+     50,
+     50,
+     false
+    ],
+    [
+     "Lizard man",
+     50,
+     50,
+     false
+    ],
+    [
+     "Minotaur",
+     50,
+     50,
+     false
+    ],
+    [
+     "Griffin",
+     50,
+     50,
+     false
+    ],
+    [
+     "Lizard man",
+     50,
+     50,
+     false
+    ]
+   ],
+   "ui": "fight",
+   "result": null
+  },
+  {
+   "over": null,
+   "m": [
+    [
+     "Minotaur",
+     0,
+     50,
+     false
+    ],
+    [
+     "Griffin",
+     0,
+     50,
+     false
+    ],
+    [
+     "Lizard man",
+     50,
+     50,
+     false
+    ],
+    [
+     "Minotaur",
+     50,
+     50,
+     false
+    ],
+    [
+     "Griffin",
+     50,
+     50,
+     false
+    ],
+    [
+     "Lizard man",
+     50,
+     50,
+     false
+    ]
+   ],
+   "ui": "fight",
+   "result": null
+  },
+  {
+   "over": null,
+   "m": [
+    [
+     "Minotaur",
+     0,
+     50,
+     false
+    ],
+    [
+     "Griffin",
+     0,
+     50,
+     false
+    ],
+    [
+     "Lizard man",
+     0,
+     50,
+     false
+    ],
+    [
+     "Minotaur",
+     50,
+     50,
+     false
+    ],
+    [
+     "Griffin",
+     50,
+     50,
+     false
+    ],
+    [
+     "Lizard man",
+     50,
+     50,
+     false
+    ]
+   ],
+   "ui": "fight",
+   "result": null
+  },
+  {
+   "over": null,
+   "m": [
+    [
+     "Minotaur",
+     0,
+     50,
+     false
+    ],
+    [
+     "Griffin",
+     0,
+     50,
+     false
+    ],
+    [
+     "Lizard man",
+     0,
+     50,
+     false
+    ],
+    [
+     "Minotaur",
+     0,
+     50,
+     false
+    ],
+    [
+     "Griffin",
+     50,
+     50,
+     false
+    ],
+    [
+     "Lizard man",
+     50,
+     50,
+     false
+    ]
+   ],
+   "ui": "fight",
+   "result": null
+  },
+  {
+   "over": null,
+   "m": [
+    [
+     "Minotaur",
+     0,
+     50,
+     false
+    ],
+    [
+     "Griffin",
+     0,
+     50,
+     false
+    ],
+    [
+     "Lizard man",
+     0,
+     50,
+     false
+    ],
+    [
+     "Minotaur",
+     0,
+     50,
+     false
+    ],
+    [
+     "Griffin",
+     0,
+     50,
+     false
+    ],
+    [
+     "Lizard man",
+     50,
+     50,
+     false
+    ]
+   ],
+   "ui": "fight",
+   "result": null
+  },
+  {
+   "over": null,
+   "m": [
+    [
+     "Minotaur",
+     0,
+     50,
+     false
+    ],
+    [
+     "Griffin",
+     0,
+     50,
+     false
+    ],
+    [
+     "Lizard man",
+     0,
+     50,
+     false
+    ],
+    [
+     "Minotaur",
+     0,
+     50,
+     false
+    ],
+    [
+     "Griffin",
+     0,
+     50,
+     false
+    ],
+    [
+     "Lizard man",
+     0,
+     50,
+     false
+    ]
+   ],
+   "ui": "fight",
+   "result": null
+  }
+ ],
+ "ui_after_sequential": "fight",
+ "ui_attack_kill": {
+  "over": "win",
+  "m": [
+   [
+    "Rat",
+    0,
+    16,
+    false
+   ]
+  ],
+  "ui": "fight",
+  "result": "win"
+ },
+ "ui_final": null,
+ "story_final": false,
+ "responsive_after": [
+  {
+   "x": 46,
+   "y": 47,
+   "f": 0,
+   "zone": 4
+  },
+  {
+   "x": 46,
+   "y": 47,
+   "f": 1,
+   "zone": 4
+  }
+ ],
+ "heap_end": 102727893,
+ "canvases": 2,
+ "save_invalid_json": [],
+ "mon": {
+  "console_errors": [],
+  "pageerrors": [],
+  "http_ge_400": [],
+  "requestfailed": []
+ }
+}
+P3 rounds [{"label": "multi3", "n": 3, "before": {"over": null, "m": [["Minotaur", 1, 1, false], ["Griffin", 1, 1, false], ["Lizard man", 1, 1, false]], "ui": "fight", "result": null}, "after": {"over": null, "m": [["Minotaur", 0, 1, false], ["Griffin", 0, 1, false], ["Lizard man", 0, 1, false]], "ui": "fight", "result": null}, "heap": 100955712, "closed": false, "ui_after_close": "fight", "story_after": false}, {"label": "multi5", "n": 5, "before": {"over": null, "m": [["Minotaur", 1, 1, false], ["Griffin", 1, 1, false], ["Lizard man", 1, 1, false], ["Minotaur", 1, 1, false], ["Griffin", 1, 1, false]], "ui": "fight", "result": null}, "after": {"over": null, "m": [["Minotaur", 0, 1, false], ["Griffin", 0, 1, false], ["Lizard man", 0, 1, false], ["Minotaur", 0, 1, false], ["Griffin", 0, 1, false]], "ui": "fight", "result": null}, "heap": 101296365, "closed": false, "ui_after_close": "fight", "story_after": false}, {"label": "multi6", "n": 6, "before": {"over": null, "m": [["Minotaur", 1, 1, false], ["Griffin", 1, 1, false], ["Lizard man", 1, 1, false], ["Minotaur", 1, 1, false], ["Griffin", 1, 1, false], ["Lizard man", 1, 1, false]], "ui": "fight", "result": null}, "after": {"over": null, "m": [["Minotaur", 0, 1, false], ["Griffin", 0, 1, false], ["Lizard man", 0, 1, false], ["Minotaur", 0, 1, false], ["Griffin", 0, 1, false], ["Lizard man", 0, 1, false]], "ui": "fight", "result": null}, "heap": 100045514, "closed": false, "ui_after_close": "fight", "story_after": false}, {"label": "multi4", "n": 4, "before": {"over": null, "m": [["Minotaur", 1, 1, false], ["Griffin", 1, 1, false], ["Lizard man", 1, 1, false], ["Minotaur", 1, 1, false]], "ui": "fight", "result": null}, "after": {"over": null, "m": [["Minotaur", 0, 1, false], ["Griffin", 0, 1, false], ["Lizard man", 0, 1, false], ["Minotaur", 0, 1, false]], "ui": "fight", "result": null}, "heap": 101656643, "closed": false, "ui_after_close": "fight", "story_after": false}, {"label": "multi5b", "n": 5, "before": {"over": null, "m": [["Minotaur", 1, 1, false], ["Griffin", 1, 1, false], ["Lizard man", 1, 1, false], ["Minotaur", 1, 1, false], ["Griffin", 1, 1, false]], "ui": "fight", "result": null}, "after": {"over": null, "m": [["Minotaur", 0, 1, false], ["Griffin", 0, 1, false], ["Lizard man", 0, 1, false], ["Minotaur", 0, 1, false], ["Griffin", 0, 1, false]], "ui": "fight", "result": null}, "heap": 99949222, "closed": false, "ui_after_close": "fight", "story_after": false}, {"label": "multi3b", "n": 3, "before": {"over": null, "m": [["Minotaur", 1, 1, false], ["Griffin", 1, 1, false], ["Lizard man", 1, 1, false]], "ui": "fight", "result": null}, "after": {"over": null, "m": [["Minotaur", 0, 1, false], ["Griffin", 0, 1, false], ["Lizard man", 0, 1, false]], "ui": "fight", "result": null}, "heap": 99593292, "closed": false, "ui_after_close": "fight", "story_after": false}, {"label": "multi6b", "n": 6, "before": {"over": null, "m": [["Minotaur", 1, 1, false], ["Griffin", 1, 1, false], ["Lizard man", 1, 1, false], ["Minotaur", 1, 1, false], ["Griffin", 1, 1, false], ["Lizard man", 1, 1, false]], "ui": "fight", "result": null}, "after": {"over": null, "m": [["Minotaur", 0, 1, false], ["Griffin", 0, 1, false], ["Lizard man", 0, 1, false], ["Minotaur", 0, 1, false], ["Griffin", 0, 1, false], ["Lizard man", 0, 1, false]], "ui": "fight", "result": null}, "heap": 101642547, "closed": false, "ui_after_close": "fight", "story_after": false}, {"label": "multi5c", "n": 5, "before": {"over": null, "m": [["Minotaur", 1, 1, false], ["Griffin", 1, 1, false], ["Lizard man", 1, 1, false], ["Minotaur", 1, 1, false], ["Griffin", 1, 1, false]], "ui": "fight", "result": null}, "after": {"over": null, "m": [["Minotaur", 0, 1, false], ["Griffin", 0, 1, false], ["Lizard man", 0, 1, false], ["Minotaur", 0, 1, false], ["Griffin", 0, 1, false]], "ui": "fight", "result": null}, "heap": 101065938, "closed": false, "ui_after_close": "fight", "story_after": false}]
+exit 0

@@ -18,7 +18,7 @@ function readPlayerChar(ctx){
 function identity(c){return defs.find(d=>typeof c==="string"?[d.name,d.role,d.code].includes(c):c&&(c.role===d.role||c.companion&&c.name===d.name));}
 function swapped(d,ctx){
  const pc=readPlayerChar(ctx);
- if(pc!==undefined)return (pc==="mira"&&d.name==="Mira")||(pc==="sorrel"&&d.name==="Sorrel");
+ if(pc!==undefined)return (pc==="mira"&&d.name==="Mira")||(pc==="sorrel"&&d.name==="Sorrel")||(pc==="brunn"&&d.name==="Brunn");
  return d.name!=="Brunn"&&heroRace(ctx)===d.race;
 }
 function displayName(c,ctx){const d=identity(c);if(!d)return typeof c==="string"?c:c?.name||"";return swapped(d,ctx)?"Alden":d.name;}

@@ -1,0 +1,4607 @@
+{
+ "work_order": "WO-SA-V114-QA",
+ "viewport": "412x915 DPR-2",
+ "started_et": "2026-12-19 06:51:29 EST",
+ "surfaces": {
+  "01_title": {
+   "viewport": [
+    412,
+    915
+   ],
+   "dpr": 2,
+   "shownCount": 5,
+   "shownInteractive": 3,
+   "clipped": [],
+   "clippedCount": 0,
+   "maxClippedPct": 0,
+   "scrollHidden": [],
+   "overlaps": [],
+   "overlapCount": 0,
+   "occludedInteractive": [
+    {
+     "el": "button#dbg.ink",
+     "label": "Compass. Tap to show or hide location in",
+     "rect": [
+      356,
+      6,
+      404,
+      54
+     ],
+     "hit": "covered:div#ititle.ititle.on"
+    },
+    {
+     "el": "button#mapb.ink",
+     "label": "Open map",
+     "rect": [
+      8,
+      6,
+      56,
+      54
+     ],
+     "hit": "covered:div#ititle.ititle.on"
+    },
+    {
+     "el": "button.ink",
+     "label": "Step forward",
+     "rect": [
+      12,
+      771,
+      74,
+      833
+     ],
+     "hit": "covered:button#ititle-load.ink.s4b.ititle-b"
+    },
+    {
+     "el": "button.ink",
+     "label": "Step back",
+     "rect": [
+      12,
+      841,
+      74,
+      903
+     ],
+     "hit": "covered:button.ink.s4b.small"
+    },
+    {
+     "el": "button.slot",
+     "label": "Item box 1 (empty)",
+     "rect": [
+      116,
+      793,
+      168,
+      845
+     ],
+     "hit": "covered:button#ititle-load.ink.s4b.ititle-b"
+    },
+    {
+     "el": "button.slot",
+     "label": "Item box 2 (empty)",
+     "rect": [
+      173.5,
+      792.5,
+      226.5,
+      845.5
+     ],
+     "hit": "covered:div#ititle-menu.ititle-menu"
+    },
+    {
+     "el": "button.slot",
+     "label": "Item box 3 (empty)",
+     "rect": [
+      115.6,
+      850.6,
+      168.4,
+      903.4
+     ],
+     "hit": "covered:button.ink.s4b.small"
+    },
+    {
+     "el": "button.slot",
+     "label": "Item box 4 (empty)",
+     "rect": [
+      173.7,
+      850.7,
+      226.3,
+      903.3
+     ],
+     "hit": "covered:button.ink.s4b.small"
+    },
+    {
+     "el": "button.ink",
+     "label": "Turn left",
+     "rect": [
+      268,
+      841,
+      330,
+      903
+     ],
+     "hit": "covered:button.ink.s4b.small"
+    },
+    {
+     "el": "button.ink",
+     "label": "Turn right",
+     "rect": [
+      338,
+      841,
+      400,
+      903
+     ],
+     "hit": "covered:button.ink.s4b.small"
+    },
+    {
+     "el": "button#partyb.ink.need",
+     "label": "Party",
+     "rect": [
+      300,
+      6,
+      348,
+      54
+     ],
+     "hit": "covered:div#ititle.ititle.on"
+    },
+    {
+     "el": "button.ink.s4b.small",
+     "label": "Install app",
+     "rect": [
+      22,
+      797,
+      202,
+      841
+     ],
+     "hit": "covered:button#ititle-load.ink.s4b.ititle-b"
+    },
+    {
+     "el": "button.ink.s4b.small",
+     "label": "Check for update",
+     "rect": [
+      210,
+      797,
+      390,
+      841
+     ],
+     "hit": "covered:button#ititle-new.ink.s4b.ititle-b"
+    }
+   ],
+   "imgsVisible": 1,
+   "brokenImgs": [],
+   "shown": [
+    {
+     "el": "div#ititle.ititle.on",
+     "label": "Secret of the Adventure. Tap to make a h",
+     "rect": [
+      0,
+      0,
+      412,
+      915
+     ],
+     "clippedPct": 0
+    },
+    {
+     "el": "h1#ititle-t.ititle-t",
+     "label": "Secret of the Adventure",
+     "rect": [
+      205.5,
+      457,
+      206.5,
+      458
+     ],
+     "clippedPct": 0
+    },
+    {
+     "el": "button.ink.s4b.small",
+     "label": "Download All for Offline",
+     "rect": [
+      22,
+      849,
+      390,
+      893
+     ],
+     "clippedPct": 0
+    },
+    {
+     "el": "button#ititle-load.ink.s4b.ititle-b",
+     "label": "Load Game",
+     "rect": [
+      12.4,
+      771,
+      202,
+      823
+     ],
+     "clippedPct": 0
+    },
+    {
+     "el": "button#ititle-new.ink.s4b.ititle-b",
+     "label": "New Game",
+     "rect": [
+      210,
+      771,
+      399.6,
+      823
+     ],
+     "clippedPct": 0
+    }
+   ],
+   "screenshot": "01_title.png",
+   "state": {
+    "ui": null,
+    "story": false,
+    "pos": {
+     "x": 0,
+     "y": 64,
+     "f": 0,
+     "zone": 1
+    },
+    "party": null
+   },
+   "titleButtons": [
+    [
+     "ititle-load",
+     12.3671875,
+     771,
+     189.625,
+     52
+    ],
+    [
+     "ititle-new",
+     209.9921875,
+     771,
+     189.640625,
+     52
+    ],
+    [
+     "ink s4b small iinst \"Install app\"",
+     22,
+     797,
+     180,
+     44,
+     "hit:ititle-load"
+    ],
+    [
+     "ink s4b small iupd \"Check for update\"",
+     210,
+     797,
+     180,
+     44,
+     "hit:ititle-new"
+    ],
+    [
+     "ink s4b small ioff \"Download All for Offline\"",
+     22,
+     849,
+     368,
+     44,
+     "hit:self"
+    ]
+   ]
+  },
+  "02a_creation_initial": {
+   "viewport": [
+    412,
+    915
+   ],
+   "dpr": 2,
+   "shownCount": 20,
+   "shownInteractive": 17,
+   "clipped": [],
+   "clippedCount": 0,
+   "maxClippedPct": 0,
+   "scrollHidden": [
+    {
+     "el": "button.ink.s4b",
+     "label": "Cleave",
+     "rect": [
+      12,
+      928.5,
+      86.2,
+      974.5
+     ],
+     "clippedPct": 100,
+     "in": "div#s4.open.create"
+    },
+    {
+     "el": "button.ink.s4b",
+     "label": "Shield Bash",
+     "rect": [
+      94.2,
+      928.5,
+      202.7,
+      974.5
+     ],
+     "clippedPct": 100,
+     "in": "div#s4.open.create"
+    },
+    {
+     "el": "button.ink.s4b",
+     "label": "Rally",
+     "rect": [
+      210.7,
+      928.5,
+      275.1,
+      974.5
+     ],
+     "clippedPct": 100,
+     "in": "div#s4.open.create"
+    },
+    {
+     "el": "button.ink.s4b",
+     "label": "Story",
+     "rect": [
+      12,
+      1016.5,
+      77.3,
+      1062.5
+     ],
+     "clippedPct": 100,
+     "in": "div#s4.open.create"
+    },
+    {
+     "el": "button.ink.s4b.sel",
+     "label": "Normal",
+     "rect": [
+      85.3,
+      1016.5,
+      165.8,
+      1062.5
+     ],
+     "clippedPct": 100,
+     "in": "div#s4.open.create"
+    },
+    {
+     "el": "button.ink.s4b",
+     "label": "Hard",
+     "rect": [
+      173.8,
+      1016.5,
+      238.2,
+      1062.5
+     ],
+     "clippedPct": 100,
+     "in": "div#s4.open.create"
+    }
+   ],
+   "overlaps": [
+    {
+     "a": "button.ink.s4b.s4pm \"-\"",
+     "b": "button#ccgo.ink.s4b.s4go \"Confirm hero\"",
+     "area": 480,
+     "box": [
+      160,
+      741,
+      208,
+      751
+     ]
+    },
+    {
+     "a": "button.ink.s4b.s4pm \"+\"",
+     "b": "button#ccgo.ink.s4b.s4go \"Confirm hero\"",
+     "area": 480,
+     "box": [
+      260,
+      741,
+      308,
+      751
+     ]
+    }
+   ],
+   "overlapCount": 2,
+   "occludedInteractive": [
+    {
+     "el": "button#dbg.ink",
+     "label": "Compass. Tap to show or hide location in",
+     "rect": [
+      356,
+      6,
+      404,
+      54
+     ],
+     "hit": "covered:div.s4head"
+    },
+    {
+     "el": "button#mapb.ink",
+     "label": "Open map",
+     "rect": [
+      8,
+      6,
+      56,
+      54
+     ],
+     "hit": "covered:div.s4title"
+    },
+    {
+     "el": "button.ink",
+     "label": "Step forward",
+     "rect": [
+      12,
+      771,
+      74,
+      833
+     ],
+     "hit": "covered:div.s4foot"
+    },
+    {
+     "el": "button.ink",
+     "label": "Step back",
+     "rect": [
+      12,
+      841,
+      74,
+      903
+     ],
+     "hit": "covered:div.iapp"
+    },
+    {
+     "el": "button.slot",
+     "label": "Item box 1 (empty)",
+     "rect": [
+      116,
+      793,
+      168,
+      845
+     ],
+     "hit": "covered:button.ink.s4b.small"
+    },
+    {
+     "el": "button.slot",
+     "label": "Item box 2 (empty)",
+     "rect": [
+      173.5,
+      792.5,
+      226.5,
+      845.5
+     ],
+     "hit": "covered:button.ink.s4b.small"
+    },
+    {
+     "el": "button.slot",
+     "label": "Item box 3 (empty)",
+     "rect": [
+      115.6,
+      850.6,
+      168.4,
+      903.4
+     ],
+     "hit": "covered:button.ink.s4b.small"
+    },
+    {
+     "el": "button.slot",
+     "label": "Item box 4 (empty)",
+     "rect": [
+      173.7,
+      850.7,
+      226.3,
+      903.3
+     ],
+     "hit": "covered:button.ink.s4b.small"
+    },
+    {
+     "el": "button.ink",
+     "label": "Turn left",
+     "rect": [
+      268,
+      841,
+      330,
+      903
+     ],
+     "hit": "covered:button.ink.s4b.small"
+    },
+    {
+     "el": "button.ink",
+     "label": "Turn right",
+     "rect": [
+      338,
+      841,
+      400,
+      903
+     ],
+     "hit": "covered:div.iapp"
+    },
+    {
+     "el": "button#partyb.ink.need",
+     "label": "Party",
+     "rect": [
+      300,
+      6,
+      348,
+      54
+     ],
+     "hit": "covered:div.s4head"
+    },
+    {
+     "el": "button.ink.s4b.s4pm",
+     "label": "-",
+     "rect": [
+      160,
+      759,
+      208,
+      805
+     ],
+     "hit": "covered:button#ccgo.ink.s4b.s4go"
+    },
+    {
+     "el": "button.ink.s4b.s4pm",
+     "label": "+",
+     "rect": [
+      260,
+      759,
+      308,
+      805
+     ],
+     "hit": "covered:button#ccgo.ink.s4b.s4go"
+    },
+    {
+     "el": "button.ink.s4b.s4pm",
+     "label": "-",
+     "rect": [
+      160,
+      813,
+      208,
+      859
+     ],
+     "hit": "covered:div.iapp"
+    },
+    {
+     "el": "button.ink.s4b.s4pm",
+     "label": "+",
+     "rect": [
+      260,
+      813,
+      308,
+      859
+     ],
+     "hit": "covered:button.ink.s4b.small"
+    }
+   ],
+   "imgsVisible": 2,
+   "brokenImgs": [],
+   "shown": [
+    {
+     "el": "div.s4head",
+     "label": "Make your hero",
+     "rect": [
+      12,
+      10,
+      400,
+      37
+     ],
+     "clippedPct": 0
+    },
+    {
+     "el": "div.s4title",
+     "label": "Make your hero",
+     "rect": [
+      12,
+      10,
+      176.4,
+      37
+     ],
+     "clippedPct": 0
+    },
+    {
+     "el": "img.icreate-portrait",
+     "label": "Human Warrior",
+     "rect": [
+      118.7,
+      80.5,
+      293.3,
+      260.5
+     ],
+     "clippedPct": 0
+    },
+    {
+     "el": "input#ccname.s4name",
+     "label": "",
+     "rect": [
+      12,
+      357.5,
+      400,
+      405.5
+     ],
+     "clippedPct": 0
+    },
+    {
+     "el": "button.ink.s4b.sel",
+     "label": "Human",
+     "rect": [
+      12,
+      447.5,
+      91.6,
+      493.5
+     ],
+     "clippedPct": 0
+    },
+    {
+     "el": "button.ink.s4b",
+     "label": "Elf",
+     "rect": [
+      99.6,
+      447.5,
+      148,
+      493.5
+     ],
+     "clippedPct": 0
+    },
+    {
+     "el": "button.ink.s4b",
+     "label": "Dwarf",
+     "rect": [
+      156,
+      447.5,
+      227.6,
+      493.5
+     ],
+     "clippedPct": 0
+    },
+    {
+     "el": "button.ink.s4b",
+     "label": "Cat person",
+     "rect": [
+      235.6,
+      447.5,
+      338.7,
+      493.5
+     ],
+     "clippedPct": 0
+    },
+    {
+     "el": "button.ink.s4b.sel",
+     "label": "Warrior",
+     "rect": [
+      12,
+      563,
+      96.9,
+      609
+     ],
+     "clippedPct": 0
+    },
+    {
+     "el": "button.ink.s4b",
+     "label": "Rogue",
+     "rect": [
+      104.9,
+      563,
+      176.4,
+      609
+     ],
+     "clippedPct": 0
+    },
+    {
+     "el": "button.ink.s4b",
+     "label": "Archer",
+     "rect": [
+      184.4,
+      563,
+      261,
+      609
+     ],
+     "clippedPct": 0
+    },
+    {
+     "el": "button.ink.s4b",
+     "label": "Mage",
+     "rect": [
+      269,
+      563,
+      335.2,
+      609
+     ],
+     "clippedPct": 0
+    },
+    {
+     "el": "button.ink.s4b.s4pm",
+     "label": "-",
+     "rect": [
+      160,
+      651,
+      208,
+      697
+     ],
+     "clippedPct": 0
+    },
+    {
+     "el": "button.ink.s4b.s4pm",
+     "label": "+",
+     "rect": [
+      260,
+      651,
+      308,
+      697
+     ],
+     "clippedPct": 0
+    },
+    {
+     "el": "button.ink.s4b.s4pm",
+     "label": "-",
+     "rect": [
+      160,
+      705,
+      208,
+      751
+     ],
+     "clippedPct": 0
+    },
+    {
+     "el": "button.ink.s4b.s4pm",
+     "label": "+",
+     "rect": [
+      260,
+      705,
+      308,
+      751
+     ],
+     "clippedPct": 0
+    },
+    {
+     "el": "button#ccgo.ink.s4b.s4go",
+     "label": "Confirm hero",
+     "rect": [
+      12,
+      741,
+      400,
+      797
+     ],
+     "clippedPct": 0
+    },
+    {
+     "el": "button.ink.s4b.small",
+     "label": "Install app",
+     "rect": [
+      83.9,
+      809,
+      180.7,
+      853
+     ],
+     "clippedPct": 0
+    },
+    {
+     "el": "button.ink.s4b.small",
+     "label": "Check for update",
+     "rect": [
+      188.7,
+      809,
+      328.1,
+      853
+     ],
+     "clippedPct": 0
+    },
+    {
+     "el": "button.ink.s4b.small",
+     "label": "Download All for Offline",
+     "rect": [
+      112.8,
+      861,
+      299.2,
+      905
+     ],
+     "clippedPct": 0
+    }
+   ],
+   "screenshot": "02a_creation_initial.png",
+   "state": {
+    "ui": "create",
+    "story": false,
+    "pos": {
+     "x": 0,
+     "y": 64,
+     "f": 0,
+     "zone": 1
+    },
+    "party": null
+   }
+  },
+  "02b_creation_scrolled": {
+   "viewport": [
+    412,
+    915
+   ],
+   "dpr": 2,
+   "shownCount": 20,
+   "shownInteractive": 17,
+   "clipped": [],
+   "clippedCount": 0,
+   "maxClippedPct": 0,
+   "scrollHidden": [
+    {
+     "el": "button.ink.s4b.sel",
+     "label": "Cleave",
+     "rect": [
+      12,
+      928.5,
+      86.2,
+      974.5
+     ],
+     "clippedPct": 100,
+     "in": "div#s4.open.create"
+    },
+    {
+     "el": "button.ink.s4b",
+     "label": "Shield Bash",
+     "rect": [
+      94.2,
+      928.5,
+      202.7,
+      974.5
+     ],
+     "clippedPct": 100,
+     "in": "div#s4.open.create"
+    },
+    {
+     "el": "button.ink.s4b",
+     "label": "Rally",
+     "rect": [
+      210.7,
+      928.5,
+      275.1,
+      974.5
+     ],
+     "clippedPct": 100,
+     "in": "div#s4.open.create"
+    },
+    {
+     "el": "button.ink.s4b",
+     "label": "Story",
+     "rect": [
+      12,
+      1016.5,
+      77.3,
+      1062.5
+     ],
+     "clippedPct": 100,
+     "in": "div#s4.open.create"
+    },
+    {
+     "el": "button.ink.s4b.sel",
+     "label": "Normal",
+     "rect": [
+      85.3,
+      1016.5,
+      165.8,
+      1062.5
+     ],
+     "clippedPct": 100,
+     "in": "div#s4.open.create"
+    },
+    {
+     "el": "button.ink.s4b",
+     "label": "Hard",
+     "rect": [
+      173.8,
+      1016.5,
+      238.2,
+      1062.5
+     ],
+     "clippedPct": 100,
+     "in": "div#s4.open.create"
+    }
+   ],
+   "overlaps": [
+    {
+     "a": "button.ink.s4b.s4pm \"-\"",
+     "b": "button#ccgo.ink.s4b.s4go \"Confirm hero\"",
+     "area": 480,
+     "box": [
+      160,
+      741,
+      208,
+      751
+     ]
+    },
+    {
+     "a": "button.ink.s4b.s4pm \"+\"",
+     "b": "button#ccgo.ink.s4b.s4go \"Confirm hero\"",
+     "area": 480,
+     "box": [
+      260,
+      741,
+      308,
+      751
+     ]
+    }
+   ],
+   "overlapCount": 2,
+   "occludedInteractive": [
+    {
+     "el": "button#dbg.ink",
+     "label": "Compass. Tap to show or hide location in",
+     "rect": [
+      356,
+      6,
+      404,
+      54
+     ],
+     "hit": "covered:div.s4head"
+    },
+    {
+     "el": "button#mapb.ink",
+     "label": "Open map",
+     "rect": [
+      8,
+      6,
+      56,
+      54
+     ],
+     "hit": "covered:div.s4title"
+    },
+    {
+     "el": "button.ink",
+     "label": "Step forward",
+     "rect": [
+      12,
+      771,
+      74,
+      833
+     ],
+     "hit": "covered:div.s4foot"
+    },
+    {
+     "el": "button.ink",
+     "label": "Step back",
+     "rect": [
+      12,
+      841,
+      74,
+      903
+     ],
+     "hit": "covered:div.iapp"
+    },
+    {
+     "el": "button.slot",
+     "label": "Item box 1 (empty)",
+     "rect": [
+      116,
+      793,
+      168,
+      845
+     ],
+     "hit": "covered:button.ink.s4b.small"
+    },
+    {
+     "el": "button.slot",
+     "label": "Item box 2 (empty)",
+     "rect": [
+      173.5,
+      792.5,
+      226.5,
+      845.5
+     ],
+     "hit": "covered:button.ink.s4b.small"
+    },
+    {
+     "el": "button.slot",
+     "label": "Item box 3 (empty)",
+     "rect": [
+      115.6,
+      850.6,
+      168.4,
+      903.4
+     ],
+     "hit": "covered:button.ink.s4b.small"
+    },
+    {
+     "el": "button.slot",
+     "label": "Item box 4 (empty)",
+     "rect": [
+      173.7,
+      850.7,
+      226.3,
+      903.3
+     ],
+     "hit": "covered:button.ink.s4b.small"
+    },
+    {
+     "el": "button.ink",
+     "label": "Turn left",
+     "rect": [
+      268,
+      841,
+      330,
+      903
+     ],
+     "hit": "covered:button.ink.s4b.small"
+    },
+    {
+     "el": "button.ink",
+     "label": "Turn right",
+     "rect": [
+      338,
+      841,
+      400,
+      903
+     ],
+     "hit": "covered:div.iapp"
+    },
+    {
+     "el": "button#partyb.ink.need",
+     "label": "Party",
+     "rect": [
+      300,
+      6,
+      348,
+      54
+     ],
+     "hit": "covered:div.s4head"
+    },
+    {
+     "el": "button.ink.s4b.s4pm",
+     "label": "-",
+     "rect": [
+      160,
+      759,
+      208,
+      805
+     ],
+     "hit": "covered:button#ccgo.ink.s4b.s4go"
+    },
+    {
+     "el": "button.ink.s4b.s4pm",
+     "label": "+",
+     "rect": [
+      260,
+      759,
+      308,
+      805
+     ],
+     "hit": "covered:button#ccgo.ink.s4b.s4go"
+    },
+    {
+     "el": "button.ink.s4b.s4pm",
+     "label": "-",
+     "rect": [
+      160,
+      813,
+      208,
+      859
+     ],
+     "hit": "covered:div.iapp"
+    },
+    {
+     "el": "button.ink.s4b.s4pm",
+     "label": "+",
+     "rect": [
+      260,
+      813,
+      308,
+      859
+     ],
+     "hit": "covered:button.ink.s4b.small"
+    }
+   ],
+   "imgsVisible": 2,
+   "brokenImgs": [],
+   "shown": [
+    {
+     "el": "div.s4head",
+     "label": "Make your hero",
+     "rect": [
+      12,
+      10,
+      400,
+      37
+     ],
+     "clippedPct": 0
+    },
+    {
+     "el": "div.s4title",
+     "label": "Make your hero",
+     "rect": [
+      12,
+      10,
+      176.4,
+      37
+     ],
+     "clippedPct": 0
+    },
+    {
+     "el": "img.icreate-portrait",
+     "label": "Human Warrior",
+     "rect": [
+      118.7,
+      80.5,
+      293.3,
+      260.5
+     ],
+     "clippedPct": 0
+    },
+    {
+     "el": "input#ccname.s4name",
+     "label": "",
+     "rect": [
+      12,
+      357.5,
+      400,
+      405.5
+     ],
+     "clippedPct": 0
+    },
+    {
+     "el": "button.ink.s4b.sel",
+     "label": "Human",
+     "rect": [
+      12,
+      447.5,
+      91.6,
+      493.5
+     ],
+     "clippedPct": 0
+    },
+    {
+     "el": "button.ink.s4b",
+     "label": "Elf",
+     "rect": [
+      99.6,
+      447.5,
+      148,
+      493.5
+     ],
+     "clippedPct": 0
+    },
+    {
+     "el": "button.ink.s4b",
+     "label": "Dwarf",
+     "rect": [
+      156,
+      447.5,
+      227.6,
+      493.5
+     ],
+     "clippedPct": 0
+    },
+    {
+     "el": "button.ink.s4b",
+     "label": "Cat person",
+     "rect": [
+      235.6,
+      447.5,
+      338.7,
+      493.5
+     ],
+     "clippedPct": 0
+    },
+    {
+     "el": "button.ink.s4b.sel",
+     "label": "Warrior",
+     "rect": [
+      12,
+      563,
+      96.9,
+      609
+     ],
+     "clippedPct": 0
+    },
+    {
+     "el": "button.ink.s4b",
+     "label": "Rogue",
+     "rect": [
+      104.9,
+      563,
+      176.4,
+      609
+     ],
+     "clippedPct": 0
+    },
+    {
+     "el": "button.ink.s4b",
+     "label": "Archer",
+     "rect": [
+      184.4,
+      563,
+      261,
+      609
+     ],
+     "clippedPct": 0
+    },
+    {
+     "el": "button.ink.s4b",
+     "label": "Mage",
+     "rect": [
+      269,
+      563,
+      335.2,
+      609
+     ],
+     "clippedPct": 0
+    },
+    {
+     "el": "button.ink.s4b.s4pm",
+     "label": "-",
+     "rect": [
+      160,
+      651,
+      208,
+      697
+     ],
+     "clippedPct": 0
+    },
+    {
+     "el": "button.ink.s4b.s4pm",
+     "label": "+",
+     "rect": [
+      260,
+      651,
+      308,
+      697
+     ],
+     "clippedPct": 0
+    },
+    {
+     "el": "button.ink.s4b.s4pm",
+     "label": "-",
+     "rect": [
+      160,
+      705,
+      208,
+      751
+     ],
+     "clippedPct": 0
+    },
+    {
+     "el": "button.ink.s4b.s4pm",
+     "label": "+",
+     "rect": [
+      260,
+      705,
+      308,
+      751
+     ],
+     "clippedPct": 0
+    },
+    {
+     "el": "button#ccgo.ink.s4b.s4go",
+     "label": "Confirm hero",
+     "rect": [
+      12,
+      741,
+      400,
+      797
+     ],
+     "clippedPct": 0
+    },
+    {
+     "el": "button.ink.s4b.small",
+     "label": "Install app",
+     "rect": [
+      83.9,
+      809,
+      180.7,
+      853
+     ],
+     "clippedPct": 0
+    },
+    {
+     "el": "button.ink.s4b.small",
+     "label": "Check for update",
+     "rect": [
+      188.7,
+      809,
+      328.1,
+      853
+     ],
+     "clippedPct": 0
+    },
+    {
+     "el": "button.ink.s4b.small",
+     "label": "Download All for Offline",
+     "rect": [
+      112.8,
+      861,
+      299.2,
+      905
+     ],
+     "clippedPct": 0
+    }
+   ],
+   "screenshot": "02b_creation_scrolled.png",
+   "state": {
+    "ui": "create",
+    "story": false,
+    "pos": {
+     "x": 0,
+     "y": 64,
+     "f": 0,
+     "zone": 1
+    },
+    "party": null
+   }
+  },
+  "02d_creation_bottom": {
+   "viewport": [
+    412,
+    915
+   ],
+   "dpr": 2,
+   "shownCount": 27,
+   "shownInteractive": 27,
+   "clipped": [
+    {
+     "el": "input#ccname.s4name",
+     "label": "",
+     "rect": [
+      12,
+      -15.5,
+      400,
+      32.5
+     ],
+     "clippedPct": 32.29,
+     "hit": "self",
+     "interactive": true,
+     "img": false,
+     "scrollableAncestor": "div#s4.open.create"
+    }
+   ],
+   "clippedCount": 1,
+   "maxClippedPct": 32.29,
+   "scrollHidden": [
+    {
+     "el": "div.s4head",
+     "label": "Make your hero",
+     "rect": [
+      12,
+      -363,
+      400,
+      -336
+     ],
+     "clippedPct": 100,
+     "in": "div#s4.open.create"
+    },
+    {
+     "el": "div.s4title",
+     "label": "Make your hero",
+     "rect": [
+      12,
+      -363,
+      176.4,
+      -336
+     ],
+     "clippedPct": 100,
+     "in": "div#s4.open.create"
+    },
+    {
+     "el": "img.icreate-portrait",
+     "label": "Human Warrior",
+     "rect": [
+      118.7,
+      -292.5,
+      293.3,
+      -112.5
+     ],
+     "clippedPct": 100,
+     "in": "div#s4.open.create"
+    }
+   ],
+   "overlaps": [],
+   "overlapCount": 0,
+   "occludedInteractive": [
+    {
+     "el": "button#dbg.ink",
+     "label": "Compass. Tap to show or hide location in",
+     "rect": [
+      356,
+      6,
+      404,
+      54
+     ],
+     "hit": "covered:input#ccname.s4name"
+    },
+    {
+     "el": "button#mapb.ink",
+     "label": "Open map",
+     "rect": [
+      8,
+      6,
+      56,
+      54
+     ],
+     "hit": "covered:input#ccname.s4name"
+    },
+    {
+     "el": "button.ink",
+     "label": "Step forward",
+     "rect": [
+      12,
+      771,
+      74,
+      833
+     ],
+     "hit": "covered:div.s4foot"
+    },
+    {
+     "el": "button.ink",
+     "label": "Step back",
+     "rect": [
+      12,
+      841,
+      74,
+      903
+     ],
+     "hit": "covered:div.iapp"
+    },
+    {
+     "el": "button.slot",
+     "label": "Item box 1 (empty)",
+     "rect": [
+      116,
+      793,
+      168,
+      845
+     ],
+     "hit": "covered:button.ink.s4b.small"
+    },
+    {
+     "el": "button.slot",
+     "label": "Item box 2 (empty)",
+     "rect": [
+      173.5,
+      792.5,
+      226.5,
+      845.5
+     ],
+     "hit": "covered:button.ink.s4b.small"
+    },
+    {
+     "el": "button.slot",
+     "label": "Item box 3 (empty)",
+     "rect": [
+      115.6,
+      850.6,
+      168.4,
+      903.4
+     ],
+     "hit": "covered:button.ink.s4b.small"
+    },
+    {
+     "el": "button.slot",
+     "label": "Item box 4 (empty)",
+     "rect": [
+      173.7,
+      850.7,
+      226.3,
+      903.3
+     ],
+     "hit": "covered:button.ink.s4b.small"
+    },
+    {
+     "el": "button.ink",
+     "label": "Turn left",
+     "rect": [
+      268,
+      841,
+      330,
+      903
+     ],
+     "hit": "covered:button.ink.s4b.small"
+    },
+    {
+     "el": "button.ink",
+     "label": "Turn right",
+     "rect": [
+      338,
+      841,
+      400,
+      903
+     ],
+     "hit": "covered:div.iapp"
+    },
+    {
+     "el": "button#partyb.ink.need",
+     "label": "Party",
+     "rect": [
+      300,
+      6,
+      348,
+      54
+     ],
+     "hit": "covered:input#ccname.s4name"
+    }
+   ],
+   "imgsVisible": 1,
+   "brokenImgs": [],
+   "shown": [
+    {
+     "el": "input#ccname.s4name",
+     "label": "",
+     "rect": [
+      12,
+      -15.5,
+      400,
+      32.5
+     ],
+     "clippedPct": 32.29
+    },
+    {
+     "el": "button.ink.s4b.sel",
+     "label": "Human",
+     "rect": [
+      12,
+      74.5,
+      91.6,
+      120.5
+     ],
+     "clippedPct": 0
+    },
+    {
+     "el": "button.ink.s4b",
+     "label": "Elf",
+     "rect": [
+      99.6,
+      74.5,
+      148,
+      120.5
+     ],
+     "clippedPct": 0
+    },
+    {
+     "el": "button.ink.s4b",
+     "label": "Dwarf",
+     "rect": [
+      156,
+      74.5,
+      227.6,
+      120.5
+     ],
+     "clippedPct": 0
+    },
+    {
+     "el": "button.ink.s4b",
+     "label": "Cat person",
+     "rect": [
+      235.6,
+      74.5,
+      338.7,
+      120.5
+     ],
+     "clippedPct": 0
+    },
+    {
+     "el": "button.ink.s4b.sel",
+     "label": "Warrior",
+     "rect": [
+      12,
+      190,
+      96.9,
+      236
+     ],
+     "clippedPct": 0
+    },
+    {
+     "el": "button.ink.s4b",
+     "label": "Rogue",
+     "rect": [
+      104.9,
+      190,
+      176.4,
+      236
+     ],
+     "clippedPct": 0
+    },
+    {
+     "el": "button.ink.s4b",
+     "label": "Archer",
+     "rect": [
+      184.4,
+      190,
+      261,
+      236
+     ],
+     "clippedPct": 0
+    },
+    {
+     "el": "button.ink.s4b",
+     "label": "Mage",
+     "rect": [
+      269,
+      190,
+      335.2,
+      236
+     ],
+     "clippedPct": 0
+    },
+    {
+     "el": "button.ink.s4b.s4pm",
+     "label": "-",
+     "rect": [
+      160,
+      278,
+      208,
+      324
+     ],
+     "clippedPct": 0
+    },
+    {
+     "el": "button.ink.s4b.s4pm",
+     "label": "+",
+     "rect": [
+      260,
+      278,
+      308,
+      324
+     ],
+     "clippedPct": 0
+    },
+    {
+     "el": "button.ink.s4b.s4pm",
+     "label": "-",
+     "rect": [
+      160,
+      332,
+      208,
+      378
+     ],
+     "clippedPct": 0
+    },
+    {
+     "el": "button.ink.s4b.s4pm",
+     "label": "+",
+     "rect": [
+      260,
+      332,
+      308,
+      378
+     ],
+     "clippedPct": 0
+    },
+    {
+     "el": "button.ink.s4b.s4pm",
+     "label": "-",
+     "rect": [
+      160,
+      386,
+      208,
+      432
+     ],
+     "clippedPct": 0
+    },
+    {
+     "el": "button.ink.s4b.s4pm",
+     "label": "+",
+     "rect": [
+      260,
+      386,
+      308,
+      432
+     ],
+     "clippedPct": 0
+    },
+    {
+     "el": "button.ink.s4b.s4pm",
+     "label": "-",
+     "rect": [
+      160,
+      440,
+      208,
+      486
+     ],
+     "clippedPct": 0
+    },
+    {
+     "el": "button.ink.s4b.s4pm",
+     "label": "+",
+     "rect": [
+      260,
+      440,
+      308,
+      486
+     ],
+     "clippedPct": 0
+    },
+    {
+     "el": "button.ink.s4b.sel",
+     "label": "Cleave",
+     "rect": [
+      12,
+      555.5,
+      86.2,
+      601.5
+     ],
+     "clippedPct": 0
+    },
+    {
+     "el": "button.ink.s4b",
+     "label": "Shield Bash",
+     "rect": [
+      94.2,
+      555.5,
+      202.7,
+      601.5
+     ],
+     "clippedPct": 0
+    },
+    {
+     "el": "button.ink.s4b",
+     "label": "Rally",
+     "rect": [
+      210.7,
+      555.5,
+      275.1,
+      601.5
+     ],
+     "clippedPct": 0
+    },
+    {
+     "el": "button.ink.s4b",
+     "label": "Story",
+     "rect": [
+      12,
+      643.5,
+      77.3,
+      689.5
+     ],
+     "clippedPct": 0
+    },
+    {
+     "el": "button.ink.s4b.sel",
+     "label": "Normal",
+     "rect": [
+      85.3,
+      643.5,
+      165.8,
+      689.5
+     ],
+     "clippedPct": 0
+    },
+    {
+     "el": "button.ink.s4b",
+     "label": "Hard",
+     "rect": [
+      173.8,
+      643.5,
+      238.2,
+      689.5
+     ],
+     "clippedPct": 0
+    },
+    {
+     "el": "button#ccgo.ink.s4b.s4go",
+     "label": "Confirm hero",
+     "rect": [
+      12,
+      741,
+      400,
+      797
+     ],
+     "clippedPct": 0
+    },
+    {
+     "el": "button.ink.s4b.small",
+     "label": "Install app",
+     "rect": [
+      83.9,
+      809,
+      180.7,
+      853
+     ],
+     "clippedPct": 0
+    },
+    {
+     "el": "button.ink.s4b.small",
+     "label": "Check for update",
+     "rect": [
+      188.7,
+      809,
+      328.1,
+      853
+     ],
+     "clippedPct": 0
+    },
+    {
+     "el": "button.ink.s4b.small",
+     "label": "Download All for Offline",
+     "rect": [
+      112.8,
+      861,
+      299.2,
+      905
+     ],
+     "clippedPct": 0
+    }
+   ],
+   "screenshot": "02d_creation_bottom.png",
+   "state": {
+    "ui": "create",
+    "story": false,
+    "pos": {
+     "x": 0,
+     "y": 64,
+     "f": 0,
+     "zone": 1
+    },
+    "party": null
+   }
+  },
+  "02_intro": {
+   "viewport": [
+    412,
+    915
+   ],
+   "dpr": 2,
+   "shownCount": 2,
+   "shownInteractive": 1,
+   "clipped": [],
+   "clippedCount": 0,
+   "maxClippedPct": 0,
+   "scrollHidden": [],
+   "overlaps": [],
+   "overlapCount": 0,
+   "occludedInteractive": [
+    {
+     "el": "button#dbg.ink",
+     "label": "Compass. Tap to show or hide location in",
+     "rect": [
+      356,
+      6,
+      404,
+      54
+     ],
+     "hit": "covered:div#s6d.s6d.on.ia-active"
+    },
+    {
+     "el": "button#mapb.ink",
+     "label": "Open map",
+     "rect": [
+      8,
+      6,
+      56,
+      54
+     ],
+     "hit": "covered:div#s6d.s6d.on.ia-active"
+    },
+    {
+     "el": "button.ink",
+     "label": "Step forward",
+     "rect": [
+      12,
+      771,
+      74,
+      833
+     ],
+     "hit": "covered:div.s6t"
+    },
+    {
+     "el": "button.ink",
+     "label": "Step back",
+     "rect": [
+      12,
+      841,
+      74,
+      903
+     ],
+     "hit": "covered:div#s6d.s6d.on.ia-active"
+    },
+    {
+     "el": "button.slot",
+     "label": "Item box 1 (empty)",
+     "rect": [
+      116,
+      793,
+      168,
+      845
+     ],
+     "hit": "covered:div.s6t"
+    },
+    {
+     "el": "button.slot",
+     "label": "Item box 2 (empty)",
+     "rect": [
+      173.5,
+      792.5,
+      226.5,
+      845.5
+     ],
+     "hit": "covered:div.s6t"
+    },
+    {
+     "el": "button.slot",
+     "label": "Item box 3 (empty)",
+     "rect": [
+      115.6,
+      850.6,
+      168.4,
+      903.4
+     ],
+     "hit": "covered:div#s6d.s6d.on.ia-active"
+    },
+    {
+     "el": "button.slot",
+     "label": "Item box 4 (empty)",
+     "rect": [
+      173.7,
+      850.7,
+      226.3,
+      903.3
+     ],
+     "hit": "covered:div#s6d.s6d.on.ia-active"
+    },
+    {
+     "el": "button.ink",
+     "label": "Turn left",
+     "rect": [
+      268,
+      841,
+      330,
+      903
+     ],
+     "hit": "covered:div#s6d.s6d.on.ia-active"
+    },
+    {
+     "el": "button.ink",
+     "label": "Turn right",
+     "rect": [
+      338,
+      841,
+      400,
+      903
+     ],
+     "hit": "covered:div#s6d.s6d.on.ia-active"
+    },
+    {
+     "el": "button#partyb.ink",
+     "label": "Party",
+     "rect": [
+      300,
+      6,
+      348,
+      54
+     ],
+     "hit": "covered:div#s6d.s6d.on.ia-active"
+    }
+   ],
+   "imgsVisible": 1,
+   "brokenImgs": [],
+   "shown": [
+    {
+     "el": "div.s6t",
+     "label": "Sit down, you're wearing a path in the f",
+     "rect": [
+      20.6,
+      735.3,
+      391.4,
+      869.3
+     ],
+     "clippedPct": 0
+    },
+    {
+     "el": "button.iskip",
+     "label": "Skip",
+     "rect": [
+      8,
+      8,
+      46.3,
+      28
+     ],
+     "clippedPct": 0
+    }
+   ],
+   "screenshot": "02_intro.png",
+   "state": {
+    "ui": null,
+    "story": true,
+    "pos": {
+     "x": 0,
+     "y": 64,
+     "f": 0,
+     "zone": 1
+    },
+    "party": [
+     "Hero"
+    ]
+   },
+   "introText": "Dad\nSit down, you're wearing a path in the floor. Everything will be alright.\n\u25bc\nSkip"
+  },
+  "02c_cave_tap_to_begin": {
+   "viewport": [
+    412,
+    915
+   ],
+   "dpr": 2,
+   "shownCount": 1,
+   "shownInteractive": 0,
+   "clipped": [],
+   "clippedCount": 0,
+   "maxClippedPct": 0,
+   "scrollHidden": [],
+   "overlaps": [],
+   "overlapCount": 0,
+   "occludedInteractive": [
+    {
+     "el": "button#dbg.ink",
+     "label": "Compass. Tap to show or hide location in",
+     "rect": [
+      356,
+      6,
+      404,
+      54
+     ],
+     "hit": "covered:img.icave-hero"
+    },
+    {
+     "el": "button#mapb.ink",
+     "label": "Open map",
+     "rect": [
+      8,
+      6,
+      56,
+      54
+     ],
+     "hit": "covered:img.icave-hero"
+    },
+    {
+     "el": "button.ink",
+     "label": "Step forward",
+     "rect": [
+      12,
+      771,
+      74,
+      833
+     ],
+     "hit": "covered:img.icave-hero"
+    },
+    {
+     "el": "button.ink",
+     "label": "Step back",
+     "rect": [
+      12,
+      841,
+      74,
+      903
+     ],
+     "hit": "covered:img.icave-hero"
+    },
+    {
+     "el": "button.slot",
+     "label": "Item box 1 (empty)",
+     "rect": [
+      116,
+      793,
+      168,
+      845
+     ],
+     "hit": "covered:img.icave-hero"
+    },
+    {
+     "el": "button.slot",
+     "label": "Item box 2 (empty)",
+     "rect": [
+      173.5,
+      792.5,
+      226.5,
+      845.5
+     ],
+     "hit": "covered:img.icave-hero"
+    },
+    {
+     "el": "button.slot",
+     "label": "Item box 3 (empty)",
+     "rect": [
+      115.6,
+      850.6,
+      168.4,
+      903.4
+     ],
+     "hit": "covered:img.icave-hero"
+    },
+    {
+     "el": "button.slot",
+     "label": "Item box 4 (empty)",
+     "rect": [
+      173.7,
+      850.7,
+      226.3,
+      903.3
+     ],
+     "hit": "covered:img.icave-hero"
+    },
+    {
+     "el": "button.ink",
+     "label": "Turn left",
+     "rect": [
+      268,
+      841,
+      330,
+      903
+     ],
+     "hit": "covered:img.icave-hero"
+    },
+    {
+     "el": "button.ink",
+     "label": "Turn right",
+     "rect": [
+      338,
+      841,
+      400,
+      903
+     ],
+     "hit": "covered:img.icave-hero"
+    },
+    {
+     "el": "button#partyb.ink",
+     "label": "Party",
+     "rect": [
+      300,
+      6,
+      348,
+      54
+     ],
+     "hit": "covered:img.icave-hero"
+    }
+   ],
+   "imgsVisible": 3,
+   "brokenImgs": [],
+   "shown": [
+    {
+     "el": "img.icave-hero",
+     "label": "",
+     "rect": [
+      0,
+      0,
+      412,
+      915
+     ],
+     "clippedPct": 0
+    }
+   ],
+   "screenshot": "02c_cave_tap_to_begin.png",
+   "state": {
+    "ui": null,
+    "story": false,
+    "pos": {
+     "x": 0,
+     "y": 64,
+     "f": 0,
+     "zone": 1
+    },
+    "party": [
+     "Hero"
+    ]
+   }
+  },
+  "03a_maze_entrance": {
+   "viewport": [
+    412,
+    915
+   ],
+   "dpr": 2,
+   "shownCount": 13,
+   "shownInteractive": 11,
+   "clipped": [],
+   "clippedCount": 0,
+   "maxClippedPct": 0,
+   "scrollHidden": [],
+   "overlaps": [],
+   "overlapCount": 0,
+   "occludedInteractive": [],
+   "imgsVisible": 1,
+   "brokenImgs": [],
+   "shown": [
+    {
+     "el": "canvas#view",
+     "label": "",
+     "rect": [
+      0,
+      0,
+      412,
+      915
+     ],
+     "clippedPct": 0
+    },
+    {
+     "el": "button#dbg.ink",
+     "label": "Compass. Tap to show or hide location in",
+     "rect": [
+      356,
+      6,
+      404,
+      54
+     ],
+     "clippedPct": 0
+    },
+    {
+     "el": "img#cmpimg",
+     "label": "",
+     "rect": [
+      362,
+      12,
+      398,
+      48
+     ],
+     "clippedPct": 0
+    },
+    {
+     "el": "button#mapb.ink",
+     "label": "Open map",
+     "rect": [
+      8,
+      6,
+      56,
+      54
+     ],
+     "clippedPct": 0
+    },
+    {
+     "el": "button.ink",
+     "label": "Step forward",
+     "rect": [
+      12,
+      771,
+      74,
+      833
+     ],
+     "clippedPct": 0
+    },
+    {
+     "el": "button.ink",
+     "label": "Step back",
+     "rect": [
+      12,
+      841,
+      74,
+      903
+     ],
+     "clippedPct": 0
+    },
+    {
+     "el": "button.slot",
+     "label": "Item box 1 (empty)",
+     "rect": [
+      116,
+      793,
+      168,
+      845
+     ],
+     "clippedPct": 0
+    },
+    {
+     "el": "button.slot",
+     "label": "Item box 2 (empty)",
+     "rect": [
+      173.5,
+      792.5,
+      226.5,
+      845.5
+     ],
+     "clippedPct": 0
+    },
+    {
+     "el": "button.slot",
+     "label": "Item box 3 (empty)",
+     "rect": [
+      115.6,
+      850.6,
+      168.4,
+      903.4
+     ],
+     "clippedPct": 0
+    },
+    {
+     "el": "button.slot",
+     "label": "Item box 4 (empty)",
+     "rect": [
+      173.7,
+      850.7,
+      226.3,
+      903.3
+     ],
+     "clippedPct": 0
+    },
+    {
+     "el": "button.ink",
+     "label": "Turn left",
+     "rect": [
+      268,
+      841,
+      330,
+      903
+     ],
+     "clippedPct": 0
+    },
+    {
+     "el": "button.ink",
+     "label": "Turn right",
+     "rect": [
+      338,
+      841,
+      400,
+      903
+     ],
+     "clippedPct": 0
+    },
+    {
+     "el": "button#partyb.ink",
+     "label": "Party",
+     "rect": [
+      300,
+      6,
+      348,
+      54
+     ],
+     "clippedPct": 0
+    }
+   ],
+   "screenshot": "03a_maze_entrance.png",
+   "state": {
+    "ui": null,
+    "story": false,
+    "pos": {
+     "x": 0,
+     "y": 46,
+     "f": 0,
+     "zone": 1
+    },
+    "party": [
+     "Hero"
+    ]
+   }
+  },
+  "03_maze_camp": {
+   "viewport": [
+    412,
+    915
+   ],
+   "dpr": 2,
+   "shownCount": 14,
+   "shownInteractive": 12,
+   "clipped": [],
+   "clippedCount": 0,
+   "maxClippedPct": 0,
+   "scrollHidden": [],
+   "overlaps": [],
+   "overlapCount": 0,
+   "occludedInteractive": [],
+   "imgsVisible": 1,
+   "brokenImgs": [],
+   "shown": [
+    {
+     "el": "canvas#view",
+     "label": "",
+     "rect": [
+      0,
+      0,
+      412,
+      915
+     ],
+     "clippedPct": 0
+    },
+    {
+     "el": "button#dbg.ink",
+     "label": "Compass. Tap to show or hide location in",
+     "rect": [
+      356,
+      6,
+      404,
+      54
+     ],
+     "clippedPct": 0
+    },
+    {
+     "el": "img#cmpimg",
+     "label": "",
+     "rect": [
+      362,
+      12,
+      398,
+      48
+     ],
+     "clippedPct": 0
+    },
+    {
+     "el": "button#mapb.ink",
+     "label": "Open map",
+     "rect": [
+      8,
+      6,
+      56,
+      54
+     ],
+     "clippedPct": 0
+    },
+    {
+     "el": "button.ink",
+     "label": "Step forward",
+     "rect": [
+      12,
+      771,
+      74,
+      833
+     ],
+     "clippedPct": 0
+    },
+    {
+     "el": "button.ink",
+     "label": "Step back",
+     "rect": [
+      12,
+      841,
+      74,
+      903
+     ],
+     "clippedPct": 0
+    },
+    {
+     "el": "button.slot",
+     "label": "Item box 1 (empty)",
+     "rect": [
+      116,
+      793,
+      168,
+      845
+     ],
+     "clippedPct": 0
+    },
+    {
+     "el": "button.slot",
+     "label": "Item box 2 (empty)",
+     "rect": [
+      173.5,
+      792.5,
+      226.5,
+      845.5
+     ],
+     "clippedPct": 0
+    },
+    {
+     "el": "button.slot",
+     "label": "Item box 3 (empty)",
+     "rect": [
+      115.6,
+      850.6,
+      168.4,
+      903.4
+     ],
+     "clippedPct": 0
+    },
+    {
+     "el": "button.slot",
+     "label": "Item box 4 (empty)",
+     "rect": [
+      173.7,
+      850.7,
+      226.3,
+      903.3
+     ],
+     "clippedPct": 0
+    },
+    {
+     "el": "button.ink",
+     "label": "Turn left",
+     "rect": [
+      268,
+      841,
+      330,
+      903
+     ],
+     "clippedPct": 0
+    },
+    {
+     "el": "button.ink",
+     "label": "Turn right",
+     "rect": [
+      338,
+      841,
+      400,
+      903
+     ],
+     "clippedPct": 0
+    },
+    {
+     "el": "button#partyb.ink",
+     "label": "Party",
+     "rect": [
+      300,
+      6,
+      348,
+      54
+     ],
+     "clippedPct": 0
+    },
+    {
+     "el": "button#s5here.ink.s5here",
+     "label": "\u2039 Camp 1",
+     "rect": [
+      316.8,
+      60,
+      404,
+      104
+     ],
+     "clippedPct": 0
+    }
+   ],
+   "screenshot": "03_maze_camp.png",
+   "state": {
+    "ui": null,
+    "story": false,
+    "pos": {
+     "x": 0,
+     "y": 45,
+     "f": 2,
+     "zone": 1
+    },
+    "party": [
+     "Hero"
+    ]
+   },
+   "paintedStatus": {
+    "state": "done",
+    "expected": 25,
+    "uploaded": [
+     "assets-v2/maze-pbr/door_z1_albedo.webp",
+     "assets-v2/maze-pbr/door_z1_normal.webp",
+     "assets-v2/maze-pbr/tavern_sign_emblem.webp",
+     "assets-v2/maze-pbr/door_z1_rme.webp",
+     "assets-v2/maze-pbr/door_z2_albedo.webp",
+     "assets-v2/maze-pbr/door_z2_normal.webp",
+     "assets-v2/maze-pbr/door_z2_rme.webp",
+     "assets-v2/maze-pbr/door_z3_albedo.webp",
+     "assets-v2/maze-pbr/door_z3_normal.webp",
+     "assets-v2/maze-pbr/door_z3_rme.webp",
+     "assets-v2/maze-pbr/door_z4_albedo.webp",
+     "assets-v2/maze-pbr/door_z4_normal.webp",
+     "assets-v2/maze-pbr/door_z4_rme.webp",
+     "assets-v2/maze-pbr/door_z5_normal.webp",
+     "assets-v2/maze-pbr/door_z5_albedo.webp",
+     "assets-v2/maze-pbr/door_z5_rme.webp",
+     "assets-v2/maze-pbr/camp_hearth_stone_albedo.webp",
+     "assets-v2/maze-pbr/camp_hearth_stone_normal.webp",
+     "assets-v2/maze-pbr/camp_hearth_stone_rme.webp",
+     "assets-v2/maze-pbr/tavern_timber_albedo.webp",
+     "assets-v2/maze-pbr/tavern_timber_normal.webp",
+     "assets-v2/maze-pbr/tavern_timber_rme.webp",
+     "assets-v2/maze-pbr/door_open_threshold_albedo.webp",
+     "assets-v2/maze-pbr/door_open_threshold_normal.webp",
+     "assets-v2/maze-pbr/door_open_threshold_rme.webp"
+    ],
+    "failed": [],
+    "sign": true,
+    "size": 512,
+    "layers": 23,
+    "bootMs": 1432.2000000029802
+   },
+   "gl": {
+    "webgl2": true,
+    "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+    "backing": [
+     824,
+     1830
+    ]
+   }
+  },
+  "04a_camp_screen": {
+   "viewport": [
+    412,
+    915
+   ],
+   "dpr": 2,
+   "shownCount": 8,
+   "shownInteractive": 7,
+   "clipped": [],
+   "clippedCount": 0,
+   "maxClippedPct": 0,
+   "scrollHidden": [],
+   "overlaps": [],
+   "overlapCount": 0,
+   "occludedInteractive": [
+    {
+     "el": "button#dbg.ink",
+     "label": "Compass. Tap to show or hide location in",
+     "rect": [
+      356,
+      6,
+      404,
+      54
+     ],
+     "hit": "covered:div.s4head"
+    },
+    {
+     "el": "button#mapb.ink",
+     "label": "Open map",
+     "rect": [
+      8,
+      6,
+      56,
+      54
+     ],
+     "hit": "covered:div.s4title"
+    },
+    {
+     "el": "button.ink",
+     "label": "Step forward",
+     "rect": [
+      12,
+      771,
+      74,
+      833
+     ],
+     "hit": "covered:div.s4note"
+    },
+    {
+     "el": "button.ink",
+     "label": "Step back",
+     "rect": [
+      12,
+      841,
+      74,
+      903
+     ],
+     "hit": "covered:button.ink.s4b.small"
+    },
+    {
+     "el": "button.slot",
+     "label": "Item box 1 (empty)",
+     "rect": [
+      116,
+      793,
+      168,
+      845
+     ],
+     "hit": "covered:div.s4note"
+    },
+    {
+     "el": "button.slot",
+     "label": "Item box 2 (empty)",
+     "rect": [
+      173.5,
+      792.5,
+      226.5,
+      845.5
+     ],
+     "hit": "covered:div.s4note"
+    },
+    {
+     "el": "button.slot",
+     "label": "Item box 3 (empty)",
+     "rect": [
+      115.6,
+      850.6,
+      168.4,
+      903.4
+     ],
+     "hit": "covered:div.s4row"
+    },
+    {
+     "el": "button.slot",
+     "label": "Item box 4 (empty)",
+     "rect": [
+      173.7,
+      850.7,
+      226.3,
+      903.3
+     ],
+     "hit": "covered:div.s4row"
+    },
+    {
+     "el": "button.ink",
+     "label": "Turn left",
+     "rect": [
+      268,
+      841,
+      330,
+      903
+     ],
+     "hit": "covered:div.s4row"
+    },
+    {
+     "el": "button.ink",
+     "label": "Turn right",
+     "rect": [
+      338,
+      841,
+      400,
+      903
+     ],
+     "hit": "covered:div.s4row"
+    },
+    {
+     "el": "button#partyb.ink",
+     "label": "Party",
+     "rect": [
+      300,
+      6,
+      348,
+      54
+     ],
+     "hit": "covered:div.s4head"
+    }
+   ],
+   "imgsVisible": 1,
+   "brokenImgs": [],
+   "shown": [
+    {
+     "el": "div.s4title",
+     "label": "Camp 1",
+     "rect": [
+      22,
+      20,
+      102.7,
+      47
+     ],
+     "clippedPct": 0
+    },
+    {
+     "el": "button.ink.s4b.small",
+     "label": "Craft",
+     "rect": [
+      160,
+      10,
+      252,
+      54
+     ],
+     "clippedPct": 0
+    },
+    {
+     "el": "button.s4bi.s5tab",
+     "label": "Cook",
+     "rect": [
+      250,
+      74,
+      400,
+      120
+     ],
+     "clippedPct": 0
+    },
+    {
+     "el": "button.s4bi.s5tab",
+     "label": "Eat",
+     "rect": [
+      250,
+      126,
+      400,
+      172
+     ],
+     "clippedPct": 0
+    },
+    {
+     "el": "button.s4bi.s5tab",
+     "label": "Rest",
+     "rect": [
+      250,
+      178,
+      400,
+      224
+     ],
+     "clippedPct": 0
+    },
+    {
+     "el": "button.s4bi.s5tab",
+     "label": "Save",
+     "rect": [
+      250,
+      230,
+      400,
+      276
+     ],
+     "clippedPct": 0
+    },
+    {
+     "el": "button.s4bi.s5tab",
+     "label": "Return",
+     "rect": [
+      250,
+      282,
+      400,
+      328
+     ],
+     "clippedPct": 0
+    },
+    {
+     "el": "button.ink.s4b.small",
+     "label": "Skip",
+     "rect": [
+      26,
+      845,
+      83.2,
+      889
+     ],
+     "clippedPct": 0
+    }
+   ],
+   "screenshot": "04a_camp_screen.png",
+   "state": {
+    "ui": "camp",
+    "story": false,
+    "pos": {
+     "x": 0,
+     "y": 45,
+     "f": 2,
+     "zone": 1
+    },
+    "party": [
+     "Hero"
+    ]
+   }
+  },
+  "04_dialogue": {
+   "viewport": [
+    412,
+    915
+   ],
+   "dpr": 2,
+   "shownCount": 14,
+   "shownInteractive": 12,
+   "clipped": [],
+   "clippedCount": 0,
+   "maxClippedPct": 0,
+   "scrollHidden": [],
+   "overlaps": [],
+   "overlapCount": 0,
+   "occludedInteractive": [],
+   "imgsVisible": 1,
+   "brokenImgs": [],
+   "shown": [
+    {
+     "el": "canvas#view",
+     "label": "",
+     "rect": [
+      0,
+      0,
+      412,
+      915
+     ],
+     "clippedPct": 0
+    },
+    {
+     "el": "button#dbg.ink",
+     "label": "Compass. Tap to show or hide location in",
+     "rect": [
+      356,
+      6,
+      404,
+      54
+     ],
+     "clippedPct": 0
+    },
+    {
+     "el": "img#cmpimg",
+     "label": "",
+     "rect": [
+      362,
+      12,
+      398,
+      48
+     ],
+     "clippedPct": 0
+    },
+    {
+     "el": "button#mapb.ink",
+     "label": "Open map",
+     "rect": [
+      8,
+      6,
+      56,
+      54
+     ],
+     "clippedPct": 0
+    },
+    {
+     "el": "button.ink",
+     "label": "Step forward",
+     "rect": [
+      12,
+      771,
+      74,
+      833
+     ],
+     "clippedPct": 0
+    },
+    {
+     "el": "button.ink",
+     "label": "Step back",
+     "rect": [
+      12,
+      841,
+      74,
+      903
+     ],
+     "clippedPct": 0
+    },
+    {
+     "el": "button.slot",
+     "label": "Item box 1 (empty)",
+     "rect": [
+      116,
+      793,
+      168,
+      845
+     ],
+     "clippedPct": 0
+    },
+    {
+     "el": "button.slot",
+     "label": "Item box 2 (empty)",
+     "rect": [
+      173.5,
+      792.5,
+      226.5,
+      845.5
+     ],
+     "clippedPct": 0
+    },
+    {
+     "el": "button.slot",
+     "label": "Item box 3 (empty)",
+     "rect": [
+      115.6,
+      850.6,
+      168.4,
+      903.4
+     ],
+     "clippedPct": 0
+    },
+    {
+     "el": "button.slot",
+     "label": "Item box 4 (empty)",
+     "rect": [
+      173.7,
+      850.7,
+      226.3,
+      903.3
+     ],
+     "clippedPct": 0
+    },
+    {
+     "el": "button.ink",
+     "label": "Turn left",
+     "rect": [
+      268,
+      841,
+      330,
+      903
+     ],
+     "clippedPct": 0
+    },
+    {
+     "el": "button.ink",
+     "label": "Turn right",
+     "rect": [
+      338,
+      841,
+      400,
+      903
+     ],
+     "clippedPct": 0
+    },
+    {
+     "el": "button#partyb.ink",
+     "label": "Party",
+     "rect": [
+      300,
+      6,
+      348,
+      54
+     ],
+     "clippedPct": 0
+    },
+    {
+     "el": "button#s5here.ink.s5here",
+     "label": "\u2039 Tavern 1",
+     "rect": [
+      311,
+      60,
+      404,
+      104
+     ],
+     "clippedPct": 0
+    }
+   ],
+   "screenshot": "04_dialogue.png",
+   "state": {
+    "ui": null,
+    "story": false,
+    "pos": {
+     "x": 14,
+     "y": 49,
+     "f": 0,
+     "zone": 1
+    },
+    "party": [
+     "Hero",
+     "Mira"
+    ]
+   },
+   "dialogueArt": {
+    "stages": 0,
+    "persons": 0,
+    "personImgs": [],
+    "text": "MiraCan't swear to it!\u25bc"
+   }
+  },
+  "07_tavern_shop": {
+   "viewport": [
+    412,
+    915
+   ],
+   "dpr": 2,
+   "shownCount": 2,
+   "shownInteractive": 0,
+   "clipped": [],
+   "clippedCount": 0,
+   "maxClippedPct": 0,
+   "scrollHidden": [],
+   "overlaps": [],
+   "overlapCount": 0,
+   "occludedInteractive": [
+    {
+     "el": "button#dbg.ink",
+     "label": "Compass. Tap to show or hide location in",
+     "rect": [
+      356,
+      6,
+      404,
+      54
+     ],
+     "hit": "covered:div.s6bg"
+    },
+    {
+     "el": "button#mapb.ink",
+     "label": "Open map",
+     "rect": [
+      8,
+      6,
+      56,
+      54
+     ],
+     "hit": "covered:div.s6bg"
+    },
+    {
+     "el": "button.ink",
+     "label": "Step forward",
+     "rect": [
+      12,
+      771,
+      74,
+      833
+     ],
+     "hit": "covered:div.s6t"
+    },
+    {
+     "el": "button.ink",
+     "label": "Step back",
+     "rect": [
+      12,
+      841,
+      74,
+      903
+     ],
+     "hit": "covered:div.s6t"
+    },
+    {
+     "el": "button.slot",
+     "label": "Item box 1 (empty)",
+     "rect": [
+      116,
+      793,
+      168,
+      845
+     ],
+     "hit": "covered:div.s6t"
+    },
+    {
+     "el": "button.slot",
+     "label": "Item box 2 (empty)",
+     "rect": [
+      173.5,
+      792.5,
+      226.5,
+      845.5
+     ],
+     "hit": "covered:div.s6t"
+    },
+    {
+     "el": "button.slot",
+     "label": "Item box 3 (empty)",
+     "rect": [
+      115.6,
+      850.6,
+      168.4,
+      903.4
+     ],
+     "hit": "covered:div.s6t"
+    },
+    {
+     "el": "button.slot",
+     "label": "Item box 4 (empty)",
+     "rect": [
+      173.7,
+      850.7,
+      226.3,
+      903.3
+     ],
+     "hit": "covered:div.s6t"
+    },
+    {
+     "el": "button.ink",
+     "label": "Turn left",
+     "rect": [
+      268,
+      841,
+      330,
+      903
+     ],
+     "hit": "covered:div.s6t"
+    },
+    {
+     "el": "button.ink",
+     "label": "Turn right",
+     "rect": [
+      338,
+      841,
+      400,
+      903
+     ],
+     "hit": "covered:div.s6t"
+    },
+    {
+     "el": "button#partyb.ink",
+     "label": "Party",
+     "rect": [
+      300,
+      6,
+      348,
+      54
+     ],
+     "hit": "covered:div.s6bg"
+    }
+   ],
+   "imgsVisible": 2,
+   "brokenImgs": [],
+   "shown": [
+    {
+     "el": "img.s6p",
+     "label": "",
+     "rect": [
+      12,
+      615,
+      136,
+      736
+     ],
+     "clippedPct": 0
+    },
+    {
+     "el": "div.s6t",
+     "label": "Ha! Glad you made it!",
+     "rect": [
+      10,
+      767,
+      402,
+      901
+     ],
+     "clippedPct": 0
+    }
+   ],
+   "screenshot": "07_tavern_shop.png",
+   "state": {
+    "ui": "tavern",
+    "story": true,
+    "pos": {
+     "x": 14,
+     "y": 49,
+     "f": 0,
+     "zone": 1
+    },
+    "party": [
+     "Hero",
+     "Mira"
+    ]
+   }
+  },
+  "07b_shop": {
+   "viewport": [
+    412,
+    915
+   ],
+   "dpr": 2,
+   "shownCount": 10,
+   "shownInteractive": 6,
+   "clipped": [],
+   "clippedCount": 0,
+   "maxClippedPct": 0,
+   "scrollHidden": [],
+   "overlaps": [],
+   "overlapCount": 0,
+   "occludedInteractive": [
+    {
+     "el": "button#dbg.ink",
+     "label": "Compass. Tap to show or hide location in",
+     "rect": [
+      356,
+      6,
+      404,
+      54
+     ],
+     "hit": "covered:button.ink.s4b.s4back"
+    },
+    {
+     "el": "button#mapb.ink",
+     "label": "Open map",
+     "rect": [
+      8,
+      6,
+      56,
+      54
+     ],
+     "hit": "covered:div.s4title"
+    },
+    {
+     "el": "button.ink",
+     "label": "Step forward",
+     "rect": [
+      12,
+      771,
+      74,
+      833
+     ],
+     "hit": "covered:div.s4page.s5scene.s5shop"
+    },
+    {
+     "el": "button.ink",
+     "label": "Step back",
+     "rect": [
+      12,
+      841,
+      74,
+      903
+     ],
+     "hit": "covered:button.s4bi.s5tab"
+    },
+    {
+     "el": "button.slot",
+     "label": "Item box 1 (empty)",
+     "rect": [
+      116,
+      793,
+      168,
+      845
+     ],
+     "hit": "covered:button.s4bi.s5tab"
+    },
+    {
+     "el": "button.slot",
+     "label": "Item box 2 (empty)",
+     "rect": [
+      173.5,
+      792.5,
+      226.5,
+      845.5
+     ],
+     "hit": "covered:button.s4bi.s5tab"
+    },
+    {
+     "el": "button.slot",
+     "label": "Item box 3 (empty)",
+     "rect": [
+      115.6,
+      850.6,
+      168.4,
+      903.4
+     ],
+     "hit": "covered:button.s4bi.s5tab"
+    },
+    {
+     "el": "button.slot",
+     "label": "Item box 4 (empty)",
+     "rect": [
+      173.7,
+      850.7,
+      226.3,
+      903.3
+     ],
+     "hit": "covered:button.s4bi.s5tab"
+    },
+    {
+     "el": "button.ink",
+     "label": "Turn left",
+     "rect": [
+      268,
+      841,
+      330,
+      903
+     ],
+     "hit": "covered:button.s4bi.s5tab"
+    },
+    {
+     "el": "button.ink",
+     "label": "Turn right",
+     "rect": [
+      338,
+      841,
+      400,
+      903
+     ],
+     "hit": "covered:button.s4bi.s5tab"
+    },
+    {
+     "el": "button#partyb.ink",
+     "label": "Party",
+     "rect": [
+      300,
+      6,
+      348,
+      54
+     ],
+     "hit": "covered:div.s4head"
+    }
+   ],
+   "imgsVisible": 2,
+   "brokenImgs": [],
+   "shown": [
+    {
+     "el": "div.s4head",
+     "label": "Brannoc \u00b7 Shop Back",
+     "rect": [
+      12,
+      10,
+      400,
+      57
+     ],
+     "clippedPct": 0
+    },
+    {
+     "el": "div.s4title",
+     "label": "Brannoc \u00b7 Shop",
+     "rect": [
+      22,
+      20,
+      182.1,
+      47
+     ],
+     "clippedPct": 0
+    },
+    {
+     "el": "button.ink.s4b.s4back",
+     "label": "Back",
+     "rect": [
+      333.3,
+      12,
+      400,
+      58
+     ],
+     "clippedPct": 0
+    },
+    {
+     "el": "button.s4bi.s5tab",
+     "label": "Recipes",
+     "rect": [
+      8,
+      805,
+      136,
+      853
+     ],
+     "clippedPct": 0
+    },
+    {
+     "el": "button.s4bi.s5tab",
+     "label": "Food",
+     "rect": [
+      142,
+      805,
+      270,
+      853
+     ],
+     "clippedPct": 0
+    },
+    {
+     "el": "button.s4bi.s5tab",
+     "label": "Craft",
+     "rect": [
+      276,
+      805,
+      404,
+      853
+     ],
+     "clippedPct": 0
+    },
+    {
+     "el": "button.s4bi.s5tab",
+     "label": "Sell",
+     "rect": [
+      8,
+      859,
+      203,
+      907
+     ],
+     "clippedPct": 0
+    },
+    {
+     "el": "button.s4bi.s5tab",
+     "label": "Done",
+     "rect": [
+      209,
+      859,
+      404,
+      907
+     ],
+     "clippedPct": 0
+    },
+    {
+     "el": "img.s6p",
+     "label": "",
+     "rect": [
+      10,
+      511,
+      134,
+      632
+     ],
+     "clippedPct": 0
+    },
+    {
+     "el": "div.s6t",
+     "label": "Ha! Glad you made it!",
+     "rect": [
+      8,
+      663,
+      404,
+      797
+     ],
+     "clippedPct": 0
+    }
+   ],
+   "screenshot": "07b_shop.png",
+   "state": {
+    "ui": "buy",
+    "story": true,
+    "pos": {
+     "x": 14,
+     "y": 49,
+     "f": 0,
+     "zone": 1
+    },
+    "party": [
+     "Hero",
+     "Mira"
+    ]
+   },
+   "openedVia": "Shop"
+  },
+  "06a_party": {
+   "viewport": [
+    412,
+    915
+   ],
+   "dpr": 2,
+   "shownCount": 13,
+   "shownInteractive": 7,
+   "clipped": [],
+   "clippedCount": 0,
+   "maxClippedPct": 0,
+   "scrollHidden": [
+    {
+     "el": "button.ink.s4b.small",
+     "label": "Install app",
+     "rect": [
+      83.9,
+      918,
+      180.7,
+      962
+     ],
+     "clippedPct": 100,
+     "in": "div#s4.open.party"
+    },
+    {
+     "el": "button.ink.s4b.small",
+     "label": "Check for update",
+     "rect": [
+      188.7,
+      918,
+      328.1,
+      962
+     ],
+     "clippedPct": 100,
+     "in": "div#s4.open.party"
+    },
+    {
+     "el": "button.ink.s4b.small",
+     "label": "Download All for Offline",
+     "rect": [
+      112.8,
+      970,
+      299.2,
+      1014
+     ],
+     "clippedPct": 100,
+     "in": "div#s4.open.party"
+    }
+   ],
+   "overlaps": [],
+   "overlapCount": 0,
+   "occludedInteractive": [
+    {
+     "el": "button#dbg.ink",
+     "label": "Compass. Tap to show or hide location in",
+     "rect": [
+      356,
+      6,
+      404,
+      54
+     ],
+     "hit": "covered:button.ink.s4b.s4back"
+    },
+    {
+     "el": "button#mapb.ink",
+     "label": "Open map",
+     "rect": [
+      8,
+      6,
+      56,
+      54
+     ],
+     "hit": "covered:div.s4title"
+    },
+    {
+     "el": "button.ink",
+     "label": "Step forward",
+     "rect": [
+      12,
+      771,
+      74,
+      833
+     ],
+     "hit": "covered:div.s4page"
+    },
+    {
+     "el": "button.ink",
+     "label": "Step back",
+     "rect": [
+      12,
+      841,
+      74,
+      903
+     ],
+     "hit": "covered:button#ijournalb.ink.s4b"
+    },
+    {
+     "el": "button.slot",
+     "label": "Item box 1 (empty)",
+     "rect": [
+      116,
+      793,
+      168,
+      845
+     ],
+     "hit": "covered:button.ink.s4b.small"
+    },
+    {
+     "el": "button.slot",
+     "label": "Item box 2 (empty)",
+     "rect": [
+      173.5,
+      792.5,
+      226.5,
+      845.5
+     ],
+     "hit": "covered:button.ink.s4b.small"
+    },
+    {
+     "el": "button.slot",
+     "label": "Item box 3 (empty)",
+     "rect": [
+      115.6,
+      850.6,
+      168.4,
+      903.4
+     ],
+     "hit": "covered:div.s4row.ijrow"
+    },
+    {
+     "el": "button.slot",
+     "label": "Item box 4 (empty)",
+     "rect": [
+      173.7,
+      850.7,
+      226.3,
+      903.3
+     ],
+     "hit": "covered:div.s4row.ijrow"
+    },
+    {
+     "el": "button.ink",
+     "label": "Turn left",
+     "rect": [
+      268,
+      841,
+      330,
+      903
+     ],
+     "hit": "covered:div.s4row.ijrow"
+    },
+    {
+     "el": "button.ink",
+     "label": "Turn right",
+     "rect": [
+      338,
+      841,
+      400,
+      903
+     ],
+     "hit": "covered:div.s4row.ijrow"
+    },
+    {
+     "el": "button#partyb.ink",
+     "label": "Party",
+     "rect": [
+      300,
+      6,
+      348,
+      54
+     ],
+     "hit": "covered:div.s4head"
+    }
+   ],
+   "imgsVisible": 5,
+   "brokenImgs": [],
+   "shown": [
+    {
+     "el": "div.s4head",
+     "label": "Party Back",
+     "rect": [
+      12,
+      10,
+      400,
+      56
+     ],
+     "clippedPct": 0
+    },
+    {
+     "el": "div.s4title",
+     "label": "Party",
+     "rect": [
+      12,
+      19.5,
+      69.3,
+      46.5
+     ],
+     "clippedPct": 0
+    },
+    {
+     "el": "button.ink.s4b.s4back",
+     "label": "Back",
+     "rect": [
+      337.3,
+      10,
+      400,
+      56
+     ],
+     "clippedPct": 0
+    },
+    {
+     "el": "div.s4rc",
+     "label": "Hero Lv 1 Human Warrior HP 81/81 MP 20/2",
+     "rect": [
+      12,
+      91.5,
+      400,
+      239.5
+     ],
+     "clippedPct": 0
+    },
+    {
+     "el": "img.s4por",
+     "label": "",
+     "rect": [
+      21,
+      100.5,
+      109,
+      188.5
+     ],
+     "clippedPct": 0
+    },
+    {
+     "el": "div.s4rc",
+     "label": "Mira Lv 1 Cat person Mage HP 73/73 MP 26",
+     "rect": [
+      12,
+      249.5,
+      400,
+      416.5
+     ],
+     "clippedPct": 0
+    },
+    {
+     "el": "img.s4por",
+     "label": "",
+     "rect": [
+      21,
+      258.5,
+      109,
+      346.5
+     ],
+     "clippedPct": 0
+    },
+    {
+     "el": "div.s4rc",
+     "label": "Sorrel Lv 1 Elf Rogue HP 78/78 MP 26/26 ",
+     "rect": [
+      12,
+      426.5,
+      400,
+      593.5
+     ],
+     "clippedPct": 0
+    },
+    {
+     "el": "img.s4por",
+     "label": "",
+     "rect": [
+      21,
+      435.5,
+      109,
+      523.5
+     ],
+     "clippedPct": 0
+    },
+    {
+     "el": "div.s4rc",
+     "label": "Brunn Lv 1 Dwarf Archer HP 98/98 MP 27/2",
+     "rect": [
+      12,
+      603.5,
+      400,
+      770.5
+     ],
+     "clippedPct": 0
+    },
+    {
+     "el": "img.s4por",
+     "label": "",
+     "rect": [
+      21,
+      612.5,
+      109,
+      700.5
+     ],
+     "clippedPct": 0
+    },
+    {
+     "el": "button.ink.s4b.small",
+     "label": "Cooking guide",
+     "rect": [
+      12,
+      806,
+      400,
+      850
+     ],
+     "clippedPct": 0
+    },
+    {
+     "el": "button#ijournalb.ink.s4b",
+     "label": "Journal",
+     "rect": [
+      12,
+      858,
+      93.3,
+      904
+     ],
+     "clippedPct": 0
+    }
+   ],
+   "screenshot": "06a_party.png",
+   "state": {
+    "ui": "party",
+    "story": false,
+    "pos": {
+     "x": 0,
+     "y": 50,
+     "f": 0,
+     "zone": 1
+    },
+    "party": [
+     "Hero",
+     "Mira",
+     "Sorrel",
+     "Brunn"
+    ]
+   }
+  },
+  "06_inventory_gear": {
+   "viewport": [
+    412,
+    915
+   ],
+   "dpr": 2,
+   "shownCount": 25,
+   "shownInteractive": 18,
+   "clipped": [],
+   "clippedCount": 0,
+   "maxClippedPct": 0,
+   "scrollHidden": [],
+   "overlaps": [],
+   "overlapCount": 0,
+   "occludedInteractive": [
+    {
+     "el": "button#dbg.ink",
+     "label": "Compass. Tap to show or hide location in",
+     "rect": [
+      356,
+      6,
+      404,
+      54
+     ],
+     "hit": "covered:button.ink.s4b.s4back"
+    },
+    {
+     "el": "button#mapb.ink",
+     "label": "Open map",
+     "rect": [
+      8,
+      6,
+      56,
+      54
+     ],
+     "hit": "covered:div.s4title"
+    },
+    {
+     "el": "button.ink",
+     "label": "Step forward",
+     "rect": [
+      12,
+      771,
+      74,
+      833
+     ],
+     "hit": "covered:button.s4sq"
+    },
+    {
+     "el": "button.ink",
+     "label": "Step back",
+     "rect": [
+      12,
+      841,
+      74,
+      903
+     ],
+     "hit": "covered:div.s4page.sheet"
+    },
+    {
+     "el": "button.slot",
+     "label": "Item box 1 (empty)",
+     "rect": [
+      116,
+      793,
+      168,
+      845
+     ],
+     "hit": "covered:div.s4sq.empty"
+    },
+    {
+     "el": "button.slot",
+     "label": "Item box 2 (empty)",
+     "rect": [
+      173.5,
+      792.5,
+      226.5,
+      845.5
+     ],
+     "hit": "covered:div.s4sq.empty"
+    },
+    {
+     "el": "button.slot",
+     "label": "Item box 3 (empty)",
+     "rect": [
+      115.6,
+      850.6,
+      168.4,
+      903.4
+     ],
+     "hit": "covered:div.s4page.sheet"
+    },
+    {
+     "el": "button.slot",
+     "label": "Item box 4 (empty)",
+     "rect": [
+      173.7,
+      850.7,
+      226.3,
+      903.3
+     ],
+     "hit": "covered:div.s4page.sheet"
+    },
+    {
+     "el": "button.ink",
+     "label": "Turn left",
+     "rect": [
+      268,
+      841,
+      330,
+      903
+     ],
+     "hit": "covered:div.s4page.sheet"
+    },
+    {
+     "el": "button.ink",
+     "label": "Turn right",
+     "rect": [
+      338,
+      841,
+      400,
+      903
+     ],
+     "hit": "covered:div.s4page.sheet"
+    },
+    {
+     "el": "button#partyb.ink",
+     "label": "Party",
+     "rect": [
+      300,
+      6,
+      348,
+      54
+     ],
+     "hit": "covered:div.s4head"
+    }
+   ],
+   "imgsVisible": 5,
+   "brokenImgs": [],
+   "shown": [
+    {
+     "el": "div.s4head",
+     "label": "Hero Back",
+     "rect": [
+      12,
+      10,
+      400,
+      56
+     ],
+     "clippedPct": 0
+    },
+    {
+     "el": "div.s4title",
+     "label": "Hero",
+     "rect": [
+      12,
+      19.5,
+      63.5,
+      46.5
+     ],
+     "clippedPct": 0
+    },
+    {
+     "el": "button.ink.s4b.s4back",
+     "label": "Back",
+     "rect": [
+      337.3,
+      10,
+      400,
+      56
+     ],
+     "clippedPct": 0
+    },
+    {
+     "el": "button.s4pk.sel",
+     "label": "Hero Warrior Lv 1",
+     "rect": [
+      12,
+      64,
+      137.3,
+      116
+     ],
+     "clippedPct": 0
+    },
+    {
+     "el": "img.s4pkp",
+     "label": "",
+     "rect": [
+      16,
+      68,
+      60,
+      112
+     ],
+     "clippedPct": 0
+    },
+    {
+     "el": "button.s4pk",
+     "label": "Mira Mage Lv 1",
+     "rect": [
+      143.3,
+      64,
+      259,
+      116
+     ],
+     "clippedPct": 0
+    },
+    {
+     "el": "img.s4pkp",
+     "label": "",
+     "rect": [
+      147.3,
+      68,
+      191.3,
+      112
+     ],
+     "clippedPct": 0
+    },
+    {
+     "el": "button.s4pk",
+     "label": "Sorrel Rogue Lv 1",
+     "rect": [
+      265,
+      64,
+      384.7,
+      116
+     ],
+     "clippedPct": 0
+    },
+    {
+     "el": "img.s4pkp",
+     "label": "",
+     "rect": [
+      269,
+      68,
+      313,
+      112
+     ],
+     "clippedPct": 0
+    },
+    {
+     "el": "button.s4pk",
+     "label": "Brunn Archer Lv 1",
+     "rect": [
+      12,
+      122,
+      133.6,
+      174
+     ],
+     "clippedPct": 0
+    },
+    {
+     "el": "img.s4pkp",
+     "label": "",
+     "rect": [
+      16,
+      126,
+      60,
+      170
+     ],
+     "clippedPct": 0
+    },
+    {
+     "el": "button.s4sq",
+     "label": "Helmet: empty",
+     "rect": [
+      18,
+      188,
+      70,
+      240
+     ],
+     "clippedPct": 0
+    },
+    {
+     "el": "button.s4sq.full",
+     "label": "Chest: Leather vest",
+     "rect": [
+      18,
+      246,
+      70,
+      298
+     ],
+     "clippedPct": 0
+    },
+    {
+     "el": "button.s4sq",
+     "label": "Gloves: empty",
+     "rect": [
+      18,
+      304,
+      70,
+      356
+     ],
+     "clippedPct": 0
+    },
+    {
+     "el": "button.s4sq",
+     "label": "Boots: empty",
+     "rect": [
+      18,
+      362,
+      70,
+      414
+     ],
+     "clippedPct": 0
+    },
+    {
+     "el": "canvas.s4fig",
+     "label": "",
+     "rect": [
+      80,
+      188,
+      332,
+      488
+     ],
+     "clippedPct": 0
+    },
+    {
+     "el": "button.s4sq.full",
+     "label": "Weapon: Iron sword",
+     "rect": [
+      338,
+      188,
+      390,
+      240
+     ],
+     "clippedPct": 0
+    },
+    {
+     "el": "button.s4sq",
+     "label": "Off-hand: empty",
+     "rect": [
+      338,
+      246,
+      390,
+      298
+     ],
+     "clippedPct": 0
+    },
+    {
+     "el": "button.s4sq",
+     "label": "Ring: empty",
+     "rect": [
+      338,
+      304,
+      390,
+      356
+     ],
+     "clippedPct": 0
+    },
+    {
+     "el": "button.s4sq",
+     "label": "Ring: empty",
+     "rect": [
+      338,
+      362,
+      390,
+      414
+     ],
+     "clippedPct": 0
+    },
+    {
+     "el": "button.sktab",
+     "label": "Skills",
+     "rect": [
+      12,
+      613,
+      124,
+      657
+     ],
+     "clippedPct": 0
+    },
+    {
+     "el": "button.s4sq",
+     "label": "Healing potion \u00d73",
+     "rect": [
+      12,
+      754.5,
+      64,
+      806.5
+     ],
+     "clippedPct": 0
+    },
+    {
+     "el": "button.s4sq",
+     "label": "Mana potion \u00d72",
+     "rect": [
+      70,
+      754.5,
+      122,
+      806.5
+     ],
+     "clippedPct": 0
+    },
+    {
+     "el": "button.s4sq",
+     "label": "Boar hide \u00d73",
+     "rect": [
+      128,
+      754.5,
+      180,
+      806.5
+     ],
+     "clippedPct": 0
+    },
+    {
+     "el": "button.s4sq",
+     "label": "Spider silk \u00d73",
+     "rect": [
+      186,
+      754.5,
+      238,
+      806.5
+     ],
+     "clippedPct": 0
+    }
+   ],
+   "screenshot": "06_inventory_gear.png",
+   "state": {
+    "ui": "equip",
+    "story": false,
+    "pos": {
+     "x": 0,
+     "y": 50,
+     "f": 0,
+     "zone": 1
+    },
+    "party": [
+     "Hero",
+     "Mira",
+     "Sorrel",
+     "Brunn"
+    ]
+   }
+  },
+  "05_combat": {
+   "viewport": [
+    412,
+    915
+   ],
+   "dpr": 2,
+   "shownCount": 5,
+   "shownInteractive": 4,
+   "clipped": [],
+   "clippedCount": 0,
+   "maxClippedPct": 0,
+   "scrollHidden": [],
+   "overlaps": [],
+   "overlapCount": 0,
+   "occludedInteractive": [
+    {
+     "el": "button#dbg.ink",
+     "label": "Compass. Tap to show or hide location in",
+     "rect": [
+      356,
+      6,
+      404,
+      54
+     ],
+     "hit": "covered:div#flog.s4log"
+    },
+    {
+     "el": "button#mapb.ink",
+     "label": "Open map",
+     "rect": [
+      8,
+      6,
+      56,
+      54
+     ],
+     "hit": "covered:div#flog.s4log"
+    },
+    {
+     "el": "button.ink",
+     "label": "Step forward",
+     "rect": [
+      12,
+      771,
+      74,
+      833
+     ],
+     "hit": "covered:canvas#fcv"
+    },
+    {
+     "el": "button.ink",
+     "label": "Step back",
+     "rect": [
+      12,
+      841,
+      74,
+      903
+     ],
+     "hit": "covered:canvas#fcv"
+    },
+    {
+     "el": "button.slot",
+     "label": "Item box 1 (empty)",
+     "rect": [
+      116,
+      793,
+      168,
+      845
+     ],
+     "hit": "covered:canvas#fcv"
+    },
+    {
+     "el": "button.slot",
+     "label": "Item box 2 (empty)",
+     "rect": [
+      173.5,
+      792.5,
+      226.5,
+      845.5
+     ],
+     "hit": "covered:canvas#fcv"
+    },
+    {
+     "el": "button.slot",
+     "label": "Item box 3 (empty)",
+     "rect": [
+      115.6,
+      850.6,
+      168.4,
+      903.4
+     ],
+     "hit": "covered:canvas#fcv"
+    },
+    {
+     "el": "button.slot",
+     "label": "Item box 4 (empty)",
+     "rect": [
+      173.7,
+      850.7,
+      226.3,
+      903.3
+     ],
+     "hit": "covered:canvas#fcv"
+    },
+    {
+     "el": "button.ink",
+     "label": "Turn left",
+     "rect": [
+      268,
+      841,
+      330,
+      903
+     ],
+     "hit": "covered:canvas#fcv"
+    },
+    {
+     "el": "button.ink",
+     "label": "Turn right",
+     "rect": [
+      338,
+      841,
+      400,
+      903
+     ],
+     "hit": "covered:canvas#fcv"
+    },
+    {
+     "el": "button#partyb.ink",
+     "label": "Party",
+     "rect": [
+      300,
+      6,
+      348,
+      54
+     ],
+     "hit": "covered:div#flog.s4log"
+    }
+   ],
+   "imgsVisible": 1,
+   "brokenImgs": [],
+   "shown": [
+    {
+     "el": "canvas#fcv",
+     "label": "",
+     "rect": [
+      0,
+      0,
+      412,
+      915
+     ],
+     "clippedPct": 0
+    },
+    {
+     "el": "button.s4nl",
+     "label": "\u2039 Hero HP 81/81 MP 20/20",
+     "rect": [
+      242,
+      44,
+      412,
+      88
+     ],
+     "clippedPct": 0
+    },
+    {
+     "el": "button.s4nl",
+     "label": "Mira HP 73/73 MP 26/26",
+     "rect": [
+      262,
+      92,
+      412,
+      136
+     ],
+     "clippedPct": 0
+    },
+    {
+     "el": "button.s4nl",
+     "label": "Sorrel HP 78/78 MP 26/26",
+     "rect": [
+      262,
+      140,
+      412,
+      184
+     ],
+     "clippedPct": 0
+    },
+    {
+     "el": "button.s4nl",
+     "label": "Brunn HP 98/98 MP 27/27",
+     "rect": [
+      262,
+      188,
+      412,
+      232
+     ],
+     "clippedPct": 0
+    }
+   ],
+   "screenshot": "05_combat.png",
+   "state": {
+    "ui": "fight",
+    "story": false,
+    "pos": {
+     "x": 0,
+     "y": 50,
+     "f": 0,
+     "zone": 1
+    },
+    "party": [
+     "Hero",
+     "Mira",
+     "Sorrel",
+     "Brunn"
+    ]
+   },
+   "fbotButtons": [
+    "\u2039HeroHP 81/81MP 20/20",
+    "MiraHP 73/73MP 26/26",
+    "SorrelHP 78/78MP 26/26",
+    "BrunnHP 98/98MP 27/27"
+   ],
+   "fight": {
+    "mons": [],
+    "party": [
+     "Hero",
+     "Mira",
+     "Sorrel",
+     "Brunn"
+    ]
+   }
+  }
+ },
+ "nav": [
+  "01_title: shown=5 clipped=0 overlaps=0 brokenImgs=0 imgs=1 state={'ui': None, 'story': False, 'pos': {'x': 0, 'y': 64, 'f': 0, 'zone': 1}, 'party': None}",
+  "02a_creation_initial: shown=20 clipped=0 overlaps=2 brokenImgs=0 imgs=2 state={'ui': 'create', 'story': False, 'pos': {'x': 0, 'y': 64, 'f': 0, 'zone': 1}, 'party': None}",
+  "02b_creation_scrolled: shown=20 clipped=0 overlaps=2 brokenImgs=0 imgs=2 state={'ui': 'create', 'story': False, 'pos': {'x': 0, 'y': 64, 'f': 0, 'zone': 1}, 'party': None}",
+  "02d_creation_bottom: shown=27 clipped=1 overlaps=0 brokenImgs=0 imgs=1 state={'ui': 'create', 'story': False, 'pos': {'x': 0, 'y': 64, 'f': 0, 'zone': 1}, 'party': None}",
+  "02_intro: shown=2 clipped=0 overlaps=0 brokenImgs=0 imgs=1 state={'ui': None, 'story': True, 'pos': {'x': 0, 'y': 64, 'f': 0, 'zone': 1}, 'party': ['Hero']}",
+  "intro advanced with 22 taps; storyOpen=False",
+  "02c_cave_tap_to_begin: shown=1 clipped=0 overlaps=0 brokenImgs=0 imgs=3 state={'ui': None, 'story': False, 'pos': {'x': 0, 'y': 64, 'f': 0, 'zone': 1}, 'party': ['Hero']}",
+  "03a_maze_entrance: shown=13 clipped=0 overlaps=0 brokenImgs=0 imgs=1 state={'ui': None, 'story': False, 'pos': {'x': 0, 'y': 46, 'f': 0, 'zone': 1}, 'party': ['Hero']}",
+  "03_maze_camp: shown=14 clipped=0 overlaps=0 brokenImgs=0 imgs=1 state={'ui': None, 'story': False, 'pos': {'x': 0, 'y': 45, 'f': 2, 'zone': 1}, 'party': ['Hero']}",
+  "04a_camp_screen: shown=8 clipped=0 overlaps=0 brokenImgs=0 imgs=1 state={'ui': 'camp', 'story': False, 'pos': {'x': 0, 'y': 45, 'f': 2, 'zone': 1}, 'party': ['Hero']}",
+  "04_dialogue: shown=14 clipped=0 overlaps=0 brokenImgs=0 imgs=1 state={'ui': None, 'story': False, 'pos': {'x': 14, 'y': 49, 'f': 0, 'zone': 1}, 'party': ['Hero', 'Mira']}",
+  "tavern 0: story taps 0, ui=None, party=[\"Hero\",\"Mira\"]",
+  "tavern screen ui=tavern",
+  "07_tavern_shop: shown=2 clipped=0 overlaps=0 brokenImgs=0 imgs=2 state={'ui': 'tavern', 'story': True, 'pos': {'x': 14, 'y': 49, 'f': 0, 'zone': 1}, 'party': ['Hero', 'Mira']}",
+  "shop open via: Shop; ui=buy",
+  "07b_shop: shown=10 clipped=0 overlaps=0 brokenImgs=0 imgs=2 state={'ui': 'buy', 'story': True, 'pos': {'x': 14, 'y': 49, 'f': 0, 'zone': 1}, 'party': ['Hero', 'Mira']}",
+  "tavern 1: story taps 17, ui=None, party=[\"Hero\",\"Mira\",\"Sorrel\"]",
+  "tavern 2: story taps 6, ui=tavern, party=[\"Hero\",\"Mira\",\"Sorrel\"]",
+  "tavern 3: story taps 2, ui=None, party=[\"Hero\",\"Mira\",\"Sorrel\",\"Brunn\"]",
+  "party after taverns: [\"Hero\",\"Mira\",\"Sorrel\",\"Brunn\"]",
+  "party screen ui=party",
+  "06a_party: shown=13 clipped=0 overlaps=0 brokenImgs=0 imgs=5 state={'ui': 'party', 'story': False, 'pos': {'x': 0, 'y': 50, 'f': 0, 'zone': 1}, 'party': ['Hero', 'Mira', 'Sorrel', 'Brunn']}",
+  "gear via None; ui=equip",
+  "06_inventory_gear: shown=25 clipped=0 overlaps=0 brokenImgs=0 imgs=5 state={'ui': 'equip', 'story': False, 'pos': {'x': 0, 'y': 50, 'f': 0, 'zone': 1}, 'party': ['Hero', 'Mira', 'Sorrel', 'Brunn']}",
+  "fight ui=fight fight=True",
+  "05_combat: shown=5 clipped=0 overlaps=0 brokenImgs=0 imgs=1 state={'ui': 'fight', 'story': False, 'pos': {'x': 0, 'y': 50, 'f': 0, 'zone': 1}, 'party': ['Hero', 'Mira', 'Sorrel', 'Brunn']}"
+ ],
+ "server": "http://127.0.0.1:54297/",
+ "chrome": "157.0.8103.78",
+ "sw_cache_hint": "sw-available",
+ "dialogue_scan_tavern0": [
+  {
+   "story": true,
+   "stages": 0,
+   "persons": [],
+   "text": "Glasses rattle. Someone has just tumbled off the end of the bar.\n\u25bc"
+  },
+  {
+   "story": true,
+   "stages": 0,
+   "persons": [],
+   "text": "Mira\nAnd that's how you make an entra\n\u25bc"
+  },
+  {
+   "story": true,
+   "stages": 0,
+   "persons": [],
+   "text": "Mira\nOoh, you're covered in maze dust\n\u25bc"
+  },
+  {
+   "story": true,
+   "stages": 0,
+   "persons": [],
+   "text": "Mira\nOoh, you're covered in maze dust. You're heading back down? Bring me. I'm begging. I'm bored out of my skull.\n\u25bc"
+  },
+  {
+   "story": true,
+   "stages": 0,
+   "persons": [],
+   "text": "Hero\nWe've never even met.\n\u25bc"
+  },
+  {
+   "story": true,
+   "stages": 0,
+   "persons": [],
+   "text": "Mira\nSo say it. ...Hero? Done, we've\n\u25bc"
+  },
+  {
+   "story": true,
+   "stages": 0,
+   "persons": [],
+   "text": "Mira\nSo say it. ...Hero? Done, we've met. I'm Mira. Three taverns kicked me out already. This one's my last shot.\n\u25bc"
+  },
+  {
+   "story": true,
+   "stages": 0,
+   "persons": [],
+   "text": "Hero\nIt isn't safe down there.\n\u25bc"
+  },
+  {
+   "story": true,
+   "stages": 0,
+   "persons": [],
+   "text": "Mira\nSafe is boring! And I already tol\n\u25bc"
+  },
+  {
+   "story": true,
+   "stages": 0,
+   "persons": [],
+   "text": "Mira\nSafe is boring! And I already told the whole room I'm going. Backing out now would be so embarrassing\n\u25bc"
+  },
+  {
+   "story": true,
+   "stages": 0,
+   "persons": [],
+   "text": "Mira\nBesides, somebody has to cheer f\n\u25bc"
+  },
+  {
+   "story": true,
+   "stages": 0,
+   "persons": [],
+   "text": "Mira\nBesides, somebody has to cheer for you. Look at that face. All scrunched up.\n\u25bc"
+  },
+  {
+   "story": true,
+   "stages": 0,
+   "persons": [],
+   "text": "Hero\n...All right. Stick close, and k\n\u25bc"
+  },
+  {
+   "story": true,
+   "stages": 0,
+   "persons": [],
+   "text": "Mira\nCan't swear to it!\n\u25bc"
+  }
+ ],
+ "runtime": {
+  "console_errors": [],
+  "page_errors": [],
+  "http_4xx_5xx": [],
+  "failed_requests": [],
+  "canvas2d_warnings": [],
+  "console_warnings_all": [
+   "The resource http://127.0.0.1:54297/art6/treasure-room.webp was preloaded using link preload but not used within a few seconds from the window's load event. Please make sure it has an appropriate `as` value and it is preloaded intentionally.",
+   "The resource http://127.0.0.1:54297/art6/treasure-room.webp was preloaded using link preload but not used within a few seconds from the window's load event. Please make sure it has an appropriate `as` value and it is preloaded intentionally.",
+   "The resource http://127.0.0.1:54297/art6/treasure-room.webp was preloaded using link preload but not used within a few seconds from the window's load event. Please make sure it has an appropriate `as` value and it is preloaded intentionally.",
+   "The resource http://127.0.0.1:54297/art6/treasure-room.webp was preloaded using link preload but not used within a few seconds from the window's load event. Please make sure it has an appropriate `as` value and it is preloaded intentionally.",
+   "The resource http://127.0.0.1:54297/art6/treasure-room.webp was preloaded using link preload but not used within a few seconds from the window's load event. Please make sure it has an appropriate `as` value and it is preloaded intentionally.",
+   "The resource http://127.0.0.1:54297/art6/treasure-room.webp was preloaded using link preload but not used within a few seconds from the window's load event. Please make sure it has an appropriate `as` value and it is preloaded intentionally.",
+   "The resource http://127.0.0.1:54297/art6/treasure-room.webp was preloaded using link preload but not used within a few seconds from the window's load event. Please make sure it has an appropriate `as` value and it is preloaded intentionally.",
+   "The resource http://127.0.0.1:54297/art6/treasure-room.webp was preloaded using link preload but not used within a few seconds from the window's load event. Please make sure it has an appropriate `as` value and it is preloaded intentionally.",
+   "The resource http://127.0.0.1:54297/art6/treasure-room.webp was preloaded using link preload but not used within a few seconds from the window's load event. Please make sure it has an appropriate `as` value and it is preloaded intentionally.",
+   "The resource http://127.0.0.1:54297/art6/treasure-room.webp was preloaded using link preload but not used within a few seconds from the window's load event. Please make sure it has an appropriate `as` value and it is preloaded intentionally.",
+   "The resource http://127.0.0.1:54297/art6/treasure-room.webp was preloaded using link preload but not used within a few seconds from the window's load event. Please make sure it has an appropriate `as` value and it is preloaded intentionally.",
+   "The resource http://127.0.0.1:54297/art6/treasure-room.webp was preloaded using link preload but not used within a few seconds from the window's load event. Please make sure it has an appropriate `as` value and it is preloaded intentionally.",
+   "The resource http://127.0.0.1:54297/art6/treasure-room.webp was preloaded using link preload but not used within a few seconds from the window's load event. Please make sure it has an appropriate `as` value and it is preloaded intentionally.",
+   "The resource http://127.0.0.1:54297/art6/treasure-room.webp was preloaded using link preload but not used within a few seconds from the window's load event. Please make sure it has an appropriate `as` value and it is preloaded intentionally.",
+   "The resource http://127.0.0.1:54297/art6/treasure-room.webp was preloaded using link preload but not used within a few seconds from the window's load event. Please make sure it has an appropriate `as` value and it is preloaded intentionally.",
+   "The resource http://127.0.0.1:54297/art6/treasure-room.webp was preloaded using link preload but not used within a few seconds from the window's load event. Please make sure it has an appropriate `as` value and it is preloaded intentionally.",
+   "The resource http://127.0.0.1:54297/art6/treasure-room.webp was preloaded using link preload but not used within a few seconds from the window's load event. Please make sure it has an appropriate `as` value and it is preloaded intentionally.",
+   "The resource http://127.0.0.1:54297/art6/treasure-room.webp was preloaded using link preload but not used within a few seconds from the window's load event. Please make sure it has an appropriate `as` value and it is preloaded intentionally.",
+   "The resource http://127.0.0.1:54297/art6/treasure-room.webp was preloaded using link preload but not used within a few seconds from the window's load event. Please make sure it has an appropriate `as` value and it is preloaded intentionally.",
+   "The resource http://127.0.0.1:54297/art6/treasure-room.webp was preloaded using link preload but not used within a few seconds from the window's load event. Please make sure it has an appropriate `as` value and it is preloaded intentionally.",
+   "The resource http://127.0.0.1:54297/art6/treasure-room.webp was preloaded using link preload but not used within a few seconds from the window's load event. Please make sure it has an appropriate `as` value and it is preloaded intentionally.",
+   "The resource http://127.0.0.1:54297/art6/treasure-room.webp was preloaded using link preload but not used within a few seconds from the window's load event. Please make sure it has an appropriate `as` value and it is preloaded intentionally.",
+   "The resource http://127.0.0.1:54297/art6/treasure-room.webp was preloaded using link preload but not used within a few seconds from the window's load event. Please make sure it has an appropriate `as` value and it is preloaded intentionally.",
+   "The resource http://127.0.0.1:54297/art6/treasure-room.webp was preloaded using link preload but not used within a few seconds from the window's load event. Please make sure it has an appropriate `as` value and it is preloaded intentionally.",
+   "The resource http://127.0.0.1:54297/art6/treasure-room.webp was preloaded using link preload but not used within a few seconds from the window's load event. Please make sure it has an appropriate `as` value and it is preloaded intentionally.",
+   "The resource http://127.0.0.1:54297/art6/treasure-room.webp was preloaded using link preload but not used within a few seconds from the window's load event. Please make sure it has an appropriate `as` value and it is preloaded intentionally."
+  ],
+  "responses_total": 212
+ },
+ "finished_et": "2026-12-19 06:55:34 EST"
+}

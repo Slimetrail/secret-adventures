@@ -1,0 +1,542 @@
+✖ no tent: camp opens and Cook, Rest and Return all work; Cook has no craft button (17.425166ms)
+✖ no tent: saving at camp fails; a camp save uses exactly 1 tent; same spot re-save uses none (4.472787ms)
+✖ Craft button is at every camp, with and without a tent, and opens 4 empty boxes (4.981212ms)
+✖ tap an empty box opens the picker of bag parts and ingredients; tap a full box clears it (6.164428ms)
+✖ t2348u: every pickable material and part takes one box per copy, fills the next empty box, and stops at 4 (6.168598ms)
+✖ recipes are 2-4 single items, real ids, unique; the tent recipe equals TENT.parts (silk 1 + hide 1, zone 1-2) (4.444685ms)
+✖ tent screen and building use the new 2 tent parts (4.440654ms)
+✖ every recipe made by tapping the boxes: item made, boxes used up, recipe in journal Recipes (4.966644ms)
+✖ known recipe in the pop-up fills the boxes from the bags, only when the bags have the items (5.164151ms)
+✖ a wrong mix gives the same result every time, in any order (5.306777ms)
+✖ failure poison: used up, goes in the backpack, and does nothing until used (8.476991ms)
+✖ failure stink: used up, goes in the backpack, and does nothing until used (8.733001ms)
+✖ failure badhp: used up, goes in the backpack, and does nothing until used (8.871627ms)
+✖ failure badmp: used up, goes in the backpack, and does nothing until used (12.568508ms)
+✖ failure badsta: used up, goes in the backpack, and does nothing until used (4.883722ms)
+✖ poison applies to a weapon from the backpack, adds damage for 3 fights, then wears off (4.656243ms)
+✖ stinky food raises the encounter rate only when eaten, then wears off (4.794516ms)
+✖ bad food lowers HP, MP or stamina only when eaten and never knocks anyone out (4.549666ms)
+✖ useless mix adds nothing, is used up, is listed under Failed recipes, and warns next time (5.331278ms)
+✖ result picture is 8-bit pixel art drawn square by square on a canvas, for every result (4.747563ms)
+✖ t2362u step 2: shipped crafts are the 2-box ones, Smelling salts and Hunter's jerky, and the 2 medium zone 3 crafts; all makeable by zone 3 (4.884299ms)
+✖ zone gate: 2-box any zone, 3-box needs a zone 3+ material, 4-box a zone 5 material; tent is 2-box from zones 1-2 (5.00813ms)
+✖ held recipes, once installed for their step: effects rise with box count (per potion / food) (4.758664ms)
+✖ held crafted potions and food work from the backpack and in a fight; the shop Mana potion still fills MP (10.029761ms)
+✖ a crafted or built tent never sells for more than its parts (no gold loop) (4.188093ms)
+✖ 3 silk + 3 hide make 3 tents by tapping; exactly 3 camp saves at 3 camps; a 4th is blocked; taverns stay free (4.79425ms)
+✖ first-camp lesson: once, highlights each step, the player crafts the tent, Save uses exactly 1 tent and the lesson is saved (4.823473ms)
+✖ first-camp lesson Skip ends it without handing over a tent and it never returns (4.72557ms)
+ℹ tests 28
+ℹ suites 0
+ℹ pass 0
+ℹ fail 28
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 315.528848
+
+✖ failing tests:
+
+test at tests/t2342u_camp_craft_test.js:29:1
+✖ no tent: camp opens and Cook, Rest and Return all work; Cook has no craft button (17.425166ms)
+  evalmachine.<anonymous>:130
+   if(live)live.mazeSlots=next;S.setMazeSlots(next);return next.slice();}
+                                 ^
+  
+  TypeError: S.setMazeSlots is not a function
+      at syncMazeSlots (evalmachine.<anonymous>:130:32)
+      at evalmachine.<anonymous>:1214:1
+      at evalmachine.<anonymous>:1215:3
+      at Script.runInContext (node:vm:150:12)
+      at Object.runInContext (node:vm:302:6)
+      at harness (eval at <anonymous> (/workspace/projects/secret-adventures/tests/t2342u_camp_craft_test.js:8:19), <anonymous>:21:5)
+      at harness (/workspace/projects/secret-adventures/tests/t2342u_camp_craft_test.js:10:28)
+      at TestContext.<anonymous> (/workspace/projects/secret-adventures/tests/t2342u_camp_craft_test.js:29:102)
+      at Test.runInAsyncScope (node:internal/test_runner/test:882:14)
+      at Test.run (node:internal/test_runner/test:1432:25)
+
+test at tests/t2342u_camp_craft_test.js:36:1
+✖ no tent: saving at camp fails; a camp save uses exactly 1 tent; same spot re-save uses none (4.472787ms)
+  evalmachine.<anonymous>:130
+   if(live)live.mazeSlots=next;S.setMazeSlots(next);return next.slice();}
+                                 ^
+  
+  TypeError: S.setMazeSlots is not a function
+      at syncMazeSlots (evalmachine.<anonymous>:130:32)
+      at evalmachine.<anonymous>:1214:1
+      at evalmachine.<anonymous>:1215:3
+      at Script.runInContext (node:vm:150:12)
+      at Object.runInContext (node:vm:302:6)
+      at harness (eval at <anonymous> (/workspace/projects/secret-adventures/tests/t2342u_camp_craft_test.js:8:19), <anonymous>:21:5)
+      at harness (/workspace/projects/secret-adventures/tests/t2342u_camp_craft_test.js:10:28)
+      at TestContext.<anonymous> (/workspace/projects/secret-adventures/tests/t2342u_camp_craft_test.js:36:113)
+      at Test.runInAsyncScope (node:internal/test_runner/test:882:14)
+      at Test.run (node:internal/test_runner/test:1432:25)
+
+test at tests/t2342u_camp_craft_test.js:39:1
+✖ Craft button is at every camp, with and without a tent, and opens 4 empty boxes (4.981212ms)
+  evalmachine.<anonymous>:130
+   if(live)live.mazeSlots=next;S.setMazeSlots(next);return next.slice();}
+                                 ^
+  
+  TypeError: S.setMazeSlots is not a function
+      at syncMazeSlots (evalmachine.<anonymous>:130:32)
+      at evalmachine.<anonymous>:1214:1
+      at evalmachine.<anonymous>:1215:3
+      at Script.runInContext (node:vm:150:12)
+      at Object.runInContext (node:vm:302:6)
+      at harness (eval at <anonymous> (/workspace/projects/secret-adventures/tests/t2342u_camp_craft_test.js:8:19), <anonymous>:21:5)
+      at harness (/workspace/projects/secret-adventures/tests/t2342u_camp_craft_test.js:10:28)
+      at TestContext.<anonymous> (/workspace/projects/secret-adventures/tests/t2342u_camp_craft_test.js:39:153)
+      at Test.runInAsyncScope (node:internal/test_runner/test:882:14)
+      at Test.run (node:internal/test_runner/test:1432:25)
+
+test at tests/t2342u_camp_craft_test.js:42:1
+✖ tap an empty box opens the picker of bag parts and ingredients; tap a full box clears it (6.164428ms)
+  evalmachine.<anonymous>:130
+   if(live)live.mazeSlots=next;S.setMazeSlots(next);return next.slice();}
+                                 ^
+  
+  TypeError: S.setMazeSlots is not a function
+      at syncMazeSlots (evalmachine.<anonymous>:130:32)
+      at evalmachine.<anonymous>:1214:1
+      at evalmachine.<anonymous>:1215:3
+      at Script.runInContext (node:vm:150:12)
+      at Object.runInContext (node:vm:302:6)
+      at harness (eval at <anonymous> (/workspace/projects/secret-adventures/tests/t2342u_camp_craft_test.js:8:19), <anonymous>:21:5)
+      at harness (/workspace/projects/secret-adventures/tests/t2342u_camp_craft_test.js:10:28)
+      at TestContext.<anonymous> (/workspace/projects/secret-adventures/tests/t2342u_camp_craft_test.js:42:110)
+      at Test.runInAsyncScope (node:internal/test_runner/test:882:14)
+      at Test.run (node:internal/test_runner/test:1432:25)
+
+test at tests/t2342u_camp_craft_test.js:47:1
+✖ t2348u: every pickable material and part takes one box per copy, fills the next empty box, and stops at 4 (6.168598ms)
+  evalmachine.<anonymous>:130
+   if(live)live.mazeSlots=next;S.setMazeSlots(next);return next.slice();}
+                                 ^
+  
+  TypeError: S.setMazeSlots is not a function
+      at syncMazeSlots (evalmachine.<anonymous>:130:32)
+      at evalmachine.<anonymous>:1214:1
+      at evalmachine.<anonymous>:1215:3
+      at Script.runInContext (node:vm:150:12)
+      at Object.runInContext (node:vm:302:6)
+      at harness (eval at <anonymous> (/workspace/projects/secret-adventures/tests/t2342u_camp_craft_test.js:8:19), <anonymous>:21:5)
+      at harness (/workspace/projects/secret-adventures/tests/t2342u_camp_craft_test.js:10:28)
+      at TestContext.<anonymous> (/workspace/projects/secret-adventures/tests/t2342u_camp_craft_test.js:47:127)
+      at Test.runInAsyncScope (node:internal/test_runner/test:882:14)
+      at Test.run (node:internal/test_runner/test:1432:25)
+
+test at tests/t2342u_camp_craft_test.js:59:1
+✖ recipes are 2-4 single items, real ids, unique; the tent recipe equals TENT.parts (silk 1 + hide 1, zone 1-2) (4.444685ms)
+  evalmachine.<anonymous>:130
+   if(live)live.mazeSlots=next;S.setMazeSlots(next);return next.slice();}
+                                 ^
+  
+  TypeError: S.setMazeSlots is not a function
+      at syncMazeSlots (evalmachine.<anonymous>:130:32)
+      at evalmachine.<anonymous>:1214:1
+      at evalmachine.<anonymous>:1215:3
+      at Script.runInContext (node:vm:150:12)
+      at Object.runInContext (node:vm:302:6)
+      at harness (eval at <anonymous> (/workspace/projects/secret-adventures/tests/t2342u_camp_craft_test.js:8:19), <anonymous>:21:5)
+      at harness (/workspace/projects/secret-adventures/tests/t2342u_camp_craft_test.js:10:28)
+      at TestContext.<anonymous> (/workspace/projects/secret-adventures/tests/t2342u_camp_craft_test.js:59:131)
+      at Test.runInAsyncScope (node:internal/test_runner/test:882:14)
+      at Test.run (node:internal/test_runner/test:1432:25)
+
+test at tests/t2342u_camp_craft_test.js:64:1
+✖ tent screen and building use the new 2 tent parts (4.440654ms)
+  evalmachine.<anonymous>:130
+   if(live)live.mazeSlots=next;S.setMazeSlots(next);return next.slice();}
+                                 ^
+  
+  TypeError: S.setMazeSlots is not a function
+      at syncMazeSlots (evalmachine.<anonymous>:130:32)
+      at evalmachine.<anonymous>:1214:1
+      at evalmachine.<anonymous>:1215:3
+      at Script.runInContext (node:vm:150:12)
+      at Object.runInContext (node:vm:302:6)
+      at harness (eval at <anonymous> (/workspace/projects/secret-adventures/tests/t2342u_camp_craft_test.js:8:19), <anonymous>:21:5)
+      at harness (/workspace/projects/secret-adventures/tests/t2342u_camp_craft_test.js:10:28)
+      at TestContext.<anonymous> (/workspace/projects/secret-adventures/tests/t2342u_camp_craft_test.js:64:71)
+      at Test.runInAsyncScope (node:internal/test_runner/test:882:14)
+      at Test.run (node:internal/test_runner/test:1432:25)
+
+test at tests/t2342u_camp_craft_test.js:67:1
+✖ every recipe made by tapping the boxes: item made, boxes used up, recipe in journal Recipes (4.966644ms)
+  evalmachine.<anonymous>:130
+   if(live)live.mazeSlots=next;S.setMazeSlots(next);return next.slice();}
+                                 ^
+  
+  TypeError: S.setMazeSlots is not a function
+      at syncMazeSlots (evalmachine.<anonymous>:130:32)
+      at evalmachine.<anonymous>:1214:1
+      at evalmachine.<anonymous>:1215:3
+      at Script.runInContext (node:vm:150:12)
+      at Object.runInContext (node:vm:302:6)
+      at harness (eval at <anonymous> (/workspace/projects/secret-adventures/tests/t2342u_camp_craft_test.js:8:19), <anonymous>:21:5)
+      at harness (/workspace/projects/secret-adventures/tests/t2342u_camp_craft_test.js:10:28)
+      at TestContext.<anonymous> (/workspace/projects/secret-adventures/tests/t2342u_camp_craft_test.js:67:113)
+      at Test.runInAsyncScope (node:internal/test_runner/test:882:14)
+      at Test.run (node:internal/test_runner/test:1432:25)
+
+test at tests/t2342u_camp_craft_test.js:74:1
+✖ known recipe in the pop-up fills the boxes from the bags, only when the bags have the items (5.164151ms)
+  evalmachine.<anonymous>:130
+   if(live)live.mazeSlots=next;S.setMazeSlots(next);return next.slice();}
+                                 ^
+  
+  TypeError: S.setMazeSlots is not a function
+      at syncMazeSlots (evalmachine.<anonymous>:130:32)
+      at evalmachine.<anonymous>:1214:1
+      at evalmachine.<anonymous>:1215:3
+      at Script.runInContext (node:vm:150:12)
+      at Object.runInContext (node:vm:302:6)
+      at harness (eval at <anonymous> (/workspace/projects/secret-adventures/tests/t2342u_camp_craft_test.js:8:19), <anonymous>:21:5)
+      at harness (/workspace/projects/secret-adventures/tests/t2342u_camp_craft_test.js:10:28)
+      at TestContext.<anonymous> (/workspace/projects/secret-adventures/tests/t2342u_camp_craft_test.js:74:113)
+      at Test.runInAsyncScope (node:internal/test_runner/test:882:14)
+      at Test.run (node:internal/test_runner/test:1432:25)
+
+test at tests/t2342u_camp_craft_test.js:78:1
+✖ a wrong mix gives the same result every time, in any order (5.306777ms)
+  evalmachine.<anonymous>:130
+   if(live)live.mazeSlots=next;S.setMazeSlots(next);return next.slice();}
+                                 ^
+  
+  TypeError: S.setMazeSlots is not a function
+      at syncMazeSlots (evalmachine.<anonymous>:130:32)
+      at evalmachine.<anonymous>:1214:1
+      at evalmachine.<anonymous>:1215:3
+      at Script.runInContext (node:vm:150:12)
+      at Object.runInContext (node:vm:302:6)
+      at harness (eval at <anonymous> (/workspace/projects/secret-adventures/tests/t2342u_camp_craft_test.js:8:19), <anonymous>:21:5)
+      at harness (/workspace/projects/secret-adventures/tests/t2342u_camp_craft_test.js:10:28)
+      at TestContext.<anonymous> (/workspace/projects/secret-adventures/tests/t2342u_camp_craft_test.js:78:80)
+      at Test.runInAsyncScope (node:internal/test_runner/test:882:14)
+      at Test.run (node:internal/test_runner/test:1432:25)
+
+test at tests/t2342u_camp_craft_test.js:82:63
+✖ failure poison: used up, goes in the backpack, and does nothing until used (8.476991ms)
+  evalmachine.<anonymous>:130
+   if(live)live.mazeSlots=next;S.setMazeSlots(next);return next.slice();}
+                                 ^
+  
+  TypeError: S.setMazeSlots is not a function
+      at syncMazeSlots (evalmachine.<anonymous>:130:32)
+      at evalmachine.<anonymous>:1214:1
+      at evalmachine.<anonymous>:1215:3
+      at Script.runInContext (node:vm:150:12)
+      at Object.runInContext (node:vm:302:6)
+      at harness (eval at <anonymous> (/workspace/projects/secret-adventures/tests/t2342u_camp_craft_test.js:8:19), <anonymous>:21:5)
+      at harness (/workspace/projects/secret-adventures/tests/t2342u_camp_craft_test.js:10:28)
+      at TestContext.<anonymous> (/workspace/projects/secret-adventures/tests/t2342u_camp_craft_test.js:82:159)
+      at Test.runInAsyncScope (node:internal/test_runner/test:882:14)
+      at Test.run (node:internal/test_runner/test:1432:25)
+
+test at tests/t2342u_camp_craft_test.js:82:63
+✖ failure stink: used up, goes in the backpack, and does nothing until used (8.733001ms)
+  evalmachine.<anonymous>:130
+   if(live)live.mazeSlots=next;S.setMazeSlots(next);return next.slice();}
+                                 ^
+  
+  TypeError: S.setMazeSlots is not a function
+      at syncMazeSlots (evalmachine.<anonymous>:130:32)
+      at evalmachine.<anonymous>:1214:1
+      at evalmachine.<anonymous>:1215:3
+      at Script.runInContext (node:vm:150:12)
+      at Object.runInContext (node:vm:302:6)
+      at harness (eval at <anonymous> (/workspace/projects/secret-adventures/tests/t2342u_camp_craft_test.js:8:19), <anonymous>:21:5)
+      at harness (/workspace/projects/secret-adventures/tests/t2342u_camp_craft_test.js:10:28)
+      at TestContext.<anonymous> (/workspace/projects/secret-adventures/tests/t2342u_camp_craft_test.js:82:159)
+      at Test.runInAsyncScope (node:internal/test_runner/test:882:14)
+      at Test.run (node:internal/test_runner/test:1432:25)
+
+test at tests/t2342u_camp_craft_test.js:82:63
+✖ failure badhp: used up, goes in the backpack, and does nothing until used (8.871627ms)
+  evalmachine.<anonymous>:130
+   if(live)live.mazeSlots=next;S.setMazeSlots(next);return next.slice();}
+                                 ^
+  
+  TypeError: S.setMazeSlots is not a function
+      at syncMazeSlots (evalmachine.<anonymous>:130:32)
+      at evalmachine.<anonymous>:1214:1
+      at evalmachine.<anonymous>:1215:3
+      at Script.runInContext (node:vm:150:12)
+      at Object.runInContext (node:vm:302:6)
+      at harness (eval at <anonymous> (/workspace/projects/secret-adventures/tests/t2342u_camp_craft_test.js:8:19), <anonymous>:21:5)
+      at harness (/workspace/projects/secret-adventures/tests/t2342u_camp_craft_test.js:10:28)
+      at TestContext.<anonymous> (/workspace/projects/secret-adventures/tests/t2342u_camp_craft_test.js:82:159)
+      at Test.runInAsyncScope (node:internal/test_runner/test:882:14)
+      at Test.run (node:internal/test_runner/test:1432:25)
+
+test at tests/t2342u_camp_craft_test.js:82:63
+✖ failure badmp: used up, goes in the backpack, and does nothing until used (12.568508ms)
+  evalmachine.<anonymous>:130
+   if(live)live.mazeSlots=next;S.setMazeSlots(next);return next.slice();}
+                                 ^
+  
+  TypeError: S.setMazeSlots is not a function
+      at syncMazeSlots (evalmachine.<anonymous>:130:32)
+      at evalmachine.<anonymous>:1214:1
+      at evalmachine.<anonymous>:1215:3
+      at Script.runInContext (node:vm:150:12)
+      at Object.runInContext (node:vm:302:6)
+      at harness (eval at <anonymous> (/workspace/projects/secret-adventures/tests/t2342u_camp_craft_test.js:8:19), <anonymous>:21:5)
+      at harness (/workspace/projects/secret-adventures/tests/t2342u_camp_craft_test.js:10:28)
+      at TestContext.<anonymous> (/workspace/projects/secret-adventures/tests/t2342u_camp_craft_test.js:82:159)
+      at Test.runInAsyncScope (node:internal/test_runner/test:882:14)
+      at Test.run (node:internal/test_runner/test:1432:25)
+
+test at tests/t2342u_camp_craft_test.js:82:63
+✖ failure badsta: used up, goes in the backpack, and does nothing until used (4.883722ms)
+  evalmachine.<anonymous>:130
+   if(live)live.mazeSlots=next;S.setMazeSlots(next);return next.slice();}
+                                 ^
+  
+  TypeError: S.setMazeSlots is not a function
+      at syncMazeSlots (evalmachine.<anonymous>:130:32)
+      at evalmachine.<anonymous>:1214:1
+      at evalmachine.<anonymous>:1215:3
+      at Script.runInContext (node:vm:150:12)
+      at Object.runInContext (node:vm:302:6)
+      at harness (eval at <anonymous> (/workspace/projects/secret-adventures/tests/t2342u_camp_craft_test.js:8:19), <anonymous>:21:5)
+      at harness (/workspace/projects/secret-adventures/tests/t2342u_camp_craft_test.js:10:28)
+      at TestContext.<anonymous> (/workspace/projects/secret-adventures/tests/t2342u_camp_craft_test.js:82:159)
+      at Test.runInAsyncScope (node:internal/test_runner/test:882:14)
+      at Test.run (node:internal/test_runner/test:1432:25)
+
+test at tests/t2342u_camp_craft_test.js:86:1
+✖ poison applies to a weapon from the backpack, adds damage for 3 fights, then wears off (4.656243ms)
+  evalmachine.<anonymous>:130
+   if(live)live.mazeSlots=next;S.setMazeSlots(next);return next.slice();}
+                                 ^
+  
+  TypeError: S.setMazeSlots is not a function
+      at syncMazeSlots (evalmachine.<anonymous>:130:32)
+      at evalmachine.<anonymous>:1214:1
+      at evalmachine.<anonymous>:1215:3
+      at Script.runInContext (node:vm:150:12)
+      at Object.runInContext (node:vm:302:6)
+      at harness (eval at <anonymous> (/workspace/projects/secret-adventures/tests/t2342u_camp_craft_test.js:8:19), <anonymous>:21:5)
+      at harness (/workspace/projects/secret-adventures/tests/t2342u_camp_craft_test.js:10:28)
+      at TestContext.<anonymous> (/workspace/projects/secret-adventures/tests/t2342u_camp_craft_test.js:86:108)
+      at Test.runInAsyncScope (node:internal/test_runner/test:882:14)
+      at Test.run (node:internal/test_runner/test:1432:25)
+
+test at tests/t2342u_camp_craft_test.js:95:1
+✖ stinky food raises the encounter rate only when eaten, then wears off (4.794516ms)
+  evalmachine.<anonymous>:130
+   if(live)live.mazeSlots=next;S.setMazeSlots(next);return next.slice();}
+                                 ^
+  
+  TypeError: S.setMazeSlots is not a function
+      at syncMazeSlots (evalmachine.<anonymous>:130:32)
+      at evalmachine.<anonymous>:1214:1
+      at evalmachine.<anonymous>:1215:3
+      at Script.runInContext (node:vm:150:12)
+      at Object.runInContext (node:vm:302:6)
+      at harness (eval at <anonymous> (/workspace/projects/secret-adventures/tests/t2342u_camp_craft_test.js:8:19), <anonymous>:21:5)
+      at harness (/workspace/projects/secret-adventures/tests/t2342u_camp_craft_test.js:10:28)
+      at walk (/workspace/projects/secret-adventures/tests/t2342u_camp_craft_test.js:96:29)
+      at TestContext.<anonymous> (/workspace/projects/secret-adventures/tests/t2342u_camp_craft_test.js:100:20)
+      at Test.runInAsyncScope (node:internal/test_runner/test:882:14)
+
+test at tests/t2342u_camp_craft_test.js:101:1
+✖ bad food lowers HP, MP or stamina only when eaten and never knocks anyone out (4.549666ms)
+  evalmachine.<anonymous>:130
+   if(live)live.mazeSlots=next;S.setMazeSlots(next);return next.slice();}
+                                 ^
+  
+  TypeError: S.setMazeSlots is not a function
+      at syncMazeSlots (evalmachine.<anonymous>:130:32)
+      at evalmachine.<anonymous>:1214:1
+      at evalmachine.<anonymous>:1215:3
+      at Script.runInContext (node:vm:150:12)
+      at Object.runInContext (node:vm:302:6)
+      at harness (eval at <anonymous> (/workspace/projects/secret-adventures/tests/t2342u_camp_craft_test.js:8:19), <anonymous>:21:5)
+      at harness (/workspace/projects/secret-adventures/tests/t2342u_camp_craft_test.js:10:28)
+      at TestContext.<anonymous> (/workspace/projects/secret-adventures/tests/t2342u_camp_craft_test.js:101:99)
+      at Test.runInAsyncScope (node:internal/test_runner/test:882:14)
+      at Test.run (node:internal/test_runner/test:1432:25)
+
+test at tests/t2342u_camp_craft_test.js:108:1
+✖ useless mix adds nothing, is used up, is listed under Failed recipes, and warns next time (5.331278ms)
+  evalmachine.<anonymous>:130
+   if(live)live.mazeSlots=next;S.setMazeSlots(next);return next.slice();}
+                                 ^
+  
+  TypeError: S.setMazeSlots is not a function
+      at syncMazeSlots (evalmachine.<anonymous>:130:32)
+      at evalmachine.<anonymous>:1214:1
+      at evalmachine.<anonymous>:1215:3
+      at Script.runInContext (node:vm:150:12)
+      at Object.runInContext (node:vm:302:6)
+      at harness (eval at <anonymous> (/workspace/projects/secret-adventures/tests/t2342u_camp_craft_test.js:8:19), <anonymous>:21:5)
+      at harness (/workspace/projects/secret-adventures/tests/t2342u_camp_craft_test.js:10:28)
+      at TestContext.<anonymous> (/workspace/projects/secret-adventures/tests/t2342u_camp_craft_test.js:108:111)
+      at Test.runInAsyncScope (node:internal/test_runner/test:882:14)
+      at Test.run (node:internal/test_runner/test:1432:25)
+
+test at tests/t2342u_camp_craft_test.js:114:1
+✖ result picture is 8-bit pixel art drawn square by square on a canvas, for every result (4.747563ms)
+  evalmachine.<anonymous>:130
+   if(live)live.mazeSlots=next;S.setMazeSlots(next);return next.slice();}
+                                 ^
+  
+  TypeError: S.setMazeSlots is not a function
+      at syncMazeSlots (evalmachine.<anonymous>:130:32)
+      at evalmachine.<anonymous>:1214:1
+      at evalmachine.<anonymous>:1215:3
+      at Script.runInContext (node:vm:150:12)
+      at Object.runInContext (node:vm:302:6)
+      at harness (eval at <anonymous> (/workspace/projects/secret-adventures/tests/t2342u_camp_craft_test.js:8:19), <anonymous>:21:5)
+      at harness (/workspace/projects/secret-adventures/tests/t2342u_camp_craft_test.js:10:28)
+      at TestContext.<anonymous> (/workspace/projects/secret-adventures/tests/t2342u_camp_craft_test.js:114:108)
+      at Test.runInAsyncScope (node:internal/test_runner/test:882:14)
+      at Test.run (node:internal/test_runner/test:1432:25)
+
+test at tests/t2342u_camp_craft_test.js:130:1
+✖ t2362u step 2: shipped crafts are the 2-box ones, Smelling salts and Hunter's jerky, and the 2 medium zone 3 crafts; all makeable by zone 3 (4.884299ms)
+  evalmachine.<anonymous>:130
+   if(live)live.mazeSlots=next;S.setMazeSlots(next);return next.slice();}
+                                 ^
+  
+  TypeError: S.setMazeSlots is not a function
+      at syncMazeSlots (evalmachine.<anonymous>:130:32)
+      at evalmachine.<anonymous>:1214:1
+      at evalmachine.<anonymous>:1215:3
+      at Script.runInContext (node:vm:150:12)
+      at Object.runInContext (node:vm:302:6)
+      at harness (eval at <anonymous> (/workspace/projects/secret-adventures/tests/t2342u_camp_craft_test.js:8:19), <anonymous>:21:5)
+      at harness (/workspace/projects/secret-adventures/tests/t2342u_camp_craft_test.js:10:28)
+      at TestContext.<anonymous> (/workspace/projects/secret-adventures/tests/t2342u_camp_craft_test.js:130:162)
+      at Test.runInAsyncScope (node:internal/test_runner/test:882:14)
+      at Test.run (node:internal/test_runner/test:1432:25)
+
+test at tests/t2342u_camp_craft_test.js:139:1
+✖ zone gate: 2-box any zone, 3-box needs a zone 3+ material, 4-box a zone 5 material; tent is 2-box from zones 1-2 (5.00813ms)
+  evalmachine.<anonymous>:130
+   if(live)live.mazeSlots=next;S.setMazeSlots(next);return next.slice();}
+                                 ^
+  
+  TypeError: S.setMazeSlots is not a function
+      at syncMazeSlots (evalmachine.<anonymous>:130:32)
+      at evalmachine.<anonymous>:1214:1
+      at evalmachine.<anonymous>:1215:3
+      at Script.runInContext (node:vm:150:12)
+      at Object.runInContext (node:vm:302:6)
+      at harness (eval at <anonymous> (/workspace/projects/secret-adventures/tests/t2342u_camp_craft_test.js:8:19), <anonymous>:21:5)
+      at harness (/workspace/projects/secret-adventures/tests/t2342u_camp_craft_test.js:10:28)
+      at TestContext.<anonymous> (/workspace/projects/secret-adventures/tests/t2342u_camp_craft_test.js:139:134)
+      at Test.runInAsyncScope (node:internal/test_runner/test:882:14)
+      at Test.run (node:internal/test_runner/test:1432:25)
+
+test at tests/t2342u_camp_craft_test.js:147:1
+✖ held recipes, once installed for their step: effects rise with box count (per potion / food) (4.758664ms)
+  evalmachine.<anonymous>:130
+   if(live)live.mazeSlots=next;S.setMazeSlots(next);return next.slice();}
+                                 ^
+  
+  TypeError: S.setMazeSlots is not a function
+      at syncMazeSlots (evalmachine.<anonymous>:130:32)
+      at evalmachine.<anonymous>:1214:1
+      at evalmachine.<anonymous>:1215:3
+      at Script.runInContext (node:vm:150:12)
+      at Object.runInContext (node:vm:302:6)
+      at harness (eval at <anonymous> (/workspace/projects/secret-adventures/tests/t2342u_camp_craft_test.js:8:19), <anonymous>:21:5)
+      at harness (/workspace/projects/secret-adventures/tests/t2342u_camp_craft_test.js:10:28)
+      at TestContext.<anonymous> (/workspace/projects/secret-adventures/tests/t2342u_camp_craft_test.js:147:114)
+      at Test.runInAsyncScope (node:internal/test_runner/test:882:14)
+      at Test.run (node:internal/test_runner/test:1432:25)
+
+test at tests/t2342u_camp_craft_test.js:151:1
+✖ held crafted potions and food work from the backpack and in a fight; the shop Mana potion still fills MP (10.029761ms)
+  evalmachine.<anonymous>:130
+   if(live)live.mazeSlots=next;S.setMazeSlots(next);return next.slice();}
+                                 ^
+  
+  TypeError: S.setMazeSlots is not a function
+      at syncMazeSlots (evalmachine.<anonymous>:130:32)
+      at evalmachine.<anonymous>:1214:1
+      at evalmachine.<anonymous>:1215:3
+      at Script.runInContext (node:vm:150:12)
+      at Object.runInContext (node:vm:302:6)
+      at harness (eval at <anonymous> (/workspace/projects/secret-adventures/tests/t2342u_camp_craft_test.js:8:19), <anonymous>:21:5)
+      at harness (/workspace/projects/secret-adventures/tests/t2342u_camp_craft_test.js:10:28)
+      at TestContext.<anonymous> (/workspace/projects/secret-adventures/tests/t2342u_camp_craft_test.js:151:126)
+      at Test.runInAsyncScope (node:internal/test_runner/test:882:14)
+      at Test.run (node:internal/test_runner/test:1432:25)
+
+test at tests/t2342u_camp_craft_test.js:157:1
+✖ a crafted or built tent never sells for more than its parts (no gold loop) (4.188093ms)
+  evalmachine.<anonymous>:130
+   if(live)live.mazeSlots=next;S.setMazeSlots(next);return next.slice();}
+                                 ^
+  
+  TypeError: S.setMazeSlots is not a function
+      at syncMazeSlots (evalmachine.<anonymous>:130:32)
+      at evalmachine.<anonymous>:1214:1
+      at evalmachine.<anonymous>:1215:3
+      at Script.runInContext (node:vm:150:12)
+      at Object.runInContext (node:vm:302:6)
+      at harness (eval at <anonymous> (/workspace/projects/secret-adventures/tests/t2342u_camp_craft_test.js:8:19), <anonymous>:21:5)
+      at harness (/workspace/projects/secret-adventures/tests/t2342u_camp_craft_test.js:10:28)
+      at TestContext.<anonymous> (/workspace/projects/secret-adventures/tests/t2342u_camp_craft_test.js:157:96)
+      at Test.runInAsyncScope (node:internal/test_runner/test:882:14)
+      at Test.run (node:internal/test_runner/test:1432:25)
+
+test at tests/t2342u_camp_craft_test.js:159:1
+✖ 3 silk + 3 hide make 3 tents by tapping; exactly 3 camp saves at 3 camps; a 4th is blocked; taverns stay free (4.79425ms)
+  evalmachine.<anonymous>:130
+   if(live)live.mazeSlots=next;S.setMazeSlots(next);return next.slice();}
+                                 ^
+  
+  TypeError: S.setMazeSlots is not a function
+      at syncMazeSlots (evalmachine.<anonymous>:130:32)
+      at evalmachine.<anonymous>:1214:1
+      at evalmachine.<anonymous>:1215:3
+      at Script.runInContext (node:vm:150:12)
+      at Object.runInContext (node:vm:302:6)
+      at harness (eval at <anonymous> (/workspace/projects/secret-adventures/tests/t2342u_camp_craft_test.js:8:19), <anonymous>:21:5)
+      at harness (/workspace/projects/secret-adventures/tests/t2342u_camp_craft_test.js:10:28)
+      at TestContext.<anonymous> (/workspace/projects/secret-adventures/tests/t2342u_camp_craft_test.js:159:131)
+      at Test.runInAsyncScope (node:internal/test_runner/test:882:14)
+      at Test.run (node:internal/test_runner/test:1432:25)
+
+test at tests/t2342u_camp_craft_test.js:167:1
+✖ first-camp lesson: once, highlights each step, the player crafts the tent, Save uses exactly 1 tent and the lesson is saved (4.823473ms)
+  evalmachine.<anonymous>:130
+   if(live)live.mazeSlots=next;S.setMazeSlots(next);return next.slice();}
+                                 ^
+  
+  TypeError: S.setMazeSlots is not a function
+      at syncMazeSlots (evalmachine.<anonymous>:130:32)
+      at evalmachine.<anonymous>:1214:1
+      at evalmachine.<anonymous>:1215:3
+      at Script.runInContext (node:vm:150:12)
+      at Object.runInContext (node:vm:302:6)
+      at harness (eval at <anonymous> (/workspace/projects/secret-adventures/tests/t2342u_camp_craft_test.js:8:19), <anonymous>:21:5)
+      at harness (/workspace/projects/secret-adventures/tests/t2342u_camp_craft_test.js:10:28)
+      at TestContext.<anonymous> (/workspace/projects/secret-adventures/tests/t2342u_camp_craft_test.js:167:145)
+      at Test.runInAsyncScope (node:internal/test_runner/test:882:14)
+      at Test.run (node:internal/test_runner/test:1432:25)
+
+test at tests/t2342u_camp_craft_test.js:179:1
+✖ first-camp lesson Skip ends it without handing over a tent and it never returns (4.72557ms)
+  evalmachine.<anonymous>:130
+   if(live)live.mazeSlots=next;S.setMazeSlots(next);return next.slice();}
+                                 ^
+  
+  TypeError: S.setMazeSlots is not a function
+      at syncMazeSlots (evalmachine.<anonymous>:130:32)
+      at evalmachine.<anonymous>:1214:1
+      at evalmachine.<anonymous>:1215:3
+      at Script.runInContext (node:vm:150:12)
+      at Object.runInContext (node:vm:302:6)
+      at harness (eval at <anonymous> (/workspace/projects/secret-adventures/tests/t2342u_camp_craft_test.js:8:19), <anonymous>:21:5)
+      at harness (/workspace/projects/secret-adventures/tests/t2342u_camp_craft_test.js:10:28)
+      at TestContext.<anonymous> (/workspace/projects/secret-adventures/tests/t2342u_camp_craft_test.js:179:101)
+      at Test.runInAsyncScope (node:internal/test_runner/test:882:14)
+      at Test.run (node:internal/test_runner/test:1432:25)

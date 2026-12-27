@@ -1,0 +1,162 @@
+{
+ "opening_taps": 1,
+ "hero": [
+  [
+   "RogueQA",
+   "human",
+   "rogue"
+  ]
+ ],
+ "anchors_human_rogue": {
+  "head": [
+   22,
+   19
+  ],
+  "torso": [
+   32,
+   45
+  ],
+  "handMain": [
+   14,
+   38
+  ],
+  "handOff": [
+   42,
+   46
+  ],
+  "feet": [
+   32,
+   63
+  ],
+  "armourOffsets": {
+   "helmet": [
+    -5,
+    9
+   ],
+   "chest": [
+    0,
+    0
+   ]
+  },
+  "weaponZ": "front",
+  "weaponZByFamily": {},
+  "heldRotation": {},
+  "rotMain": 0,
+  "rotOff": 0,
+  "footL": [
+   20,
+   60
+  ],
+  "footR": [
+   45,
+   61
+  ],
+  "crouch": true
+ },
+ "fig_start": {
+  "w": 240,
+  "h": 300,
+  "look": "leather",
+  "opaque": 72000,
+  "bbox": [
+   0,
+   0,
+   239,
+   299
+  ],
+  "hash": "bd801ee5",
+  "canvases": 1
+ },
+ "final_fig": {
+  "w": 240,
+  "h": 300,
+  "look": "cloth",
+  "opaque": 72000,
+  "bbox": [
+   0,
+   0,
+   239,
+   299
+  ],
+  "hash": "dda6c0ed",
+  "canvases": 1
+ },
+ "final_equip": {
+  "weapon": "dagger",
+  "offhand": null,
+  "helmet": "w_helm",
+  "chest": "robe",
+  "gloves": null,
+  "boots": null,
+  "acc1": null,
+  "acc2": null
+ },
+ "burst": {
+  "burst": 24,
+  "helmet": "w_helm"
+ },
+ "fig_after_burst": {
+  "w": 240,
+  "h": 300,
+  "look": "cloth",
+  "opaque": 72000,
+  "bbox": [
+   0,
+   0,
+   239,
+   299
+  ],
+  "hash": "dda6c0ed",
+  "canvases": 1
+ },
+ "helmet_mismatch_count": 0,
+ "helmet_mismatches": [],
+ "no_opt_count": 0,
+ "fig_missing_frames": 0,
+ "max_fig_canvases": 1,
+ "empty_fig_frames": [],
+ "same_equip_distinct_hashes": {
+  "['cap', 'robe']": 2,
+  "['helm', 'robe']": 2,
+  "['z1_cave_leather_cap', 'leather']": 1,
+  "['z2_forest_hood', 'leather']": 1,
+  "['z3_night_hood', 'plate']": 2,
+  "['z4_runic_helm', 'plate']": 1,
+  "['z5_crystal_helm', 'robe']": 1,
+  "['w_helm', 'robe']": 1,
+  "['cap', 'leather']": 1,
+  "['helm', 'leather']": 1,
+  "['z1_cave_leather_cap', 'plate']": 1,
+  "['z2_forest_hood', 'plate']": 1,
+  "['z3_night_hood', 'robe']": 1,
+  "['z4_runic_helm', 'robe']": 1,
+  "['z5_crystal_helm', 'leather']": 1,
+  "['w_helm', 'leather']": 1,
+  "['cap', 'plate']": 1,
+  "['helm', 'plate']": 1,
+  "['z1_cave_leather_cap', 'robe']": 1,
+  "['z2_forest_hood', 'robe']": 1,
+  "['z3_night_hood', 'leather']": 1,
+  "['z4_runic_helm', 'leather']": 1,
+  "['z5_crystal_helm', 'plate']": 1,
+  "['w_helm', 'plate']": 1
+ },
+ "distinct_fig_hashes": 8,
+ "confirms": 48,
+ "save_keys": [
+  "sota.items",
+  "sota.party",
+  "sota.party.active",
+  "sota.party.slot0",
+  "sota.rooms",
+  "sota.stage1.save"
+ ],
+ "save_json_valid": true,
+ "mon": {
+  "console_errors": [],
+  "pageerrors": [],
+  "http_ge_400": [],
+  "requestfailed": []
+ }
+}
+swaps sample [{"i": 0, "want_helmet": "cap", "res": ["ok", "ok"], "equip": ["cap", "robe"], "fig": {"w": 240, "h": 300, "look": "cloth", "opaque": 72000, "bbox": [0, 0, 239, 299], "hash": "3fc0ec5f", "canvases": 1}}, {"i": 4, "want_helmet": "z3_night_hood", "res": ["ok", "ok"], "equip": ["z3_night_hood", "plate"], "fig": {"w": 240, "h": 300, "look": "metal", "opaque": 72000, "bbox": [0, 0, 239, 299], "hash": "8945affe", "canvases": 1}}, {"i": 8, "want_helmet": "cap", "res": ["ok", "ok"], "equip": ["cap", "leather"], "fig": {"w": 240, "h": 300, "look": "leather", "opaque": 72000, "bbox": [0, 0, 239, 299], "hash": "b8932e7f", "canvases": 1}}, {"i": 12, "want_helmet": "z3_night_hood", "res": ["ok", "ok"], "equip": ["z3_night_hood", "robe"], "fig": {"w": 240, "h": 300, "look": "cloth", "opaque": 72000, "bbox": [0, 0, 239, 299], "hash": "d4221deb", "canvases": 1}}, {"i": 16, "want_helmet": "cap", "res": ["ok", "ok"], "equip": ["cap", "plate"], "fig": {"w": 240, "h": 300, "look": "metal", "opaque": 72000, "bbox": [0, 0, 239, 299], "hash": "b05a0102", "canvases": 1}}, {"i": 20, "want_helmet": "z3_night_hood", "res": ["ok", "ok"], "equip": ["z3_night_hood", "leather"], "fig": {"w": 240, "h": 300, "look": "leather", "opaque": 72000, "bbox": [0, 0, 239, 299], "hash": "b8932e7f", "canvases": 1}}, {"i": 24, "want_helmet": "cap", "res": ["ok", "ok"], "equip": ["cap", "robe"], "fig": {"w": 240, "h": 300, "look": "cloth", "opaque": 72000, "bbox": [0, 0, 239, 299], "hash": "d4221deb", "canvases": 1}}, {"i": 28, "want_helmet": "z3_night_hood", "res": ["ok", "ok"], "equip": ["z3_night_hood", "plate"], "fig": {"w": 240, "h": 300, "look": "metal", "opaque": 72000, "bbox": [0, 0, 239, 299], "hash": "b05a0102", "canvases": 1}}]

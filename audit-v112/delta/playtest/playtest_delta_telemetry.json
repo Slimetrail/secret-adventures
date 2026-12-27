@@ -1,0 +1,465 @@
+{
+  "work_order": "WO-SA2-QA-UPGRADE-DELTA",
+  "viewport": "915x412 DPR-2",
+  "started_et": "2026-12-18 23:49:32 EST",
+  "maze_gl_sha256": "6d8c626483458840e80d924a13567eea99b4db1d8d993cb699721f41e4b35260",
+  "landscape_notice_display_asshipped": "flex",
+  "canvas": {
+    "id": "view",
+    "backing": [
+      1830,
+      824
+    ],
+    "css": [
+      915,
+      412
+    ],
+    "isWebGL2": true,
+    "version": "WebGL 2.0 (OpenGL ES 3.0 Chromium)",
+    "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+    "dpr": 2
+  },
+  "painted_status": {
+    "state": "done",
+    "expected": 25,
+    "uploaded": [
+      "assets-v2/maze-pbr/door_z1_normal.webp",
+      "assets-v2/maze-pbr/door_z1_albedo.webp",
+      "assets-v2/maze-pbr/tavern_sign_emblem.webp",
+      "assets-v2/maze-pbr/door_z1_rme.webp",
+      "assets-v2/maze-pbr/door_z2_albedo.webp",
+      "assets-v2/maze-pbr/door_z2_rme.webp",
+      "assets-v2/maze-pbr/door_z2_normal.webp",
+      "assets-v2/maze-pbr/door_z3_normal.webp",
+      "assets-v2/maze-pbr/door_z3_albedo.webp",
+      "assets-v2/maze-pbr/door_z3_rme.webp",
+      "assets-v2/maze-pbr/door_z4_albedo.webp",
+      "assets-v2/maze-pbr/door_z4_normal.webp",
+      "assets-v2/maze-pbr/door_z4_rme.webp",
+      "assets-v2/maze-pbr/door_z5_normal.webp",
+      "assets-v2/maze-pbr/door_z5_albedo.webp",
+      "assets-v2/maze-pbr/door_z5_rme.webp",
+      "assets-v2/maze-pbr/camp_hearth_stone_albedo.webp",
+      "assets-v2/maze-pbr/camp_hearth_stone_normal.webp",
+      "assets-v2/maze-pbr/camp_hearth_stone_rme.webp",
+      "assets-v2/maze-pbr/tavern_timber_normal.webp",
+      "assets-v2/maze-pbr/tavern_timber_albedo.webp",
+      "assets-v2/maze-pbr/tavern_timber_rme.webp",
+      "assets-v2/maze-pbr/door_open_threshold_albedo.webp",
+      "assets-v2/maze-pbr/door_open_threshold_rme.webp",
+      "assets-v2/maze-pbr/door_open_threshold_normal.webp"
+    ],
+    "failed": [],
+    "sign": true,
+    "size": 512,
+    "layers": 23,
+    "bootMs": 763.7999999970198
+  },
+  "seams": [
+    {
+      "t": 0,
+      "bx": 29,
+      "by": 98,
+      "prev": {
+        "x": 14,
+        "y": 49,
+        "toArch": 0,
+        "f": 2,
+        "zone": 1
+      },
+      "next": {
+        "x": 14,
+        "y": 48,
+        "toArch": 2,
+        "f": 0,
+        "zone": 2
+      }
+    },
+    {
+      "t": 1,
+      "bx": 38,
+      "by": 49,
+      "prev": {
+        "x": 18,
+        "y": 24,
+        "toArch": 1,
+        "f": 0,
+        "zone": 2
+      },
+      "next": {
+        "x": 19,
+        "y": 24,
+        "toArch": 3,
+        "f": 0,
+        "zone": 3
+      }
+    },
+    {
+      "t": 2,
+      "bx": 103,
+      "by": 30,
+      "prev": {
+        "x": 51,
+        "y": 14,
+        "toArch": 2,
+        "f": 0,
+        "zone": 3
+      },
+      "next": {
+        "x": 51,
+        "y": 15,
+        "toArch": 0,
+        "f": 2,
+        "zone": 4
+      }
+    },
+    {
+      "t": 3,
+      "bx": 94,
+      "by": 97,
+      "prev": {
+        "x": 47,
+        "y": 48,
+        "toArch": 3,
+        "f": 1,
+        "zone": 4
+      },
+      "next": {
+        "x": 46,
+        "y": 48,
+        "toArch": 1,
+        "f": 3,
+        "zone": 5
+      }
+    }
+  ],
+  "views": {
+    "05_arch0_prev_sign_915x412.png": {
+      "teleport": [
+        14,
+        50,
+        0
+      ],
+      "pose": {
+        "x": 14,
+        "y": 50,
+        "f": 0,
+        "zone": 1
+      },
+      "frames_sampled": 6,
+      "hook_max_draw_calls": 19,
+      "hook_max_triangles": 112564,
+      "glStats_drawCalls": 19,
+      "glStats_triangles": 112564,
+      "png_size": [
+        1830,
+        824
+      ]
+    },
+    "05_arch0_next_sign_915x412.png": {
+      "teleport": [
+        14,
+        47,
+        2
+      ],
+      "pose": {
+        "x": 14,
+        "y": 47,
+        "f": 2,
+        "zone": 2
+      },
+      "frames_sampled": 6,
+      "hook_max_draw_calls": 19,
+      "hook_max_triangles": 112564,
+      "glStats_drawCalls": 18,
+      "glStats_triangles": 112358,
+      "png_size": [
+        1830,
+        824
+      ]
+    },
+    "05_arch1_prev_sign_915x412.png": {
+      "teleport": [
+        17,
+        24,
+        1
+      ],
+      "pose": {
+        "x": 17,
+        "y": 24,
+        "f": 1,
+        "zone": 2
+      },
+      "frames_sampled": 8,
+      "hook_max_draw_calls": 18,
+      "hook_max_triangles": 113476,
+      "glStats_drawCalls": 16,
+      "glStats_triangles": 113476,
+      "png_size": [
+        1830,
+        824
+      ]
+    },
+    "05_arch1_next_sign_915x412.png": {
+      "teleport": [
+        20,
+        24,
+        3
+      ],
+      "pose": {
+        "x": 20,
+        "y": 24,
+        "f": 3,
+        "zone": 3
+      },
+      "frames_sampled": 6,
+      "hook_max_draw_calls": 18,
+      "hook_max_triangles": 113500,
+      "glStats_drawCalls": 18,
+      "glStats_triangles": 113500,
+      "png_size": [
+        1830,
+        824
+      ]
+    },
+    "05_arch2_prev_sign_915x412.png": {
+      "teleport": [
+        51,
+        13,
+        2
+      ],
+      "pose": {
+        "x": 51,
+        "y": 13,
+        "f": 2,
+        "zone": 3
+      },
+      "frames_sampled": 6,
+      "hook_max_draw_calls": 19,
+      "hook_max_triangles": 113500,
+      "glStats_drawCalls": 19,
+      "glStats_triangles": 112716,
+      "png_size": [
+        1830,
+        824
+      ]
+    },
+    "05_arch2_next_sign_915x412.png": {
+      "teleport": [
+        51,
+        16,
+        0
+      ],
+      "pose": {
+        "x": 51,
+        "y": 16,
+        "f": 0,
+        "zone": 4
+      },
+      "frames_sampled": 6,
+      "hook_max_draw_calls": 19,
+      "hook_max_triangles": 113512,
+      "glStats_drawCalls": 18,
+      "glStats_triangles": 113512,
+      "png_size": [
+        1830,
+        824
+      ]
+    },
+    "05_arch3_prev_sign_915x412.png": {
+      "teleport": [
+        48,
+        48,
+        3
+      ],
+      "pose": {
+        "x": 48,
+        "y": 48,
+        "f": 3,
+        "zone": 4
+      },
+      "frames_sampled": 6,
+      "hook_max_draw_calls": 23,
+      "hook_max_triangles": 113622,
+      "glStats_drawCalls": 23,
+      "glStats_triangles": 113622,
+      "png_size": [
+        1830,
+        824
+      ]
+    },
+    "05_arch3_next_sign_915x412.png": {
+      "teleport": [
+        45,
+        48,
+        1
+      ],
+      "pose": {
+        "x": 45,
+        "y": 48,
+        "f": 1,
+        "zone": 5
+      },
+      "frames_sampled": 6,
+      "hook_max_draw_calls": 23,
+      "hook_max_triangles": 113622,
+      "glStats_drawCalls": 22,
+      "glStats_triangles": 113452,
+      "png_size": [
+        1830,
+        824
+      ]
+    }
+  },
+  "required_six": [
+    "05_arch0_prev_sign_915x412.png",
+    "05_arch0_next_sign_915x412.png",
+    "05_arch2_prev_sign_915x412.png",
+    "05_arch2_next_sign_915x412.png",
+    "05_arch3_prev_sign_915x412.png",
+    "05_arch3_next_sign_915x412.png"
+  ],
+  "console_errors": [],
+  "console_warnings": [
+    "Service Worker registration blocked by Playwright",
+    "The resource http://127.0.0.1:19462/art6/treasure-room.webp was preloaded using link preload but not used within a few seconds from the window's load event. Please make sure it has an appropriate `as` value and it is preloaded intentionally.",
+    "The resource http://127.0.0.1:19462/art6/treasure-room.webp was preloaded using link preload but not used within a few seconds from the window's load event. Please make sure it has an appropriate `as` value and it is preloaded intentionally.",
+    "The resource http://127.0.0.1:19462/art6/treasure-room.webp was preloaded using link preload but not used within a few seconds from the window's load event. Please make sure it has an appropriate `as` value and it is preloaded intentionally.",
+    "The resource http://127.0.0.1:19462/art6/treasure-room.webp was preloaded using link preload but not used within a few seconds from the window's load event. Please make sure it has an appropriate `as` value and it is preloaded intentionally.",
+    "The resource http://127.0.0.1:19462/art6/treasure-room.webp was preloaded using link preload but not used within a few seconds from the window's load event. Please make sure it has an appropriate `as` value and it is preloaded intentionally.",
+    "The resource http://127.0.0.1:19462/art6/treasure-room.webp was preloaded using link preload but not used within a few seconds from the window's load event. Please make sure it has an appropriate `as` value and it is preloaded intentionally.",
+    "The resource http://127.0.0.1:19462/art6/treasure-room.webp was preloaded using link preload but not used within a few seconds from the window's load event. Please make sure it has an appropriate `as` value and it is preloaded intentionally.",
+    "The resource http://127.0.0.1:19462/art6/treasure-room.webp was preloaded using link preload but not used within a few seconds from the window's load event. Please make sure it has an appropriate `as` value and it is preloaded intentionally.",
+    "The resource http://127.0.0.1:19462/art6/treasure-room.webp was preloaded using link preload but not used within a few seconds from the window's load event. Please make sure it has an appropriate `as` value and it is preloaded intentionally.",
+    "The resource http://127.0.0.1:19462/art6/treasure-room.webp was preloaded using link preload but not used within a few seconds from the window's load event. Please make sure it has an appropriate `as` value and it is preloaded intentionally.",
+    "The resource http://127.0.0.1:19462/art6/treasure-room.webp was preloaded using link preload but not used within a few seconds from the window's load event. Please make sure it has an appropriate `as` value and it is preloaded intentionally."
+  ],
+  "page_errors": [],
+  "http_bad": [],
+  "responses_total": 108,
+  "maze_pbr_http": [
+    {
+      "url": "assets-v2/maze-pbr/door_z1_normal.webp",
+      "status": 200
+    },
+    {
+      "url": "assets-v2/maze-pbr/tavern_sign_emblem.webp",
+      "status": 200
+    },
+    {
+      "url": "assets-v2/maze-pbr/door_z1_albedo.webp",
+      "status": 200
+    },
+    {
+      "url": "assets-v2/maze-pbr/door_z1_rme.webp",
+      "status": 200
+    },
+    {
+      "url": "assets-v2/maze-pbr/door_z2_albedo.webp",
+      "status": 200
+    },
+    {
+      "url": "assets-v2/maze-pbr/door_z2_rme.webp",
+      "status": 200
+    },
+    {
+      "url": "assets-v2/maze-pbr/door_z2_normal.webp",
+      "status": 200
+    },
+    {
+      "url": "assets-v2/maze-pbr/door_z3_albedo.webp",
+      "status": 200
+    },
+    {
+      "url": "assets-v2/maze-pbr/door_z3_normal.webp",
+      "status": 200
+    },
+    {
+      "url": "assets-v2/maze-pbr/door_z3_rme.webp",
+      "status": 200
+    },
+    {
+      "url": "assets-v2/maze-pbr/door_z4_albedo.webp",
+      "status": 200
+    },
+    {
+      "url": "assets-v2/maze-pbr/door_z4_normal.webp",
+      "status": 200
+    },
+    {
+      "url": "assets-v2/maze-pbr/door_z4_rme.webp",
+      "status": 200
+    },
+    {
+      "url": "assets-v2/maze-pbr/door_z5_albedo.webp",
+      "status": 200
+    },
+    {
+      "url": "assets-v2/maze-pbr/door_z5_normal.webp",
+      "status": 200
+    },
+    {
+      "url": "assets-v2/maze-pbr/door_z5_rme.webp",
+      "status": 200
+    },
+    {
+      "url": "assets-v2/maze-pbr/camp_hearth_stone_albedo.webp",
+      "status": 200
+    },
+    {
+      "url": "assets-v2/maze-pbr/camp_hearth_stone_normal.webp",
+      "status": 200
+    },
+    {
+      "url": "assets-v2/maze-pbr/camp_hearth_stone_rme.webp",
+      "status": 200
+    },
+    {
+      "url": "assets-v2/maze-pbr/tavern_timber_albedo.webp",
+      "status": 200
+    },
+    {
+      "url": "assets-v2/maze-pbr/tavern_timber_normal.webp",
+      "status": 200
+    },
+    {
+      "url": "assets-v2/maze-pbr/door_open_threshold_albedo.webp",
+      "status": 200
+    },
+    {
+      "url": "assets-v2/maze-pbr/tavern_timber_rme.webp",
+      "status": 200
+    },
+    {
+      "url": "assets-v2/maze-pbr/door_open_threshold_normal.webp",
+      "status": 200
+    },
+    {
+      "url": "assets-v2/maze-pbr/door_open_threshold_rme.webp",
+      "status": 200
+    }
+  ],
+  "maze_pbr_http_200_count": 25,
+  "finished_et": "2026-12-18 23:51:52 EST",
+  "orientation_visual": {
+    "method": "Direct visual inspection (Read) of 08_tavern_sign_orientation_sheet_delta.png, every tile, plus the 6 full-frame captures; criteria bracket LEFT, lantern RIGHT, mug handle RIGHT vs reference tavern_sign_emblem.webp",
+    "reference": "bracket LEFT, lantern RIGHT, mug handle RIGHT",
+    "tiles": {
+      "05_arch0_prev_sign_915x412.png": "upright, un-mirrored",
+      "05_arch0_next_sign_915x412.png": "upright, un-mirrored",
+      "05_arch2_prev_sign_915x412.png": "upright, un-mirrored (was MIRRORED in v112 baseline)",
+      "05_arch2_next_sign_915x412.png": "upright, un-mirrored",
+      "05_arch3_prev_sign_915x412.png": "upright, un-mirrored",
+      "05_arch3_next_sign_915x412.png": "upright, un-mirrored (was MIRRORED in v112 baseline)"
+    },
+    "tally": "6/6",
+    "supplementary_template_match": "cv2 matchTemplate of reference board+mug crop, normal vs mirrored: all 6 faces best match = normal (0.980-0.982) vs mirrored (0.819-0.828)",
+    "seam1": "05_arch1_prev / 05_arch1_next captured as extras; sign still not visible (camera faces wall close-up); not checked"
+  },
+  "http_server_log": {
+    "requests": 108,
+    "status_200": 108,
+    "status_4xx_5xx": 0
+  },
+  "verdict": "PASS"
+}

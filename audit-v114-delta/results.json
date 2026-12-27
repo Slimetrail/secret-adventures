@@ -1,0 +1,1148 @@
+{
+ "work_order": "WO-SA-V114-QA-DELTA",
+ "server": {
+  "port": 51941,
+  "pid": 2685630,
+  "note": "server runs in-process (thread) inside this script PID"
+ },
+ "D1_title_with_save": {
+  "seeded_save": true,
+  "title_open": true,
+  "raf_settled": 12,
+  "buttons": {
+   "Load Game": {
+    "selector": "#ititle-load",
+    "tag": "BUTTON",
+    "text": "Load Game",
+    "disabled": false,
+    "visible": true,
+    "x": 144.1171875,
+    "y": 723,
+    "width": 123.765625,
+    "height": 52,
+    "top": 723,
+    "right": 267.8828125,
+    "bottom": 775,
+    "left": 144.1171875
+   },
+   "New Game": {
+    "selector": "#ititle-new",
+    "tag": "BUTTON",
+    "text": "New Game",
+    "disabled": false,
+    "visible": true,
+    "x": 275.8828125,
+    "y": 723,
+    "width": 123.75,
+    "height": 52,
+    "top": 723,
+    "right": 399.6328125,
+    "bottom": 775,
+    "left": 275.8828125
+   },
+   "Install app": {
+    "selector": ".ink.s4b.small.iinst",
+    "tag": "BUTTON",
+    "text": "Install app",
+    "disabled": false,
+    "visible": true,
+    "x": 22,
+    "y": 797,
+    "width": 180,
+    "height": 44,
+    "top": 797,
+    "right": 202,
+    "bottom": 841,
+    "left": 22
+   },
+   "Check for update": {
+    "selector": ".ink.s4b.small.iupd",
+    "tag": "BUTTON",
+    "text": "Check for update",
+    "disabled": false,
+    "visible": true,
+    "x": 210,
+    "y": 797,
+    "width": 180,
+    "height": 44,
+    "top": 797,
+    "right": 390,
+    "bottom": 841,
+    "left": 210
+   },
+   "Download All for Offline": {
+    "selector": ".ink.s4b.small.ioff",
+    "tag": "BUTTON",
+    "text": "Download All for Offline",
+    "disabled": false,
+    "visible": true,
+    "x": 22,
+    "y": 849,
+    "width": 368,
+    "height": 44,
+    "top": 849,
+    "right": 390,
+    "bottom": 893,
+    "left": 22
+   },
+   "Continue": {
+    "selector": "#ititle-cont",
+    "tag": "BUTTON",
+    "text": "Continue",
+    "disabled": false,
+    "visible": true,
+    "x": 12.3671875,
+    "y": 723,
+    "width": 123.75,
+    "height": 52,
+    "top": 723,
+    "right": 136.1171875,
+    "bottom": 775,
+    "left": 12.3671875
+   },
+   "__allButtons": [
+    {
+     "id": "dbg",
+     "cls": "ink",
+     "text": "",
+     "top": 6,
+     "bottom": 54,
+     "left": 356,
+     "right": 404
+    },
+    {
+     "id": "mapb",
+     "cls": "ink",
+     "text": "",
+     "top": 6,
+     "bottom": 54,
+     "left": 8,
+     "right": 56
+    },
+    {
+     "id": "",
+     "cls": "ink",
+     "text": "",
+     "top": 771,
+     "bottom": 833,
+     "left": 12,
+     "right": 74
+    },
+    {
+     "id": "",
+     "cls": "ink",
+     "text": "",
+     "top": 841,
+     "bottom": 903,
+     "left": 12,
+     "right": 74
+    },
+    {
+     "id": "",
+     "cls": "slot",
+     "text": "",
+     "top": 793,
+     "bottom": 845,
+     "left": 116,
+     "right": 168
+    },
+    {
+     "id": "",
+     "cls": "slot",
+     "text": "",
+     "top": 792.461181640625,
+     "bottom": 845.538818359375,
+     "left": 173.46119689941406,
+     "right": 226.53880310058594
+    },
+    {
+     "id": "",
+     "cls": "slot",
+     "text": "",
+     "top": 850.5501708984375,
+     "bottom": 903.4498291015625,
+     "left": 115.55020141601562,
+     "right": 168.44979858398438
+    },
+    {
+     "id": "",
+     "cls": "slot",
+     "text": "",
+     "top": 850.684326171875,
+     "bottom": 903.315673828125,
+     "left": 173.68429565429688,
+     "right": 226.31570434570312
+    },
+    {
+     "id": "",
+     "cls": "ink",
+     "text": "",
+     "top": 841,
+     "bottom": 903,
+     "left": 268,
+     "right": 330
+    },
+    {
+     "id": "",
+     "cls": "ink",
+     "text": "",
+     "top": 841,
+     "bottom": 903,
+     "left": 338,
+     "right": 400
+    },
+    {
+     "id": "partyb",
+     "cls": "ink",
+     "text": "",
+     "top": 6,
+     "bottom": 54,
+     "left": 300,
+     "right": 348
+    },
+    {
+     "id": "s5here",
+     "cls": "ink s5here",
+     "text": "\u2039 Camp 26",
+     "top": 60,
+     "bottom": 104,
+     "left": 309.328125,
+     "right": 404
+    },
+    {
+     "id": "",
+     "cls": "ink s4b small iinst",
+     "text": "Install app",
+     "top": 797,
+     "bottom": 841,
+     "left": 22,
+     "right": 202
+    },
+    {
+     "id": "",
+     "cls": "ink s4b small iupd",
+     "text": "Check for update",
+     "top": 797,
+     "bottom": 841,
+     "left": 210,
+     "right": 390
+    },
+    {
+     "id": "",
+     "cls": "ink s4b small ioff",
+     "text": "Download All for Offline",
+     "top": 849,
+     "bottom": 893,
+     "left": 22,
+     "right": 390
+    },
+    {
+     "id": "ititle-cont",
+     "cls": "ink s4b ititle-b",
+     "text": "Continue",
+     "top": 723,
+     "bottom": 775,
+     "left": 12.3671875,
+     "right": 136.1171875
+    },
+    {
+     "id": "ititle-load",
+     "cls": "ink s4b ititle-b",
+     "text": "Load Game",
+     "top": 723,
+     "bottom": 775,
+     "left": 144.1171875,
+     "right": 267.8828125
+    },
+    {
+     "id": "ititle-new",
+     "cls": "ink s4b ititle-b",
+     "text": "New Game",
+     "top": 723,
+     "bottom": 775,
+     "left": 275.8828125,
+     "right": 399.6328125
+    }
+   ],
+   "__scroll": {
+    "sw": 412,
+    "cw": 412
+   }
+  },
+  "pairwise_5": [
+   {
+    "pair": [
+     "Load Game",
+     "New Game"
+    ],
+    "overlap_w_px": 0,
+    "overlap_h_px": 52,
+    "overlap_area_px2": 0
+   },
+   {
+    "pair": [
+     "Load Game",
+     "Install app"
+    ],
+    "overlap_w_px": 57.88,
+    "overlap_h_px": 0,
+    "overlap_area_px2": 0.0
+   },
+   {
+    "pair": [
+     "Load Game",
+     "Check for update"
+    ],
+    "overlap_w_px": 57.88,
+    "overlap_h_px": 0,
+    "overlap_area_px2": 0.0
+   },
+   {
+    "pair": [
+     "Load Game",
+     "Download All for Offline"
+    ],
+    "overlap_w_px": 123.77,
+    "overlap_h_px": 0,
+    "overlap_area_px2": 0.0
+   },
+   {
+    "pair": [
+     "New Game",
+     "Install app"
+    ],
+    "overlap_w_px": 0,
+    "overlap_h_px": 0,
+    "overlap_area_px2": 0
+   },
+   {
+    "pair": [
+     "New Game",
+     "Check for update"
+    ],
+    "overlap_w_px": 114.12,
+    "overlap_h_px": 0,
+    "overlap_area_px2": 0.0
+   },
+   {
+    "pair": [
+     "New Game",
+     "Download All for Offline"
+    ],
+    "overlap_w_px": 114.12,
+    "overlap_h_px": 0,
+    "overlap_area_px2": 0.0
+   },
+   {
+    "pair": [
+     "Install app",
+     "Check for update"
+    ],
+    "overlap_w_px": 0,
+    "overlap_h_px": 44,
+    "overlap_area_px2": 0
+   },
+   {
+    "pair": [
+     "Install app",
+     "Download All for Offline"
+    ],
+    "overlap_w_px": 180,
+    "overlap_h_px": 0,
+    "overlap_area_px2": 0
+   },
+   {
+    "pair": [
+     "Check for update",
+     "Download All for Offline"
+    ],
+    "overlap_w_px": 180,
+    "overlap_h_px": 0,
+    "overlap_area_px2": 0
+   }
+  ],
+  "max_overlap_area_5": 0,
+  "pairwise_incl_continue": [
+   {
+    "pair": [
+     "Load Game",
+     "New Game"
+    ],
+    "overlap_w_px": 0,
+    "overlap_h_px": 52,
+    "overlap_area_px2": 0
+   },
+   {
+    "pair": [
+     "Load Game",
+     "Install app"
+    ],
+    "overlap_w_px": 57.88,
+    "overlap_h_px": 0,
+    "overlap_area_px2": 0.0
+   },
+   {
+    "pair": [
+     "Load Game",
+     "Check for update"
+    ],
+    "overlap_w_px": 57.88,
+    "overlap_h_px": 0,
+    "overlap_area_px2": 0.0
+   },
+   {
+    "pair": [
+     "Load Game",
+     "Download All for Offline"
+    ],
+    "overlap_w_px": 123.77,
+    "overlap_h_px": 0,
+    "overlap_area_px2": 0.0
+   },
+   {
+    "pair": [
+     "Load Game",
+     "Continue"
+    ],
+    "overlap_w_px": 0,
+    "overlap_h_px": 52,
+    "overlap_area_px2": 0
+   },
+   {
+    "pair": [
+     "New Game",
+     "Install app"
+    ],
+    "overlap_w_px": 0,
+    "overlap_h_px": 0,
+    "overlap_area_px2": 0
+   },
+   {
+    "pair": [
+     "New Game",
+     "Check for update"
+    ],
+    "overlap_w_px": 114.12,
+    "overlap_h_px": 0,
+    "overlap_area_px2": 0.0
+   },
+   {
+    "pair": [
+     "New Game",
+     "Download All for Offline"
+    ],
+    "overlap_w_px": 114.12,
+    "overlap_h_px": 0,
+    "overlap_area_px2": 0.0
+   },
+   {
+    "pair": [
+     "New Game",
+     "Continue"
+    ],
+    "overlap_w_px": 0,
+    "overlap_h_px": 52,
+    "overlap_area_px2": 0
+   },
+   {
+    "pair": [
+     "Install app",
+     "Check for update"
+    ],
+    "overlap_w_px": 0,
+    "overlap_h_px": 44,
+    "overlap_area_px2": 0
+   },
+   {
+    "pair": [
+     "Install app",
+     "Download All for Offline"
+    ],
+    "overlap_w_px": 180,
+    "overlap_h_px": 0,
+    "overlap_area_px2": 0
+   },
+   {
+    "pair": [
+     "Install app",
+     "Continue"
+    ],
+    "overlap_w_px": 114.12,
+    "overlap_h_px": 0,
+    "overlap_area_px2": 0.0
+   },
+   {
+    "pair": [
+     "Check for update",
+     "Download All for Offline"
+    ],
+    "overlap_w_px": 180,
+    "overlap_h_px": 0,
+    "overlap_area_px2": 0
+   },
+   {
+    "pair": [
+     "Check for update",
+     "Continue"
+    ],
+    "overlap_w_px": 0,
+    "overlap_h_px": 0,
+    "overlap_area_px2": 0
+   },
+   {
+    "pair": [
+     "Download All for Offline",
+     "Continue"
+    ],
+    "overlap_w_px": 114.12,
+    "overlap_h_px": 0,
+    "overlap_area_px2": 0.0
+   }
+  ],
+  "hit_test_iupd": {
+   "cx": 300,
+   "cy": 819,
+   "hit": {
+    "tag": "BUTTON",
+    "id": "",
+    "cls": "ink s4b small iupd",
+    "text": "Check for update"
+   },
+   "in_iupd": true,
+   "in_ititle_new": false
+  },
+  "screenshot": "/workspace/projects/secret-adventures/audit-v114-delta/01_title_delta_412x915.png",
+  "console_errors": [],
+  "pageerrors": [],
+  "requestfailed": [],
+  "http_ge_400": []
+ },
+ "D1_title_fresh": {
+  "seeded_save": false,
+  "title_open": true,
+  "raf_settled": 12,
+  "buttons": {
+   "Load Game": {
+    "selector": "#ititle-load",
+    "tag": "BUTTON",
+    "text": "Load Game",
+    "disabled": true,
+    "visible": true,
+    "x": 12.3671875,
+    "y": 723,
+    "width": 189.625,
+    "height": 52,
+    "top": 723,
+    "right": 201.9921875,
+    "bottom": 775,
+    "left": 12.3671875
+   },
+   "New Game": {
+    "selector": "#ititle-new",
+    "tag": "BUTTON",
+    "text": "New Game",
+    "disabled": false,
+    "visible": true,
+    "x": 209.9921875,
+    "y": 723,
+    "width": 189.640625,
+    "height": 52,
+    "top": 723,
+    "right": 399.6328125,
+    "bottom": 775,
+    "left": 209.9921875
+   },
+   "Install app": {
+    "selector": ".ink.s4b.small.iinst",
+    "tag": "BUTTON",
+    "text": "Install app",
+    "disabled": false,
+    "visible": true,
+    "x": 22,
+    "y": 797,
+    "width": 180,
+    "height": 44,
+    "top": 797,
+    "right": 202,
+    "bottom": 841,
+    "left": 22
+   },
+   "Check for update": {
+    "selector": ".ink.s4b.small.iupd",
+    "tag": "BUTTON",
+    "text": "Check for update",
+    "disabled": false,
+    "visible": true,
+    "x": 210,
+    "y": 797,
+    "width": 180,
+    "height": 44,
+    "top": 797,
+    "right": 390,
+    "bottom": 841,
+    "left": 210
+   },
+   "Download All for Offline": {
+    "selector": ".ink.s4b.small.ioff",
+    "tag": "BUTTON",
+    "text": "Download All for Offline",
+    "disabled": false,
+    "visible": true,
+    "x": 22,
+    "y": 849,
+    "width": 368,
+    "height": 44,
+    "top": 849,
+    "right": 390,
+    "bottom": 893,
+    "left": 22
+   },
+   "Continue": null,
+   "__allButtons": [
+    {
+     "id": "dbg",
+     "cls": "ink",
+     "text": "",
+     "top": 6,
+     "bottom": 54,
+     "left": 356,
+     "right": 404
+    },
+    {
+     "id": "mapb",
+     "cls": "ink",
+     "text": "",
+     "top": 6,
+     "bottom": 54,
+     "left": 8,
+     "right": 56
+    },
+    {
+     "id": "",
+     "cls": "ink",
+     "text": "",
+     "top": 771,
+     "bottom": 833,
+     "left": 12,
+     "right": 74
+    },
+    {
+     "id": "",
+     "cls": "ink",
+     "text": "",
+     "top": 841,
+     "bottom": 903,
+     "left": 12,
+     "right": 74
+    },
+    {
+     "id": "",
+     "cls": "slot",
+     "text": "",
+     "top": 793,
+     "bottom": 845,
+     "left": 116,
+     "right": 168
+    },
+    {
+     "id": "",
+     "cls": "slot",
+     "text": "",
+     "top": 792.461181640625,
+     "bottom": 845.538818359375,
+     "left": 173.46119689941406,
+     "right": 226.53880310058594
+    },
+    {
+     "id": "",
+     "cls": "slot",
+     "text": "",
+     "top": 850.5501708984375,
+     "bottom": 903.4498291015625,
+     "left": 115.55020141601562,
+     "right": 168.44979858398438
+    },
+    {
+     "id": "",
+     "cls": "slot",
+     "text": "",
+     "top": 850.684326171875,
+     "bottom": 903.315673828125,
+     "left": 173.68429565429688,
+     "right": 226.31570434570312
+    },
+    {
+     "id": "",
+     "cls": "ink",
+     "text": "",
+     "top": 841,
+     "bottom": 903,
+     "left": 268,
+     "right": 330
+    },
+    {
+     "id": "",
+     "cls": "ink",
+     "text": "",
+     "top": 841,
+     "bottom": 903,
+     "left": 338,
+     "right": 400
+    },
+    {
+     "id": "partyb",
+     "cls": "ink need",
+     "text": "",
+     "top": 6,
+     "bottom": 54,
+     "left": 300,
+     "right": 348
+    },
+    {
+     "id": "",
+     "cls": "ink s4b small iinst",
+     "text": "Install app",
+     "top": 797,
+     "bottom": 841,
+     "left": 22,
+     "right": 202
+    },
+    {
+     "id": "",
+     "cls": "ink s4b small iupd",
+     "text": "Check for update",
+     "top": 797,
+     "bottom": 841,
+     "left": 210,
+     "right": 390
+    },
+    {
+     "id": "",
+     "cls": "ink s4b small ioff",
+     "text": "Download All for Offline",
+     "top": 849,
+     "bottom": 893,
+     "left": 22,
+     "right": 390
+    },
+    {
+     "id": "ititle-load",
+     "cls": "ink s4b ititle-b",
+     "text": "Load Game",
+     "top": 723,
+     "bottom": 775,
+     "left": 12.3671875,
+     "right": 201.9921875
+    },
+    {
+     "id": "ititle-new",
+     "cls": "ink s4b ititle-b",
+     "text": "New Game",
+     "top": 723,
+     "bottom": 775,
+     "left": 209.9921875,
+     "right": 399.6328125
+    }
+   ],
+   "__scroll": {
+    "sw": 412,
+    "cw": 412
+   }
+  },
+  "pairwise_5": [
+   {
+    "pair": [
+     "Load Game",
+     "New Game"
+    ],
+    "overlap_w_px": 0,
+    "overlap_h_px": 52,
+    "overlap_area_px2": 0
+   },
+   {
+    "pair": [
+     "Load Game",
+     "Install app"
+    ],
+    "overlap_w_px": 179.99,
+    "overlap_h_px": 0,
+    "overlap_area_px2": 0.0
+   },
+   {
+    "pair": [
+     "Load Game",
+     "Check for update"
+    ],
+    "overlap_w_px": 0,
+    "overlap_h_px": 0,
+    "overlap_area_px2": 0
+   },
+   {
+    "pair": [
+     "Load Game",
+     "Download All for Offline"
+    ],
+    "overlap_w_px": 179.99,
+    "overlap_h_px": 0,
+    "overlap_area_px2": 0.0
+   },
+   {
+    "pair": [
+     "New Game",
+     "Install app"
+    ],
+    "overlap_w_px": 0,
+    "overlap_h_px": 0,
+    "overlap_area_px2": 0
+   },
+   {
+    "pair": [
+     "New Game",
+     "Check for update"
+    ],
+    "overlap_w_px": 180,
+    "overlap_h_px": 0,
+    "overlap_area_px2": 0
+   },
+   {
+    "pair": [
+     "New Game",
+     "Download All for Offline"
+    ],
+    "overlap_w_px": 180.01,
+    "overlap_h_px": 0,
+    "overlap_area_px2": 0.0
+   },
+   {
+    "pair": [
+     "Install app",
+     "Check for update"
+    ],
+    "overlap_w_px": 0,
+    "overlap_h_px": 44,
+    "overlap_area_px2": 0
+   },
+   {
+    "pair": [
+     "Install app",
+     "Download All for Offline"
+    ],
+    "overlap_w_px": 180,
+    "overlap_h_px": 0,
+    "overlap_area_px2": 0
+   },
+   {
+    "pair": [
+     "Check for update",
+     "Download All for Offline"
+    ],
+    "overlap_w_px": 180,
+    "overlap_h_px": 0,
+    "overlap_area_px2": 0
+   }
+  ],
+  "max_overlap_area_5": 0,
+  "pairwise_incl_continue": null,
+  "hit_test_iupd": {
+   "cx": 300,
+   "cy": 819,
+   "hit": {
+    "tag": "BUTTON",
+    "id": "",
+    "cls": "ink s4b small iupd",
+    "text": "Check for update"
+   },
+   "in_iupd": true,
+   "in_ititle_new": false
+  },
+  "screenshot": "/workspace/projects/secret-adventures/audit-v114-delta/01b_title_fresh_no_save_412x915.png",
+  "console_errors": [],
+  "pageerrors": [],
+  "requestfailed": [],
+  "http_ge_400": []
+ },
+ "D2_partial_offline_party": {
+  "sw_active_state": "activated",
+  "caches_before_offline": {
+   "keys": [
+    "sa-code-v114",
+    "sa-media-v1"
+   ],
+   "counts": {
+    "sa-code-v114": 64,
+    "sa-media-v1": 217
+   },
+   "anchors_in_media": true,
+   "anchors_in_code": false
+  },
+  "offline_status_before": {
+   "cached": 0,
+   "total": 420,
+   "percent": 0,
+   "downloading": false,
+   "paused": false,
+   "done": false,
+   "error": null,
+   "loaded": true
+  },
+  "tier2_download_started": false,
+  "offline_reload": {
+   "controller": true,
+   "controller_url": "http://127.0.0.1:51941/sw.js",
+   "online": false,
+   "titleOpen": true
+  },
+  "caches_after_offline_reload": {
+   "keys": [
+    "sa-code-v114",
+    "sa-media-v1"
+   ],
+   "counts": {
+    "sa-code-v114": 64,
+    "sa-media-v1": 217
+   },
+   "anchors_in_media": true
+  },
+  "offline_title_buttons": [
+   {
+    "id": "dbg",
+    "cls": "ink",
+    "text": "",
+    "top": 6,
+    "bottom": 54,
+    "left": 356,
+    "right": 404
+   },
+   {
+    "id": "mapb",
+    "cls": "ink",
+    "text": "",
+    "top": 6,
+    "bottom": 54,
+    "left": 8,
+    "right": 56
+   },
+   {
+    "id": "",
+    "cls": "ink",
+    "text": "",
+    "top": 771,
+    "bottom": 833,
+    "left": 12,
+    "right": 74
+   },
+   {
+    "id": "",
+    "cls": "ink",
+    "text": "",
+    "top": 841,
+    "bottom": 903,
+    "left": 12,
+    "right": 74
+   },
+   {
+    "id": "",
+    "cls": "slot",
+    "text": "",
+    "top": 793,
+    "bottom": 845,
+    "left": 116,
+    "right": 168
+   },
+   {
+    "id": "",
+    "cls": "slot",
+    "text": "",
+    "top": 792.461181640625,
+    "bottom": 845.538818359375,
+    "left": 173.46119689941406,
+    "right": 226.53880310058594
+   },
+   {
+    "id": "",
+    "cls": "slot",
+    "text": "",
+    "top": 850.5501708984375,
+    "bottom": 903.4498291015625,
+    "left": 115.55020141601562,
+    "right": 168.44979858398438
+   },
+   {
+    "id": "",
+    "cls": "slot",
+    "text": "",
+    "top": 850.684326171875,
+    "bottom": 903.315673828125,
+    "left": 173.68429565429688,
+    "right": 226.31570434570312
+   },
+   {
+    "id": "",
+    "cls": "ink",
+    "text": "",
+    "top": 841,
+    "bottom": 903,
+    "left": 268,
+    "right": 330
+   },
+   {
+    "id": "",
+    "cls": "ink",
+    "text": "",
+    "top": 841,
+    "bottom": 903,
+    "left": 338,
+    "right": 400
+   },
+   {
+    "id": "partyb",
+    "cls": "ink",
+    "text": "",
+    "top": 6,
+    "bottom": 54,
+    "left": 300,
+    "right": 348
+   },
+   {
+    "id": "s5here",
+    "cls": "ink s5here",
+    "text": "\u2039 Camp 26",
+    "top": 60,
+    "bottom": 104,
+    "left": 309.328125,
+    "right": 404
+   },
+   {
+    "id": "",
+    "cls": "ink s4b small iinst",
+    "text": "Install app",
+    "top": 797,
+    "bottom": 841,
+    "left": 22,
+    "right": 202
+   },
+   {
+    "id": "",
+    "cls": "ink s4b small iupd",
+    "text": "Check for update",
+    "top": 797,
+    "bottom": 841,
+    "left": 210,
+    "right": 390
+   },
+   {
+    "id": "",
+    "cls": "ink s4b small ioff",
+    "text": "Resume Offline Pack (50/420 \u00b7 12%)",
+    "top": 849,
+    "bottom": 893,
+    "left": 22,
+    "right": 390
+   },
+   {
+    "id": "ititle-cont",
+    "cls": "ink s4b ititle-b",
+    "text": "Continue",
+    "top": 723,
+    "bottom": 775,
+    "left": 12.3671875,
+    "right": 136.1171875
+   },
+   {
+    "id": "ititle-load",
+    "cls": "ink s4b ititle-b",
+    "text": "Load Game",
+    "top": 723,
+    "bottom": 775,
+    "left": 144.1171875,
+    "right": 267.8828125
+   },
+   {
+    "id": "ititle-new",
+    "cls": "ink s4b ititle-b",
+    "text": "New Game",
+    "top": 723,
+    "bottom": 775,
+    "left": 275.8828125,
+    "right": 399.6328125
+   }
+  ],
+  "title_after_continue": false,
+  "party_names": [
+   "Tess",
+   "Mira",
+   "Sorrel"
+  ],
+  "ui_party": "party",
+  "party_candidates": [
+   {
+    "tag": "BUTTON",
+    "cls": "ink s4b s4back",
+    "text": "Back"
+   },
+   {
+    "tag": "BUTTON",
+    "cls": "ink s4b small",
+    "text": "Cooking guide"
+   },
+   {
+    "tag": "BUTTON",
+    "cls": "ink s4b",
+    "text": "Journal"
+   },
+   {
+    "tag": "BUTTON",
+    "cls": "ink s4b small iinst",
+    "text": "Install app"
+   },
+   {
+    "tag": "BUTTON",
+    "cls": "ink s4b small iupd",
+    "text": "Check for update"
+   },
+   {
+    "tag": "BUTTON",
+    "cls": "ink s4b small ioff",
+    "text": "Resume Offline Pack (50/420 \u00b7 "
+   }
+  ],
+  "anchors_fetch_offline": {
+   "ok": true,
+   "status": 200,
+   "n": 0,
+   "keys": 5
+  },
+  "broken_images_party": [],
+  "counts": {
+   "offline_console_error": 1,
+   "offline_pageerror": 0,
+   "offline_requestfailed": 1,
+   "offline_requestfailed_ERR_FAILED": 1,
+   "offline_requestfailed_anchors": 0,
+   "offline_console_error_anchors": 0,
+   "offline_http_ge_400": 0,
+   "total_console_error": 1,
+   "total_pageerror": 0,
+   "total_requestfailed": 1
+  },
+  "mon": {
+   "console_errors": [
+    {
+     "phase": "offline",
+     "text": "Failed to load resource: net::ERR_FAILED",
+     "url": "http://127.0.0.1:51941/music/maze_zone4.mp3"
+    }
+   ],
+   "pageerrors": [],
+   "requestfailed": [
+    {
+     "phase": "offline",
+     "url": "http://127.0.0.1:51941/music/maze_zone4.mp3",
+     "err": "net::ERR_FAILED"
+    }
+   ],
+   "http_ge_400": []
+  }
+ },
+ "server_stopped": true
+}

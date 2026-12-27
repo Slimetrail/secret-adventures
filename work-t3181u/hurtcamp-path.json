@@ -1,0 +1,1314 @@
+[
+  {
+    "id": "hcp-z1-qs-crack-01",
+    "category": "camp",
+    "trigger": "camp",
+    "partySubset": "QS",
+    "campState": "hurt",
+    "artId": null,
+    "companion": "S",
+    "minBond": 0,
+    "minZone": 1,
+    "maxZone": 1,
+    "requiresRevealed": null,
+    "requiresFlags": ["prog_crack"],
+    "opener": [["Q","tired","My knee's throbbing from that mud toad, and honestly? Even these outer caves feel colder now."],["S","sad","This quiet out here no longer feels like safety, {Q}. Every shadow seems to be listening."],["H","calm","Wrap the knee tight. Outer monsters still bite when our minds drift inward."]],
+    "choices": [
+      {
+        "id": "a",
+        "label": "Stay focused on the hall we're in.",
+        "tone": "steady",
+        "bondDelta": {"S":1,"Q":1},
+        "setFlags": [],
+        "reply": [["H","thinking","We can't settle what's wrong down deep from Brannoc's corridor. Patch up and keep our eyes open."],["S","calm","Sound discipline, {H}. Dread accomplishes nothing until we go back deeper."],["Q","calm","Right. One sore knee at a time. Thanks, {H}."]]
+      },
+      {
+        "id": "b",
+        "label": "Feels wrong getting bruised back out here.",
+        "tone": "open",
+        "bondDelta": {"Q":2,"S":0},
+        "setFlags": [],
+        "reply": [["H","tired","Knowing something's gone wrong down deep, taking a hit from a cave toad stings twice."],["Q","sad","Yeah! Like the whole place is reminding us nothing stays safe anymore."],["S","thinking","Then let us waste no more time in outer stone than necessary."]]
+      },
+      {
+        "id": "c",
+        "label": "Quit brooding over the deep halls and wrap it.",
+        "tone": "blunt",
+        "bondDelta": {"Q":-1,"S":1},
+        "setFlags": [],
+        "reply": [["H","calm","Staring into the fire won't shrink a swollen knee. Bind it and sleep."],["Q","angry","Sorry for having feelings about how wrong everything feels, {H}!"],["S","calm","Harshly put, yet accurate. Bandage the joint, {Q}."]]
+      }
+    ]
+  },
+  {
+    "id": "hcp-z1-qs-crack-02",
+    "category": "camp",
+    "trigger": "camp",
+    "partySubset": "QS",
+    "campState": "hurt",
+    "artId": null,
+    "companion": "Q",
+    "minBond": 0,
+    "minZone": 1,
+    "maxZone": 1,
+    "requiresRevealed": null,
+    "requiresFlags": ["prog_crack","wall_36"],
+    "opener": [["S","tired","My forearm took a scrape from a cave bat. Humiliating, yet my mind was still on that split stone deeper in."],["Q","sad","Hard not to think about it, {S}. Even the damp ceiling up here feels like it's holding its breath."],["S","calm","Clean lint, please. Distraction is an expensive luxury."]],
+    "choices": [
+      {
+        "id": "a",
+        "label": "Let me clean that scrape, {S}.",
+        "tone": "warm",
+        "bondDelta": {"S":2,"Q":1},
+        "setFlags": [],
+        "reply": [["H","calm","Hold your arm toward the lamp. Clean water first, then dry cloth."],["S","sad","Thank you, {H}. That slow ribbon of dark smoke lingers in the memory longer than I care to admit."],["Q","sad","We're all feeling it, {S}. Stick close till we're back in rhythm."]]
+      },
+      {
+        "id": "b",
+        "label": "Keep your eyes off the notes in tunnels.",
+        "tone": "direct",
+        "bondDelta": {"S":-1,"Q":1},
+        "setFlags": [],
+        "reply": [["H","thinking","You were flipping pages about that thin curl of smoke when that bat dove, {S}."],["S","angry","I was cross-checking corridor drift, {H}, not daydreaming."],["Q","tired","Still, bats don't care about footnotes. Rest the arm tonight."]]
+      },
+      {
+        "id": "c",
+        "label": "We'll face what's down deep once we're healed.",
+        "tone": "solemn",
+        "bondDelta": {"S":1,"Q":1},
+        "setFlags": [],
+        "reply": [["H","sad","We came back to resupply so we don't fall apart down deep. Heal first."],["S","happy","Clear priorities. That steadiness is why we endure."],["Q","happy","Amen to that. Soup, bandages, then back to work."]]
+      }
+    ]
+  },
+  {
+    "id": "hcp-z1-qsa-crack-01",
+    "category": "camp",
+    "trigger": "camp",
+    "partySubset": "QSA",
+    "campState": "hurt",
+    "artId": null,
+    "companion": "A",
+    "minBond": 0,
+    "minZone": 1,
+    "maxZone": 1,
+    "requiresRevealed": null,
+    "requiresFlags": ["prog_crack"],
+    "opener": [["A","angry","First time in these outer caves and a creeper bruises my hip. Can't shake this feeling something's off."],["S","thinking","The outer halls were always damp, {A}, though the air sits thicker now, and sleep comes poorly."],["Q","sad","Yeah. Everything felt smaller and friendlier out here before. Now everyone's jumpier."]],
+    "choices": [
+      {
+        "id": "a",
+        "label": "Sit by the fire and ice that hip, {A}.",
+        "tone": "warm",
+        "bondDelta": {"A":2,"S":1,"Q":0},
+        "setFlags": [],
+        "reply": [["H","calm","No point standing stiff on a deep bruise. Rest it while the hearth's warm."],["A","tired","Fine. Hate getting tagged by cellar trash when real trouble sits inward."],["S","calm","Preserve your strength for the deeper wing, {A}."]]
+      },
+      {
+        "id": "b",
+        "label": "Outer stone still hits hard if you rush.",
+        "tone": "direct",
+        "bondDelta": {"A":-1,"S":1,"Q":0},
+        "setFlags": [],
+        "reply": [["H","thinking","You treated that creeper like it wasn't worth a guard, {A}."],["A","angry","I've fought worse than wet moss. Caught a slick tile, that's all."],["Q","tired","Slick tiles are undefeated out here. Take a breather, {A}."]]
+      },
+      {
+        "id": "c",
+        "label": "We resupply at Brannoc's, then go back deep.",
+        "tone": "steady",
+        "bondDelta": {"A":1,"S":1,"Q":1},
+        "setFlags": [],
+        "reply": [["H","calm","Patch up tonight, grab fresh vials at Brannoc's, and march back toward the deeper halls."],["A","calm","Now you're talking sense. Let's not linger out here."],["Q","happy","One hot bowl of broth first, then straight back in."]]
+      }
+    ]
+  },
+  {
+    "id": "hcp-z1-qsa-crack-02",
+    "category": "camp",
+    "trigger": "camp",
+    "partySubset": "QSA",
+    "campState": "hurt",
+    "artId": null,
+    "companion": "A",
+    "minBond": 0,
+    "minZone": 1,
+    "maxZone": 1,
+    "requiresRevealed": null,
+    "requiresFlags": ["prog_crack","wall_36"],
+    "opener": [["H","tired","Banged my elbow on a low arch dodging a giant spider. Outer halls feel tighter since that split stone."],["A","calm","Cheap rock, small bugs. Doesn't look like much until you know about that fracture below."],["Q","scared","Gives me chills thinking of that slow ribbon of dark smoke, and we're walking right back toward it."]],
+    "choices": [
+      {
+        "id": "a",
+        "label": "That's why we stop it before it spreads.",
+        "tone": "solemn",
+        "bondDelta": {"A":2,"Q":1,"S":1},
+        "setFlags": [],
+        "reply": [["H","sad","People at the outer inn don't even know what's smoking down deep. We hold the line."],["A","sad","My crew never got the chance to finish it. We do."],["S","calm","Then let us keep our limbs intact to finish the march."]]
+      },
+      {
+        "id": "b",
+        "label": "Wrap the elbow and keep moving tomorrow.",
+        "tone": "steady",
+        "bondDelta": {"A":1,"S":1,"Q":0},
+        "setFlags": [],
+        "reply": [["H","calm","Just a bruised bone. Wrap it snug and we'll be clear by dawn."],["A","calm","Good. Don't let small scrapes slow the pace."],["Q","tired","Everyone's way too calm about busted elbows."]]
+      },
+      {
+        "id": "c",
+        "label": "Stop panicking over Brannoc's inn, {Q}.",
+        "tone": "blunt",
+        "bondDelta": {"A":1,"Q":-1,"S":0},
+        "setFlags": [],
+        "reply": [["H","tired","Worrying about the outer taproom won't heal anyone tonight, {Q}."],["Q","sad","Sorry. Just hate seeing folks sit by that fire with no idea what's underneath."],["A","tired","Leave {Q} be. Better to stay sharp than sleepwalk."]]
+      }
+    ]
+  },
+  {
+    "id": "hcp-z2-qs-crack-01",
+    "category": "camp",
+    "trigger": "camp",
+    "partySubset": "QS",
+    "campState": "hurt",
+    "artId": null,
+    "companion": "S",
+    "minBond": 0,
+    "minZone": 2,
+    "maxZone": 2,
+    "requiresRevealed": null,
+    "requiresFlags": ["prog_crack"],
+    "opener": [["Q","tired","Ow! Strangle vines whipped my jaw raw. Swear these roots have gotten meaner lately."],["S","thinking","A dread I cannot quite name has stayed with me, {Q}. Even this ring feels less settled for it."],["H","calm","Dab cold water on the welt. Don't let it swell overnight."]],
+    "choices": [
+      {
+        "id": "a",
+        "label": "Hold still, {Q}. I'll cool the welt.",
+        "tone": "warm",
+        "bondDelta": {"Q":2,"S":1},
+        "setFlags": [],
+        "reply": [["H","calm","Wet cloth takes the sting right out. You ducked the worst of the lash."],["Q","happy","Thanks, {H}. At least my smile's still mostly intact."],["S","calm","Good. Keep your guard higher in overgrown bends tomorrow."]]
+      },
+      {
+        "id": "b",
+        "label": "Are the vines getting meaner, {S}?",
+        "tone": "curious",
+        "bondDelta": {"S":2,"Q":0},
+        "setFlags": [],
+        "reply": [["H","thinking","Could something stirring deeper in be why these monsters feel meaner out here?"],["S","thinking","Possible, {H}. The unease has changed how I read every hall since."],["Q","scared","Great, now I'm picturing angry weeds chasing us to Wynn's inn."]]
+      },
+      {
+        "id": "c",
+        "label": "Vines always lashed hard. Watch your footing.",
+        "tone": "blunt",
+        "bondDelta": {"S":0,"Q":-1},
+        "setFlags": [],
+        "reply": [["H","tired","Don't blame the deep halls for a sloppy step in brush, {Q}."],["Q","angry","Excuse me, that vine moved twice as fast as last time!"],["S","tired","Either way, sharper footing prevents welts. Rest now."]]
+      }
+    ]
+  },
+  {
+    "id": "hcp-z2-qs-crack-02",
+    "category": "camp",
+    "trigger": "camp",
+    "partySubset": "QS",
+    "campState": "hurt",
+    "artId": null,
+    "companion": "S",
+    "minBond": 0,
+    "minZone": 2,
+    "maxZone": 2,
+    "requiresRevealed": null,
+    "requiresFlags": ["prog_crack","wall_36"],
+    "opener": [["S","tired","One wasp grazed my collarbone. My focus slipped thinking of that broken stone and its dark smoke."],["Q","sad","Honestly, that dark smoke sticks in your head, {S}. Hard to look at ordinary goblins the same way after."],["H","thinking","Let me press damp clay on that sting before it locks your shoulder."]],
+    "choices": [
+      {
+        "id": "a",
+        "label": "We carry the weight together, {S}.",
+        "tone": "warm",
+        "bondDelta": {"S":2,"Q":1},
+        "setFlags": [],
+        "reply": [["H","calm","No need to puzzle out that fracture by yourself tonight. Let the sting settle."],["S","sad","...Thank you, {H}. Ten past runs never left me this unsettled by split stone."],["Q","tired","We're still standing, {S}. Get some sleep."]]
+      },
+      {
+        "id": "b",
+        "label": "Save the heavy thoughts for Wynn's fire.",
+        "tone": "steady",
+        "bondDelta": {"S":1,"Q":1},
+        "setFlags": [],
+        "reply": [["H","calm","Keep our heads clear in wasp corridors. We can sort notes once we have walls around us."],["S","calm","Agreed. Discipline first, analysis later."],["Q","happy","Plus Wynn's spiced cider makes every scary thought shrink by half."]]
+      },
+      {
+        "id": "c",
+        "label": "You preach focus, {S}. Practice it.",
+        "tone": "blunt",
+        "bondDelta": {"S":-1,"Q":0},
+        "setFlags": [],
+        "reply": [["H","tired","For someone who lectures us about drifting mid-fight, keep your eyes up too."],["S","angry","Point taken, {H}. No need to belabor a single sting."],["Q","tired","Cool it, everyone. Clay's on, let's turn in."]]
+      }
+    ]
+  },
+  {
+    "id": "hcp-z2-qsa-crack-01",
+    "category": "camp",
+    "trigger": "camp",
+    "partySubset": "QSA",
+    "campState": "hurt",
+    "artId": null,
+    "companion": "A",
+    "minBond": 0,
+    "minZone": 2,
+    "maxZone": 2,
+    "requiresRevealed": null,
+    "requiresFlags": ["prog_crack"],
+    "opener": [["A","angry","First time in these vine halls and a boar clips my shin. Whole maze feels wrong lately, like it's waiting."],["Q","tired","Wild boars are rude even on a good day, {A}. And these days nobody's sleeping well."],["S","calm","Wrap the shin, {A}. Limping back into deeper rings will cost us dearly."]],
+    "choices": [
+      {
+        "id": "a",
+        "label": "Toss me the wrap, {A}. I'll tie it firm.",
+        "tone": "warm",
+        "bondDelta": {"A":2,"S":1,"Q":0},
+        "setFlags": [],
+        "reply": [["H","calm","Sit on the flat rock. Tight wrap keeps the swelling down till morning."],["A","calm","Fine. Hate taking dents in weed tunnels when real fights wait ahead."],["S","calm","Efficiently handled, {H}. Now rest."]]
+      },
+      {
+        "id": "b",
+        "label": "This ring was rough even on our first pass.",
+        "tone": "direct",
+        "bondDelta": {"A":0,"Q":1,"S":1},
+        "setFlags": [],
+        "reply": [["H","thinking","Strangle vines and boars chewed us up on our very first pass too, {A}."],["A","tired","Figures. Still feels like the whole place is getting worse faster now."],["Q","calm","All the more reason to finish what's waiting at the center."]]
+      },
+      {
+        "id": "c",
+        "label": "Quit grumbling about vines and guard low.",
+        "tone": "blunt",
+        "bondDelta": {"A":-1,"S":0,"Q":1},
+        "setFlags": [],
+        "reply": [["H","thinking","Boars charge knee-high every time. Drop your stance instead of cursing weeds."],["A","angry","Don't tell me how to plant my feet, {H}. Brush hid the rush."],["Q","laugh","See, {A}? Nobody's immune to surprise shrubs!"]]
+      }
+    ]
+  },
+  {
+    "id": "hcp-z2-qsa-crack-02",
+    "category": "camp",
+    "trigger": "camp",
+    "partySubset": "QSA",
+    "campState": "hurt",
+    "artId": null,
+    "companion": "A",
+    "minBond": 0,
+    "minZone": 2,
+    "maxZone": 2,
+    "requiresRevealed": null,
+    "requiresFlags": ["prog_crack","wall_36"],
+    "opener": [["Q","scared","My ribs still ache from that treant swipe. Everything feels scarier knowing there's a fracture deeper in."],["A","calm","Trees swing heavy, sure. Doesn't change the job. Breathe slow and check your wrap."],["S","thinking","Fear is rational after seeing that dark smoke rise from the cracked stone, {Q}, yet panic breaks formation."]],
+    "choices": [
+      {
+        "id": "a",
+        "label": "You took a hard hit, {Q}. Rest easy.",
+        "tone": "warm",
+        "bondDelta": {"Q":2,"A":1,"S":0},
+        "setFlags": [],
+        "reply": [["H","calm","Sit back by the embers. We'll cover watch while your ribs settle."],["Q","tired","Thanks, {H}. Honestly, having {A} up front makes the dark feel smaller."],["A","tired","Save the flattery. Sleep."]]
+      },
+      {
+        "id": "b",
+        "label": "We keep formation and nothing breaks us.",
+        "tone": "steady",
+        "bondDelta": {"A":1,"S":1,"Q":1},
+        "setFlags": [],
+        "reply": [["H","thinking","Treants, that smoking fracture, whatever waits ahead, clean spacing keeps everyone standing."],["A","calm","Right. Hold the line, and we walk back out."],["S","happy","Precisely the mindset we need."]]
+      },
+      {
+        "id": "c",
+        "label": "Don't let the smoke down deep rattle your dodge.",
+        "tone": "blunt",
+        "bondDelta": {"Q":-1,"A":1,"S":0},
+        "setFlags": [],
+        "reply": [["H","tired","The split can't reach you out here, {Q}. Keep your head in the fight."],["Q","sad","Alright, I'll try to tune it out tomorrow."],["A","calm","Tough line, {H}, still true."]]
+      }
+    ]
+  },
+  {
+    "id": "hcp-z3-qs-seal-01",
+    "category": "camp",
+    "trigger": "camp",
+    "partySubset": "QS",
+    "campState": "hurt",
+    "artId": null,
+    "companion": "S",
+    "minBond": 0,
+    "minZone": 3,
+    "maxZone": 3,
+    "requiresRevealed": null,
+    "requiresFlags": ["prog_seal"],
+    "opener": [["Q","tired","Knuckles are numb from swinging at bone crawlers. Those crypt halls rattle straight through your boots."],["S","thinking","Undead corridors exhaust stamina faster than outer beasts. Warm your hands near the embers, {Q}."],["H","thinking","Flex them slow so the joints don't stiffen overnight."]],
+    "choices": [
+      {
+        "id": "a",
+        "label": "Take the warm mug, {Q}. Thaws your grip.",
+        "tone": "warm",
+        "bondDelta": {"Q":2,"S":1},
+        "setFlags": [],
+        "reply": [["H","happy","Wrap both hands around hot broth. Gets feeling back faster than rubbing them."],["Q","happy","Oh, bless warm soup. Almost forgot I have ten fingers."],["S","calm","Sensible remedy, {H}. We press onward once strength returns."]]
+      },
+      {
+        "id": "b",
+        "label": "How much deeper does this crypt run, {S}?",
+        "tone": "curious",
+        "bondDelta": {"S":1,"Q":0},
+        "setFlags": [],
+        "reply": [["H","thinking","Far door's still ahead. What sits past Sylvaine's stretch?"],["S","thinking","Heavier stonework and tougher patrols. Nothing we cannot map with clear heads."],["Q","tired","Great, more stairs and less sunlight. Can't wait."]]
+      },
+      {
+        "id": "c",
+        "label": "Hit joints, not thick skulls next fight.",
+        "tone": "blunt",
+        "bondDelta": {"S":1,"Q":-1},
+        "setFlags": [],
+        "reply": [["H","calm","Smashing heavy bone straight on numbs your own hands. Aim for the knees."],["Q","angry","Easy to say when six skeletons are lunging at your lantern!"],["S","calm","Still sound advice, {Q}. Precision saves your wrists."]]
+      }
+    ]
+  },
+  {
+    "id": "hcp-z3-qs-seal-02",
+    "category": "camp",
+    "trigger": "camp",
+    "partySubset": "QS",
+    "campState": "hurt",
+    "artId": null,
+    "companion": "S",
+    "minBond": 0,
+    "minZone": 3,
+    "maxZone": 3,
+    "requiresRevealed": null,
+    "requiresFlags": ["prog_seal"],
+    "opener": [["S","tired","One pale banshee's shriek left my head pounding. Even my ink lines are swimming on the page."],["Q","sad","Put the ledger down, {S}. Nobody needs neat footnotes while their skull's ringing."],["H","calm","Drink water and shut your eyes for ten minutes. Let the hum fade."]],
+    "choices": [
+      {
+        "id": "a",
+        "label": "Close the book, {S}. I'll keep watch.",
+        "tone": "warm",
+        "bondDelta": {"S":2,"Q":1},
+        "setFlags": [],
+        "reply": [["H","calm","Notes can wait till morning. Pushing through a banshee headache slows us down tomorrow."],["S","tired","Very well, {H}. I admit the candlelight is rather sharp tonight."],["Q","happy","Smart call! Quiet camp, zero screeching monsters allowed."]]
+      },
+      {
+        "id": "b",
+        "label": "Banshees hit hard. We drop them first.",
+        "tone": "steady",
+        "bondDelta": {"S":1,"Q":1},
+        "setFlags": [],
+        "reply": [["H","thinking","Next hall, we focus any banshee before it gets a second wail off."],["S","happy","Agreed. Silencing the caster spares everyone's nerves."],["Q","calm","Count me in. My poor head's still buzzing too."]]
+      },
+      {
+        "id": "c",
+        "label": "Stop reading mid-camp if your head hurts.",
+        "tone": "blunt",
+        "bondDelta": {"S":-1,"Q":0},
+        "setFlags": [],
+        "reply": [["H","tired","Staring at tiny ink in dim light only makes it throb worse, {S}."],["S","angry","I am quite capable of judging my own tolerance, {H}."],["Q","tired","Truce, truce. Water for everyone and eyes shut."]]
+      }
+    ]
+  },
+  {
+    "id": "hcp-z3-qs-seal-03",
+    "category": "camp",
+    "trigger": "camp",
+    "partySubset": "QS",
+    "campState": "hurt",
+    "artId": null,
+    "companion": "Q",
+    "minBond": 0,
+    "minZone": 3,
+    "maxZone": 3,
+    "requiresRevealed": null,
+    "requiresFlags": ["prog_seal"],
+    "opener": [["H","tired","That dire wolf caught my thigh through the leather before I shook it loose. Stings like fire."],["Q","scared","Whoa, sit still! You walked two whole corridors on a bite without saying a peep?!"],["S","thinking","Wash it thoroughly with clean water before binding. Wolf teeth carry foul grit."]],
+    "choices": [
+      {
+        "id": "a",
+        "label": "Pass the canteen. I'll flush it clean.",
+        "tone": "steady",
+        "bondDelta": {"S":1,"Q":1},
+        "setFlags": [],
+        "reply": [["H","calm","Clean water, tight linen, and keep weight off it till dawn."],["Q","sad","Next time you get chomped, yell right away, okay? Don't wait till camp."],["S","tired","Well said, {Q}. Silent injuries jeopardize the whole march."]]
+      },
+      {
+        "id": "b",
+        "label": "You pulled the pack off me, {Q}. Thanks.",
+        "tone": "warm",
+        "bondDelta": {"Q":2,"S":0},
+        "setFlags": [],
+        "reply": [["H","happy","If you hadn't flanked that second wolf, I'd have taken worse than a scrape."],["Q","happy","Hey, that's what {Q}'s here for. Fast feet, timely saves."],["S","calm","Cleanly flanked, {Q}. Now rest the leg, {H}."]]
+      },
+      {
+        "id": "c",
+        "label": "We keep moving at dawn. It'll hold.",
+        "tone": "guarded",
+        "bondDelta": {"Q":-1,"S":-1},
+        "setFlags": [],
+        "reply": [["H","tired","Someone at home can't wait for me to sit around nursing teeth marks."],["S","tired","Stubborn urgency is a poor substitute for a sound leg, {H}."],["Q","sad","At least let me take first watch so you actually sleep."]]
+      }
+    ]
+  },
+  {
+    "id": "hcp-z3-qs-crack-01",
+    "category": "camp",
+    "trigger": "camp",
+    "partySubset": "QS",
+    "campState": "hurt",
+    "artId": null,
+    "companion": "S",
+    "minBond": 0,
+    "minZone": 3,
+    "maxZone": 3,
+    "requiresRevealed": null,
+    "requiresFlags": ["prog_crack"],
+    "opener": [["Q","scared","Shoulder's bruised from that centaur, and I keep jumping at every sound down this hall."],["S","sad","This dread feels far too real beside these wraiths, {Q}. Still, let us bind your shoulder first."],["H","calm","Hold still while we wrap it. One breath at a time."]],
+    "choices": [
+      {
+        "id": "a",
+        "label": "We keep each other standing. That's enough.",
+        "tone": "warm",
+        "bondDelta": {"Q":2,"S":1},
+        "setFlags": [],
+        "reply": [["H","calm","Whatever is wrong deeper in hasn't stopped us yet. Rest the shoulder tonight."],["Q","tired","...Mm. Good reminder. Feels less heavy when you say it plain."],["S","calm","Steadiness matters most when the threat grows clear, {H}."]]
+      },
+      {
+        "id": "b",
+        "label": "Does this crypt weigh on you too, {S}?",
+        "tone": "curious",
+        "bondDelta": {"S":2,"Q":0},
+        "setFlags": [],
+        "reply": [["H","thinking","The unease in these halls keeps coming back to me. Do you think something deeper feeds it?"],["S","thinking","It may, {H}. Something has changed how I read this wing, and the unease is unmistakable."],["Q","tired","Awesome. Haunted halls AND bruised shoulders. Best trip ever."]]
+      },
+      {
+        "id": "c",
+        "label": "Step inside a centaur's swing next time.",
+        "tone": "direct",
+        "bondDelta": {"S":1,"Q":-1},
+        "setFlags": [],
+        "reply": [["H","thinking","Backing straight away gives hooves room to build speed. Duck sideways instead."],["Q","angry","Shoulder's already purple, {H}, save the combat lesson for breakfast!"],["S","calm","Fair request, {Q}. Rest first, drills tomorrow."]]
+      }
+    ]
+  },
+  {
+    "id": "hcp-z3-qs-crack-02",
+    "category": "camp",
+    "trigger": "camp",
+    "partySubset": "QS",
+    "campState": "hurt",
+    "artId": null,
+    "companion": "S",
+    "minBond": 0,
+    "minZone": 3,
+    "maxZone": 3,
+    "requiresRevealed": null,
+    "requiresFlags": ["prog_crack","wall_36"],
+    "opener": [["S","tired","My fingers are stiff from parrying a skeleton blade. Seeing that cracked stone left me colder than usual."],["Q","sad","You've been quiet ever since we left that room, {S}. Hand over your pack so you don't strain it."],["H","thinking","Soak the knuckles in warm water from the kettle before they lock up."]],
+    "choices": [
+      {
+        "id": "a",
+        "label": "You don't have to carry this alone, {S}.",
+        "tone": "warm",
+        "bondDelta": {"S":2,"Q":1},
+        "setFlags": [],
+        "reply": [["H","calm","All of us saw the same slow thread of smoke. None of us are walking away now, so rest your hand."],["S","sad","...Much appreciated, {H}. Ten previous attempts never got this far intact."],["Q","happy","And we're staying intact! Warm water first, big mysteries tomorrow."]]
+      },
+      {
+        "id": "b",
+        "label": "Keep behind steel when skeletons rush.",
+        "tone": "steady",
+        "bondDelta": {"S":1,"Q":0},
+        "setFlags": [],
+        "reply": [["H","thinking","Trading blows up front with a wandering mind is risky. Let me take the first clash."],["S","thinking","Reasonable. My position drifted half a step too far forward."],["Q","calm","We've got the front covered, {S}. Keep your notes sharp."]]
+      },
+      {
+        "id": "c",
+        "label": "Shaken hands won't close that split.",
+        "tone": "blunt",
+        "bondDelta": {"S":-1,"Q":-1},
+        "setFlags": [],
+        "reply": [["H","sad","We've got deeper floors ahead. Shake off the chill and get ready."],["S","tired","Believe me, I am well aware of what lies ahead, {H}."],["Q","angry","Come on, cut {S} some slack! We're all banged up tonight!"]]
+      }
+    ]
+  },
+  {
+    "id": "hcp-z3-qs-crack-03",
+    "category": "camp",
+    "trigger": "camp",
+    "partySubset": "QS",
+    "campState": "hurt",
+    "artId": null,
+    "companion": "Q",
+    "minBond": 0,
+    "minZone": 3,
+    "maxZone": 3,
+    "requiresRevealed": null,
+    "requiresFlags": ["prog_crack"],
+    "opener": [["H","tired","Harpy talons tore right across my cheek and collar. Burns worse than a clean cut."],["Q","scared","Hold still, {H}, let me dab that clean. Feels like every monster down here got twice as vicious lately."],["S","thinking","Press firm until it stops weeping. Harpy scratches fester quickly in damp crypts."]],
+    "choices": [
+      {
+        "id": "a",
+        "label": "Steady hands, {Q}. Appreciate it.",
+        "tone": "warm",
+        "bondDelta": {"Q":2,"S":1},
+        "setFlags": [],
+        "reply": [["H","happy","Stings a bit, still feels way cleaner already. Thanks, everyone."],["Q","calm","Anytime, {H}. Just stop diving in front of harpies for me, okay?"],["S","calm","Cleanly dressed. Keep your collar up against drafts tonight."]]
+      },
+      {
+        "id": "b",
+        "label": "Harpies dive together. Watch the rafters.",
+        "tone": "steady",
+        "bondDelta": {"S":1,"Q":1},
+        "setFlags": [],
+        "reply": [["H","thinking","Two dove while the third circled high. Call out the high one first next hall."],["S","happy","Sound correction. Dividing sightlines prevents blind swoops."],["Q","happy","Ceiling duty accepted! Nobody sneaks past {Q} twice."]]
+      },
+      {
+        "id": "c",
+        "label": "Just a scratch. Save the clean cloth.",
+        "tone": "guarded",
+        "bondDelta": {"Q":-1,"S":-1},
+        "setFlags": [],
+        "reply": [["H","calm","We've got worse halls past Sylvaine's door. Don't burn bandages on a face scrape."],["Q","angry","It's right under your eye, {H}! Let me clean it for ten seconds!"],["S","tired","Neglecting infection is false economy, {H}. Sit still."]]
+      }
+    ]
+  },
+  {
+    "id": "hcp-z3-qsa-seal-01",
+    "category": "camp",
+    "trigger": "camp",
+    "partySubset": "QSA",
+    "campState": "hurt",
+    "artId": null,
+    "companion": "A",
+    "minBond": 0,
+    "minZone": 3,
+    "maxZone": 3,
+    "requiresRevealed": null,
+    "requiresFlags": ["prog_seal"],
+    "opener": [["A","angry","New to these bone halls, and a werewolf tears my boot strap clean off. Sprained my heel turning."],["Q","tired","Werewolves don't play fair, {A}. Even Sylvaine's regulars hate this stretch."],["S","calm","Sit and unlace the boot, {A}. Walking on an unsupported heel will cost us pace."]],
+    "choices": [
+      {
+        "id": "a",
+        "label": "I've got spare cord to lace that boot, {A}.",
+        "tone": "warm",
+        "bondDelta": {"A":2,"S":1,"Q":0},
+        "setFlags": [],
+        "reply": [["H","calm","Pass the boot over. Waxed cord holds tighter than old leather anyway."],["A","calm","Good. Pull it tight around the ankle. Hate limping through a crypt."],["S","calm","Neat repair, {H}. Rest the heel until morning."]]
+      },
+      {
+        "id": "b",
+        "label": "Werewolves lunge fast. Brace before swinging.",
+        "tone": "direct",
+        "bondDelta": {"A":0,"S":1,"Q":1},
+        "setFlags": [],
+        "reply": [["H","thinking","They feint left before jumping. Wait half a beat so they don't spin you."],["A","tired","Noted. Fast beasts, sloppy footing on loose tiles."],["Q","happy","Next wolf tries that trick, we'll be ready for it."]]
+      },
+      {
+        "id": "c",
+        "label": "Stop stomping into dark crypts half-braced.",
+        "tone": "blunt",
+        "bondDelta": {"A":-1,"S":0,"Q":0},
+        "setFlags": [],
+        "reply": [["H","tired","Charging right past the lantern light left that heel sprained, {A}."],["A","angry","Someone has to break their rush, {H}. Don't lecture me on point work."],["S","tired","Fix the boot first. Tactics can wait for daylight."]]
+      }
+    ]
+  },
+  {
+    "id": "hcp-z3-qsa-seal-02",
+    "category": "camp",
+    "trigger": "camp",
+    "partySubset": "QSA",
+    "campState": "hurt",
+    "artId": null,
+    "companion": "A",
+    "minBond": 0,
+    "minZone": 3,
+    "maxZone": 3,
+    "requiresRevealed": null,
+    "requiresFlags": ["prog_seal"],
+    "opener": [["Q","tired","Ow! A wraith's chill went straight through my sleeve and left my whole arm aching like winter."],["A","calm","Move closer to the coals, {Q}. Cold hits like that sit in the joints if you let them."],["S","thinking","Warm broth will restore circulation faster than rubbing the skin."]],
+    "choices": [
+      {
+        "id": "a",
+        "label": "Sit right by the hearth, {Q}. Take my cloak.",
+        "tone": "warm",
+        "bondDelta": {"Q":2,"A":1,"S":0},
+        "setFlags": [],
+        "reply": [["H","calm","Bundle up until the shiver stops. Wraith cold lingers if you ignore it."],["Q","happy","Appreciate it, {H}. And thanks, {A}. Didn't expect fire advice from you."],["A","tired","Need both your arms working tomorrow. That's all."]]
+      },
+      {
+        "id": "b",
+        "label": "Keep tight formation when wraiths drift in.",
+        "tone": "steady",
+        "bondDelta": {"A":1,"S":1,"Q":0},
+        "setFlags": [],
+        "reply": [["H","thinking","Wraiths pick off whoever drifts outside the lantern ring. Stay shoulder to shoulder."],["A","calm","Solid rule. Nobody wanders off the light."],["S","happy","Disciplined formation counters undead chill every time."]]
+      },
+      {
+        "id": "c",
+        "label": "Shake it off. We've got ground to cover.",
+        "tone": "blunt",
+        "bondDelta": {"Q":-1,"A":0,"S":-1},
+        "setFlags": [],
+        "reply": [["H","tired","Just cold air, {Q}. Eat up so we don't lose time tomorrow."],["Q","sad","Easy to say when your arm isn't frozen solid, {H}."],["A","angry","Give {Q} ten minutes by the fire. Frozen hands drop blades."]]
+      }
+    ]
+  },
+  {
+    "id": "hcp-z3-qsa-crack-01",
+    "category": "camp",
+    "trigger": "camp",
+    "partySubset": "QSA",
+    "campState": "hurt",
+    "artId": null,
+    "companion": "A",
+    "minBond": 0,
+    "minZone": 3,
+    "maxZone": 3,
+    "requiresRevealed": null,
+    "requiresFlags": ["prog_crack","wall_36"],
+    "opener": [["A","sad","Ribs took a hit from a bone crawler. Worse part is still thinking about that smoking fracture before camp."],["S","sad","Seeing the split stone weighs on everyone, {A}. Sit and loosen your belt so you can breathe."],["Q","sad","Mm-hm. Makes every bruise down here feel twice as heavy."]],
+    "choices": [
+      {
+        "id": "a",
+        "label": "Rest your ribs, {A}. We're ending this.",
+        "tone": "solemn",
+        "bondDelta": {"A":2,"S":1,"Q":1},
+        "setFlags": [],
+        "reply": [["H","sad","Dark smoke curled thin from the split, and we all saw it. Heal up tonight so we can finish the walk."],["A","sad","Yes. My crew paid for that split stone. I'm seeing the end of it."],["S","thinking","So preserve your breath for the deeper wing, {A}."]]
+      },
+      {
+        "id": "b",
+        "label": "Let {S} check for a clean break first.",
+        "tone": "steady",
+        "bondDelta": {"S":1,"A":1,"Q":0},
+        "setFlags": [],
+        "reply": [["H","thinking","Don't guess on ribs, {A}. Take a deep breath and tell us if it catches sharp."],["A","tired","Dull ache, no snap. Just bruised. I'll live."],["S","calm","Wise. Avoid heavy lifting until morning."]]
+      },
+      {
+        "id": "c",
+        "label": "Quit dwelling on the split and guard your flank.",
+        "tone": "blunt",
+        "bondDelta": {"A":-1,"Q":-1,"S":0},
+        "setFlags": [],
+        "reply": [["H","tired","Brooding over that fracture got your side tagged by a bone crawler, {A}."],["A","angry","Watch your tongue, {H}. That split stone isn't just an image."],["Q","tired","Enough, dial it back. Everyone's sore tonight."]]
+      }
+    ]
+  },
+  {
+    "id": "hcp-z3-qsa-crack-02",
+    "category": "camp",
+    "trigger": "camp",
+    "partySubset": "QSA",
+    "campState": "hurt",
+    "artId": null,
+    "companion": "S",
+    "minBond": 0,
+    "minZone": 3,
+    "maxZone": 3,
+    "requiresRevealed": null,
+    "requiresFlags": ["prog_crack"],
+    "opener": [["S","tired","Harpy talons split my thumb open. My grip faltered right as that nameless dread came back to mind."],["A","angry","Whole crypt feels wrong, like it's holding its breath. Wrap the thumb before it ruins your hold."],["Q","calm","Here, {S}, clean strip of linen. Hold steady while I tie it."]],
+    "choices": [
+      {
+        "id": "a",
+        "label": "Good catch, {Q}. Rest the hand, {S}.",
+        "tone": "warm",
+        "bondDelta": {"S":2,"Q":2,"A":0},
+        "setFlags": [],
+        "reply": [["H","happy","Clean wrap. Keep your thumb dry tonight and let us handle camp chores."],["S","happy","Kindly done. A tidy knot, {Q}, surprisingly enough."],["A","calm","Sure. Need everyone sharp past Sylvaine's door."]]
+      },
+      {
+        "id": "b",
+        "label": "Something deeper is still on my mind.",
+        "tone": "curious",
+        "bondDelta": {"S":1,"A":1,"Q":0},
+        "setFlags": [],
+        "reply": [["H","thinking","If this unease reaches this far up, whatever sits at the center still waits for us."],["S","thinking","Precisely my concern. Nothing in these halls offers comfort about what waits at the center."],["A","angry","All the more reason to move fast once we patch up."]]
+      },
+      {
+        "id": "c",
+        "label": "Keep your eyes on harpies, not the air.",
+        "tone": "blunt",
+        "bondDelta": {"A":1,"S":-1,"Q":0},
+        "setFlags": [],
+        "reply": [["H","tired","Dwelling on dark thoughts mid-fight gets fingers cut, {S}."],["S","tired","An uncharitable summary, {H}, though not wholly inaccurate."],["A","calm","Eyes on blades first. Always."]]
+      }
+    ]
+  },
+  {
+    "id": "hcp-z3-qsa-crack-03",
+    "category": "camp",
+    "trigger": "camp",
+    "partySubset": "QSA",
+    "campState": "hurt",
+    "artId": null,
+    "companion": "A",
+    "minBond": 0,
+    "minZone": 3,
+    "maxZone": 3,
+    "requiresRevealed": null,
+    "requiresFlags": ["prog_crack"],
+    "opener": [["H","tired","Twisted my shoulder hauling clear of a banshee pack. Whole arm's buzzing stiff."],["A","tired","Roll it slow, don't yank it. These halls feel meaner now, and nobody sleeps easy."],["Q","sad","Sit back, {H}. You've been taking the point hit all afternoon."]],
+    "choices": [
+      {
+        "id": "a",
+        "label": "I'll take second row till it loosens.",
+        "tone": "steady",
+        "bondDelta": {"A":2,"Q":1,"S":1},
+        "setFlags": [],
+        "reply": [["H","calm","{A} takes front while my shoulder settles. Smartest way to stay whole."],["A","calm","Gladly. Keep your heals ready behind me."],["S","happy","Sensible rotation. Pride never healed a strained joint."]]
+      },
+      {
+        "id": "b",
+        "label": "Warm wrap and sleep will fix it.",
+        "tone": "open",
+        "bondDelta": {"Q":1,"A":1,"S":0},
+        "setFlags": [],
+        "reply": [["H","tired","Nothing's torn. Just sore from bracing too many hits in a row."],["Q","happy","I'll heat a stone in the ashes and wrap it in cloth for your shoulder!"],["A","calm","Old trail trick. Works better than grumbling."]]
+      },
+      {
+        "id": "c",
+        "label": "I'm fine on point. Don't reshuffle.",
+        "tone": "guarded",
+        "bondDelta": {"A":-1,"S":-1,"Q":0},
+        "setFlags": [],
+        "reply": [["H","calm","Changing order mid-crypt causes mistakes. I can hold my spot."],["A","angry","Stubborn fool. One stiff arm opens a gap for a werewolf."],["S","tired","Listen to {A}, {H}. Rotate until your shoulder clears."]]
+      }
+    ]
+  },
+  {
+    "id": "hcp-z4-qs-seal-01",
+    "category": "camp",
+    "trigger": "camp",
+    "partySubset": "QS",
+    "campState": "hurt",
+    "artId": null,
+    "companion": "S",
+    "minBond": 0,
+    "minZone": 4,
+    "maxZone": 4,
+    "requiresRevealed": null,
+    "requiresFlags": ["prog_seal"],
+    "opener": [["Q","tired","Shins are bruised black from dodging that minotaur rush. Stone floors down here don't forgive a stumble."],["S","thinking","Minotaurs telegraph their charge with two heavy stamps, {Q}. Rest your legs and keep them raised."],["H","thinking","Check the swelling before we bank the fire. We still have bronze cyclopses ahead."]],
+    "choices": [
+      {
+        "id": "a",
+        "label": "Prop your boots up, {Q}. I'll wrap them.",
+        "tone": "warm",
+        "bondDelta": {"Q":2,"S":1},
+        "setFlags": [],
+        "reply": [["H","calm","Cold rag first, then a light wrap so the bruises don't stiffen overnight."],["Q","happy","Lifesaver, {H}. Feels way better already. Minotaur horns are no joke."],["S","calm","Good care. Tomorrow we brace the instant the hoof strikes twice."]]
+      },
+      {
+        "id": "b",
+        "label": "We hold steady and push toward Miso's inn.",
+        "tone": "steady",
+        "bondDelta": {"S":1,"Q":1},
+        "setFlags": [],
+        "reply": [["H","thinking","Miso's fire isn't far past these stone arches. Patch up and take it one room at a time."],["S","happy","Measured pacing. That is how we clear heavy wings intact."],["Q","calm","Maybe a snack between rooms. I can manage that."]]
+      },
+      {
+        "id": "c",
+        "label": "Guard on the second stamp instead of diving.",
+        "tone": "blunt",
+        "bondDelta": {"S":1,"Q":-1},
+        "setFlags": [],
+        "reply": [["H","tired","Diving sideways on loose gravel got your shins scraped. Just plant and guard."],["Q","angry","Simple to say when two tons of horns aren't aiming right at your ribs!"],["S","tired","Both points hold merit. Rest tonight, adjust tomorrow."]]
+      }
+    ]
+  },
+  {
+    "id": "hcp-z4-qs-seal-02",
+    "category": "camp",
+    "trigger": "camp",
+    "partySubset": "QS",
+    "campState": "hurt",
+    "artId": null,
+    "companion": "S",
+    "minBond": 0,
+    "minZone": 4,
+    "maxZone": 4,
+    "requiresRevealed": null,
+    "requiresFlags": ["prog_seal"],
+    "opener": [["S","tired","Manticore venom grazed my sleeve and left my wrist numb. The antidote held, though my arm feels leaden."],["Q","scared","Whoa, {S}, drink more water! Manticore stings are nasty even when you catch them fast."],["H","calm","Lie back and keep your arm still. Don't force your grip until the numbness lifts."]],
+    "choices": [
+      {
+        "id": "a",
+        "label": "You caught the cure in time. Rest now.",
+        "tone": "warm",
+        "bondDelta": {"S":2,"Q":1},
+        "setFlags": [],
+        "reply": [["H","happy","Keeping antidotes ready saved us a real crisis. Sleep while it clears."],["S","happy","Preparation earns its keep, {H}. Thank you for watching the camp."],["Q","calm","I'll keep the kettle warm in case you get chills, {S}."]]
+      },
+      {
+        "id": "b",
+        "label": "How many antidotes do we have left?",
+        "tone": "direct",
+        "bondDelta": {"S":1,"Q":0},
+        "setFlags": [],
+        "reply": [["H","thinking","Need to know our count before we run into another manticore or lamia."],["S","thinking","Three clean vials remaining. Sufficient if we reach Miso's counter soon."],["Q","tired","Three vials for a whole wing of venomous pests. Comforting."]]
+      },
+      {
+        "id": "c",
+        "label": "Stay further back from manticore tails.",
+        "tone": "blunt",
+        "bondDelta": {"S":-1,"Q":0},
+        "setFlags": [],
+        "reply": [["H","tired","Too close to its sweep range, {S}. Give those barbs room."],["S","angry","The corridor narrowed behind me, {H}. I did not stroll into it."],["Q","tired","Hey, nobody meant to get stung. Let the cure work."]]
+      }
+    ]
+  },
+  {
+    "id": "hcp-z4-qs-seal-03",
+    "category": "camp",
+    "trigger": "camp",
+    "partySubset": "QS",
+    "campState": "hurt",
+    "artId": null,
+    "companion": "Q",
+    "minBond": 0,
+    "minZone": 4,
+    "maxZone": 4,
+    "requiresRevealed": null,
+    "requiresFlags": ["prog_seal"],
+    "opener": [["H","tired","Ember hellhound singed my palm right through the glove. Blisters are rising fast."],["Q","shock","Ouch, that looks awful, {H}! Pour cool water slow, don't pop the skin!"],["S","calm","Clean wet linen wrapped loose will protect the palm from ash and friction."]],
+    "choices": [
+      {
+        "id": "a",
+        "label": "Good call. Pour it slow, {Q}.",
+        "tone": "warm",
+        "bondDelta": {"Q":2,"S":1},
+        "setFlags": [],
+        "reply": [["H","tired","Cool water takes the bite right out. Thanks for jumping on it fast."],["Q","calm","Got you, {H}. You've patched me up plenty of times."],["S","calm","Wrap it light so the skin breathes. Use your other hand tonight."]]
+      },
+      {
+        "id": "b",
+        "label": "Hellhounds telegraph their breath. Watch.",
+        "tone": "steady",
+        "bondDelta": {"S":1,"Q":1},
+        "setFlags": [],
+        "reply": [["H","thinking","Their throats glow orange a full second before fire hits. We step clear on the glow."],["S","happy","Sharp observation. We will call out the glow tomorrow."],["Q","happy","Glow means duck. Easy rule to remember."]]
+      },
+      {
+        "id": "c",
+        "label": "A blister won't stop my grip tomorrow.",
+        "tone": "guarded",
+        "bondDelta": {"Q":-1,"S":-1},
+        "setFlags": [],
+        "reply": [["H","calm","I'll swap gloves at dawn and keep pushing. No delays."],["S","tired","Tearing an unhealed burn open on a hilt is foolish, {H}."],["Q","sad","Let us handle the heavy gear tomorrow morning, please."]]
+      }
+    ]
+  },
+  {
+    "id": "hcp-z4-qs-crack-01",
+    "category": "camp",
+    "trigger": "camp",
+    "partySubset": "QS",
+    "campState": "hurt",
+    "artId": null,
+    "companion": "S",
+    "minBond": 0,
+    "minZone": 4,
+    "maxZone": 4,
+    "requiresRevealed": null,
+    "requiresFlags": ["prog_crack","wall_50"],
+    "opener": [["Q","scared","Ribs ache from that cyclops, and closing my eyes still shows those robes gone black, tendrils around them."],["S","sad","Those robes turning dark are unsettling, {Q}. Even hardened stone halls feel fragile beside it."],["H","thinking","Keep your eyes on the firelight tonight, {Q}. Breathe slow."]],
+    "choices": [
+      {
+        "id": "a",
+        "label": "We're still standing. That counts for plenty.",
+        "tone": "warm",
+        "bondDelta": {"Q":2,"S":1},
+        "setFlags": [],
+        "reply": [["H","calm","That cyclops hit hard and didn't drop us. Rest your ribs and let the fear pass."],["Q","tired","...Okay. Warm fire, real friends. Beats lying awake seeing black robes."],["S","tired","Well grounded, {H}. Sleep while the hall is quiet."]]
+      },
+      {
+        "id": "b",
+        "label": "Those dark robes linger, {S}. Stay sharp.",
+        "tone": "solemn",
+        "bondDelta": {"S":2,"Q":0},
+        "setFlags": [],
+        "reply": [["H","thinking","Those robes going dark stay with me. We don't rush anything near the core."],["S","thinking","Indeed. Remembering those dark robes keeps us careful on the way deeper."],["Q","tired","Zero reckless mistakes sounds like a wonderful plan."]]
+      },
+      {
+        "id": "c",
+        "label": "Save the dread for morning. Wrap your ribs.",
+        "tone": "blunt",
+        "bondDelta": {"Q":-1,"S":0},
+        "setFlags": [],
+        "reply": [["H","tired","Talking about dark robes at midnight won't heal a bruised chest, {Q}."],["Q","sad","Right. Zipping it. Wrapping the ribs."],["S","tired","A gentler word costs nothing when nerves are frayed, {H}."]]
+      }
+    ]
+  },
+  {
+    "id": "hcp-z4-qs-crack-02",
+    "category": "camp",
+    "trigger": "camp",
+    "partySubset": "QS",
+    "campState": "hurt",
+    "artId": null,
+    "companion": "S",
+    "minBond": 0,
+    "minZone": 4,
+    "maxZone": 4,
+    "requiresRevealed": null,
+    "requiresFlags": ["prog_crack","wall_36"],
+    "opener": [["S","tired","Gargoyle claws clipped my shoulder. My mind was still on that cracked stone, slowly smoking."],["Q","sad","You're shaking a tiny bit, {S}. Sit closer to the coals and let me check the bruise."],["H","thinking","Stone hides hit heavy. Roll your arm slow so we know nothing cracked."]],
+    "choices": [
+      {
+        "id": "a",
+        "label": "Let {Q} wrap it. You've earned a rest.",
+        "tone": "warm",
+        "bondDelta": {"S":2,"Q":2},
+        "setFlags": [],
+        "reply": [["H","calm","You've kept us mapped through this whole dark wing. Take a real breather tonight."],["S","sad","...You have my thanks, {H}. And thank you, {Q}, for the steady wrap."],["Q","happy","Anytime, {S}. Scholar care is part of the job."]]
+      },
+      {
+        "id": "b",
+        "label": "Use skills on gargoyles, not plain swings.",
+        "tone": "steady",
+        "bondDelta": {"S":1,"Q":0},
+        "setFlags": [],
+        "reply": [["H","thinking","Plain blows bounce off stone hide and leave you open. Hit clean with skills and step back."],["S","happy","Accurate. I hesitated half a beat and paid for it."],["Q","calm","We'll cover your flank tomorrow, {S}."]]
+      },
+      {
+        "id": "c",
+        "label": "Stop reliving that fracture mid-fight.",
+        "tone": "blunt",
+        "bondDelta": {"S":-1,"Q":0},
+        "setFlags": [],
+        "reply": [["H","tired","Dwelling on old smoke mid-fight gets you hit by stone claws, {S}."],["S","angry","Do not mistake analysis for carelessness, {H}."],["Q","tired","Hold on, cool it, everyone. Wrap's done, get some sleep."]]
+      }
+    ]
+  },
+  {
+    "id": "hcp-z4-qs-crack-03",
+    "category": "camp",
+    "trigger": "camp",
+    "partySubset": "QS",
+    "campState": "hurt",
+    "artId": null,
+    "companion": "S",
+    "minBond": 0,
+    "minZone": 4,
+    "maxZone": 4,
+    "requiresRevealed": null,
+    "requiresFlags": ["prog_crack","camp_sorrel_through_worse"],
+    "opener": [["H","tired","Ogre warlord's club jarred my whole back. Knees barely want to hold me tonight."],["S","sad","You said I had come through worse. After these hits and these restless nights, I wonder what waits ahead."],["Q","tired","Settle down, everyone. Sit before anybody falls into the fire."]],
+    "choices": [
+      {
+        "id": "a",
+        "label": "Still true, {S}. We're getting through this.",
+        "tone": "solemn",
+        "bondDelta": {"S":2,"Q":1},
+        "setFlags": [],
+        "reply": [["H","calm","My back's sore, not broken. We came through every hall behind us and we'll clear what's ahead."],["S","happy","Your resolve steadies the room when logic runs thin, {H}."],["Q","happy","Now lie flat on your cloak so your back actually heals!"]]
+      },
+      {
+        "id": "b",
+        "label": "Feels heavy tonight. Still not quitting.",
+        "tone": "open",
+        "bondDelta": {"S":1,"Q":2},
+        "setFlags": [],
+        "reply": [["H","sad","Honestly? This dread in the deep halls made my stomach drop too. Still walking through."],["Q","calm","Hearing you admit it helps way more than pretending it's easy, {H}."],["S","calm","Honest courage outlasts bravado. Rest now."]]
+      },
+      {
+        "id": "c",
+        "label": "Doubting now gets us buried tomorrow.",
+        "tone": "blunt",
+        "bondDelta": {"S":-1,"Q":-1},
+        "setFlags": [],
+        "reply": [["H","tired","Save the heavy doubts, {S}. Patch up and sleep."],["S","tired","Understood. Silence it is."],["Q","sad","Come on, {H}, {S} was just checking on you."]]
+      }
+    ]
+  },
+  {
+    "id": "hcp-z4-qs-crack-04",
+    "category": "camp",
+    "trigger": "camp",
+    "partySubset": "QS",
+    "campState": "hurt",
+    "artId": null,
+    "companion": "S",
+    "minBond": 0,
+    "minZone": 4,
+    "maxZone": 4,
+    "requiresRevealed": null,
+    "requiresFlags": ["prog_crack"],
+    "opener": [["Q","tired","Griffin talons scraped my arm raw, and this wing gets creepier every night."],["S","sad","Unease has followed us into these halls, {Q}. Sit, and let us see to the arm."],["H","calm","Water first, then a light wrap. Rest it tonight."]],
+    "choices": [
+      {
+        "id": "a",
+        "label": "That scrape needs cleaning, {Q}.",
+        "tone": "warm",
+        "bondDelta": {"Q":2,"S":1},
+        "setFlags": [],
+        "reply": [["H","calm","There. The scrape is clean. Whatever waits deeper in, we face it rested."],["Q","happy","Much better, {H}. Thank you."],["S","calm","Neatly tended. Sleep while the fire holds."]]
+      },
+      {
+        "id": "b",
+        "label": "Does this wing feel wrong to you too, {S}?",
+        "tone": "curious",
+        "bondDelta": {"S":2,"Q":0},
+        "setFlags": [],
+        "reply": [["H","thinking","Something about these halls sits wrong with me. Do you feel it too, {S}?"],["S","thinking","Indeed, {H}. I cannot name it yet, and that troubles me more."],["Q","scared","Perfect. Now I'm going to hear every little noise tonight."]]
+      },
+      {
+        "id": "c",
+        "label": "Keep your guard up and sleep.",
+        "tone": "blunt",
+        "bondDelta": {"Q":-1,"S":0},
+        "setFlags": [],
+        "reply": [["H","tired","Worrying won't close that scrape, {Q}. Rest now."],["Q","sad","Fine. But I'm sleeping with one eye open."],["S","tired","Prudent, {Q}. Good night."]]
+      }
+    ]
+  },
+  {
+    "id": "hcp-z4-qsa-crack-01",
+    "category": "camp",
+    "trigger": "camp",
+    "partySubset": "QSA",
+    "campState": "hurt",
+    "artId": null,
+    "companion": "A",
+    "minBond": 0,
+    "minZone": 4,
+    "maxZone": 4,
+    "requiresRevealed": null,
+    "requiresFlags": ["prog_crack","wall_57"],
+    "opener": [["A","angry","Minotaur clipped my jaw and I barely felt it. Still boiling over that smoke pouring past the dark robes."],["S","thinking","Holding rage through a bruised jaw will only tighten your neck, {A}. Rinse the blood and sit."],["Q","sad","Please, {A}, save some steam for whatever's past Miso's door."]],
+    "choices": [
+      {
+        "id": "a",
+        "label": "Take cold water for the jaw, {A}.",
+        "tone": "warm",
+        "bondDelta": {"A":2,"S":1,"Q":0},
+        "setFlags": [],
+        "reply": [["H","calm","Cold cloth keeps the swelling down. You took that rush so the rest of us stayed upright."],["A","tired","My job. Still can't shake that smoke and those dark robes."],["S","calm","Rest tonight. Tomorrow we move with clear aim."]]
+      },
+      {
+        "id": "b",
+        "label": "Aim that anger at the monsters, not camp.",
+        "tone": "steady",
+        "bondDelta": {"A":1,"S":1,"Q":1},
+        "setFlags": [],
+        "reply": [["H","thinking","Need you steady when bronze cyclopses swing, not burning out by the fire."],["A","tired","...Fair. Sitting down. Pass the canteen."],["Q","calm","Good call, {A}. Quiet night for once."]]
+      },
+      {
+        "id": "c",
+        "label": "Blind rage got your jaw clipped, {A}.",
+        "tone": "blunt",
+        "bondDelta": {"A":-1,"S":1,"Q":0},
+        "setFlags": [],
+        "reply": [["H","tired","Early swing, and no brace on the minotaur's stamp."],["A","angry","I'm still standing, aren't I? Worry about your own guard."],["S","tired","Please, breathe. We cannot afford friction here."]]
+      }
+    ]
+  },
+  {
+    "id": "hcp-z4-qsa-crack-02",
+    "category": "camp",
+    "trigger": "camp",
+    "partySubset": "QSA",
+    "campState": "hurt",
+    "artId": null,
+    "companion": "A",
+    "minBond": 0,
+    "minZone": 4,
+    "maxZone": 4,
+    "requiresRevealed": null,
+    "requiresFlags": ["prog_crack"],
+    "opener": [["Q","tired","Griffin dive knocked the wind out of me and scraped my elbow raw. Air down here feels heavier every step."],["A","sad","The quiet in this wing sits heavy on all of us. Sit still while {S} cleans the scrape."],["S","calm","Start with clean water, {Q}. No splintered rock inside the cut."]],
+    "choices": [
+      {
+        "id": "a",
+        "label": "You kept your footing under a dive, {Q}.",
+        "tone": "warm",
+        "bondDelta": {"Q":2,"A":1,"S":1},
+        "setFlags": [],
+        "reply": [["H","happy","Most folks drop flat when a griffin swoops. You rolled clear and stayed in the fight."],["Q","happy","Still hurts, though! Appreciate the pep talk, {H}."],["A","calm","Nice roll, {Q}. Rest the arm tonight."]]
+      },
+      {
+        "id": "b",
+        "label": "Call out griffin shadows before they drop.",
+        "tone": "steady",
+        "bondDelta": {"A":1,"S":1,"Q":0},
+        "setFlags": [],
+        "reply": [["H","thinking","Dark halls hide their wings until the last second. Watch the floor shadows and shout early."],["S","happy","Quite a practical adjustment. Shadows give a half-second warning."],["A","calm","Agreed. Shout it out and I'll meet the dive."]]
+      },
+      {
+        "id": "c",
+        "label": "Don't freeze up when the halls go quiet.",
+        "tone": "blunt",
+        "bondDelta": {"Q":-1,"A":0,"S":0},
+        "setFlags": [],
+        "reply": [["H","tired","These halls feel wrong, {Q}. Keep your eyes on wings tomorrow."],["Q","sad","I wasn't freezing up, it came out of nowhere!"],["A","tired","Ease up, {H}. That griffin dove fast on all of us."]]
+      }
+    ]
+  },
+  {
+    "id": "hcp-z4-qsa-crack-03",
+    "category": "camp",
+    "trigger": "camp",
+    "partySubset": "QSA",
+    "campState": "hurt",
+    "artId": null,
+    "companion": "A",
+    "minBond": 0,
+    "minZone": 4,
+    "maxZone": 4,
+    "requiresRevealed": null,
+    "requiresFlags": ["prog_crack","camp_brunn_fireside","wall_42"],
+    "opener": [["A","tired","Strained my calf bracing an ogre warlord. Sitting by the fire with you again feels quieter than last time."],["H","tired","Hard to feel quiet after seeing every figure thrown back through billowing smoke."],["S","calm","Stretch the calf gently, {A}. Cramping before Miso's door would slow every step."]],
+    "choices": [
+      {
+        "id": "a",
+        "label": "Sit here a while. We've got your watch.",
+        "tone": "warm",
+        "bondDelta": {"A":2,"S":1,"Q":1},
+        "setFlags": [],
+        "reply": [["H","calm","Against that warlord, you held the line. Rest your leg tonight, {A}."],["A","calm","...Hm. My crew used to push through cramps and pay for it. Won't repeat that."],["Q","tired","Smart move, {A}. Sleep easy."]]
+      },
+      {
+        "id": "b",
+        "label": "We settle what that smoke left soon.",
+        "tone": "solemn",
+        "bondDelta": {"A":1,"S":1,"Q":0},
+        "setFlags": [],
+        "reply": [["H","sad","One more push past Miso's inn and we face whatever guards the core."],["A","calm","Ready to stop brooding and finish the fight."],["S","calm","Rest well, then. We will need every ounce of strength."]]
+      },
+      {
+        "id": "c",
+        "label": "Drink more water if your calf's cramping.",
+        "tone": "direct",
+        "bondDelta": {"A":-1,"S":0,"Q":0},
+        "setFlags": [],
+        "reply": [["H","thinking","Your canteen sat barely touched all afternoon, {A}. That's why muscles lock up."],["A","angry","Don't nag me over a canteen, {H}."],["Q","tired","Just drink a cup, {A}, nobody wants to carry you."]]
+      }
+    ]
+  },
+  {
+    "id": "hcp-z5-qsa-dadnone-01",
+    "category": "camp",
+    "trigger": "camp",
+    "partySubset": "QSA",
+    "campState": "hurt",
+    "artId": null,
+    "companion": "A",
+    "minBond": 0,
+    "minZone": 5,
+    "maxZone": 5,
+    "requiresRevealed": false,
+    "requiresFlags": ["dad_none"],
+    "opener": [["H","tired","Chimera tail caught my forearm clean through the brace. Whole arm feels numb to the elbow."],["A","calm","Sit down and drop the pack. You've pushed straight past Miso's door without one complaint."],["Q","sad","Seriously, {H}, what keeps you walking through hits like that without flinching?"]],
+    "choices": [
+      {
+        "id": "a",
+        "label": "Someone at home needs medicine. That's all.",
+        "tone": "solemn",
+        "bondDelta": {"A":2,"Q":2,"S":1},
+        "setFlags": [],
+        "reply": [["H","tired","Back home, someone needs medicine and is counting on me bringing the gold. Everything else waits."],["A","sad","...Honest reason. Better reason than glory. Let me wrap that arm."],["Q","calm","Promise we'll get you home with full pockets, {H}."]]
+      },
+      {
+        "id": "b",
+        "label": "We're too close to the iron door to stop.",
+        "tone": "steady",
+        "bondDelta": {"A":1,"S":1,"Q":1},
+        "setFlags": [],
+        "reply": [["H","thinking","Finish the center, walk back out, get home. Simple as that."],["S","calm","Clear focus. Keep the arm elevated while the numbness subsides."],["A","calm","Rest an hour and we move."]]
+      },
+      {
+        "id": "c",
+        "label": "None of your business, {Q}. Just wrap it.",
+        "tone": "guarded",
+        "bondDelta": {"Q":-1,"A":0,"S":0},
+        "setFlags": [],
+        "reply": [["H","tired","Save the speeches for later. Help me tie the cloth and let's sleep."],["Q","sad","Okay, okay. Sorry for asking. Tying it gentle."],["A","calm","Everyone's allowed their own quiet. Rest, {H}."]]
+      }
+    ]
+  },
+  {
+    "id": "hcp-z5-qsa-dadnone-02",
+    "category": "camp",
+    "trigger": "camp",
+    "partySubset": "QSA",
+    "campState": "hurt",
+    "artId": null,
+    "companion": "S",
+    "minBond": 0,
+    "minZone": 5,
+    "maxZone": 5,
+    "requiresRevealed": false,
+    "requiresFlags": ["dad_none"],
+    "opener": [["S","tired","Ash phoenix embers blistered my wrist and ruined my sleeve. These deep chambers leave zero margin for error."],["A","angry","Everything past the third lock hits like a hammer. Pour cool water over that burn, {S}."],["Q","scared","Are we sure we're ready for what waits behind that great iron door?"]],
+    "choices": [
+      {
+        "id": "a",
+        "label": "Wrap the burn, {S}. We take it steady.",
+        "tone": "warm",
+        "bondDelta": {"S":2,"Q":1,"A":1},
+        "setFlags": [],
+        "reply": [["H","calm","Cool water, loose linen, and no rushing that door until everyone can grip steel."],["S","tired","Much appreciated, {H}. Calm command keeps us whole down here."],["A","calm","Right. Patch up first, smash iron second."]]
+      },
+      {
+        "id": "b",
+        "label": "I have to walk back out. So we're ready.",
+        "tone": "solemn",
+        "bondDelta": {"A":2,"Q":1,"S":1},
+        "setFlags": [],
+        "reply": [["H","thinking","Someone at home is waiting on me. Not leaving empty-handed, and not leaving anyone behind."],["Q","happy","We'll all walk out together. Deal, {H}."],["A","calm","That's the only answer I needed."]]
+      },
+      {
+        "id": "c",
+        "label": "Doubt won't open an iron door, {Q}.",
+        "tone": "blunt",
+        "bondDelta": {"Q":-1,"A":1,"S":0},
+        "setFlags": [],
+        "reply": [["H","tired","Too far in to get cold feet at the finish line, {Q}."],["Q","sad","I'm not quitting, {H}. Just scared of flaming birds, okay?"],["S","tired","Quite a reasonable fear, {Q}. Rest while the ashes cool."]]
+      }
+    ]
+  },
+  {
+    "id": "hcp-z5-qsa-dadnone-03",
+    "category": "camp",
+    "trigger": "camp",
+    "partySubset": "QSA",
+    "campState": "hurt",
+    "artId": null,
+    "companion": "A",
+    "minBond": 0,
+    "minZone": 5,
+    "maxZone": 5,
+    "requiresRevealed": false,
+    "requiresFlags": ["dad_none"],
+    "opener": [["A","tired","Wyvern tail bruised my ribs right through the mail. Breathing hurts, still better than stopping short."],["Q","sad","Everyone's patched together with spare cloth and stubbornness tonight."],["S","calm","Sleep well before the final hall, {A}. Even seasoned steel fails without upkeep."]],
+    "choices": [
+      {
+        "id": "a",
+        "label": "Take first sleep, {A}. I'll keep the lamp.",
+        "tone": "warm",
+        "bondDelta": {"A":2,"S":1,"Q":1},
+        "setFlags": [],
+        "reply": [["H","calm","You've soaked half the wyvern hits down here. Sit back and let your ribs settle."],["A","calm","...Appreciate it, {H}. Wake me before we step toward that iron door."],["Q","calm","Let me stay up with you, {H}. Quiet company."]]
+      },
+      {
+        "id": "b",
+        "label": "One last fight, then we all go home.",
+        "tone": "solemn",
+        "bondDelta": {"A":1,"Q":2,"S":1},
+        "setFlags": [],
+        "reply": [["H","tired","Medicine money for home, clear roads above ground. One more push settles both."],["S","happy","Truly a worthy finish to a grueling march, {H}."],["Q","happy","Home sounds really, really good right about now."]]
+      },
+      {
+        "id": "c",
+        "label": "Watch the tail sweep next wyvern, {A}.",
+        "tone": "blunt",
+        "bondDelta": {"A":-1,"S":0,"Q":0},
+        "setFlags": [],
+        "reply": [["H","tired","Wyverns whip low right after biting. Step back instead of leaning in."],["A","angry","Took the sweep so it wouldn't flatten {Q}. Keep your notes to yourself."],["Q","sad","Oh, hey, thanks {A}. Let's just rest, okay?"]]
+      }
+    ]
+  }
+]

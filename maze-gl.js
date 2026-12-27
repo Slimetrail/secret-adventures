@@ -65,7 +65,8 @@ vec3 calcPoint(vec3 Lpos, vec3 Lcol, float Lint, vec3 P, vec3 N, vec3 V, vec3 al
   vec3 toL = Lpos - P;
   float dist = length(toL);
   vec3 L = toL / max(dist, 0.001);
-  float atten = Lint / (1.0 + 0.24 * dist + 0.14 * dist * dist);
+  float effDist = max(dist, 0.72);
+  float atten = Lint / (1.0 + 0.24 * effDist + 0.14 * effDist * effDist);
   float ndl = max(dot(N, L), 0.0);
   vec3 H = normalize(L + V);
   float specPow = mix(96.0, 10.0, rough * rough);
@@ -120,8 +121,10 @@ void main(){
   float fogK = 1.0 - exp(-dist * uFogDensity * 1.08);
   col = mix(col, uFogCol, clamp(fogK, 0.0, 0.96));
 
-  // Gentle Filmic/Reinhard tone lift so stone stays rich and grounded
-  col = col / (vec3(1.0) + col * 0.26);
+  // Gentle highlight rolloff + Filmic/Reinhard tone lift so close walls never overexpose yellow
+  float luma = dot(col, vec3(0.299, 0.587, 0.114));
+  if(luma > 0.85){ col *= (0.85 + 0.35 * (luma - 0.85) / (1.0 + (luma - 0.85))) / luma; }
+  col = col / (vec3(1.0) + col * 0.34);
   fragColor = vec4(pow(clamp(col, 0.0, 1.0), vec3(0.95)), 1.0);
 }`;
 
@@ -156,13 +159,17 @@ out vec4 fragColor;
 void main(){
   vec4 s = texture(uArchTex, vUv);
   float dist = length(uCamPos - vWorldPos);
-  float att = uTorchInt / (1.0 + 0.22 * dist + 0.12 * dist * dist);
-  float glow = s.a * (0.9 + 0.1 * sin(uTime * 4.1));
-  vec3 col = s.rgb * (uTorchCol * att * 0.42 + uAmb * 0.65 + 0.50 * glow);
-  float fogK = 1.0 - exp(-dist * uFogDensity);
-  col = mix(col, uFogCol, clamp(fogK, 0.0, 0.92));
-  col = col / (vec3(1.0) + col * 0.30);
-  fragColor = vec4(clamp(col, 0.0, 1.0), 1.0);
+  float effDist = max(dist, 0.72);
+  float att = uTorchInt / (1.0 + 0.24 * effDist + 0.14 * effDist * effDist);
+  float glow = s.a * (0.92 + 0.08 * sin(uTime * 3.8));
+  vec3 hemi = uFogCol * 0.95 + vec3(0.05, 0.04, 0.03);
+  vec3 col = s.rgb * (hemi * (uAmb * 1.45) + uTorchCol * att * 0.45 + vec3(1.0, 0.88, 0.68) * (0.62 * glow));
+  float fogK = 1.0 - exp(-dist * uFogDensity * 1.08);
+  col = mix(col, uFogCol, clamp(fogK, 0.0, 0.96));
+  float luma = dot(col, vec3(0.299, 0.587, 0.114));
+  if(luma > 0.85){ col *= (0.85 + 0.35 * (luma - 0.85) / (1.0 + (luma - 0.85))) / luma; }
+  col = col / (vec3(1.0) + col * 0.34);
+  fragColor = vec4(pow(clamp(col, 0.0, 1.0), vec3(0.95)), 1.0);
 }`;
 
 // WO-SA2-MAZE-PBR-WIRE: alpha-blended tavern hanging-sign emblem (tavern_sign_emblem.webp, straight alpha)
@@ -535,14 +542,40 @@ function buildWorld(d){
       const hx=dir===0?bx+0.12:(dir===2?bx+0.88:(dir===3?bx+rec:bx+1-rec));
       const hz=dir===0?by+rec:(dir===2?by+1-rec:(dir===1?by+0.12:by+0.88));
       const baseYaw=dir===0?0:(dir===2?Math.PI:(dir===1?-Math.PI/2:Math.PI/2));
-      doors.push({rid,bx,by,hx,hz,baseYaw,mesh:leafMesh});
-      // Lit interior backing (L22 door_open_threshold) on the far side of the door cell, behind the
-      // recessed leaf: hidden while the leaf is shut, revealed as it swings open. u 0..1, v 0 top .. 1 bottom.
-      const bk=0.985;
-      if(dir===0)b.quad([bx+bk,0,by+bk],[bx+1-bk,0,by+bk],[bx+1-bk,WALL_H,by+bk],[bx+bk,WALL_H,by+bk],[0,0,-1],[-1,0,0],0,1,1,0,22,[1,1,1]);
-      else if(dir===2)b.quad([bx+1-bk,0,by+1-bk],[bx+bk,0,by+1-bk],[bx+bk,WALL_H,by+1-bk],[bx+1-bk,WALL_H,by+1-bk],[0,0,1],[1,0,0],0,1,1,0,22,[1,1,1]);
-      else if(dir===3)b.quad([bx+bk,0,by+1-bk],[bx+bk,0,by+bk],[bx+bk,WALL_H,by+bk],[bx+bk,WALL_H,by+1-bk],[-1,0,0],[0,0,1],0,1,1,0,22,[1,1,1]);
-      else b.quad([bx+1-bk,0,by+bk],[bx+1-bk,0,by+1-bk],[bx+1-bk,WALL_H,by+1-bk],[bx+1-bk,WALL_H,by+bk],[1,0,0],[0,0,-1],0,1,1,0,22,[1,1,1]);
+      const initOpen=!!(d.solvedR&&d.solvedR[rid]);
+      doors.push({rid,bx,by,hx,hz,baseYaw,mesh:leafMesh,openAmt:initOpen?-1.25:0});
+      // Seal full recessed alcove (0.18..0.55) with real 3D PBR side walls, terracotta/stone floor,
+      // vault ceiling, and L22 door_open_threshold flush at alc=0.55 using Z_TINT[z] (zero brown void).
+      const alc=0.85,flT=[zt[0]*0.72,zt[1]*0.72,zt[2]*0.72];
+      if(dir===0){
+        const az0=by+rec,az1=by+alc;
+        b.box(bx,0,az0,bx+0.12,WALL_H,az1,20,zt);
+        b.box(bx+0.88,0,az0,bx+1,WALL_H,az1,20,zt);
+        b.box(bx,0.86,az0,bx+1,WALL_H,az1,10+z-1,zt);
+        b.quad([bx+0.12,0,az1],[bx+0.88,0,az1],[bx+0.88,0,az0],[bx+0.12,0,az0],[0,1,0],[1,0,0],0,0,1,1,5+z-1,flT);
+        b.quad([bx+0.88,0,az1],[bx+0.12,0,az1],[bx+0.12,0.86,az1],[bx+0.88,0.86,az1],[0,0,-1],[-1,0,0],0,1,1,0,22,zt);
+      }else if(dir===2){
+        const az0=by+1-alc,az1=by+1-rec;
+        b.box(bx,0,az0,bx+0.12,WALL_H,az1,20,zt);
+        b.box(bx+0.88,0,az0,bx+1,WALL_H,az1,20,zt);
+        b.box(bx,0.86,az0,bx+1,WALL_H,az1,10+z-1,zt);
+        b.quad([bx+0.12,0,az1],[bx+0.88,0,az1],[bx+0.88,0,az0],[bx+0.12,0,az0],[0,1,0],[1,0,0],0,0,1,1,5+z-1,flT);
+        b.quad([bx+0.12,0,az0],[bx+0.88,0,az0],[bx+0.88,0.86,az0],[bx+0.12,0.86,az0],[0,0,1],[1,0,0],0,1,1,0,22,zt);
+      }else if(dir===3){
+        const ax0=bx+rec,ax1=bx+alc;
+        b.box(ax0,0,by,ax1,WALL_H,by+0.12,20,zt);
+        b.box(ax0,0,by+0.88,ax1,WALL_H,by+1,20,zt);
+        b.box(ax0,0.86,by,ax1,WALL_H,by+1,10+z-1,zt);
+        b.quad([ax0,0,by+0.88],[ax1,0,by+0.88],[ax1,0,by+0.12],[ax0,0,by+0.12],[0,1,0],[1,0,0],0,0,1,1,5+z-1,flT);
+        b.quad([ax1,0,by+0.88],[ax1,0,by+0.12],[ax1,0.86,by+0.12],[ax1,0.86,by+0.88],[-1,0,0],[0,0,1],0,1,1,0,22,zt);
+      }else{
+        const ax0=bx+1-alc,ax1=bx+1-rec;
+        b.box(ax0,0,by,ax1,WALL_H,by+0.12,20,zt);
+        b.box(ax0,0,by+0.88,ax1,WALL_H,by+1,20,zt);
+        b.box(ax0,0.86,by,ax1,WALL_H,by+1,10+z-1,zt);
+        b.quad([ax0,0,by+0.88],[ax1,0,by+0.88],[ax1,0,by+0.12],[ax0,0,by+0.12],[0,1,0],[1,0,0],0,0,1,1,5+z-1,flT);
+        b.quad([ax0,0,by+0.12],[ax0,0,by+0.88],[ax0,0.86,by+0.88],[ax0,0.86,by+0.12],[1,0,0],[0,0,-1],0,1,1,0,22,zt);
+      }
     }
   }
 
@@ -666,10 +699,12 @@ function buildWorld(d){
         b.box(bx+0.04,0.56,zf+(side===0?-0.05:0.01),bx+0.11,0.68,zf+(side===0?-0.01:0.05),15,[1.4,1.1,0.55]);
         b.box(bx+0.89,0.56,zf+(side===0?-0.05:0.01),bx+0.96,0.68,zf+(side===0?-0.01:0.05),15,[1.4,1.1,0.55]);
         worldLights.push({x:bx+0.5,y:0.65,z:zf+(side===0?-0.35:0.35),r:1.0,g:0.80,b:0.42,i:1.25,kind:"arch",phase:k*2.1+side});
-        // Recessed tavern art quad
+        // Seal tavern threshold floor flush inside L21 portal recess (zero bottom seam)
+        b.quad([bx+0.12,0,z1],[bx+0.88,0,z1],[bx+0.88,0,z0],[bx+0.12,0,z0],[0,1,0],[1,0,0],0,0,1,1,5+z-1,[zt[0]*0.75,zt[1]*0.75,zt[2]*0.75]);
+        // Recessed 512x512 PBR-matched tavern archway interior quad flush with L21 returns
         const qv=side===0
-          ? new Float32Array([bx+0.12,0,zi,0,1, bx+0.88,0,zi,1,1, bx+0.88,0.90,zi,1,0, bx+0.12,0.90,zi,0,0])
-          : new Float32Array([bx+0.88,0,zi,0,1, bx+0.12,0,zi,1,1, bx+0.12,0.90,zi,1,0, bx+0.88,0.90,zi,0,0]);
+          ? new Float32Array([bx+0.125,0,zi,0,1, bx+0.875,0,zi,1,1, bx+0.875,0.89,zi,1,0, bx+0.125,0.89,zi,0,0])
+          : new Float32Array([bx+0.875,0,zi,0,1, bx+0.125,0,zi,1,1, bx+0.125,0.89,zi,1,0, bx+0.875,0.89,zi,0,0]);
         const vao=gl.createVertexArray(),vbo=gl.createBuffer();
         gl.bindVertexArray(vao);gl.bindBuffer(gl.ARRAY_BUFFER,vbo);gl.bufferData(gl.ARRAY_BUFFER,qv,gl.STATIC_DRAW);
         gl.enableVertexAttribArray(0);gl.vertexAttribPointer(0,3,gl.FLOAT,false,20,0);
@@ -697,9 +732,10 @@ function buildWorld(d){
         b.box(xf+(side===0?-0.05:0.01),0.56,by+0.04,xf+(side===0?-0.01:0.05),0.68,by+0.11,15,[1.4,1.1,0.55]);
         b.box(xf+(side===0?-0.05:0.01),0.56,by+0.89,xf+(side===0?-0.01:0.05),0.68,by+0.96,15,[1.4,1.1,0.55]);
         worldLights.push({x:xf+(side===0?-0.35:0.35),y:0.65,z:by+0.5,r:1.0,g:0.80,b:0.42,i:1.25,kind:"arch",phase:k*2.1+side});
+        b.quad([x0,0,by+0.88],[x1,0,by+0.88],[x1,0,by+0.12],[x0,0,by+0.12],[0,1,0],[1,0,0],0,0,1,1,5+z-1,[zt[0]*0.75,zt[1]*0.75,zt[2]*0.75]);
         const qv=side===0
-          ? new Float32Array([xi,0,by+0.88,0,1, xi,0,by+0.12,1,1, xi,0.90,by+0.12,1,0, xi,0.90,by+0.88,0,0])
-          : new Float32Array([xi,0,by+0.12,0,1, xi,0,by+0.88,1,1, xi,0.90,by+0.88,1,0, xi,0.90,by+0.12,0,0]);
+          ? new Float32Array([xi,0,by+0.875,0,1, xi,0,by+0.125,1,1, xi,0.89,by+0.125,1,0, xi,0.89,by+0.875,0,0])
+          : new Float32Array([xi,0,by+0.125,0,1, xi,0,by+0.875,1,1, xi,0.89,by+0.875,1,0, xi,0.89,by+0.125,0,0]);
         const vao=gl.createVertexArray(),vbo=gl.createBuffer();
         gl.bindVertexArray(vao);gl.bindBuffer(gl.ARRAY_BUFFER,vbo);gl.bufferData(gl.ARRAY_BUFFER,qv,gl.STATIC_DRAW);
         gl.enableVertexAttribArray(0);gl.vertexAttribPointer(0,3,gl.FLOAT,false,20,0);
@@ -897,8 +933,8 @@ function render(tMs,vis,zone,flick,fogNow,za){
   gl.activeTexture(gl.TEXTURE2);gl.bindTexture(gl.TEXTURE_2D_ARRAY,texRma);gl.uniform1i(uPbr.uRma,2);
   gl.uniform3f(uPbr.uCamPos,px,EYE_H,pz);
   gl.uniform3f(uPbr.uTorchPos,tx,ty,tz);
-  gl.uniform3f(uPbr.uTorchCol,tn[0]*1.08,tn[1]*0.96,tn[2]*0.82);
-  gl.uniform1f(uPbr.uTorchInt,flick*2.25);
+  gl.uniform3f(uPbr.uTorchCol,tn[0]*1.00,tn[1]*0.95,tn[2]*0.88);
+  gl.uniform1f(uPbr.uTorchInt,flick*1.85);
   gl.uniform3f(uPbr.uFogCol,fr,fg,fb);
   gl.uniform1f(uPbr.uFogDensity,za.fd);
   gl.uniform1f(uPbr.uAmb,za.amb);
@@ -917,12 +953,16 @@ function render(tMs,vis,zone,flick,fogNow,za){
     drawCalls++;triangles+=ch.mesh.tris;visChunks++;
   }
 
-  // Pass 2: Nearby dynamic 3D doors (swing open when solved!)
+  // Pass 2: Nearby dynamic 3D doors (smoothly swing open when solved!)
   for(let i=0;i<doors.length;i++){
     const dr=doors[i];
     if(Math.abs(dr.bx+0.5-px)>16||Math.abs(dr.by+0.5-pz)>16)continue;
     const isOpen=!!(ctxData.solvedR&&ctxData.solvedR[dr.rid]);
-    gl.uniformMatrix4fv(uPbr.uModel,false,doorModel(dr,isOpen?1.25:0));
+    const targetAng=isOpen?-1.25:0;
+    if(dr.openAmt==null)dr.openAmt=targetAng;
+    else if(Math.abs(dr.openAmt-targetAng)>0.005)dr.openAmt+=(targetAng-dr.openAmt)*0.18;
+    else dr.openAmt=targetAng;
+    gl.uniformMatrix4fv(uPbr.uModel,false,doorModel(dr,dr.openAmt));
     gl.bindVertexArray(dr.mesh.vao);
     gl.drawElements(gl.TRIANGLES,dr.mesh.count,dr.mesh.type,0);
     drawCalls++;triangles+=dr.mesh.tris;

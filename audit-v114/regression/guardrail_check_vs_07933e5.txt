@@ -1,0 +1,36 @@
+puzzles.js | v113=e80c2f8c59480093835b463433e04e73dae32c33 | work=e80c2f8c59480093835b463433e04e73dae32c33 | IDENTICAL
+puzzle-ui.js | v113=8172362c5898a93355aff1e832ab0eec1a5af1d7 | work=8172362c5898a93355aff1e832ab0eec1a5af1d7 | IDENTICAL
+maze-data.js | v113=570f565c1104d5d368d27879c217c37db1a92890 | work=570f565c1104d5d368d27879c217c37db1a92890 | IDENTICAL
+package-rooms.js | v113=521960494f1339a25460b23c13c12aec53c81252 | work=521960494f1339a25460b23c13c12aec53c81252 | IDENTICAL
+content-cap.js | v113=84f92799c91aa685212e0b9c2f0c1f3a7d2b7e3b | work=84f92799c91aa685212e0b9c2f0c1f3a7d2b7e3b | IDENTICAL
+map.js | v113=2b4dfdd9fa0a29206c5b841002205900f6542a07 | work=2b4dfdd9fa0a29206c5b841002205900f6542a07 | IDENTICAL
+doors.js | v113=821435d729cf54d2b75533f8b68ef33f5caf3f91 | work=821435d729cf54d2b75533f8b68ef33f5caf3f91 | IDENTICAL
+story-data.js | v113=b8bdeed3cf556b92d22a8a8905638970e911d314 | work=2bbe4a748616934848f03da984516a49ea925cff | CHANGED 21	21	story-data.js
+story-gates.js | v113=aa99c75b75e2e75f3be068536443c6e617b52777 | work=aa99c75b75e2e75f3be068536443c6e617b52777 | IDENTICAL
+story-journal-generator.js | v113=3a2e9e55a72a977a7b978a9cfa1ddfe4f979cb02 | work=3a2e9e55a72a977a7b978a9cfa1ddfe4f979cb02 | IDENTICAL
+story-journal-hold.js | v113=7bd7305d1a928b69494c2160a3af8b5edcfde422 | work=7bd7305d1a928b69494c2160a3af8b5edcfde422 | IDENTICAL
+story-journal-install.js | v113=7e872d6322ddf22bdb3bdcba782e2746b897dbeb | work=7e872d6322ddf22bdb3bdcba782e2746b897dbeb | IDENTICAL
+story-journal-pages.js | v113=b4a4d7a2e871f33a322850649255cb78e49de411 | work=b4a4d7a2e871f33a322850649255cb78e49de411 | IDENTICAL
+story-journal-split.js | v113=227b492abaadf8147bf6326ca16d8bdd043f7ecb | work=227b492abaadf8147bf6326ca16d8bdd043f7ecb | IDENTICAL
+story.js | v113=2099b2d29ff7cd800f58fb8378c7634e8e8aa91f | work=2099b2d29ff7cd800f58fb8378c7634e8e8aa91f | IDENTICAL
+dialogue-art-data.js | v113=612ca5bdb96c53d12793c674940c315ec0c88a28 | work=612ca5bdb96c53d12793c674940c315ec0c88a28 | IDENTICAL
+dialogue-art.js | v113=25d167945ee4b719ddd8048b465ce82850189f72 | work=25d167945ee4b719ddd8048b465ce82850189f72 | IDENTICAL
+dialogue-variants.js | v113=3584ceeec76a8f6f0b36fa7bc6bff7f68a7029ad | work=40b212189dc78ac1f660862f6e26ef23c0c59207 | CHANGED 7	7	dialogue-variants.js
+dialogue-view.js | v113=55060163c049fcf05c5349fd24d14748cb5042e4 | work=55060163c049fcf05c5349fd24d14748cb5042e4 | IDENTICAL
+batch1-talks.js | v113=e5e08e404caa5e3b86bd870e6455b5c355f9da19 | work=acc355ab4909fb7018aa3d84bbf547c294a73f64 | CHANGED 33	33	batch1-talks.js
+batch2-talks.js | v113=fd8222103a25320a376c6c932fbd67a6cc1a73f8 | work=2d4c52adb4ba22ef3b1fa5a3f1c2abd9fc29fdc2 | CHANGED 131	131	batch2-talks.js
+batch3-talks.js | v113=2e299ba5912173afa5a878bbdf0d0b4845b7f2e9 | work=8dfe0571e724fb1a1f60e492590de070725bc1d9 | CHANGED 126	126	batch3-talks.js
+batch4-talks.js | v113=d83f9a01aada04e70b5914106e0e51d9d49e7a99 | work=8e028b2abe0ef76e9b4d5e018e1b661c87334061 | CHANGED 126	126	batch4-talks.js
+batch5-talks.js | v113=9172cd94c57e76ee98943caa8a8a4d85e63a81c2 | work=1319ceb87dc332ae6f504adf546d4dd1f4ff9e70 | CHANGED 126	126	batch5-talks.js
+batch6-talks.js | v113=b18818144ecca3e59f616d7acb17e9f1d180384a | work=015d0d56d37cc2d85360c7424d16af74298d2257 | CHANGED 133	132	batch6-talks.js
+batch7-talks.js | v113=2f6c595e05f1ad2796cb64af38f702b01b45342c | work=02077bde988082daaee8c0875dfe557a6e193362 | CHANGED 129	128	batch7-talks.js
+batch8-talks.js | v113=12ca2e7faccb316a3f8ed4c90a2da675e1e5299c | work=ec2f49c248877b7df1d6507bff68f46a1c277286 | CHANGED 131	131	batch8-talks.js
+batch9-talks.js | v113=b1e1f005777fbcc8d0a1a8bafb2f3421289a47cc | work=507f78c3a22a9f7cf0fc95555da22226294f98e2 | CHANGED 136	135	batch9-talks.js
+batch10-talks.js | v113=085ef1799a32caece9d867d94ee4998624df94d5 | work=3fbaf4ec92a8a5274824707437a4c155cc16b437 | CHANGED 135	133	batch10-talks.js
+batch11-talks.js | v113=62df5aaede74576a0d91d377b3cb54a98521168e | work=30eb07a07d7471e2ccbd2ff7b4cb233738e5d817 | CHANGED 139	133	batch11-talks.js
+batch12-talks.js | v113=64ddcaa463ee4d7cb2d66614cc411f685861443a | work=fe99c02b584e8b0ac846bd93dad341f3aa4cd313 | CHANGED 137	135	batch12-talks.js
+batch13-talks.js | v113=431affc03fae9937a46f6a1f18ec78ad7f05e1fc | work=9d3d78090c6bfab5feac8775e8b0b03a08514c97 | CHANGED 136	135	batch13-talks.js
+batch14-talks.js | v113=2a650c9a043b5a9b78a93b95fa3bed2a989d27f3 | work=4f83857a8db010569f8e2147c1e00b5ddf866a06 | CHANGED 45	95	batch14-talks.js
+intro-art-data.js | v113=f1d8f03d30367448ce8c4303ac843cc4c99aff9f | work=73d03c5c71aea1328a68de8d19debb5a7776d5ee | CHANGED 1	1	intro-art-data.js
+intro.js | v113=c6506744e877301447f80781ce855bae50ee3fe4 | work=42bb661850fa0b1eab8cf3a64cc63fed4a62e88c | CHANGED 11	1	intro.js
+portraits-data.js | v113=83d01c907c1e1bd724a521f359b9c2a286439ab2 | work=83d01c907c1e1bd724a521f359b9c2a286439ab2 | IDENTICAL

@@ -1,0 +1,1687 @@
+{
+  "work_order": "WO-SA2-ART-CAMP-RELIGHT-1",
+  "source_dir": "art6/camp",
+  "output_dir": "assets-v2/camp-relight",
+  "encoding": "WebP lossy q90 method=6",
+  "luminance_definition": "Rec.709 Y = 0.2126 R + 0.7152 G + 0.0722 B on 8-bit sRGB values; pct_below_32 = share of pixels with Y < 32. rgb_* variants use per-pixel (R+G+B)/3.",
+  "relight_method": {
+    "pipeline": "sRGB->linear; shadow-weighted exposure gain (strong in shadows, fading to 1 toward highlights) solved per file so decoded output mean luma lands at 80; radial warm firelight glow centred on the detected campfire (inverse-square falloff) that also carries a gentle amber multiplicative tint; small shadow lift; tiny black-point sculpt; luminance filmic shoulder above 0.75 plus per-channel soft shoulder above 0.80; saturation x1.06; luma-adaptive edge-preserving bilateral denoise (strong in darker areas, mild on bright detail) to meet the size budget; preserved flat near-black side border bars copied back from source; encode lossy WebP q90 method=6.",
+    "params": {
+      "shadow_end": 0.25,
+      "shadow_pow": 0.5,
+      "fire_gain": 1.2,
+      "fire_end": 0.6,
+      "glow_r": 0.45,
+      "tint": [
+        1.08,
+        1.0,
+        0.88
+      ],
+      "warmth": 0.8,
+      "black_lift": 0.003,
+      "black_cut": 0.0015,
+      "knee": 0.75,
+      "chan_knee": 0.8,
+      "sat": 1.06
+    },
+    "target_mean_luma": 80.0,
+    "denoise": "bilateral strong d=9 sigmaColor=50 sigmaSpace=5 blended with mild d=5 sigmaColor=10 by weight clip((150-Yblur)/90,0,1)"
+  },
+  "summary": {
+    "file_count": 37,
+    "total_before_bytes": 45067550,
+    "total_after_bytes": 13796496,
+    "total_before_mb": 45.068,
+    "total_after_mb": 13.796,
+    "total_before_mib": 42.98,
+    "total_after_mib": 13.157,
+    "bytes_saved": 31271054,
+    "mb_saved": 31.271,
+    "size_reduction_pct": 69.39,
+    "before_mean_luma": {
+      "min": 23.39,
+      "mean": 27.99,
+      "max": 32.82
+    },
+    "after_mean_luma": {
+      "min": 80.05,
+      "mean": 80.07,
+      "max": 80.08
+    },
+    "before_rgb_mean": {
+      "min": 23.29,
+      "mean": 27.82,
+      "max": 32.53
+    },
+    "after_rgb_mean": {
+      "min": 78.53,
+      "mean": 78.84,
+      "max": 79.51
+    },
+    "before_pct_below_32": {
+      "min": 67.44,
+      "mean": 73.69,
+      "max": 80.66
+    },
+    "after_pct_below_32": {
+      "min": 5.98,
+      "mean": 10.59,
+      "max": 19.05
+    },
+    "before_rgb_pct_below_32": {
+      "min": 67.41,
+      "mean": 73.63,
+      "max": 80.58
+    },
+    "after_rgb_pct_below_32": {
+      "min": 5.43,
+      "mean": 10.31,
+      "max": 18.96
+    },
+    "pass_flags": {
+      "all_37_present": true,
+      "mean_luma_68_95_all": true,
+      "rgb_mean_68_95_all": true,
+      "pct_below32_under_20_all": true,
+      "rgb_pct_below32_under_20_all": true,
+      "total_le_14MB": true,
+      "dimensions_preserved_all": true,
+      "filenames_preserved": true,
+      "all_outputs_lossy_vp8": true
+    },
+    "all_targets_pass": true
+  },
+  "files": [
+    {
+      "filename": "camp-arguing-weapons-cat.webp",
+      "mood": "arguing-weapons",
+      "party_combo": "cat",
+      "dimensions": [
+        870,
+        1152
+      ],
+      "output_dimensions": [
+        870,
+        1152
+      ],
+      "dimensions_preserved": true,
+      "before_bytes": 1104952,
+      "after_bytes": 347730,
+      "size_reduction_pct": 68.53,
+      "before_mean_luma": 23.39,
+      "after_mean_luma": 80.05,
+      "before_rgb_mean": 23.29,
+      "after_rgb_mean": 78.61,
+      "before_pct_below_32": 80.66,
+      "after_pct_below_32": 9.72,
+      "before_rgb_pct_below_32": 80.58,
+      "after_rgb_pct_below_32": 9.52,
+      "preserved_flat_border_bars_px": {
+        "left": 0,
+        "right": 30
+      },
+      "after_content_only_mean_luma": 82.3,
+      "after_content_only_pct_below_32": 6.49,
+      "before_pct_channel_ge254": 0.294,
+      "after_pct_channel_ge254": 3.663,
+      "adaptive_shadow_gain": 14.243,
+      "detected_fire_center_norm": [
+        0.482,
+        0.826
+      ],
+      "output_webp_chunks": [
+        "VP8 "
+      ],
+      "before_sha256": "5f94fc075639cb82ec824a0c13f35fc09ae3aa1758595b24351cf89bb02d2173",
+      "after_sha256": "c94f3c49c54cd05666ff032ce4d07ed740461950986ac99b9a8feea19eaca69f"
+    },
+    {
+      "filename": "camp-arguing-weapons-dwarf-cat.webp",
+      "mood": "arguing-weapons",
+      "party_combo": "dwarf-cat",
+      "dimensions": [
+        870,
+        1152
+      ],
+      "output_dimensions": [
+        870,
+        1152
+      ],
+      "dimensions_preserved": true,
+      "before_bytes": 1139260,
+      "after_bytes": 364410,
+      "size_reduction_pct": 68.01,
+      "before_mean_luma": 24.72,
+      "after_mean_luma": 80.05,
+      "before_rgb_mean": 24.64,
+      "after_rgb_mean": 78.75,
+      "before_pct_below_32": 78.33,
+      "after_pct_below_32": 10.34,
+      "before_rgb_pct_below_32": 78.26,
+      "after_rgb_pct_below_32": 9.91,
+      "preserved_flat_border_bars_px": {
+        "left": 0,
+        "right": 30
+      },
+      "after_content_only_mean_luma": 82.3,
+      "after_content_only_pct_below_32": 7.14,
+      "before_pct_channel_ge254": 0.297,
+      "after_pct_channel_ge254": 3.558,
+      "adaptive_shadow_gain": 13.255,
+      "detected_fire_center_norm": [
+        0.482,
+        0.826
+      ],
+      "output_webp_chunks": [
+        "VP8 "
+      ],
+      "before_sha256": "15a292a22d68c526f08d31054c168fe8525f56bb536d3d878fb8e187caa536d4",
+      "after_sha256": "d8f35d326ccab45fa92577a28df238de0dcf9a4da9a37b8bd291bec3454b3fc4"
+    },
+    {
+      "filename": "camp-arguing-weapons-dwarf-elf-cat.webp",
+      "mood": "arguing-weapons",
+      "party_combo": "dwarf-elf-cat",
+      "dimensions": [
+        870,
+        1152
+      ],
+      "output_dimensions": [
+        870,
+        1152
+      ],
+      "dimensions_preserved": true,
+      "before_bytes": 1151792,
+      "after_bytes": 360460,
+      "size_reduction_pct": 68.7,
+      "before_mean_luma": 26.97,
+      "after_mean_luma": 80.06,
+      "before_rgb_mean": 26.82,
+      "after_rgb_mean": 78.66,
+      "before_pct_below_32": 75.12,
+      "after_pct_below_32": 11.04,
+      "before_rgb_pct_below_32": 75.18,
+      "after_rgb_pct_below_32": 10.47,
+      "preserved_flat_border_bars_px": {
+        "left": 0,
+        "right": 30
+      },
+      "after_content_only_mean_luma": 82.31,
+      "after_content_only_pct_below_32": 7.86,
+      "before_pct_channel_ge254": 0.302,
+      "after_pct_channel_ge254": 3.402,
+      "adaptive_shadow_gain": 11.901,
+      "detected_fire_center_norm": [
+        0.484,
+        0.823
+      ],
+      "output_webp_chunks": [
+        "VP8 "
+      ],
+      "before_sha256": "5a4492ad3c729917bac642058510a89cc51d820434043cc324581bab1cd3569e",
+      "after_sha256": "ff2ec8f8af48b5e5d78c9f523f4e13cb1b8f6e8233b8b73233260e9204a3e858"
+    },
+    {
+      "filename": "camp-arguing-weapons-elf-cat.webp",
+      "mood": "arguing-weapons",
+      "party_combo": "elf-cat",
+      "dimensions": [
+        870,
+        1152
+      ],
+      "output_dimensions": [
+        870,
+        1152
+      ],
+      "dimensions_preserved": true,
+      "before_bytes": 1118124,
+      "after_bytes": 343786,
+      "size_reduction_pct": 69.25,
+      "before_mean_luma": 25.65,
+      "after_mean_luma": 80.06,
+      "before_rgb_mean": 25.47,
+      "after_rgb_mean": 78.53,
+      "before_pct_below_32": 77.46,
+      "after_pct_below_32": 10.41,
+      "before_rgb_pct_below_32": 77.5,
+      "after_rgb_pct_below_32": 10.12,
+      "preserved_flat_border_bars_px": {
+        "left": 0,
+        "right": 30
+      },
+      "after_content_only_mean_luma": 82.31,
+      "after_content_only_pct_below_32": 7.21,
+      "before_pct_channel_ge254": 0.299,
+      "after_pct_channel_ge254": 3.733,
+      "adaptive_shadow_gain": 12.786,
+      "detected_fire_center_norm": [
+        0.484,
+        0.824
+      ],
+      "output_webp_chunks": [
+        "VP8 "
+      ],
+      "before_sha256": "ada75e3560911456370d694e8b04a8a95275873aba53a4cec2ee9b7ab2e2a695",
+      "after_sha256": "3de816fe84dba83f9ccb1652fa900d0e960b9d3cbed5fa2d72858465e612ebf4"
+    },
+    {
+      "filename": "camp-arguing-weapons-human-cat.webp",
+      "mood": "arguing-weapons",
+      "party_combo": "human-cat",
+      "dimensions": [
+        870,
+        1152
+      ],
+      "output_dimensions": [
+        870,
+        1152
+      ],
+      "dimensions_preserved": true,
+      "before_bytes": 1125938,
+      "after_bytes": 353340,
+      "size_reduction_pct": 68.62,
+      "before_mean_luma": 24.37,
+      "after_mean_luma": 80.05,
+      "before_rgb_mean": 24.33,
+      "after_rgb_mean": 78.85,
+      "before_pct_below_32": 79.28,
+      "after_pct_below_32": 10.16,
+      "before_rgb_pct_below_32": 79.16,
+      "after_rgb_pct_below_32": 9.78,
+      "preserved_flat_border_bars_px": {
+        "left": 0,
+        "right": 30
+      },
+      "after_content_only_mean_luma": 82.3,
+      "after_content_only_pct_below_32": 6.95,
+      "before_pct_channel_ge254": 0.298,
+      "after_pct_channel_ge254": 3.629,
+      "adaptive_shadow_gain": 13.586,
+      "detected_fire_center_norm": [
+        0.483,
+        0.826
+      ],
+      "output_webp_chunks": [
+        "VP8 "
+      ],
+      "before_sha256": "a7cc8057fc8fe4f6fdc66a7fa2856069afcb7c8a4fc6040bc45b28a46cc1106e",
+      "after_sha256": "ac16ca645fad915bc13b70d0b6418e4eedeff0448e4484f1f74d4cc1cfa88ac1"
+    },
+    {
+      "filename": "camp-arguing-weapons-human-elf-cat.webp",
+      "mood": "arguing-weapons",
+      "party_combo": "human-elf-cat",
+      "dimensions": [
+        870,
+        1152
+      ],
+      "output_dimensions": [
+        870,
+        1152
+      ],
+      "dimensions_preserved": true,
+      "before_bytes": 1134920,
+      "after_bytes": 347986,
+      "size_reduction_pct": 69.34,
+      "before_mean_luma": 26.63,
+      "after_mean_luma": 80.06,
+      "before_rgb_mean": 26.5,
+      "after_rgb_mean": 78.76,
+      "before_pct_below_32": 76.07,
+      "after_pct_below_32": 10.9,
+      "before_rgb_pct_below_32": 76.08,
+      "after_rgb_pct_below_32": 10.37,
+      "preserved_flat_border_bars_px": {
+        "left": 0,
+        "right": 30
+      },
+      "after_content_only_mean_luma": 82.31,
+      "after_content_only_pct_below_32": 7.71,
+      "before_pct_channel_ge254": 0.303,
+      "after_pct_channel_ge254": 3.537,
+      "adaptive_shadow_gain": 12.196,
+      "detected_fire_center_norm": [
+        0.485,
+        0.822
+      ],
+      "output_webp_chunks": [
+        "VP8 "
+      ],
+      "before_sha256": "011b45a61e4b09fdc57bc1f0a043a0acda26372343109baaa4f971106e14c33c",
+      "after_sha256": "d48134b2efbd70cd14021a6916b365d142bc098b845b24732c56c6f67a50471e"
+    },
+    {
+      "filename": "camp-arguing-weapons.webp",
+      "mood": "arguing-weapons",
+      "party_combo": "full-party",
+      "dimensions": [
+        870,
+        1152
+      ],
+      "output_dimensions": [
+        870,
+        1152
+      ],
+      "dimensions_preserved": true,
+      "before_bytes": 1166256,
+      "after_bytes": 364214,
+      "size_reduction_pct": 68.77,
+      "before_mean_luma": 27.95,
+      "after_mean_luma": 80.07,
+      "before_rgb_mean": 27.85,
+      "after_rgb_mean": 78.9,
+      "before_pct_below_32": 73.74,
+      "after_pct_below_32": 11.54,
+      "before_rgb_pct_below_32": 73.76,
+      "after_rgb_pct_below_32": 10.75,
+      "preserved_flat_border_bars_px": {
+        "left": 0,
+        "right": 30
+      },
+      "after_content_only_mean_luma": 82.32,
+      "after_content_only_pct_below_32": 8.38,
+      "before_pct_channel_ge254": 0.305,
+      "after_pct_channel_ge254": 3.211,
+      "adaptive_shadow_gain": 11.358,
+      "detected_fire_center_norm": [
+        0.485,
+        0.822
+      ],
+      "output_webp_chunks": [
+        "VP8 "
+      ],
+      "before_sha256": "b15a469034d420b08430b93534cb2c5bf28f6223f5c1eac453ad274aa4cb5f54",
+      "after_sha256": "faac2a7b786df9715dd9dee60c6958fcbf7e847c05a3594cca15f0c5df5e1467"
+    },
+    {
+      "filename": "camp-celebrating-cat.webp",
+      "mood": "celebrating",
+      "party_combo": "cat",
+      "dimensions": [
+        840,
+        1259
+      ],
+      "output_dimensions": [
+        840,
+        1259
+      ],
+      "dimensions_preserved": true,
+      "before_bytes": 1250714,
+      "after_bytes": 381802,
+      "size_reduction_pct": 69.47,
+      "before_mean_luma": 26.84,
+      "after_mean_luma": 80.06,
+      "before_rgb_mean": 26.68,
+      "after_rgb_mean": 78.85,
+      "before_pct_below_32": 75.19,
+      "after_pct_below_32": 6.0,
+      "before_rgb_pct_below_32": 75.14,
+      "after_rgb_pct_below_32": 5.43,
+      "preserved_flat_border_bars_px": {
+        "left": 0,
+        "right": 0
+      },
+      "after_content_only_mean_luma": 80.06,
+      "after_content_only_pct_below_32": 6.0,
+      "before_pct_channel_ge254": 0.309,
+      "after_pct_channel_ge254": 3.015,
+      "adaptive_shadow_gain": 11.046,
+      "detected_fire_center_norm": [
+        0.506,
+        0.75
+      ],
+      "output_webp_chunks": [
+        "VP8 "
+      ],
+      "before_sha256": "79339bc0974e77d3bf94635837f55e5d6dc6e24660a11dc0cb3ccbc81dff1100",
+      "after_sha256": "e57b8f8aa87534b7e04478168eb1ef24c723a5d58bf685818a3547508b3d9736"
+    },
+    {
+      "filename": "camp-celebrating-dwarf-cat.webp",
+      "mood": "celebrating",
+      "party_combo": "dwarf-cat",
+      "dimensions": [
+        840,
+        1259
+      ],
+      "output_dimensions": [
+        840,
+        1259
+      ],
+      "dimensions_preserved": true,
+      "before_bytes": 1268040,
+      "after_bytes": 392004,
+      "size_reduction_pct": 69.09,
+      "before_mean_luma": 28.44,
+      "after_mean_luma": 80.06,
+      "before_rgb_mean": 28.27,
+      "after_rgb_mean": 78.85,
+      "before_pct_below_32": 72.9,
+      "after_pct_below_32": 6.94,
+      "before_rgb_pct_below_32": 72.85,
+      "after_rgb_pct_below_32": 6.34,
+      "preserved_flat_border_bars_px": {
+        "left": 1,
+        "right": 0
+      },
+      "after_content_only_mean_luma": 80.14,
+      "after_content_only_pct_below_32": 6.83,
+      "before_pct_channel_ge254": 0.326,
+      "after_pct_channel_ge254": 2.869,
+      "adaptive_shadow_gain": 10.368,
+      "detected_fire_center_norm": [
+        0.5,
+        0.744
+      ],
+      "output_webp_chunks": [
+        "VP8 "
+      ],
+      "before_sha256": "99539a2e390d83f50a5ce8420da999f71515530ae8fdd5ed1173cef1012c698d",
+      "after_sha256": "456b555fd56d1c08989de7cbf1e94dd3516de8731406f6d6d59ba0db4131b3d9"
+    },
+    {
+      "filename": "camp-celebrating-dwarf-elf-cat.webp",
+      "mood": "celebrating",
+      "party_combo": "dwarf-elf-cat",
+      "dimensions": [
+        840,
+        1259
+      ],
+      "output_dimensions": [
+        840,
+        1259
+      ],
+      "dimensions_preserved": true,
+      "before_bytes": 1277744,
+      "after_bytes": 386550,
+      "size_reduction_pct": 69.75,
+      "before_mean_luma": 31.16,
+      "after_mean_luma": 80.07,
+      "before_rgb_mean": 30.86,
+      "after_rgb_mean": 78.63,
+      "before_pct_below_32": 69.63,
+      "after_pct_below_32": 7.88,
+      "before_rgb_pct_below_32": 69.77,
+      "after_rgb_pct_below_32": 7.2,
+      "preserved_flat_border_bars_px": {
+        "left": 1,
+        "right": 0
+      },
+      "after_content_only_mean_luma": 80.15,
+      "after_content_only_pct_below_32": 7.77,
+      "before_pct_channel_ge254": 0.367,
+      "after_pct_channel_ge254": 2.214,
+      "adaptive_shadow_gain": 9.316,
+      "detected_fire_center_norm": [
+        0.502,
+        0.741
+      ],
+      "output_webp_chunks": [
+        "VP8 "
+      ],
+      "before_sha256": "8da1762293c5fe484866644bc49e6f10fd1484a4d4e1f24f679de183e96c12e0",
+      "after_sha256": "f45d042d8a6cd0ca8b8ecc43c2f43fc00527cd7ac1bd10bd32c27261b3c701f4"
+    },
+    {
+      "filename": "camp-celebrating-dwarf.webp",
+      "mood": "celebrating",
+      "party_combo": "dwarf",
+      "dimensions": [
+        840,
+        1259
+      ],
+      "output_dimensions": [
+        840,
+        1259
+      ],
+      "dimensions_preserved": true,
+      "before_bytes": 1255848,
+      "after_bytes": 393208,
+      "size_reduction_pct": 68.69,
+      "before_mean_luma": 26.76,
+      "after_mean_luma": 80.06,
+      "before_rgb_mean": 26.61,
+      "after_rgb_mean": 78.88,
+      "before_pct_below_32": 74.88,
+      "after_pct_below_32": 6.35,
+      "before_rgb_pct_below_32": 74.83,
+      "after_rgb_pct_below_32": 5.79,
+      "preserved_flat_border_bars_px": {
+        "left": 1,
+        "right": 0
+      },
+      "after_content_only_mean_luma": 80.14,
+      "after_content_only_pct_below_32": 6.24,
+      "before_pct_channel_ge254": 0.308,
+      "after_pct_channel_ge254": 2.812,
+      "adaptive_shadow_gain": 11.123,
+      "detected_fire_center_norm": [
+        0.494,
+        0.748
+      ],
+      "output_webp_chunks": [
+        "VP8 "
+      ],
+      "before_sha256": "8f90ec446fe501836bbe10963cccd02bb07b81537deeeffbab099820193d3d8a",
+      "after_sha256": "c3c3c9f140dc340848e7f814243377abda850080267a324025b2ac425362c858"
+    },
+    {
+      "filename": "camp-celebrating-elf-cat.webp",
+      "mood": "celebrating",
+      "party_combo": "elf-cat",
+      "dimensions": [
+        840,
+        1259
+      ],
+      "output_dimensions": [
+        840,
+        1259
+      ],
+      "dimensions_preserved": true,
+      "before_bytes": 1260104,
+      "after_bytes": 375272,
+      "size_reduction_pct": 70.22,
+      "before_mean_luma": 29.56,
+      "after_mean_luma": 80.07,
+      "before_rgb_mean": 29.27,
+      "after_rgb_mean": 78.62,
+      "before_pct_below_32": 71.93,
+      "after_pct_below_32": 6.84,
+      "before_rgb_pct_below_32": 72.06,
+      "after_rgb_pct_below_32": 6.25,
+      "preserved_flat_border_bars_px": {
+        "left": 0,
+        "right": 0
+      },
+      "after_content_only_mean_luma": 80.07,
+      "after_content_only_pct_below_32": 6.84,
+      "before_pct_channel_ge254": 0.349,
+      "after_pct_channel_ge254": 2.455,
+      "adaptive_shadow_gain": 9.937,
+      "detected_fire_center_norm": [
+        0.508,
+        0.747
+      ],
+      "output_webp_chunks": [
+        "VP8 "
+      ],
+      "before_sha256": "655d7cf181ddb70caec59f2810732872f39429085f0f00d69dcce632337107f1",
+      "after_sha256": "5f5cc68fb2bf696b9bc018a96711184d2cb53258d93a449c881eb213f0114c32"
+    },
+    {
+      "filename": "camp-celebrating-elf.webp",
+      "mood": "celebrating",
+      "party_combo": "elf",
+      "dimensions": [
+        840,
+        1259
+      ],
+      "output_dimensions": [
+        840,
+        1259
+      ],
+      "dimensions_preserved": true,
+      "before_bytes": 1250700,
+      "after_bytes": 376312,
+      "size_reduction_pct": 69.91,
+      "before_mean_luma": 27.88,
+      "after_mean_luma": 80.06,
+      "before_rgb_mean": 27.6,
+      "after_rgb_mean": 78.63,
+      "before_pct_below_32": 73.91,
+      "after_pct_below_32": 6.19,
+      "before_rgb_pct_below_32": 74.05,
+      "after_rgb_pct_below_32": 5.64,
+      "preserved_flat_border_bars_px": {
+        "left": 0,
+        "right": 0
+      },
+      "after_content_only_mean_luma": 80.06,
+      "after_content_only_pct_below_32": 6.19,
+      "before_pct_channel_ge254": 0.331,
+      "after_pct_channel_ge254": 2.471,
+      "adaptive_shadow_gain": 10.665,
+      "detected_fire_center_norm": [
+        0.504,
+        0.751
+      ],
+      "output_webp_chunks": [
+        "VP8 "
+      ],
+      "before_sha256": "e71b77082cbd46092ca86baac2be5914867738c66dedccc82105253c3c99e372",
+      "after_sha256": "f72434d0cf442d266d266074d677b01981c4285e0b7d6942481352a2531c122d"
+    },
+    {
+      "filename": "camp-celebrating-human-cat.webp",
+      "mood": "celebrating",
+      "party_combo": "human-cat",
+      "dimensions": [
+        840,
+        1259
+      ],
+      "output_dimensions": [
+        840,
+        1259
+      ],
+      "dimensions_preserved": true,
+      "before_bytes": 1266116,
+      "after_bytes": 392624,
+      "size_reduction_pct": 68.99,
+      "before_mean_luma": 27.85,
+      "after_mean_luma": 80.07,
+      "before_rgb_mean": 27.72,
+      "after_rgb_mean": 78.97,
+      "before_pct_below_32": 73.82,
+      "after_pct_below_32": 6.69,
+      "before_rgb_pct_below_32": 73.74,
+      "after_rgb_pct_below_32": 6.04,
+      "preserved_flat_border_bars_px": {
+        "left": 0,
+        "right": 0
+      },
+      "after_content_only_mean_luma": 80.07,
+      "after_content_only_pct_below_32": 6.69,
+      "before_pct_channel_ge254": 0.336,
+      "after_pct_channel_ge254": 2.84,
+      "adaptive_shadow_gain": 10.682,
+      "detected_fire_center_norm": [
+        0.505,
+        0.749
+      ],
+      "output_webp_chunks": [
+        "VP8 "
+      ],
+      "before_sha256": "e548137e9c25c4e785986d7f7578298c314568b8fc2deb787a9cca3dd7d01e7b",
+      "after_sha256": "e0926bf0db835f093acfac706306b7a6f9cf6b7aec1f9bcba28889414191de3e"
+    },
+    {
+      "filename": "camp-celebrating-human-elf-cat.webp",
+      "mood": "celebrating",
+      "party_combo": "human-elf-cat",
+      "dimensions": [
+        840,
+        1259
+      ],
+      "output_dimensions": [
+        840,
+        1259
+      ],
+      "dimensions_preserved": true,
+      "before_bytes": 1272726,
+      "after_bytes": 385468,
+      "size_reduction_pct": 69.71,
+      "before_mean_luma": 30.57,
+      "after_mean_luma": 80.08,
+      "before_rgb_mean": 30.3,
+      "after_rgb_mean": 78.73,
+      "before_pct_below_32": 70.56,
+      "after_pct_below_32": 7.62,
+      "before_rgb_pct_below_32": 70.66,
+      "after_rgb_pct_below_32": 6.95,
+      "preserved_flat_border_bars_px": {
+        "left": 0,
+        "right": 0
+      },
+      "after_content_only_mean_luma": 80.08,
+      "after_content_only_pct_below_32": 7.62,
+      "before_pct_channel_ge254": 0.376,
+      "after_pct_channel_ge254": 2.256,
+      "adaptive_shadow_gain": 9.601,
+      "detected_fire_center_norm": [
+        0.508,
+        0.747
+      ],
+      "output_webp_chunks": [
+        "VP8 "
+      ],
+      "before_sha256": "58272047f6f7d718ffbf21f4aef1a28786bdb05eee3209343447e1fc8d78faab",
+      "after_sha256": "7ec4f73abe642947f76fb659c1c071a2e8cca0f1421ba2e3b6b9c33cc2f8247c"
+    },
+    {
+      "filename": "camp-celebrating-human.webp",
+      "mood": "celebrating",
+      "party_combo": "human",
+      "dimensions": [
+        840,
+        1259
+      ],
+      "output_dimensions": [
+        840,
+        1259
+      ],
+      "dimensions_preserved": true,
+      "before_bytes": 1253312,
+      "after_bytes": 392986,
+      "size_reduction_pct": 68.64,
+      "before_mean_luma": 26.17,
+      "after_mean_luma": 80.06,
+      "before_rgb_mean": 26.05,
+      "after_rgb_mean": 78.99,
+      "before_pct_below_32": 75.8,
+      "after_pct_below_32": 6.11,
+      "before_rgb_pct_below_32": 75.72,
+      "after_rgb_pct_below_32": 5.47,
+      "preserved_flat_border_bars_px": {
+        "left": 0,
+        "right": 0
+      },
+      "after_content_only_mean_luma": 80.06,
+      "after_content_only_pct_below_32": 6.11,
+      "before_pct_channel_ge254": 0.317,
+      "after_pct_channel_ge254": 2.716,
+      "adaptive_shadow_gain": 11.451,
+      "detected_fire_center_norm": [
+        0.5,
+        0.754
+      ],
+      "output_webp_chunks": [
+        "VP8 "
+      ],
+      "before_sha256": "f1ad6f58d579563edcabbaa8641f44902dc489635328f9f871d58e96ae16889e",
+      "after_sha256": "72dd710385c525430aa7b987c6220993328ad5a2a9a1c894c155e6dfb0c8fe48"
+    },
+    {
+      "filename": "camp-celebrating.webp",
+      "mood": "celebrating",
+      "party_combo": "full-party",
+      "dimensions": [
+        840,
+        1259
+      ],
+      "output_dimensions": [
+        840,
+        1259
+      ],
+      "dimensions_preserved": true,
+      "before_bytes": 1287548,
+      "after_bytes": 388598,
+      "size_reduction_pct": 69.82,
+      "before_mean_luma": 32.17,
+      "after_mean_luma": 80.07,
+      "before_rgb_mean": 31.89,
+      "after_rgb_mean": 78.74,
+      "before_pct_below_32": 68.27,
+      "after_pct_below_32": 8.68,
+      "before_rgb_pct_below_32": 68.37,
+      "after_rgb_pct_below_32": 7.97,
+      "preserved_flat_border_bars_px": {
+        "left": 1,
+        "right": 0
+      },
+      "after_content_only_mean_luma": 80.15,
+      "after_content_only_pct_below_32": 8.57,
+      "before_pct_channel_ge254": 0.394,
+      "after_pct_channel_ge254": 2.001,
+      "adaptive_shadow_gain": 8.994,
+      "detected_fire_center_norm": [
+        0.502,
+        0.74
+      ],
+      "output_webp_chunks": [
+        "VP8 "
+      ],
+      "before_sha256": "7bc0a9f7c376d1bef3191889abea4b2ccfb3020984dd25c7736fe82474a8b292",
+      "after_sha256": "db09df835bcf11e5e04d015b76997ebe9ff6e18cf61480b1c31a8a274ddcf957"
+    },
+    {
+      "filename": "camp-eating-cat.webp",
+      "mood": "eating",
+      "party_combo": "cat",
+      "dimensions": [
+        1005,
+        1256
+      ],
+      "output_dimensions": [
+        1005,
+        1256
+      ],
+      "dimensions_preserved": true,
+      "before_bytes": 1211102,
+      "after_bytes": 359700,
+      "size_reduction_pct": 70.3,
+      "before_mean_luma": 28.64,
+      "after_mean_luma": 80.06,
+      "before_rgb_mean": 28.41,
+      "after_rgb_mean": 78.81,
+      "before_pct_below_32": 72.3,
+      "after_pct_below_32": 17.89,
+      "before_rgb_pct_below_32": 72.2,
+      "after_rgb_pct_below_32": 17.89,
+      "preserved_flat_border_bars_px": {
+        "left": 87,
+        "right": 78
+      },
+      "after_content_only_mean_luma": 92.44,
+      "after_content_only_pct_below_32": 1.76,
+      "before_pct_channel_ge254": 0.306,
+      "after_pct_channel_ge254": 2.454,
+      "adaptive_shadow_gain": 11.596,
+      "detected_fire_center_norm": [
+        0.508,
+        0.75
+      ],
+      "output_webp_chunks": [
+        "VP8 "
+      ],
+      "before_sha256": "5682b40dabc00be1684bbdd7abd4faff7c671a7544613b8babb263ba87f13516",
+      "after_sha256": "414a19d8075c1ab4ee91b1fb2ea2ff0eb8c06f8569060baae3d48df4395d24d1"
+    },
+    {
+      "filename": "camp-eating-dwarf-cat.webp",
+      "mood": "eating",
+      "party_combo": "dwarf-cat",
+      "dimensions": [
+        1005,
+        1256
+      ],
+      "output_dimensions": [
+        1005,
+        1256
+      ],
+      "dimensions_preserved": true,
+      "before_bytes": 1247102,
+      "after_bytes": 373916,
+      "size_reduction_pct": 70.02,
+      "before_mean_luma": 29.7,
+      "after_mean_luma": 80.07,
+      "before_rgb_mean": 29.47,
+      "after_rgb_mean": 78.84,
+      "before_pct_below_32": 70.82,
+      "after_pct_below_32": 18.4,
+      "before_rgb_pct_below_32": 70.72,
+      "after_rgb_pct_below_32": 18.4,
+      "preserved_flat_border_bars_px": {
+        "left": 87,
+        "right": 78
+      },
+      "after_content_only_mean_luma": 92.45,
+      "after_content_only_pct_below_32": 2.37,
+      "before_pct_channel_ge254": 0.316,
+      "after_pct_channel_ge254": 2.471,
+      "adaptive_shadow_gain": 11.127,
+      "detected_fire_center_norm": [
+        0.505,
+        0.747
+      ],
+      "output_webp_chunks": [
+        "VP8 "
+      ],
+      "before_sha256": "c5deb44d21ad99749ca1a291a8520ed9c8d9f63ee42570c6c0db4349f122e872",
+      "after_sha256": "705d0d380e634c2203c51cd0956bae180c24f98700f27322acc3829ff8891caf"
+    },
+    {
+      "filename": "camp-eating-dwarf-elf-cat.webp",
+      "mood": "eating",
+      "party_combo": "dwarf-elf-cat",
+      "dimensions": [
+        1005,
+        1256
+      ],
+      "output_dimensions": [
+        1005,
+        1256
+      ],
+      "dimensions_preserved": true,
+      "before_bytes": 1262350,
+      "after_bytes": 373544,
+      "size_reduction_pct": 70.41,
+      "before_mean_luma": 31.7,
+      "after_mean_luma": 80.07,
+      "before_rgb_mean": 31.37,
+      "after_rgb_mean": 78.65,
+      "before_pct_below_32": 68.73,
+      "after_pct_below_32": 18.64,
+      "before_rgb_pct_below_32": 68.78,
+      "after_rgb_pct_below_32": 18.64,
+      "preserved_flat_border_bars_px": {
+        "left": 87,
+        "right": 78
+      },
+      "after_content_only_mean_luma": 92.46,
+      "after_content_only_pct_below_32": 2.66,
+      "before_pct_channel_ge254": 0.322,
+      "after_pct_channel_ge254": 2.131,
+      "adaptive_shadow_gain": 10.297,
+      "detected_fire_center_norm": [
+        0.511,
+        0.741
+      ],
+      "output_webp_chunks": [
+        "VP8 "
+      ],
+      "before_sha256": "06ab4c84b86d063187aaccb837ffb7c6d37acca34ee76700152af8f938a01e87",
+      "after_sha256": "265b32b02eb1a824a3eac279ed63226eb4931bf0e1481f55f324c73ecc2fe3c7"
+    },
+    {
+      "filename": "camp-eating-dwarf.webp",
+      "mood": "eating",
+      "party_combo": "dwarf",
+      "dimensions": [
+        1005,
+        1256
+      ],
+      "output_dimensions": [
+        1005,
+        1256
+      ],
+      "dimensions_preserved": true,
+      "before_bytes": 1225748,
+      "after_bytes": 363834,
+      "size_reduction_pct": 70.32,
+      "before_mean_luma": 29.34,
+      "after_mean_luma": 80.07,
+      "before_rgb_mean": 29.1,
+      "after_rgb_mean": 78.8,
+      "before_pct_below_32": 70.73,
+      "after_pct_below_32": 18.22,
+      "before_rgb_pct_below_32": 70.66,
+      "after_rgb_pct_below_32": 18.21,
+      "preserved_flat_border_bars_px": {
+        "left": 87,
+        "right": 78
+      },
+      "after_content_only_mean_luma": 92.45,
+      "after_content_only_pct_below_32": 2.16,
+      "before_pct_channel_ge254": 0.315,
+      "after_pct_channel_ge254": 2.292,
+      "adaptive_shadow_gain": 11.173,
+      "detected_fire_center_norm": [
+        0.502,
+        0.749
+      ],
+      "output_webp_chunks": [
+        "VP8 "
+      ],
+      "before_sha256": "c03da1042d06038096973a81c985ca6912c39f7a425f25fbd6bb2706dec08cb6",
+      "after_sha256": "3c8a36190ff7819b4c6b8eff4b0d5db22e086c4e49568664afe508fb7dd5ab24"
+    },
+    {
+      "filename": "camp-eating-elf-cat.webp",
+      "mood": "eating",
+      "party_combo": "elf-cat",
+      "dimensions": [
+        1005,
+        1256
+      ],
+      "output_dimensions": [
+        1005,
+        1256
+      ],
+      "dimensions_preserved": true,
+      "before_bytes": 1226584,
+      "after_bytes": 357682,
+      "size_reduction_pct": 70.84,
+      "before_mean_luma": 30.64,
+      "after_mean_luma": 80.07,
+      "before_rgb_mean": 30.31,
+      "after_rgb_mean": 78.62,
+      "before_pct_below_32": 70.21,
+      "after_pct_below_32": 18.09,
+      "before_rgb_pct_below_32": 70.25,
+      "after_rgb_pct_below_32": 18.09,
+      "preserved_flat_border_bars_px": {
+        "left": 87,
+        "right": 78
+      },
+      "after_content_only_mean_luma": 92.45,
+      "after_content_only_pct_below_32": 1.99,
+      "before_pct_channel_ge254": 0.312,
+      "after_pct_channel_ge254": 2.212,
+      "adaptive_shadow_gain": 10.742,
+      "detected_fire_center_norm": [
+        0.514,
+        0.744
+      ],
+      "output_webp_chunks": [
+        "VP8 "
+      ],
+      "before_sha256": "43372d8f9803ae37d767f5329aa3734c49dfdc9a45a6aa6c0c46bc3bf1602bea",
+      "after_sha256": "b9dae9be0a02e2f21c0bc023aa8a919c44b923dacbf1e0e2b4445eac6e120247"
+    },
+    {
+      "filename": "camp-eating-elf.webp",
+      "mood": "eating",
+      "party_combo": "elf",
+      "dimensions": [
+        1005,
+        1256
+      ],
+      "output_dimensions": [
+        1005,
+        1256
+      ],
+      "dimensions_preserved": true,
+      "before_bytes": 1207384,
+      "after_bytes": 348462,
+      "size_reduction_pct": 71.14,
+      "before_mean_luma": 30.29,
+      "after_mean_luma": 80.07,
+      "before_rgb_mean": 29.93,
+      "after_rgb_mean": 78.58,
+      "before_pct_below_32": 70.12,
+      "after_pct_below_32": 17.9,
+      "before_rgb_pct_below_32": 70.19,
+      "after_rgb_pct_below_32": 17.91,
+      "preserved_flat_border_bars_px": {
+        "left": 87,
+        "right": 78
+      },
+      "after_content_only_mean_luma": 92.45,
+      "after_content_only_pct_below_32": 1.77,
+      "before_pct_channel_ge254": 0.31,
+      "after_pct_channel_ge254": 2.067,
+      "adaptive_shadow_gain": 10.792,
+      "detected_fire_center_norm": [
+        0.512,
+        0.747
+      ],
+      "output_webp_chunks": [
+        "VP8 "
+      ],
+      "before_sha256": "8a97ee2cee838138bd5d0ea3d3772025c3fe9763a7ecbb7bb1538c8a6621fbdd",
+      "after_sha256": "8386f0763f9585ef60caf0f98d6495470e1fdc71303fcc1ac9df673d2143bf4a"
+    },
+    {
+      "filename": "camp-eating-human-cat.webp",
+      "mood": "eating",
+      "party_combo": "human-cat",
+      "dimensions": [
+        1005,
+        1256
+      ],
+      "output_dimensions": [
+        1005,
+        1256
+      ],
+      "dimensions_preserved": true,
+      "before_bytes": 1235550,
+      "after_bytes": 366960,
+      "size_reduction_pct": 70.3,
+      "before_mean_luma": 29.75,
+      "after_mean_luma": 80.07,
+      "before_rgb_mean": 29.56,
+      "after_rgb_mean": 78.97,
+      "before_pct_below_32": 71.01,
+      "after_pct_below_32": 18.2,
+      "before_rgb_pct_below_32": 70.83,
+      "after_rgb_pct_below_32": 18.15,
+      "preserved_flat_border_bars_px": {
+        "left": 87,
+        "right": 78
+      },
+      "after_content_only_mean_luma": 92.45,
+      "after_content_only_pct_below_32": 2.14,
+      "before_pct_channel_ge254": 0.324,
+      "after_pct_channel_ge254": 2.407,
+      "adaptive_shadow_gain": 11.142,
+      "detected_fire_center_norm": [
+        0.507,
+        0.748
+      ],
+      "output_webp_chunks": [
+        "VP8 "
+      ],
+      "before_sha256": "7cbccd3af461b1e402b9b1088b7397760af35049dc9213992260a4f78d25e32a",
+      "after_sha256": "bc62be0adba537d5517a4caf72adda170bbd8c5359b4cd1f5e26b8af7d9ff945"
+    },
+    {
+      "filename": "camp-eating-human-elf-cat.webp",
+      "mood": "eating",
+      "party_combo": "human-elf-cat",
+      "dimensions": [
+        1005,
+        1256
+      ],
+      "output_dimensions": [
+        1005,
+        1256
+      ],
+      "dimensions_preserved": true,
+      "before_bytes": 1249508,
+      "after_bytes": 367786,
+      "size_reduction_pct": 70.57,
+      "before_mean_luma": 31.76,
+      "after_mean_luma": 80.07,
+      "before_rgb_mean": 31.47,
+      "after_rgb_mean": 78.77,
+      "before_pct_below_32": 68.92,
+      "after_pct_below_32": 18.44,
+      "before_rgb_pct_below_32": 68.88,
+      "after_rgb_pct_below_32": 18.38,
+      "preserved_flat_border_bars_px": {
+        "left": 87,
+        "right": 78
+      },
+      "after_content_only_mean_luma": 92.46,
+      "after_content_only_pct_below_32": 2.42,
+      "before_pct_channel_ge254": 0.33,
+      "after_pct_channel_ge254": 2.108,
+      "adaptive_shadow_gain": 10.308,
+      "detected_fire_center_norm": [
+        0.513,
+        0.743
+      ],
+      "output_webp_chunks": [
+        "VP8 "
+      ],
+      "before_sha256": "5c471455fdc4629221a28413c5d2bb6b8e8f416b3c33a3dea902e23b4303d35e",
+      "after_sha256": "5aed09f9dc374e6832de9ba5a0e4d56a6aa8d6415849f2effb3818c8753f7255"
+    },
+    {
+      "filename": "camp-eating-human.webp",
+      "mood": "eating",
+      "party_combo": "human",
+      "dimensions": [
+        1005,
+        1256
+      ],
+      "output_dimensions": [
+        1005,
+        1256
+      ],
+      "dimensions_preserved": true,
+      "before_bytes": 1215526,
+      "after_bytes": 357138,
+      "size_reduction_pct": 70.62,
+      "before_mean_luma": 29.4,
+      "after_mean_luma": 80.07,
+      "before_rgb_mean": 29.19,
+      "after_rgb_mean": 78.93,
+      "before_pct_below_32": 70.91,
+      "after_pct_below_32": 18.03,
+      "before_rgb_pct_below_32": 70.76,
+      "after_rgb_pct_below_32": 17.96,
+      "preserved_flat_border_bars_px": {
+        "left": 87,
+        "right": 78
+      },
+      "after_content_only_mean_luma": 92.46,
+      "after_content_only_pct_below_32": 1.93,
+      "before_pct_channel_ge254": 0.323,
+      "after_pct_channel_ge254": 2.232,
+      "adaptive_shadow_gain": 11.184,
+      "detected_fire_center_norm": [
+        0.505,
+        0.75
+      ],
+      "output_webp_chunks": [
+        "VP8 "
+      ],
+      "before_sha256": "4b040f7d0130e0e4bf1e674448c8b7b8f40df443c8bb117aa0e5f552060b407e",
+      "after_sha256": "835c37acc01697ead08ea01713b8e6cb7d700c9db6ce54b949fc172f44cb21e4"
+    },
+    {
+      "filename": "camp-eating.webp",
+      "mood": "eating",
+      "party_combo": "full-party",
+      "dimensions": [
+        1005,
+        1256
+      ],
+      "output_dimensions": [
+        1005,
+        1256
+      ],
+      "dimensions_preserved": true,
+      "before_bytes": 1282732,
+      "after_bytes": 379836,
+      "size_reduction_pct": 70.39,
+      "before_mean_luma": 32.82,
+      "after_mean_luma": 80.07,
+      "before_rgb_mean": 32.53,
+      "after_rgb_mean": 78.8,
+      "before_pct_below_32": 67.44,
+      "after_pct_below_32": 19.05,
+      "before_rgb_pct_below_32": 67.41,
+      "after_rgb_pct_below_32": 18.96,
+      "preserved_flat_border_bars_px": {
+        "left": 87,
+        "right": 78
+      },
+      "after_content_only_mean_luma": 92.46,
+      "after_content_only_pct_below_32": 3.15,
+      "before_pct_channel_ge254": 0.34,
+      "after_pct_channel_ge254": 2.053,
+      "adaptive_shadow_gain": 9.875,
+      "detected_fire_center_norm": [
+        0.51,
+        0.74
+      ],
+      "output_webp_chunks": [
+        "VP8 "
+      ],
+      "before_sha256": "ca9500f5a472d3ff03b739a061bdb94f4b4ef05ca05a86578cea60f788304419",
+      "after_sha256": "131bc0e6d44fae4fd86cd021d0ba8201ab97eb508fdc7562a7b1bbf37be65588"
+    },
+    {
+      "filename": "camp-injured-cat.webp",
+      "mood": "injured",
+      "party_combo": "cat",
+      "dimensions": [
+        841,
+        1218
+      ],
+      "output_dimensions": [
+        841,
+        1218
+      ],
+      "dimensions_preserved": true,
+      "before_bytes": 1194464,
+      "after_bytes": 377560,
+      "size_reduction_pct": 68.39,
+      "before_mean_luma": 24.48,
+      "after_mean_luma": 80.06,
+      "before_rgb_mean": 24.38,
+      "after_rgb_mean": 78.79,
+      "before_pct_below_32": 78.93,
+      "after_pct_below_32": 5.98,
+      "before_rgb_pct_below_32": 78.81,
+      "after_rgb_pct_below_32": 6.22,
+      "preserved_flat_border_bars_px": {
+        "left": 0,
+        "right": 0
+      },
+      "after_content_only_mean_luma": 80.06,
+      "after_content_only_pct_below_32": 5.98,
+      "before_pct_channel_ge254": 0.305,
+      "after_pct_channel_ge254": 2.724,
+      "adaptive_shadow_gain": 12.315,
+      "detected_fire_center_norm": [
+        0.501,
+        0.773
+      ],
+      "output_webp_chunks": [
+        "VP8 "
+      ],
+      "before_sha256": "a7bcfaf2fc7a8085f21514ea84f5fc46b8d128b9279c930a87da7e2fe45fb59c",
+      "after_sha256": "999ad15932ad2f6a658bf57078cf28356f8fd749e8dc2062508f8a4c18363ae5"
+    },
+    {
+      "filename": "camp-injured-dwarf-cat.webp",
+      "mood": "injured",
+      "party_combo": "dwarf-cat",
+      "dimensions": [
+        841,
+        1218
+      ],
+      "output_dimensions": [
+        841,
+        1218
+      ],
+      "dimensions_preserved": true,
+      "before_bytes": 1226222,
+      "after_bytes": 389308,
+      "size_reduction_pct": 68.25,
+      "before_mean_luma": 26.23,
+      "after_mean_luma": 80.07,
+      "before_rgb_mean": 26.2,
+      "after_rgb_mean": 79.12,
+      "before_pct_below_32": 75.72,
+      "after_pct_below_32": 6.17,
+      "before_rgb_pct_below_32": 75.48,
+      "after_rgb_pct_below_32": 6.12,
+      "preserved_flat_border_bars_px": {
+        "left": 0,
+        "right": 0
+      },
+      "after_content_only_mean_luma": 80.07,
+      "after_content_only_pct_below_32": 6.17,
+      "before_pct_channel_ge254": 0.311,
+      "after_pct_channel_ge254": 2.399,
+      "adaptive_shadow_gain": 11.192,
+      "detected_fire_center_norm": [
+        0.499,
+        0.773
+      ],
+      "output_webp_chunks": [
+        "VP8 "
+      ],
+      "before_sha256": "83201e343c67901d9aaef1a783b41aa2c13e7a110e5ad3425bd9b3f5d5caa07c",
+      "after_sha256": "c377bd18d44c6f92bea08a46f130fe69f343fd4735e1d59e7aa0014675135590"
+    },
+    {
+      "filename": "camp-injured-dwarf-elf-cat.webp",
+      "mood": "injured",
+      "party_combo": "dwarf-elf-cat",
+      "dimensions": [
+        841,
+        1218
+      ],
+      "output_dimensions": [
+        841,
+        1218
+      ],
+      "dimensions_preserved": true,
+      "before_bytes": 1236184,
+      "after_bytes": 382276,
+      "size_reduction_pct": 69.08,
+      "before_mean_luma": 28.63,
+      "after_mean_luma": 80.08,
+      "before_rgb_mean": 28.59,
+      "after_rgb_mean": 79.22,
+      "before_pct_below_32": 72.16,
+      "after_pct_below_32": 6.71,
+      "before_rgb_pct_below_32": 71.95,
+      "after_rgb_pct_below_32": 6.42,
+      "preserved_flat_border_bars_px": {
+        "left": 0,
+        "right": 0
+      },
+      "after_content_only_mean_luma": 80.08,
+      "after_content_only_pct_below_32": 6.71,
+      "before_pct_channel_ge254": 0.323,
+      "after_pct_channel_ge254": 1.857,
+      "adaptive_shadow_gain": 9.942,
+      "detected_fire_center_norm": [
+        0.499,
+        0.773
+      ],
+      "output_webp_chunks": [
+        "VP8 "
+      ],
+      "before_sha256": "41dfc651f5a64fa5651e1e32cb18aee2b9dc668b2c0b4d8ddeb2c4a195306be8",
+      "after_sha256": "ddfa03f4b9fe740864a5a05aa4cc700ab9bb8ac7a03e89c4447267c579552046"
+    },
+    {
+      "filename": "camp-injured-dwarf.webp",
+      "mood": "injured",
+      "party_combo": "dwarf",
+      "dimensions": [
+        841,
+        1218
+      ],
+      "output_dimensions": [
+        841,
+        1218
+      ],
+      "dimensions_preserved": true,
+      "before_bytes": 1204386,
+      "after_bytes": 384410,
+      "size_reduction_pct": 68.08,
+      "before_mean_luma": 24.94,
+      "after_mean_luma": 80.06,
+      "before_rgb_mean": 24.86,
+      "after_rgb_mean": 78.93,
+      "before_pct_below_32": 77.85,
+      "after_pct_below_32": 6.1,
+      "before_rgb_pct_below_32": 77.69,
+      "after_rgb_pct_below_32": 6.17,
+      "preserved_flat_border_bars_px": {
+        "left": 0,
+        "right": 0
+      },
+      "after_content_only_mean_luma": 80.06,
+      "after_content_only_pct_below_32": 6.1,
+      "before_pct_channel_ge254": 0.311,
+      "after_pct_channel_ge254": 2.481,
+      "adaptive_shadow_gain": 12.029,
+      "detected_fire_center_norm": [
+        0.499,
+        0.773
+      ],
+      "output_webp_chunks": [
+        "VP8 "
+      ],
+      "before_sha256": "e1b6304212d2f769611c754f33120f61c0a839ad231a6634c43569f56710d935",
+      "after_sha256": "11f48822cc5842495114b3175527d25bce624484124b427a0c0c3cd5ea8fae89"
+    },
+    {
+      "filename": "camp-injured-elf-cat.webp",
+      "mood": "injured",
+      "party_combo": "elf-cat",
+      "dimensions": [
+        841,
+        1218
+      ],
+      "output_dimensions": [
+        841,
+        1218
+      ],
+      "dimensions_preserved": true,
+      "before_bytes": 1204002,
+      "after_bytes": 371660,
+      "size_reduction_pct": 69.13,
+      "before_mean_luma": 26.88,
+      "after_mean_luma": 80.07,
+      "before_rgb_mean": 26.76,
+      "after_rgb_mean": 78.91,
+      "before_pct_below_32": 75.37,
+      "after_pct_below_32": 6.56,
+      "before_rgb_pct_below_32": 75.27,
+      "after_rgb_pct_below_32": 6.59,
+      "preserved_flat_border_bars_px": {
+        "left": 0,
+        "right": 0
+      },
+      "after_content_only_mean_luma": 80.07,
+      "after_content_only_pct_below_32": 6.56,
+      "before_pct_channel_ge254": 0.318,
+      "after_pct_channel_ge254": 2.268,
+      "adaptive_shadow_gain": 10.925,
+      "detected_fire_center_norm": [
+        0.501,
+        0.773
+      ],
+      "output_webp_chunks": [
+        "VP8 "
+      ],
+      "before_sha256": "fbdff6973414630118bdee5ba3a7aea5af399e6313f336bc4823433ee828e767",
+      "after_sha256": "9dfd1e7969d4d926626bfa6fab3deaef2426e2c6098bca3c95353cc4cf14201c"
+    },
+    {
+      "filename": "camp-injured-elf.webp",
+      "mood": "injured",
+      "party_combo": "elf",
+      "dimensions": [
+        841,
+        1218
+      ],
+      "output_dimensions": [
+        841,
+        1218
+      ],
+      "dimensions_preserved": true,
+      "before_bytes": 1185588,
+      "after_bytes": 368890,
+      "size_reduction_pct": 68.89,
+      "before_mean_luma": 25.59,
+      "after_mean_luma": 80.06,
+      "before_rgb_mean": 25.42,
+      "after_rgb_mean": 78.72,
+      "before_pct_below_32": 77.5,
+      "after_pct_below_32": 6.48,
+      "before_rgb_pct_below_32": 77.48,
+      "after_rgb_pct_below_32": 6.63,
+      "preserved_flat_border_bars_px": {
+        "left": 0,
+        "right": 0
+      },
+      "after_content_only_mean_luma": 80.06,
+      "after_content_only_pct_below_32": 6.48,
+      "before_pct_channel_ge254": 0.318,
+      "after_pct_channel_ge254": 2.493,
+      "adaptive_shadow_gain": 11.746,
+      "detected_fire_center_norm": [
+        0.501,
+        0.773
+      ],
+      "output_webp_chunks": [
+        "VP8 "
+      ],
+      "before_sha256": "103509b6dfd0b4c7136c4fad6b2e4589260d5a5d519771c94b6c74e6db805061",
+      "after_sha256": "d1c371c881d086647b30d82e021f15b98aab4feb779225a2421e0a48f5130e6e"
+    },
+    {
+      "filename": "camp-injured-human-cat.webp",
+      "mood": "injured",
+      "party_combo": "human-cat",
+      "dimensions": [
+        841,
+        1218
+      ],
+      "output_dimensions": [
+        841,
+        1218
+      ],
+      "dimensions_preserved": true,
+      "before_bytes": 1211036,
+      "after_bytes": 381658,
+      "size_reduction_pct": 68.48,
+      "before_mean_luma": 25.62,
+      "after_mean_luma": 80.07,
+      "before_rgb_mean": 25.6,
+      "after_rgb_mean": 79.13,
+      "before_pct_below_32": 77.13,
+      "after_pct_below_32": 6.56,
+      "before_rgb_pct_below_32": 76.85,
+      "after_rgb_pct_below_32": 6.57,
+      "preserved_flat_border_bars_px": {
+        "left": 0,
+        "right": 1
+      },
+      "after_content_only_mean_luma": 80.14,
+      "after_content_only_pct_below_32": 6.45,
+      "before_pct_channel_ge254": 0.314,
+      "after_pct_channel_ge254": 2.539,
+      "adaptive_shadow_gain": 11.684,
+      "detected_fire_center_norm": [
+        0.501,
+        0.774
+      ],
+      "output_webp_chunks": [
+        "VP8 "
+      ],
+      "before_sha256": "cfb438d6c8cd611292519ea79d5c2c870d69dce90a78a793945ab534f84e2b31",
+      "after_sha256": "049f60e73238bbb3529da7c5af4a9f0183065677c332603d90e09c03d5a7f70d"
+    },
+    {
+      "filename": "camp-injured-human-elf-cat.webp",
+      "mood": "injured",
+      "party_combo": "human-elf-cat",
+      "dimensions": [
+        841,
+        1218
+      ],
+      "output_dimensions": [
+        841,
+        1218
+      ],
+      "dimensions_preserved": true,
+      "before_bytes": 1219282,
+      "after_bytes": 375600,
+      "size_reduction_pct": 69.19,
+      "before_mean_luma": 28.01,
+      "after_mean_luma": 80.07,
+      "before_rgb_mean": 27.98,
+      "after_rgb_mean": 79.23,
+      "before_pct_below_32": 73.56,
+      "after_pct_below_32": 7.18,
+      "before_rgb_pct_below_32": 73.31,
+      "after_rgb_pct_below_32": 6.95,
+      "preserved_flat_border_bars_px": {
+        "left": 0,
+        "right": 1
+      },
+      "after_content_only_mean_luma": 80.15,
+      "after_content_only_pct_below_32": 7.07,
+      "before_pct_channel_ge254": 0.327,
+      "after_pct_channel_ge254": 2.026,
+      "adaptive_shadow_gain": 10.368,
+      "detected_fire_center_norm": [
+        0.502,
+        0.773
+      ],
+      "output_webp_chunks": [
+        "VP8 "
+      ],
+      "before_sha256": "adf77d34a926b2a4f3605e60786055a42f5a6adc6509fac053c54ce72a445355",
+      "after_sha256": "f606f18c30b2dfaa3147ba9a0954de8006c8ddf626927486d79521f8e220b12c"
+    },
+    {
+      "filename": "camp-injured-human.webp",
+      "mood": "injured",
+      "party_combo": "human",
+      "dimensions": [
+        841,
+        1218
+      ],
+      "output_dimensions": [
+        841,
+        1218
+      ],
+      "dimensions_preserved": true,
+      "before_bytes": 1190322,
+      "after_bytes": 378610,
+      "size_reduction_pct": 68.19,
+      "before_mean_luma": 24.32,
+      "after_mean_luma": 80.06,
+      "before_rgb_mean": 24.25,
+      "after_rgb_mean": 78.93,
+      "before_pct_below_32": 79.26,
+      "after_pct_below_32": 6.3,
+      "before_rgb_pct_below_32": 79.06,
+      "after_rgb_pct_below_32": 6.44,
+      "preserved_flat_border_bars_px": {
+        "left": 0,
+        "right": 0
+      },
+      "after_content_only_mean_luma": 80.06,
+      "after_content_only_pct_below_32": 6.3,
+      "before_pct_channel_ge254": 0.314,
+      "after_pct_channel_ge254": 2.518,
+      "adaptive_shadow_gain": 12.541,
+      "detected_fire_center_norm": [
+        0.501,
+        0.774
+      ],
+      "output_webp_chunks": [
+        "VP8 "
+      ],
+      "before_sha256": "8d1cedeed5044ad97e9cb6f8c80a3580bcbce59f2208969c369571680aaa1599",
+      "after_sha256": "b41daa8f0a6dfc149dcd75d6b501301cf0b4c41af4a27d60865ab4a7b2ac07e2"
+    },
+    {
+      "filename": "camp-injured.webp",
+      "mood": "injured",
+      "party_combo": "full-party",
+      "dimensions": [
+        841,
+        1218
+      ],
+      "output_dimensions": [
+        841,
+        1218
+      ],
+      "dimensions_preserved": true,
+      "before_bytes": 1248384,
+      "after_bytes": 390916,
+      "size_reduction_pct": 68.69,
+      "before_mean_luma": 29.76,
+      "after_mean_luma": 80.07,
+      "before_rgb_mean": 29.81,
+      "after_rgb_mean": 79.51,
+      "before_pct_below_32": 70.35,
+      "after_pct_below_32": 7.38,
+      "before_rgb_pct_below_32": 69.99,
+      "after_rgb_pct_below_32": 6.77,
+      "preserved_flat_border_bars_px": {
+        "left": 0,
+        "right": 1
+      },
+      "after_content_only_mean_luma": 80.15,
+      "after_content_only_pct_below_32": 7.27,
+      "before_pct_channel_ge254": 0.332,
+      "after_pct_channel_ge254": 1.674,
+      "adaptive_shadow_gain": 9.44,
+      "detected_fire_center_norm": [
+        0.501,
+        0.773
+      ],
+      "output_webp_chunks": [
+        "VP8 "
+      ],
+      "before_sha256": "6aa3e5808e68e92dd77635b7f9d683771d01d5a0560dd04fabba84990c02773f",
+      "after_sha256": "a75039ed34b784e627753877ee25e7106bd661869f9446a38d07970a83b2e17c"
+    }
+  ]
+}

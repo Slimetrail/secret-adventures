@@ -1,0 +1,927 @@
+{
+  "work_order": "WO-SA2-3D-PORTRAITS-BUILD",
+  "stage": "vertical_slice",
+  "blender_version": "4.2.3 LTS",
+  "render_engine": "CYCLES (CPU, 48 samples, OIDN, seed=42, deterministic, film_transparent=True)",
+  "color_management": {
+    "view_transform": "AgX",
+    "look": "AgX - Punchy",
+    "exposure": 0.15,
+    "gamma": 1.0
+  },
+  "cameras_unmirrored": {
+    "Cam_Front": 0.0,
+    "Cam_Left34": -26.0,
+    "Cam_Right34": 26.0,
+    "lens_mm": 85.0,
+    "distance_m": 1.16
+  },
+  "facs_shape_keys": [
+    "Basis (calm)",
+    "mood_laugh",
+    "mood_angry",
+    "mood_shock"
+  ],
+  "locked_blends": [
+    {
+      "character": "hero",
+      "path": "hero_locked.blend",
+      "bytes": 3630228,
+      "sha256": "9bdac1a2f4e3147b7db05ebc3cfd9455ff09bd5ce26b9a55eb878be3caa3d2db"
+    },
+    {
+      "character": "brunn",
+      "path": "brunn_locked.blend",
+      "bytes": 4193360,
+      "sha256": "63117a92e6c3a7e27d44194e471c7368d111a842e96fe56505a629848bdd1242"
+    },
+    {
+      "character": "sorrel",
+      "path": "sorrel_locked.blend",
+      "bytes": 3582992,
+      "sha256": "b9618fca673c07517ef558839c7bc5d2cda8e17213059a0682ba305fe8bd2fca"
+    },
+    {
+      "character": "mira",
+      "path": "mira_locked.blend",
+      "bytes": 3326004,
+      "sha256": "b3d58cf0e5293abaef790f0f0fd92253e228fadb885cbda7da79ec314fda5e65"
+    }
+  ],
+  "contact_sheets": [
+    {
+      "path": "sa_portraits_3d_vertical_slice_3view.png",
+      "bytes": 1178198,
+      "sha256": "2f2d054b48702d6019949c45a7c2cf0a47308c1569fffe2bbe6f60c55fc9cb95"
+    },
+    {
+      "path": "sa_portraits_3d_vertical_slice_moods.png",
+      "bytes": 790579,
+      "sha256": "8a1fd143c972bcb2fa172e601f1c567fd708d895e7705d1e86c4c3f28163605d"
+    }
+  ],
+  "anti_drift_audit": {
+    "hero": {
+      "framing_calm_front": {
+        "crown_y_px": 36,
+        "crown_frac_W": 0.06,
+        "left_margin_px": 37,
+        "right_margin_px": 37,
+        "bottom_y_px": 1199
+      },
+      "moods": {
+        "laugh": {
+          "outside_roi_iou": 1.0,
+          "outside_roi_mean_abs_255": 0.0118,
+          "outside_roi_pct_gt12": 0.0038,
+          "outside_roi_max_abs_255": 27.0,
+          "pass_g3_iou": true,
+          "pass_g4_diff": true
+        },
+        "angry": {
+          "outside_roi_iou": 1.0,
+          "outside_roi_mean_abs_255": 0.0094,
+          "outside_roi_pct_gt12": 0.0009,
+          "outside_roi_max_abs_255": 23.0,
+          "pass_g3_iou": true,
+          "pass_g4_diff": true
+        },
+        "shock": {
+          "outside_roi_iou": 1.0,
+          "outside_roi_mean_abs_255": 0.0169,
+          "outside_roi_pct_gt12": 0.0211,
+          "outside_roi_max_abs_255": 53.0,
+          "pass_g3_iou": true,
+          "pass_g4_diff": true
+        }
+      }
+    },
+    "brunn": {
+      "framing_calm_front": {
+        "crown_y_px": 36,
+        "crown_frac_W": 0.06,
+        "left_margin_px": 35,
+        "right_margin_px": 35,
+        "bottom_y_px": 1199
+      },
+      "moods": {
+        "laugh": {
+          "outside_roi_iou": 1.0,
+          "outside_roi_mean_abs_255": 0.0052,
+          "outside_roi_pct_gt12": 0.0002,
+          "outside_roi_max_abs_255": 17.0,
+          "pass_g3_iou": true,
+          "pass_g4_diff": true
+        },
+        "angry": {
+          "outside_roi_iou": 1.0,
+          "outside_roi_mean_abs_255": 0.005,
+          "outside_roi_pct_gt12": 0.0,
+          "outside_roi_max_abs_255": 9.0,
+          "pass_g3_iou": true,
+          "pass_g4_diff": true
+        },
+        "shock": {
+          "outside_roi_iou": 1.0,
+          "outside_roi_mean_abs_255": 0.0346,
+          "outside_roi_pct_gt12": 0.0599,
+          "outside_roi_max_abs_255": 105.0,
+          "pass_g3_iou": true,
+          "pass_g4_diff": true
+        }
+      }
+    },
+    "sorrel": {
+      "framing_calm_front": {
+        "crown_y_px": 37,
+        "crown_frac_W": 0.0617,
+        "left_margin_px": 77,
+        "right_margin_px": 77,
+        "bottom_y_px": 1199
+      },
+      "moods": {
+        "laugh": {
+          "outside_roi_iou": 1.0,
+          "outside_roi_mean_abs_255": 0.0376,
+          "outside_roi_pct_gt12": 0.0781,
+          "outside_roi_max_abs_255": 116.0,
+          "pass_g3_iou": true,
+          "pass_g4_diff": true
+        },
+        "angry": {
+          "outside_roi_iou": 1.0,
+          "outside_roi_mean_abs_255": 0.0192,
+          "outside_roi_pct_gt12": 0.0295,
+          "outside_roi_max_abs_255": 115.0,
+          "pass_g3_iou": true,
+          "pass_g4_diff": true
+        },
+        "shock": {
+          "outside_roi_iou": 1.0,
+          "outside_roi_mean_abs_255": 0.0619,
+          "outside_roi_pct_gt12": 0.1638,
+          "outside_roi_max_abs_255": 185.0,
+          "pass_g3_iou": true,
+          "pass_g4_diff": true
+        }
+      }
+    },
+    "mira": {
+      "framing_calm_front": {
+        "crown_y_px": 37,
+        "crown_frac_W": 0.0617,
+        "left_margin_px": 67,
+        "right_margin_px": 72,
+        "bottom_y_px": 1199
+      },
+      "moods": {
+        "laugh": {
+          "outside_roi_iou": 1.0,
+          "outside_roi_mean_abs_255": 0.0119,
+          "outside_roi_pct_gt12": 0.0009,
+          "outside_roi_max_abs_255": 22.0,
+          "pass_g3_iou": true,
+          "pass_g4_diff": true
+        },
+        "angry": {
+          "outside_roi_iou": 1.0,
+          "outside_roi_mean_abs_255": 0.0114,
+          "outside_roi_pct_gt12": 0.0014,
+          "outside_roi_max_abs_255": 19.0,
+          "pass_g3_iou": true,
+          "pass_g4_diff": true
+        },
+        "shock": {
+          "outside_roi_iou": 1.0,
+          "outside_roi_mean_abs_255": 0.0113,
+          "outside_roi_pct_gt12": 0.0021,
+          "outside_roi_max_abs_255": 24.0,
+          "pass_g3_iou": true,
+          "pass_g4_diff": true
+        }
+      }
+    }
+  },
+  "renders": [
+    {
+      "path": "renders/hero/hero-calm.png",
+      "bytes": 951268,
+      "size": [
+        600,
+        1200
+      ],
+      "mode": "RGBA",
+      "sha256": "5c25df17ba22c1d95cff5587ee8f2fc6d061c0a146f8d053889fcdd27b8cc308"
+    },
+    {
+      "path": "renders/hero/hero-calm@2x.webp",
+      "bytes": 68110,
+      "size": [
+        600,
+        1200
+      ],
+      "mode": "RGBA",
+      "sha256": "1e2cff3cd1d80479495dfbe8be6847aef2648a94a7b5cb32bdfee3b827b91756"
+    },
+    {
+      "path": "renders/hero/hero-calm.webp",
+      "bytes": 36296,
+      "size": [
+        300,
+        600
+      ],
+      "mode": "RGBA",
+      "sha256": "3e13d29b6724c2ffd044425ea119fd6f867ff83964975a617c2a701de4b8e3e5"
+    },
+    {
+      "path": "renders/hero/hero-calm-left34.png",
+      "bytes": 922390,
+      "size": [
+        600,
+        1200
+      ],
+      "mode": "RGBA",
+      "sha256": "54b77a2563cdec0f315bd981a212844306167de7671dfe96e5a4cad5ac8c5fb6"
+    },
+    {
+      "path": "renders/hero/hero-calm-left34@2x.webp",
+      "bytes": 66414,
+      "size": [
+        600,
+        1200
+      ],
+      "mode": "RGBA",
+      "sha256": "0bb95ec81da86c280d1e53d8ac51bdbd29a31fbd064681e7f35ca64277d359ca"
+    },
+    {
+      "path": "renders/hero/hero-calm-left34.webp",
+      "bytes": 35486,
+      "size": [
+        300,
+        600
+      ],
+      "mode": "RGBA",
+      "sha256": "ff437e358a1607a925133b714cd8b9a11cd74296fffae73a46dd3717fc7a1d3d"
+    },
+    {
+      "path": "renders/hero/hero-calm-right34.png",
+      "bytes": 920124,
+      "size": [
+        600,
+        1200
+      ],
+      "mode": "RGBA",
+      "sha256": "a0b11e5b3f73a03e9a4e7aedc26290d3b8a11ad2c9a04fef655baffc08ac4802"
+    },
+    {
+      "path": "renders/hero/hero-calm-right34@2x.webp",
+      "bytes": 64928,
+      "size": [
+        600,
+        1200
+      ],
+      "mode": "RGBA",
+      "sha256": "407f25876d3c3e243e549084a1e1f1917ac36fe8178ff54d7ee5f4aa60b9ac9d"
+    },
+    {
+      "path": "renders/hero/hero-calm-right34.webp",
+      "bytes": 35154,
+      "size": [
+        300,
+        600
+      ],
+      "mode": "RGBA",
+      "sha256": "e79dc892b04cad4439f2d27f5c58f3c2e9af0ba2c9c13049ba9cf1c540ee8ada"
+    },
+    {
+      "path": "renders/hero/hero-laugh.png",
+      "bytes": 952858,
+      "size": [
+        600,
+        1200
+      ],
+      "mode": "RGBA",
+      "sha256": "af1ebc8a2225cbf3580eedffbee62b6b5c20a4d0afa652a04343e594b3fece77"
+    },
+    {
+      "path": "renders/hero/hero-laugh@2x.webp",
+      "bytes": 68240,
+      "size": [
+        600,
+        1200
+      ],
+      "mode": "RGBA",
+      "sha256": "2499911c079d084d303ea3d5d98495e337864c0765dfec42ad3d6c73def534d1"
+    },
+    {
+      "path": "renders/hero/hero-laugh.webp",
+      "bytes": 36288,
+      "size": [
+        300,
+        600
+      ],
+      "mode": "RGBA",
+      "sha256": "4a4e4bdd88e8d9e8548ed9d1acf1c9cb737777f5d0ac85aeb7f0a96e73e80ecc"
+    },
+    {
+      "path": "renders/hero/hero-angry.png",
+      "bytes": 952727,
+      "size": [
+        600,
+        1200
+      ],
+      "mode": "RGBA",
+      "sha256": "fd2c838ebdaed5a4b0a2a690736cbbfcdece6de554b5c440a15846ddefda7917"
+    },
+    {
+      "path": "renders/hero/hero-angry@2x.webp",
+      "bytes": 68228,
+      "size": [
+        600,
+        1200
+      ],
+      "mode": "RGBA",
+      "sha256": "ccb88c38373bf1fef562c7f3e433cfcf7611934d7c882eb5cb5dd2148b576fe4"
+    },
+    {
+      "path": "renders/hero/hero-angry.webp",
+      "bytes": 36296,
+      "size": [
+        300,
+        600
+      ],
+      "mode": "RGBA",
+      "sha256": "61f0302e276f01766dd0d041f321a3781aa645f2108e35c1792dfb2b13d11ab8"
+    },
+    {
+      "path": "renders/hero/hero-shock.png",
+      "bytes": 953314,
+      "size": [
+        600,
+        1200
+      ],
+      "mode": "RGBA",
+      "sha256": "714064597bb8ee14faaa705abe3ef3aae87dab61952cc9e46bc4c13b089d4b04"
+    },
+    {
+      "path": "renders/hero/hero-shock@2x.webp",
+      "bytes": 68462,
+      "size": [
+        600,
+        1200
+      ],
+      "mode": "RGBA",
+      "sha256": "3adc238579c4465b1520f2476bc9f506b45af9eb565e4511d61b0c802c475468"
+    },
+    {
+      "path": "renders/hero/hero-shock.webp",
+      "bytes": 36438,
+      "size": [
+        300,
+        600
+      ],
+      "mode": "RGBA",
+      "sha256": "a9dcac62d991e6dd5f42cbe50778593c4651faaad0150c4b3b6aa93423e7d5ae"
+    },
+    {
+      "path": "renders/brunn/brunn-calm.png",
+      "bytes": 1017063,
+      "size": [
+        600,
+        1200
+      ],
+      "mode": "RGBA",
+      "sha256": "be4e6bbc03d2e2668ff85361e708fe4236cae768fa1aa4deb924839f677b5d1a"
+    },
+    {
+      "path": "renders/brunn/brunn-calm@2x.webp",
+      "bytes": 78276,
+      "size": [
+        600,
+        1200
+      ],
+      "mode": "RGBA",
+      "sha256": "171cc39df0565331607f9d283d1fbc954185b7b552ccda1bc27fcbdb73f7fb49"
+    },
+    {
+      "path": "renders/brunn/brunn-calm.webp",
+      "bytes": 36840,
+      "size": [
+        300,
+        600
+      ],
+      "mode": "RGBA",
+      "sha256": "0c433cd38bba98c1fd2e1d9817ff5fef08d43bca8a2ae85075e3189fbe2c04dc"
+    },
+    {
+      "path": "renders/brunn/brunn-calm-left34.png",
+      "bytes": 1006639,
+      "size": [
+        600,
+        1200
+      ],
+      "mode": "RGBA",
+      "sha256": "1bbbe2e84e82cc1522f109b844e935de4af9d759e74f54fffb7a16af784a91cd"
+    },
+    {
+      "path": "renders/brunn/brunn-calm-left34@2x.webp",
+      "bytes": 79248,
+      "size": [
+        600,
+        1200
+      ],
+      "mode": "RGBA",
+      "sha256": "84163cf1cab31a9251f168615f4903c33b41b6003b1f0a8f7dc7ad093f179137"
+    },
+    {
+      "path": "renders/brunn/brunn-calm-left34.webp",
+      "bytes": 36122,
+      "size": [
+        300,
+        600
+      ],
+      "mode": "RGBA",
+      "sha256": "7b2589fe338b854bddabf8ce944abbd84a5e35d6d056599ed8aa0a864d863bba"
+    },
+    {
+      "path": "renders/brunn/brunn-calm-right34.png",
+      "bytes": 1001498,
+      "size": [
+        600,
+        1200
+      ],
+      "mode": "RGBA",
+      "sha256": "aa30d22828951c2d14a2ce71380c13a3fbfb050c8e02965672083915b3bc029d"
+    },
+    {
+      "path": "renders/brunn/brunn-calm-right34@2x.webp",
+      "bytes": 75898,
+      "size": [
+        600,
+        1200
+      ],
+      "mode": "RGBA",
+      "sha256": "fb37c55dbd6207156a6bdaefa1265ecf1a80678c06b6db9cde5579ed670c8f73"
+    },
+    {
+      "path": "renders/brunn/brunn-calm-right34.webp",
+      "bytes": 35868,
+      "size": [
+        300,
+        600
+      ],
+      "mode": "RGBA",
+      "sha256": "3d142368f368803657cea05cb6a90934fe92c60d4f63dd8f03103779fa027fe3"
+    },
+    {
+      "path": "renders/brunn/brunn-laugh.png",
+      "bytes": 1019631,
+      "size": [
+        600,
+        1200
+      ],
+      "mode": "RGBA",
+      "sha256": "c33d0b276437309a67bc0c08582f728e7c0ab0b682ee2bc17e9cf596cb3cfd8f"
+    },
+    {
+      "path": "renders/brunn/brunn-laugh@2x.webp",
+      "bytes": 79204,
+      "size": [
+        600,
+        1200
+      ],
+      "mode": "RGBA",
+      "sha256": "ab7fa576266a8995d47917f86db7f01f9c36467709323cdca0e39a8ea115af1c"
+    },
+    {
+      "path": "renders/brunn/brunn-laugh.webp",
+      "bytes": 36842,
+      "size": [
+        300,
+        600
+      ],
+      "mode": "RGBA",
+      "sha256": "0e535ec6a2b68c672ac0fc7c58cb5e82059d6c8ecaed4e70443f74b6932e24e5"
+    },
+    {
+      "path": "renders/brunn/brunn-angry.png",
+      "bytes": 1019891,
+      "size": [
+        600,
+        1200
+      ],
+      "mode": "RGBA",
+      "sha256": "3002c83530f3183ce82ab90e00e9eb8be85bed29000fc827deed72b87dd4c3c9"
+    },
+    {
+      "path": "renders/brunn/brunn-angry@2x.webp",
+      "bytes": 78832,
+      "size": [
+        600,
+        1200
+      ],
+      "mode": "RGBA",
+      "sha256": "32746705f4636218cc72c74d96c9cfb71880e4b8f49b5014a617e7a4289e89c3"
+    },
+    {
+      "path": "renders/brunn/brunn-angry.webp",
+      "bytes": 36950,
+      "size": [
+        300,
+        600
+      ],
+      "mode": "RGBA",
+      "sha256": "003ebc770cf7793031568e5c42f77167f0782780a31b972069f597db697c274a"
+    },
+    {
+      "path": "renders/brunn/brunn-shock.png",
+      "bytes": 1020010,
+      "size": [
+        600,
+        1200
+      ],
+      "mode": "RGBA",
+      "sha256": "a0c92f05bb9eb1cc92103683025f59028e3724c531c2d821073ecc47d3339c88"
+    },
+    {
+      "path": "renders/brunn/brunn-shock@2x.webp",
+      "bytes": 79066,
+      "size": [
+        600,
+        1200
+      ],
+      "mode": "RGBA",
+      "sha256": "aacf70e103e5f218488ad637ade94cd3958d21c54ceebb7e09fec85a98b22a81"
+    },
+    {
+      "path": "renders/brunn/brunn-shock.webp",
+      "bytes": 37018,
+      "size": [
+        300,
+        600
+      ],
+      "mode": "RGBA",
+      "sha256": "e690c9100e572c7d5b2dd3db4650ea509fb855055ec39bf8baeb8bd309b65574"
+    },
+    {
+      "path": "renders/sorrel/sorrel-calm.png",
+      "bytes": 906205,
+      "size": [
+        600,
+        1200
+      ],
+      "mode": "RGBA",
+      "sha256": "8d1beb0d28ae289d8ca3a4bc6183ec9aea7f48b5f0604f48e5c5a425339659ea"
+    },
+    {
+      "path": "renders/sorrel/sorrel-calm@2x.webp",
+      "bytes": 70740,
+      "size": [
+        600,
+        1200
+      ],
+      "mode": "RGBA",
+      "sha256": "5b66b1444ca3c5c0ecc6965fd8b980341577be1a4372f5eebc0ffecc303ee25f"
+    },
+    {
+      "path": "renders/sorrel/sorrel-calm.webp",
+      "bytes": 34214,
+      "size": [
+        300,
+        600
+      ],
+      "mode": "RGBA",
+      "sha256": "2dc1d4a80841e4720fd6a6aed2053e15998097605da951dd00b6230c71895182"
+    },
+    {
+      "path": "renders/sorrel/sorrel-calm-left34.png",
+      "bytes": 909004,
+      "size": [
+        600,
+        1200
+      ],
+      "mode": "RGBA",
+      "sha256": "4e1b47c8010410ab5524821ee1065599c7a833e58ec07e4fd5d652542a73e683"
+    },
+    {
+      "path": "renders/sorrel/sorrel-calm-left34@2x.webp",
+      "bytes": 70874,
+      "size": [
+        600,
+        1200
+      ],
+      "mode": "RGBA",
+      "sha256": "1fa8c6fc2ff2f367090d6e3dfeb4e97dc4c082c6666ad02a092d55219d2a16f2"
+    },
+    {
+      "path": "renders/sorrel/sorrel-calm-left34.webp",
+      "bytes": 33258,
+      "size": [
+        300,
+        600
+      ],
+      "mode": "RGBA",
+      "sha256": "5a4333335ddcc25332cade3aae5bfb4c53ea4f5bc743de4609c67ecb6023ad15"
+    },
+    {
+      "path": "renders/sorrel/sorrel-calm-right34.png",
+      "bytes": 911505,
+      "size": [
+        600,
+        1200
+      ],
+      "mode": "RGBA",
+      "sha256": "b3b3301c46621d45359f9b440bf4d804e9396431bb105eea80e59ca4973c2cb4"
+    },
+    {
+      "path": "renders/sorrel/sorrel-calm-right34@2x.webp",
+      "bytes": 71280,
+      "size": [
+        600,
+        1200
+      ],
+      "mode": "RGBA",
+      "sha256": "2fce6375754f1ee93b1e81e4b0e5749a3b64e353b1df8a740931ebdbe5d542d3"
+    },
+    {
+      "path": "renders/sorrel/sorrel-calm-right34.webp",
+      "bytes": 33338,
+      "size": [
+        300,
+        600
+      ],
+      "mode": "RGBA",
+      "sha256": "44621b2f1084d13026b5952500a87e5b8b0f2f7eeb014f7fff822c907e09e871"
+    },
+    {
+      "path": "renders/sorrel/sorrel-laugh.png",
+      "bytes": 907510,
+      "size": [
+        600,
+        1200
+      ],
+      "mode": "RGBA",
+      "sha256": "e8c9d9d17a5a3d422eeea669c443783bba1de73284408716305d344fee105a98"
+    },
+    {
+      "path": "renders/sorrel/sorrel-laugh@2x.webp",
+      "bytes": 70534,
+      "size": [
+        600,
+        1200
+      ],
+      "mode": "RGBA",
+      "sha256": "2c5a32d41f3e58c9761fb80ad2ce7a54d0f20a1c26deeaeb4820610743ef2955"
+    },
+    {
+      "path": "renders/sorrel/sorrel-laugh.webp",
+      "bytes": 34364,
+      "size": [
+        300,
+        600
+      ],
+      "mode": "RGBA",
+      "sha256": "5ed63dd8ab9324e3d0e08b67ed236efa4cb98c8818d25a2656fef7033490ee38"
+    },
+    {
+      "path": "renders/sorrel/sorrel-angry.png",
+      "bytes": 906486,
+      "size": [
+        600,
+        1200
+      ],
+      "mode": "RGBA",
+      "sha256": "b201470a33117c1e33b3baac75c3c8d86fd2374bbd3b014f4ef4d0f274bfe47a"
+    },
+    {
+      "path": "renders/sorrel/sorrel-angry@2x.webp",
+      "bytes": 70460,
+      "size": [
+        600,
+        1200
+      ],
+      "mode": "RGBA",
+      "sha256": "3c334647244206802e038c0abba332624b8b8e08f9da8f7d1afefdfd26c98709"
+    },
+    {
+      "path": "renders/sorrel/sorrel-angry.webp",
+      "bytes": 33602,
+      "size": [
+        300,
+        600
+      ],
+      "mode": "RGBA",
+      "sha256": "2591857bab838d710c5357454569679a0edd7aef5390145a4d115d75c57dcfcb"
+    },
+    {
+      "path": "renders/sorrel/sorrel-shock.png",
+      "bytes": 907716,
+      "size": [
+        600,
+        1200
+      ],
+      "mode": "RGBA",
+      "sha256": "5e9c0d8e347aa0bcae5e1c989641d559d38f4724c280641c2de3ab7c2c3e0705"
+    },
+    {
+      "path": "renders/sorrel/sorrel-shock@2x.webp",
+      "bytes": 71026,
+      "size": [
+        600,
+        1200
+      ],
+      "mode": "RGBA",
+      "sha256": "21ca8a5f91e5e0270d2658013401a7c411de2bf86259e3750bb549d911887ab5"
+    },
+    {
+      "path": "renders/sorrel/sorrel-shock.webp",
+      "bytes": 34336,
+      "size": [
+        300,
+        600
+      ],
+      "mode": "RGBA",
+      "sha256": "aff01cd5122da61472cf4ab986f54e3d64e17c3c9d49ac32e3d57483cbb60353"
+    },
+    {
+      "path": "renders/mira/mira-calm.png",
+      "bytes": 876614,
+      "size": [
+        600,
+        1200
+      ],
+      "mode": "RGBA",
+      "sha256": "dd484d0b3bd9b12dbfeeaacfc86f1aa69efd6cb4c214312fc303c374a907ec9c"
+    },
+    {
+      "path": "renders/mira/mira-calm@2x.webp",
+      "bytes": 58990,
+      "size": [
+        600,
+        1200
+      ],
+      "mode": "RGBA",
+      "sha256": "817053f6868b9dfb7bf21b902d0767aad90fbb1e61af84db8b127ae1f13c77d4"
+    },
+    {
+      "path": "renders/mira/mira-calm.webp",
+      "bytes": 30012,
+      "size": [
+        300,
+        600
+      ],
+      "mode": "RGBA",
+      "sha256": "7ba8deab01f1e97171bb9ff80d61ce36fdf6047aef5e17d1169882aa66674188"
+    },
+    {
+      "path": "renders/mira/mira-calm-left34.png",
+      "bytes": 871602,
+      "size": [
+        600,
+        1200
+      ],
+      "mode": "RGBA",
+      "sha256": "49cbe315ab1e0397bb9d31678ece992abd8e47634d6fa91358ddaa59776b3afa"
+    },
+    {
+      "path": "renders/mira/mira-calm-left34@2x.webp",
+      "bytes": 59798,
+      "size": [
+        600,
+        1200
+      ],
+      "mode": "RGBA",
+      "sha256": "b9e3f24e82a654b69b2cdbaf997220622e03df3b167906ba4a0e737e7dbedde5"
+    },
+    {
+      "path": "renders/mira/mira-calm-left34.webp",
+      "bytes": 30988,
+      "size": [
+        300,
+        600
+      ],
+      "mode": "RGBA",
+      "sha256": "bde4ed4f8345c29c76061b7449a1eab543c07e22b9e69d7b655aec204f0b4a1e"
+    },
+    {
+      "path": "renders/mira/mira-calm-right34.png",
+      "bytes": 864398,
+      "size": [
+        600,
+        1200
+      ],
+      "mode": "RGBA",
+      "sha256": "b4654f81251da3a3f9f97e6808d05b881a18077d3f5db40b658a94240c4991fa"
+    },
+    {
+      "path": "renders/mira/mira-calm-right34@2x.webp",
+      "bytes": 58004,
+      "size": [
+        600,
+        1200
+      ],
+      "mode": "RGBA",
+      "sha256": "cddff1639aac0cd94e09d8e3686023b677faaf63519d190bad2afbc2b98bdbf4"
+    },
+    {
+      "path": "renders/mira/mira-calm-right34.webp",
+      "bytes": 31278,
+      "size": [
+        300,
+        600
+      ],
+      "mode": "RGBA",
+      "sha256": "dab796c831bd2a6f4e2bf54d5cf7a310c97a5c823eba26c2ebe8d437ff2fc6a1"
+    },
+    {
+      "path": "renders/mira/mira-laugh.png",
+      "bytes": 879224,
+      "size": [
+        600,
+        1200
+      ],
+      "mode": "RGBA",
+      "sha256": "351916c458b02d757177c8adcf30e8d0bc7ccfa8d6e619e1d3d132876d981e36"
+    },
+    {
+      "path": "renders/mira/mira-laugh@2x.webp",
+      "bytes": 59128,
+      "size": [
+        600,
+        1200
+      ],
+      "mode": "RGBA",
+      "sha256": "9fda234dfeae93f6a2848976ed9b912f93689f51eb07fc07651752e181648ca2"
+    },
+    {
+      "path": "renders/mira/mira-laugh.webp",
+      "bytes": 30212,
+      "size": [
+        300,
+        600
+      ],
+      "mode": "RGBA",
+      "sha256": "68db781d5888e02c3b33df5600533b4048928cac95e1dac43c7c485cbdab33ba"
+    },
+    {
+      "path": "renders/mira/mira-angry.png",
+      "bytes": 876668,
+      "size": [
+        600,
+        1200
+      ],
+      "mode": "RGBA",
+      "sha256": "dac9512d549f30588183a89ad97b2f6132fdf19a9e6e1fb7241b1be58664f3ba"
+    },
+    {
+      "path": "renders/mira/mira-angry@2x.webp",
+      "bytes": 58816,
+      "size": [
+        600,
+        1200
+      ],
+      "mode": "RGBA",
+      "sha256": "115fdb0f4cf1e0e400d6feae36308148cbac44e8519175f663efe68bd1777475"
+    },
+    {
+      "path": "renders/mira/mira-angry.webp",
+      "bytes": 30100,
+      "size": [
+        300,
+        600
+      ],
+      "mode": "RGBA",
+      "sha256": "bab0fed95ed3ba0c3d5c1e753f42931e1ca127357761b8e9e9fc85218f577d09"
+    },
+    {
+      "path": "renders/mira/mira-shock.png",
+      "bytes": 879137,
+      "size": [
+        600,
+        1200
+      ],
+      "mode": "RGBA",
+      "sha256": "ef291060d949904873037513f809d46576f3c773b98380a6b9174794e9d180f8"
+    },
+    {
+      "path": "renders/mira/mira-shock@2x.webp",
+      "bytes": 59358,
+      "size": [
+        600,
+        1200
+      ],
+      "mode": "RGBA",
+      "sha256": "07df14c88c8ac02e8afa1f48856c2d12c8fae86528cce74f1cc95be1f5a7b9e2"
+    },
+    {
+      "path": "renders/mira/mira-shock.webp",
+      "bytes": 30208,
+      "size": [
+        300,
+        600
+      ],
+      "mode": "RGBA",
+      "sha256": "daf9b63a80a38a93696f2dde34ae9367a29f9a2e69a3fb302def0b03c6861d34"
+    }
+  ]
+}

@@ -4293,7 +4293,7 @@
     "tag": "",
     "line": [
      "H",
-     "calm",
+     "sad",
      "You said that yesterday. You look worse today."
     ]
    },
@@ -4311,7 +4311,7 @@
     "tag": "",
     "line": [
      "H",
-     "calm",
+     "sad",
      "Nobody deserves this. You've never hurt anyone in your life."
     ]
    },
@@ -4329,7 +4329,7 @@
     "tag": "",
     "line": [
      "H",
-     "calm",
+     "thinking",
      "Then let me carry something. I'm going into the maze. That's the shortest path I have to the coin, and to whatever else they still need to treat you."
     ]
    },
@@ -4347,7 +4347,7 @@
     "tag": "",
     "line": [
      "H",
-     "calm",
+     "sad",
      "Sitting here holding your hand won't fix you."
     ]
    },
@@ -4365,7 +4365,7 @@
     "tag": "",
     "line": [
      "H",
-     "calm",
+     "happy",
      "You won't. I'll come home. I'll bring back what you need."
     ]
    },
@@ -4383,7 +4383,7 @@
     "tag": "",
     "line": [
      "H",
-     "calm",
+     "sad",
      "I'm sorry, Dad. I have to go."
     ]
    }
@@ -4394,7 +4394,7 @@
     "tag": "",
     "line": [
      "H",
-     "calm",
+     "sad",
      "My dad, loving her. I can't get past that."
     ]
    },
@@ -4403,7 +4403,7 @@
     "tag": "",
     "line": [
      "Q",
-     "calm",
+     "thinking",
      "Oh. Oh, Hero. Come here. Are you alright?"
     ]
    },
@@ -4412,7 +4412,7 @@
     "tag": "picnic-first; also bedside-already-found if R2 will play",
     "line": [
      "H",
-     "calm",
+     "shock",
      "No. I came all this way to save him, and he's the one who broke all of it. Am I even a hero? Or just a son running after a ghost?"
     ]
    },
@@ -4421,7 +4421,7 @@
     "tag": "bedside-already-found AND Sorrel missing",
     "line": [
      "H",
-     "calm",
+     "shock",
      "No. I thought rescuing him was my whole purpose. He broke everything attempting to cure his wife; that's why he used the ritual. Am I a hero at all, or a son still running after a ghost?"
     ]
    },
@@ -4430,7 +4430,7 @@
     "tag": "",
     "line": [
      "Q",
-     "calm",
+     "thinking",
      "You're the one who walked in here to save somebody. That part's yours, and nobody gets to take it. I'm right here."
     ]
    }
@@ -4441,7 +4441,7 @@
     "tag": "",
     "line": [
      "H",
-     "calm",
+     "thinking",
      "My father loved her. I keep stumbling over that."
     ]
    },
@@ -4450,7 +4450,7 @@
     "tag": "",
     "line": [
      "S",
-     "calm",
+     "thinking",
      "The tenderness does not diminish his power. Leaving marks this deep required considerable strength."
     ]
    },
@@ -4459,7 +4459,7 @@
     "tag": "",
     "line": [
      "H",
-     "calm",
+     "sad",
      "And I came to rescue him. He broke everything; I followed. I can't tell whether that leaves a hero here, or only a son chasing a ghost."
     ]
    },
@@ -4468,7 +4468,7 @@
     "tag": "bedside-already-found",
     "line": [
      "S",
-     "calm",
+     "thinking",
      "Following him was your decision; the ritual was his. Her illness explains its object now: he sought a cure for his wife. We proceed to the center with that distinction intact."
     ]
    },
@@ -4477,7 +4477,7 @@
     "tag": "picnic-first",
     "line": [
      "S",
-     "calm",
+     "thinking",
      "Your reason for entering remains yours. His power does not annul it. We should continue toward the center."
     ]
    }
@@ -4488,7 +4488,7 @@
     "tag": "",
     "line": [
      "H",
-     "calm",
+     "thinking",
      "Dad with someone he loved. I wasn't ready for this."
     ]
    },
@@ -4497,7 +4497,7 @@
     "tag": "",
     "line": [
      "A",
-     "calm",
+     "angry",
      "He left everyone else a bloody mess. Tender feelings won't clear his name."
     ]
    },
@@ -4506,7 +4506,7 @@
     "tag": "bedside-already-found",
     "line": [
      "H",
-     "calm",
+     "sad",
      "I'm not clearing it. Only now do I see why he attempted the rite: he wanted his wife to survive her illness. The man I hoped to rescue caused this ruin. Does that leave a hero here, or just a son who can't stop following a ghost?"
     ]
    },
@@ -4515,7 +4515,7 @@
     "tag": "picnic-first",
     "line": [
      "H",
-     "calm",
+     "sad",
      "I can't clear it. I came for my father and found the man who broke everything. Calling myself a hero feels hollow. Maybe I'm just his son chasing a ghost."
     ]
    },
@@ -4524,7 +4524,7 @@
     "tag": "",
     "line": [
      "A",
-     "calm",
+     "angry",
      "Call yourself what you like. He's the one I blame. I'm here to finish the job, not polish his memory."
     ]
    }
@@ -4535,7 +4535,7 @@
     "tag": "",
     "line": [
      "S",
-     "calm",
+     "happy",
      "Very few could have done what he did. He had that kind of power. You were at home, a child. None of this was in your hands."
     ]
    },
@@ -4544,7 +4544,7 @@
     "tag": "",
     "line": [
      "H",
-     "calm",
+     "shock",
      "The only father I wanted was the sick one at home, waiting in that bed."
     ]
    },
@@ -4553,7 +4553,7 @@
     "tag": "picnic-first",
     "line": [
      "S",
-     "calm",
+     "thinking",
      "That is also your father. Neither his power nor your attachment places his actions in your hands."
     ]
    },
@@ -4562,7 +4562,7 @@
     "tag": "bedside-already-found",
     "line": [
      "S",
-     "calm",
+     "thinking",
      "He is also the husband who feared losing her. We can identify his aim now: saving his wife through the ritual. The decision was not yours."
     ]
    }
@@ -4573,7 +4573,7 @@
     "tag": "",
     "line": [
      "A",
-     "calm",
+     "angry",
      "So that's who left this mess for everyone else to bleed in. I'm done looking at him."
     ]
    },
@@ -4582,7 +4582,7 @@
     "tag": "",
     "line": [
      "H",
-     "calm",
+     "thinking",
      "So am I. You don't have to go easy on him for my sake."
     ]
    },
@@ -4591,7 +4591,7 @@
     "tag": "",
     "line": [
      "A",
-     "calm",
+     "angry",
      "Good, because I won't be. You didn't do it. He did. Now we end it and save what's left."
     ]
    }
@@ -4602,7 +4602,7 @@
     "tag": "",
     "line": [
      "H",
-     "calm",
+     "thinking",
      "It's Dad. His wife was sick, and pregnant. I feel as if I've intruded on him."
     ]
    },
@@ -4611,7 +4611,7 @@
     "tag": "",
     "line": [
      "Q",
-     "calm",
+     "thinking",
      "Oh, that knocked the breath out of you. Come sit. No need to squeeze any words out yet."
     ]
    },
@@ -4620,7 +4620,7 @@
     "tag": "",
     "line": [
      "H",
-     "calm",
+     "scared",
      "I'm scared of what I'll say. I came looking for him, but not like this."
     ]
    },
@@ -4629,7 +4629,7 @@
     "tag": "",
     "line": [
      "Q",
-     "calm",
+     "scared",
      "Then we'll go slowly. I'm not going to wander off because you're scared."
     ]
    }
@@ -4640,7 +4640,7 @@
     "tag": "",
     "line": [
      "H",
-     "calm",
+     "thinking",
      "That man is my father. I feel ashamed for seeing something so private."
     ]
    },
@@ -4649,7 +4649,7 @@
     "tag": "",
     "line": [
      "S",
-     "calm",
+     "thinking",
      "The privacy is deliberate, and placed unusually near the center. Recognizing him is not an intrusion you chose."
     ]
    },
@@ -4658,7 +4658,7 @@
     "tag": "",
     "line": [
      "H",
-     "calm",
+     "thinking",
      "It still feels like I've stepped somewhere he never meant me to stand."
     ]
    },
@@ -4667,7 +4667,7 @@
     "tag": "",
     "line": [
      "S",
-     "calm",
+     "angry",
      "An understandable discomfort. Do not confuse it with wrongdoing; his wife's illness is not a charge against you."
     ]
    }
@@ -4678,7 +4678,7 @@
     "tag": "",
     "line": [
      "H",
-     "calm",
+     "thinking",
      "My father. His wife is ill, with a child coming. I can barely look."
     ]
    },
@@ -4687,7 +4687,7 @@
     "tag": "",
     "line": [
      "A",
-     "calm",
+     "angry",
      "Then he's managed to hurt you from here too. Your precious father has quite a reach."
     ]
    },
@@ -4696,7 +4696,7 @@
     "tag": "",
     "line": [
      "H",
-     "calm",
+     "thinking",
      "I know you're angry with him. You don't have to grind his name into me."
     ]
    },
@@ -4705,7 +4705,7 @@
     "tag": "",
     "line": [
      "A",
-     "calm",
+     "angry",
      "Fine. Keep it yourself. I want him answering for the damage, not you. We're moving."
     ]
    }
@@ -4716,7 +4716,7 @@
     "tag": "",
     "line": [
      "S",
-     "calm",
+     "thinking",
      "His identity is settled. Your distress need not settle before we continue."
     ]
    },
@@ -4725,7 +4725,7 @@
     "tag": "",
     "line": [
      "H",
-     "calm",
+     "scared",
      "I'm afraid it will catch me again the moment I try to move."
     ]
    },
@@ -4734,7 +4734,7 @@
     "tag": "",
     "line": [
      "S",
-     "calm",
+     "thinking",
      "Quite possibly. I can slow my pace. Our direction remains the center."
     ]
    }
@@ -4745,7 +4745,7 @@
     "tag": "",
     "line": [
      "A",
-     "calm",
+     "angry",
      "I could curse your father till my throat split. It wouldn't reach him from here."
     ]
    },
@@ -4754,7 +4754,7 @@
     "tag": "",
     "line": [
      "H",
-     "calm",
+     "thinking",
      "It reaches me. I haven't even worked out what to feel yet."
     ]
    },
@@ -4763,7 +4763,7 @@
     "tag": "",
     "line": [
      "A",
-     "calm",
+     "angry",
      "Then I'll save the rest for him. Get your feet under you; we're leaving."
     ]
    }
@@ -4774,7 +4774,7 @@
     "tag": "",
     "line": [
      "Q",
-     "calm",
+     "sad",
      "Hero? Come on, up. You always get up. Please, please get up."
     ]
    },
@@ -4783,7 +4783,7 @@
     "tag": "",
     "line": [
      "S",
-     "calm",
+     "thinking",
      "He is not getting up. Whether the crystal held is beyond what I can read. Too much of what leaked here was never closed off where we could see it."
     ]
    },
@@ -4792,7 +4792,7 @@
     "tag": "",
     "line": [
      "Q",
-     "calm",
+     "sad",
      "So we followed it all this way and never even got to the end of it? That's not fair. Not to him."
     ]
    }
@@ -4803,7 +4803,7 @@
     "tag": "",
     "line": [
      "Q",
-     "calm",
+     "sad",
      "Hero? Come on, up. You always get up. Please, please get up."
     ]
    },
@@ -4812,7 +4812,7 @@
     "tag": "",
     "line": [
      "A",
-     "calm",
+     "tired",
      "It already killed my people. Now it's killed him too. Same leak, same half-done job — I have no idea if any of that was worth it."
     ]
    }
@@ -4823,7 +4823,7 @@
     "tag": "",
     "line": [
      "S",
-     "calm",
+     "thinking",
      "I cannot tell whether the crystal held. Whatever leaked from this place, we never saw it close."
     ]
    },
@@ -4832,7 +4832,7 @@
     "tag": "",
     "line": [
      "A",
-     "calm",
+     "angry",
      "I lost my whole team to that thing. He's gone the same way. Nobody ever finished it, and I can't tell you whether it amounted to anything."
     ]
    }
@@ -4843,7 +4843,7 @@
     "tag": "",
     "line": [
      "A",
-     "calm",
+     "sad",
      "First my team, now him. Both of them spent on something nobody got to close. Tell me that counted."
     ]
    },
@@ -4852,7 +4852,7 @@
     "tag": "",
     "line": [
      "Q",
-     "calm",
+     "scared",
      "I can't. I'm sorry, Brunn. For them, and for him."
     ]
    }
@@ -4863,7 +4863,7 @@
     "tag": "",
     "line": [
      "H",
-     "calm",
+     "sad",
      "We're alive. And it's still bleeding, just like it was always going to."
     ]
    },
@@ -4872,7 +4872,7 @@
     "tag": "",
     "line": [
      "Q",
-     "calm",
+     "happy",
      "Alive is good! Really good. It's not all the way better, but we're okay. We're okay."
     ]
    },
@@ -4881,7 +4881,7 @@
     "tag": "",
     "line": [
      "H",
-     "calm",
+     "shock",
      "My dad's still sick at home, waiting on me. I don't know if a half-shut crack is enough of a cure to bring back to him."
     ]
    },
@@ -4890,7 +4890,7 @@
     "tag": "father already named from zone5-08 OR zone5-09",
     "line": [
      "H",
-     "calm",
+     "shock",
      "My dad's still sick at home, waiting on me. This was his attempt, and it still didn't close. I don't know if what we did is enough."
     ]
    },
@@ -4899,7 +4899,7 @@
     "tag": "",
     "line": [
      "Q",
-     "calm",
+     "thinking",
      "You're breathing, and that thing's still cracked. Both are true. I'm holding on to the breathing part, okay?"
     ]
    }
@@ -4910,7 +4910,7 @@
     "tag": "",
     "line": [
      "S",
-     "calm",
+     "thinking",
      "It is not whole. The rite looked as though it would hold, then failed. Someone tried to close what broke, and this slow leak is what they left."
     ]
    },
@@ -4919,7 +4919,7 @@
     "tag": "",
     "line": [
      "H",
-     "calm",
+     "sad",
      "So this is all we get. A crack that keeps on bleeding."
     ]
    },
@@ -4928,7 +4928,7 @@
     "tag": "default",
     "line": [
      "S",
-     "calm",
+     "tired",
      "It bleeds slower now. The rest of why is missing from what we found."
     ]
    },
@@ -4937,7 +4937,7 @@
     "tag": "wizard found",
     "line": [
      "S",
-     "calm",
+     "tired",
      "It bleeds slower now. Someone was promised this stone could be harnessed. It could not, not fully. The rest of why is missing from what we found."
     ]
    },
@@ -4946,7 +4946,7 @@
     "tag": "council found",
     "line": [
      "S",
-     "calm",
+     "tired",
      "It bleeds slower now. Someone asked for help with this and was turned away. The rest of why is missing from what we found."
     ]
    }
@@ -4957,7 +4957,7 @@
     "tag": "",
     "line": [
      "A",
-     "calm",
+     "angry",
      "Still leaking. All that, and we didn't end it."
     ]
    },
@@ -4966,7 +4966,7 @@
     "tag": "",
     "line": [
      "H",
-     "calm",
+     "sad",
      "We kept it from getting worse."
     ]
    },
@@ -4975,7 +4975,7 @@
     "tag": "",
     "line": [
      "A",
-     "calm",
+     "angry",
      "Worse. That's the prize. It keeps bleeding, and this is as far as we go."
     ]
    }
@@ -4986,7 +4986,7 @@
     "tag": "",
     "line": [
      "A",
-     "calm",
+     "sad",
      "My team died for this. For a crack that's still open."
     ]
    },
@@ -4995,7 +4995,7 @@
     "tag": "",
     "line": [
      "H",
-     "calm",
+     "sad",
      "I'm sorry, Brunn. I wish it were more."
     ]
    },
@@ -5004,7 +5004,7 @@
     "tag": "",
     "line": [
      "A",
-     "calm",
+     "angry",
      "Wishing doesn't dig them up. Neither did this."
     ]
    }
@@ -5015,7 +5015,7 @@
     "tag": "",
     "line": [
      "H",
-     "calm",
+     "thinking",
      "It's whole. I came here to save my father. We finished what he left behind instead."
     ]
    },
@@ -5024,7 +5024,7 @@
     "tag": "save-his-wife unlocked: BOTH zone5-08 AND zone5-09 found, either order",
     "line": [
      "H",
-     "calm",
+     "thinking",
      "It's whole. I came here to save my father. All of it started with how much he loved her, and we're the ones who finished what he left."
     ]
    },
@@ -5033,7 +5033,7 @@
     "tag": "",
     "line": [
      "Q",
-     "calm",
+     "thinking",
      "You did it. You actually did it. Breathe for a minute. That's plenty for now."
     ]
    },
@@ -5042,7 +5042,7 @@
     "tag": "",
     "line": [
      "H",
-     "calm",
+     "thinking",
      "I thought saving him was the whole of who I was."
     ]
    },
@@ -5051,7 +5051,7 @@
     "tag": "",
     "line": [
      "Q",
-     "calm",
+     "thinking",
      "You're still you. Stubborn, sweet, a little goofy. We'll figure out the next part whenever you're ready."
     ]
    }
@@ -5062,7 +5062,7 @@
     "tag": "",
     "line": [
      "S",
-     "calm",
+     "thinking",
      "The crystal is intact. When the rite failed, the others ran. He stayed. When sealing the break proved beyond him, he made a golem instead."
     ]
    },
@@ -5071,7 +5071,7 @@
     "tag": "",
     "line": [
      "H",
-     "calm",
+     "sad",
      "Then he started paying for it the moment he was alone."
     ]
    },
@@ -5080,7 +5080,7 @@
     "tag": "council found, wizard not found",
     "line": [
      "S",
-     "calm",
+     "thinking",
      "He asked for help once, and was refused. Now the leak is closed."
     ]
    },
@@ -5089,7 +5089,7 @@
     "tag": "wizard found, council not found",
     "line": [
      "S",
-     "calm",
+     "thinking",
      "He was told the stone could be harnessed. For a moment it looked true. It failed. Now the leak is closed."
     ]
    },
@@ -5098,7 +5098,7 @@
     "tag": "council and wizard both found",
     "line": [
      "S",
-     "calm",
+     "thinking",
      "He asked for help once, and was refused. He was told the stone could be harnessed, and it nearly was. It failed. Now the leak is closed."
     ]
    }
@@ -5109,7 +5109,7 @@
     "tag": "",
     "line": [
      "A",
-     "calm",
+     "angry",
      "Your father made that thing with his own two hands. And we put it in the dirt."
     ]
    },
@@ -5118,7 +5118,7 @@
     "tag": "",
     "line": [
      "H",
-     "calm",
+     "thinking",
      "I know that. I still feel like I owe something for it."
     ]
    },
@@ -5127,7 +5127,7 @@
     "tag": "",
     "line": [
      "A",
-     "calm",
+     "angry",
      "You owe nothing. That bill has his name on it. I won't thank him, either. The world keeps turning. That was the job."
     ]
    }

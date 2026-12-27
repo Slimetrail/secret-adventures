@@ -1,0 +1,1813 @@
+{
+  "work_order": "WO-SA2-QA-UPGRADE",
+  "viewport": "915x412 DPR-2",
+  "started_et": "2026-12-18 23:13:47 EST",
+  "maze_pbr_dir": {
+    "webp_count_on_disk": 26,
+    "webp_files": [
+      "camp_hearth_stone_albedo.webp",
+      "camp_hearth_stone_normal.webp",
+      "camp_hearth_stone_rme.webp",
+      "door_open_threshold_albedo.webp",
+      "door_open_threshold_normal.webp",
+      "door_open_threshold_rme.webp",
+      "door_runes_atlas.webp",
+      "door_z1_albedo.webp",
+      "door_z1_normal.webp",
+      "door_z1_rme.webp",
+      "door_z2_albedo.webp",
+      "door_z2_normal.webp",
+      "door_z2_rme.webp",
+      "door_z3_albedo.webp",
+      "door_z3_normal.webp",
+      "door_z3_rme.webp",
+      "door_z4_albedo.webp",
+      "door_z4_normal.webp",
+      "door_z4_rme.webp",
+      "door_z5_albedo.webp",
+      "door_z5_normal.webp",
+      "door_z5_rme.webp",
+      "tavern_sign_emblem.webp",
+      "tavern_timber_albedo.webp",
+      "tavern_timber_normal.webp",
+      "tavern_timber_rme.webp"
+    ],
+    "referenced_by_maze_pbr_js": [
+      "door_z1_albedo.webp",
+      "door_z1_normal.webp",
+      "door_z1_rme.webp",
+      "door_z2_albedo.webp",
+      "door_z2_normal.webp",
+      "door_z2_rme.webp",
+      "door_z3_albedo.webp",
+      "door_z3_normal.webp",
+      "door_z3_rme.webp",
+      "door_z4_albedo.webp",
+      "door_z4_normal.webp",
+      "door_z4_rme.webp",
+      "door_z5_albedo.webp",
+      "door_z5_normal.webp",
+      "door_z5_rme.webp",
+      "camp_hearth_stone_albedo.webp",
+      "camp_hearth_stone_normal.webp",
+      "camp_hearth_stone_rme.webp",
+      "tavern_timber_albedo.webp",
+      "tavern_timber_normal.webp",
+      "tavern_timber_rme.webp",
+      "door_open_threshold_albedo.webp",
+      "door_open_threshold_normal.webp",
+      "door_open_threshold_rme.webp",
+      "tavern_sign_emblem.webp"
+    ],
+    "referenced_count": 25,
+    "unreferenced_webp": [
+      "door_runes_atlas.webp"
+    ],
+    "decode": {
+      "camp_hearth_stone_albedo.webp": {
+        "format": "WEBP",
+        "mode": "RGBA",
+        "size": [
+          512,
+          512
+        ]
+      },
+      "camp_hearth_stone_normal.webp": {
+        "format": "WEBP",
+        "mode": "RGB",
+        "size": [
+          512,
+          512
+        ]
+      },
+      "camp_hearth_stone_rme.webp": {
+        "format": "WEBP",
+        "mode": "RGB",
+        "size": [
+          512,
+          512
+        ]
+      },
+      "door_open_threshold_albedo.webp": {
+        "format": "WEBP",
+        "mode": "RGBA",
+        "size": [
+          512,
+          512
+        ]
+      },
+      "door_open_threshold_normal.webp": {
+        "format": "WEBP",
+        "mode": "RGB",
+        "size": [
+          512,
+          512
+        ]
+      },
+      "door_open_threshold_rme.webp": {
+        "format": "WEBP",
+        "mode": "RGB",
+        "size": [
+          512,
+          512
+        ]
+      },
+      "door_runes_atlas.webp": {
+        "format": "WEBP",
+        "mode": "RGBA",
+        "size": [
+          1024,
+          256
+        ]
+      },
+      "door_z1_albedo.webp": {
+        "format": "WEBP",
+        "mode": "RGBA",
+        "size": [
+          512,
+          512
+        ]
+      },
+      "door_z1_normal.webp": {
+        "format": "WEBP",
+        "mode": "RGB",
+        "size": [
+          512,
+          512
+        ]
+      },
+      "door_z1_rme.webp": {
+        "format": "WEBP",
+        "mode": "RGB",
+        "size": [
+          512,
+          512
+        ]
+      },
+      "door_z2_albedo.webp": {
+        "format": "WEBP",
+        "mode": "RGBA",
+        "size": [
+          512,
+          512
+        ]
+      },
+      "door_z2_normal.webp": {
+        "format": "WEBP",
+        "mode": "RGB",
+        "size": [
+          512,
+          512
+        ]
+      },
+      "door_z2_rme.webp": {
+        "format": "WEBP",
+        "mode": "RGB",
+        "size": [
+          512,
+          512
+        ]
+      },
+      "door_z3_albedo.webp": {
+        "format": "WEBP",
+        "mode": "RGBA",
+        "size": [
+          512,
+          512
+        ]
+      },
+      "door_z3_normal.webp": {
+        "format": "WEBP",
+        "mode": "RGB",
+        "size": [
+          512,
+          512
+        ]
+      },
+      "door_z3_rme.webp": {
+        "format": "WEBP",
+        "mode": "RGB",
+        "size": [
+          512,
+          512
+        ]
+      },
+      "door_z4_albedo.webp": {
+        "format": "WEBP",
+        "mode": "RGBA",
+        "size": [
+          512,
+          512
+        ]
+      },
+      "door_z4_normal.webp": {
+        "format": "WEBP",
+        "mode": "RGB",
+        "size": [
+          512,
+          512
+        ]
+      },
+      "door_z4_rme.webp": {
+        "format": "WEBP",
+        "mode": "RGB",
+        "size": [
+          512,
+          512
+        ]
+      },
+      "door_z5_albedo.webp": {
+        "format": "WEBP",
+        "mode": "RGBA",
+        "size": [
+          512,
+          512
+        ]
+      },
+      "door_z5_normal.webp": {
+        "format": "WEBP",
+        "mode": "RGB",
+        "size": [
+          512,
+          512
+        ]
+      },
+      "door_z5_rme.webp": {
+        "format": "WEBP",
+        "mode": "RGB",
+        "size": [
+          512,
+          512
+        ]
+      },
+      "tavern_sign_emblem.webp": {
+        "format": "WEBP",
+        "mode": "RGBA",
+        "size": [
+          512,
+          512
+        ]
+      },
+      "tavern_timber_albedo.webp": {
+        "format": "WEBP",
+        "mode": "RGBA",
+        "size": [
+          512,
+          512
+        ]
+      },
+      "tavern_timber_normal.webp": {
+        "format": "WEBP",
+        "mode": "RGB",
+        "size": [
+          512,
+          512
+        ]
+      },
+      "tavern_timber_rme.webp": {
+        "format": "WEBP",
+        "mode": "RGB",
+        "size": [
+          512,
+          512
+        ]
+      }
+    }
+  },
+  "camp_art": {
+    "count": 37,
+    "valid_webp": 37,
+    "relit_nonblack": 37,
+    "files": [
+      {
+        "file": "art6/camp/camp-arguing-weapons-cat.webp",
+        "valid_webp": true,
+        "mode": "RGB",
+        "size": [
+          870,
+          1152
+        ],
+        "mean_lum": 81.6,
+        "p5_lum": 17.9,
+        "p95_lum": 171.0,
+        "min_lum": 0.9,
+        "pure_black_pct": 0.02,
+        "dark_lt16_pct": 1.13,
+        "relit_nonblack": true
+      },
+      {
+        "file": "art6/camp/camp-arguing-weapons-dwarf-cat.webp",
+        "valid_webp": true,
+        "mode": "RGB",
+        "size": [
+          870,
+          1152
+        ],
+        "mean_lum": 81.8,
+        "p5_lum": 18.3,
+        "p95_lum": 173.5,
+        "min_lum": 0.7,
+        "pure_black_pct": 0.015,
+        "dark_lt16_pct": 1.099,
+        "relit_nonblack": true
+      },
+      {
+        "file": "art6/camp/camp-arguing-weapons-dwarf-elf-cat.webp",
+        "valid_webp": true,
+        "mode": "RGB",
+        "size": [
+          870,
+          1152
+        ],
+        "mean_lum": 81.8,
+        "p5_lum": 17.5,
+        "p95_lum": 178.2,
+        "min_lum": 0.6,
+        "pure_black_pct": 0.019,
+        "dark_lt16_pct": 1.223,
+        "relit_nonblack": true
+      },
+      {
+        "file": "art6/camp/camp-arguing-weapons-elf-cat.webp",
+        "valid_webp": true,
+        "mode": "RGB",
+        "size": [
+          870,
+          1152
+        ],
+        "mean_lum": 81.7,
+        "p5_lum": 17.5,
+        "p95_lum": 177.5,
+        "min_lum": 0.7,
+        "pure_black_pct": 0.02,
+        "dark_lt16_pct": 1.254,
+        "relit_nonblack": true
+      },
+      {
+        "file": "art6/camp/camp-arguing-weapons-human-cat.webp",
+        "valid_webp": true,
+        "mode": "RGB",
+        "size": [
+          870,
+          1152
+        ],
+        "mean_lum": 81.7,
+        "p5_lum": 17.6,
+        "p95_lum": 173.6,
+        "min_lum": 0.0,
+        "pure_black_pct": 0.022,
+        "dark_lt16_pct": 1.189,
+        "relit_nonblack": true
+      },
+      {
+        "file": "art6/camp/camp-arguing-weapons-human-elf-cat.webp",
+        "valid_webp": true,
+        "mode": "RGB",
+        "size": [
+          870,
+          1152
+        ],
+        "mean_lum": 81.7,
+        "p5_lum": 17.4,
+        "p95_lum": 179.4,
+        "min_lum": 0.6,
+        "pure_black_pct": 0.025,
+        "dark_lt16_pct": 1.333,
+        "relit_nonblack": true
+      },
+      {
+        "file": "art6/camp/camp-arguing-weapons.webp",
+        "valid_webp": true,
+        "mode": "RGB",
+        "size": [
+          870,
+          1152
+        ],
+        "mean_lum": 81.9,
+        "p5_lum": 17.4,
+        "p95_lum": 179.2,
+        "min_lum": 1.5,
+        "pure_black_pct": 0.021,
+        "dark_lt16_pct": 1.302,
+        "relit_nonblack": true
+      },
+      {
+        "file": "art6/camp/camp-celebrating-cat.webp",
+        "valid_webp": true,
+        "mode": "RGB",
+        "size": [
+          840,
+          1259
+        ],
+        "mean_lum": 81.7,
+        "p5_lum": 30.2,
+        "p95_lum": 168.9,
+        "min_lum": 2.6,
+        "pure_black_pct": 0.004,
+        "dark_lt16_pct": 0.705,
+        "relit_nonblack": true
+      },
+      {
+        "file": "art6/camp/camp-celebrating-dwarf-cat.webp",
+        "valid_webp": true,
+        "mode": "RGB",
+        "size": [
+          840,
+          1259
+        ],
+        "mean_lum": 81.8,
+        "p5_lum": 28.8,
+        "p95_lum": 171.0,
+        "min_lum": 2.1,
+        "pure_black_pct": 0.003,
+        "dark_lt16_pct": 0.832,
+        "relit_nonblack": true
+      },
+      {
+        "file": "art6/camp/camp-celebrating-dwarf-elf-cat.webp",
+        "valid_webp": true,
+        "mode": "RGB",
+        "size": [
+          840,
+          1259
+        ],
+        "mean_lum": 81.8,
+        "p5_lum": 27.5,
+        "p95_lum": 172.4,
+        "min_lum": 2.3,
+        "pure_black_pct": 0.004,
+        "dark_lt16_pct": 0.974,
+        "relit_nonblack": true
+      },
+      {
+        "file": "art6/camp/camp-celebrating-dwarf.webp",
+        "valid_webp": true,
+        "mode": "RGB",
+        "size": [
+          840,
+          1259
+        ],
+        "mean_lum": 81.7,
+        "p5_lum": 29.4,
+        "p95_lum": 167.8,
+        "min_lum": 2.0,
+        "pure_black_pct": 0.004,
+        "dark_lt16_pct": 0.752,
+        "relit_nonblack": true
+      },
+      {
+        "file": "art6/camp/camp-celebrating-elf-cat.webp",
+        "valid_webp": true,
+        "mode": "RGB",
+        "size": [
+          840,
+          1259
+        ],
+        "mean_lum": 81.6,
+        "p5_lum": 28.9,
+        "p95_lum": 172.4,
+        "min_lum": 1.1,
+        "pure_black_pct": 0.006,
+        "dark_lt16_pct": 0.837,
+        "relit_nonblack": true
+      },
+      {
+        "file": "art6/camp/camp-celebrating-elf.webp",
+        "valid_webp": true,
+        "mode": "RGB",
+        "size": [
+          840,
+          1259
+        ],
+        "mean_lum": 81.5,
+        "p5_lum": 30.0,
+        "p95_lum": 170.2,
+        "min_lum": 1.0,
+        "pure_black_pct": 0.003,
+        "dark_lt16_pct": 0.747,
+        "relit_nonblack": true
+      },
+      {
+        "file": "art6/camp/camp-celebrating-human-cat.webp",
+        "valid_webp": true,
+        "mode": "RGB",
+        "size": [
+          840,
+          1259
+        ],
+        "mean_lum": 81.7,
+        "p5_lum": 29.1,
+        "p95_lum": 171.9,
+        "min_lum": 2.5,
+        "pure_black_pct": 0.004,
+        "dark_lt16_pct": 0.772,
+        "relit_nonblack": true
+      },
+      {
+        "file": "art6/camp/camp-celebrating-human-elf-cat.webp",
+        "valid_webp": true,
+        "mode": "RGB",
+        "size": [
+          840,
+          1259
+        ],
+        "mean_lum": 81.7,
+        "p5_lum": 27.8,
+        "p95_lum": 173.5,
+        "min_lum": 2.3,
+        "pure_black_pct": 0.005,
+        "dark_lt16_pct": 0.904,
+        "relit_nonblack": true
+      },
+      {
+        "file": "art6/camp/camp-celebrating-human.webp",
+        "valid_webp": true,
+        "mode": "RGB",
+        "size": [
+          840,
+          1259
+        ],
+        "mean_lum": 81.6,
+        "p5_lum": 30.1,
+        "p95_lum": 168.3,
+        "min_lum": 2.1,
+        "pure_black_pct": 0.005,
+        "dark_lt16_pct": 0.7,
+        "relit_nonblack": true
+      },
+      {
+        "file": "art6/camp/camp-celebrating.webp",
+        "valid_webp": true,
+        "mode": "RGB",
+        "size": [
+          840,
+          1259
+        ],
+        "mean_lum": 81.9,
+        "p5_lum": 26.6,
+        "p95_lum": 172.7,
+        "min_lum": 1.1,
+        "pure_black_pct": 0.006,
+        "dark_lt16_pct": 1.057,
+        "relit_nonblack": true
+      },
+      {
+        "file": "art6/camp/camp-eating-cat.webp",
+        "valid_webp": true,
+        "mode": "RGB",
+        "size": [
+          1005,
+          1256
+        ],
+        "mean_lum": 81.4,
+        "p5_lum": 17.0,
+        "p95_lum": 171.0,
+        "min_lum": 4.5,
+        "pure_black_pct": 0.0,
+        "dark_lt16_pct": 0.172,
+        "relit_nonblack": true
+      },
+      {
+        "file": "art6/camp/camp-eating-dwarf-cat.webp",
+        "valid_webp": true,
+        "mode": "RGB",
+        "size": [
+          1005,
+          1256
+        ],
+        "mean_lum": 81.5,
+        "p5_lum": 17.0,
+        "p95_lum": 173.4,
+        "min_lum": 3.5,
+        "pure_black_pct": 0.0,
+        "dark_lt16_pct": 0.209,
+        "relit_nonblack": true
+      },
+      {
+        "file": "art6/camp/camp-eating-dwarf-elf-cat.webp",
+        "valid_webp": true,
+        "mode": "RGB",
+        "size": [
+          1005,
+          1256
+        ],
+        "mean_lum": 81.5,
+        "p5_lum": 17.0,
+        "p95_lum": 176.6,
+        "min_lum": 5.0,
+        "pure_black_pct": 0.0,
+        "dark_lt16_pct": 0.225,
+        "relit_nonblack": true
+      },
+      {
+        "file": "art6/camp/camp-eating-dwarf.webp",
+        "valid_webp": true,
+        "mode": "RGB",
+        "size": [
+          1005,
+          1256
+        ],
+        "mean_lum": 81.4,
+        "p5_lum": 17.0,
+        "p95_lum": 171.2,
+        "min_lum": 3.5,
+        "pure_black_pct": 0.0,
+        "dark_lt16_pct": 0.209,
+        "relit_nonblack": true
+      },
+      {
+        "file": "art6/camp/camp-eating-elf-cat.webp",
+        "valid_webp": true,
+        "mode": "RGB",
+        "size": [
+          1005,
+          1256
+        ],
+        "mean_lum": 81.4,
+        "p5_lum": 17.0,
+        "p95_lum": 175.7,
+        "min_lum": 4.8,
+        "pure_black_pct": 0.0,
+        "dark_lt16_pct": 0.184,
+        "relit_nonblack": true
+      },
+      {
+        "file": "art6/camp/camp-eating-elf.webp",
+        "valid_webp": true,
+        "mode": "RGB",
+        "size": [
+          1005,
+          1256
+        ],
+        "mean_lum": 81.4,
+        "p5_lum": 17.0,
+        "p95_lum": 173.7,
+        "min_lum": 4.5,
+        "pure_black_pct": 0.0,
+        "dark_lt16_pct": 0.191,
+        "relit_nonblack": true
+      },
+      {
+        "file": "art6/camp/camp-eating-human-cat.webp",
+        "valid_webp": true,
+        "mode": "RGB",
+        "size": [
+          1005,
+          1256
+        ],
+        "mean_lum": 81.4,
+        "p5_lum": 17.0,
+        "p95_lum": 173.3,
+        "min_lum": 5.0,
+        "pure_black_pct": 0.0,
+        "dark_lt16_pct": 0.194,
+        "relit_nonblack": true
+      },
+      {
+        "file": "art6/camp/camp-eating-human-elf-cat.webp",
+        "valid_webp": true,
+        "mode": "RGB",
+        "size": [
+          1005,
+          1256
+        ],
+        "mean_lum": 81.4,
+        "p5_lum": 17.0,
+        "p95_lum": 176.7,
+        "min_lum": 5.0,
+        "pure_black_pct": 0.0,
+        "dark_lt16_pct": 0.205,
+        "relit_nonblack": true
+      },
+      {
+        "file": "art6/camp/camp-eating-human.webp",
+        "valid_webp": true,
+        "mode": "RGB",
+        "size": [
+          1005,
+          1256
+        ],
+        "mean_lum": 81.4,
+        "p5_lum": 17.0,
+        "p95_lum": 171.1,
+        "min_lum": 3.5,
+        "pure_black_pct": 0.0,
+        "dark_lt16_pct": 0.193,
+        "relit_nonblack": true
+      },
+      {
+        "file": "art6/camp/camp-eating.webp",
+        "valid_webp": true,
+        "mode": "RGB",
+        "size": [
+          1005,
+          1256
+        ],
+        "mean_lum": 81.5,
+        "p5_lum": 17.0,
+        "p95_lum": 176.8,
+        "min_lum": 5.0,
+        "pure_black_pct": 0.0,
+        "dark_lt16_pct": 0.25,
+        "relit_nonblack": true
+      },
+      {
+        "file": "art6/camp/camp-injured-cat.webp",
+        "valid_webp": true,
+        "mode": "RGB",
+        "size": [
+          841,
+          1218
+        ],
+        "mean_lum": 81.6,
+        "p5_lum": 30.4,
+        "p95_lum": 167.6,
+        "min_lum": 3.2,
+        "pure_black_pct": 0.004,
+        "dark_lt16_pct": 0.658,
+        "relit_nonblack": true
+      },
+      {
+        "file": "art6/camp/camp-injured-dwarf-cat.webp",
+        "valid_webp": true,
+        "mode": "RGB",
+        "size": [
+          841,
+          1218
+        ],
+        "mean_lum": 81.8,
+        "p5_lum": 30.3,
+        "p95_lum": 169.2,
+        "min_lum": 2.6,
+        "pure_black_pct": 0.005,
+        "dark_lt16_pct": 0.614,
+        "relit_nonblack": true
+      },
+      {
+        "file": "art6/camp/camp-injured-dwarf-elf-cat.webp",
+        "valid_webp": true,
+        "mode": "RGB",
+        "size": [
+          841,
+          1218
+        ],
+        "mean_lum": 81.9,
+        "p5_lum": 29.3,
+        "p95_lum": 173.7,
+        "min_lum": 2.0,
+        "pure_black_pct": 0.006,
+        "dark_lt16_pct": 0.705,
+        "relit_nonblack": true
+      },
+      {
+        "file": "art6/camp/camp-injured-dwarf.webp",
+        "valid_webp": true,
+        "mode": "RGB",
+        "size": [
+          841,
+          1218
+        ],
+        "mean_lum": 81.7,
+        "p5_lum": 30.4,
+        "p95_lum": 166.5,
+        "min_lum": 2.4,
+        "pure_black_pct": 0.005,
+        "dark_lt16_pct": 0.579,
+        "relit_nonblack": true
+      },
+      {
+        "file": "art6/camp/camp-injured-elf-cat.webp",
+        "valid_webp": true,
+        "mode": "RGB",
+        "size": [
+          841,
+          1218
+        ],
+        "mean_lum": 81.7,
+        "p5_lum": 29.4,
+        "p95_lum": 174.6,
+        "min_lum": 2.3,
+        "pure_black_pct": 0.006,
+        "dark_lt16_pct": 0.755,
+        "relit_nonblack": true
+      },
+      {
+        "file": "art6/camp/camp-injured-elf.webp",
+        "valid_webp": true,
+        "mode": "RGB",
+        "size": [
+          841,
+          1218
+        ],
+        "mean_lum": 81.6,
+        "p5_lum": 30.0,
+        "p95_lum": 172.4,
+        "min_lum": 3.2,
+        "pure_black_pct": 0.004,
+        "dark_lt16_pct": 0.717,
+        "relit_nonblack": true
+      },
+      {
+        "file": "art6/camp/camp-injured-human-cat.webp",
+        "valid_webp": true,
+        "mode": "RGB",
+        "size": [
+          841,
+          1218
+        ],
+        "mean_lum": 81.7,
+        "p5_lum": 29.4,
+        "p95_lum": 170.1,
+        "min_lum": 3.1,
+        "pure_black_pct": 0.004,
+        "dark_lt16_pct": 0.68,
+        "relit_nonblack": true
+      },
+      {
+        "file": "art6/camp/camp-injured-human-elf-cat.webp",
+        "valid_webp": true,
+        "mode": "RGB",
+        "size": [
+          841,
+          1218
+        ],
+        "mean_lum": 81.8,
+        "p5_lum": 28.9,
+        "p95_lum": 175.4,
+        "min_lum": 2.0,
+        "pure_black_pct": 0.004,
+        "dark_lt16_pct": 0.8,
+        "relit_nonblack": true
+      },
+      {
+        "file": "art6/camp/camp-injured-human.webp",
+        "valid_webp": true,
+        "mode": "RGB",
+        "size": [
+          841,
+          1218
+        ],
+        "mean_lum": 81.6,
+        "p5_lum": 30.2,
+        "p95_lum": 166.7,
+        "min_lum": 2.4,
+        "pure_black_pct": 0.004,
+        "dark_lt16_pct": 0.645,
+        "relit_nonblack": true
+      },
+      {
+        "file": "art6/camp/camp-injured.webp",
+        "valid_webp": true,
+        "mode": "RGB",
+        "size": [
+          841,
+          1218
+        ],
+        "mean_lum": 81.9,
+        "p5_lum": 28.3,
+        "p95_lum": 173.6,
+        "min_lum": 1.5,
+        "pure_black_pct": 0.005,
+        "dark_lt16_pct": 0.752,
+        "relit_nonblack": true
+      }
+    ]
+  },
+  "landscape_notice_display_asshipped": "flex",
+  "canvas": {
+    "id": "view",
+    "backing": [
+      1830,
+      824
+    ],
+    "css": [
+      915,
+      412
+    ],
+    "isWebGL2": true,
+    "version": "WebGL 2.0 (OpenGL ES 3.0 Chromium)",
+    "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+    "dpr": 2
+  },
+  "painted_status": {
+    "state": "done",
+    "expected": 25,
+    "uploaded": [
+      "assets-v2/maze-pbr/door_z1_normal.webp",
+      "assets-v2/maze-pbr/tavern_sign_emblem.webp",
+      "assets-v2/maze-pbr/door_z1_albedo.webp",
+      "assets-v2/maze-pbr/door_z2_albedo.webp",
+      "assets-v2/maze-pbr/door_z1_rme.webp",
+      "assets-v2/maze-pbr/door_z2_normal.webp",
+      "assets-v2/maze-pbr/door_z2_rme.webp",
+      "assets-v2/maze-pbr/door_z3_albedo.webp",
+      "assets-v2/maze-pbr/door_z3_normal.webp",
+      "assets-v2/maze-pbr/door_z3_rme.webp",
+      "assets-v2/maze-pbr/door_z4_normal.webp",
+      "assets-v2/maze-pbr/door_z4_albedo.webp",
+      "assets-v2/maze-pbr/door_z4_rme.webp",
+      "assets-v2/maze-pbr/door_z5_albedo.webp",
+      "assets-v2/maze-pbr/door_z5_rme.webp",
+      "assets-v2/maze-pbr/door_z5_normal.webp",
+      "assets-v2/maze-pbr/camp_hearth_stone_normal.webp",
+      "assets-v2/maze-pbr/camp_hearth_stone_albedo.webp",
+      "assets-v2/maze-pbr/camp_hearth_stone_rme.webp",
+      "assets-v2/maze-pbr/tavern_timber_albedo.webp",
+      "assets-v2/maze-pbr/tavern_timber_rme.webp",
+      "assets-v2/maze-pbr/tavern_timber_normal.webp",
+      "assets-v2/maze-pbr/door_open_threshold_albedo.webp",
+      "assets-v2/maze-pbr/door_open_threshold_normal.webp",
+      "assets-v2/maze-pbr/door_open_threshold_rme.webp"
+    ],
+    "failed": [],
+    "sign": true,
+    "size": 512,
+    "layers": 23,
+    "bootMs": 931.0999999940395
+  },
+  "zone_doors": {
+    "1": [
+      0,
+      12,
+      58,
+      3
+    ],
+    "2": [
+      9,
+      24,
+      42,
+      0
+    ],
+    "3": [
+      21,
+      30,
+      5,
+      1
+    ],
+    "4": [
+      37,
+      56,
+      34,
+      2
+    ],
+    "5": [
+      58,
+      43,
+      44,
+      3
+    ]
+  },
+  "room0_solved": true,
+  "seams": [
+    {
+      "t": 0,
+      "bx": 29,
+      "by": 98,
+      "prev": {
+        "x": 14,
+        "y": 49,
+        "toArch": 0,
+        "f": 2,
+        "zone": 1
+      },
+      "next": {
+        "x": 14,
+        "y": 48,
+        "toArch": 2,
+        "f": 0,
+        "zone": 2
+      }
+    },
+    {
+      "t": 1,
+      "bx": 38,
+      "by": 49,
+      "prev": {
+        "x": 18,
+        "y": 24,
+        "toArch": 1,
+        "f": 0,
+        "zone": 2
+      },
+      "next": {
+        "x": 19,
+        "y": 24,
+        "toArch": 3,
+        "f": 0,
+        "zone": 3
+      }
+    },
+    {
+      "t": 2,
+      "bx": 103,
+      "by": 30,
+      "prev": {
+        "x": 51,
+        "y": 14,
+        "toArch": 2,
+        "f": 0,
+        "zone": 3
+      },
+      "next": {
+        "x": 51,
+        "y": 15,
+        "toArch": 0,
+        "f": 2,
+        "zone": 4
+      }
+    },
+    {
+      "t": 3,
+      "bx": 94,
+      "by": 97,
+      "prev": {
+        "x": 47,
+        "y": 48,
+        "toArch": 3,
+        "f": 1,
+        "zone": 4
+      },
+      "next": {
+        "x": 46,
+        "y": 48,
+        "toArch": 1,
+        "f": 3,
+        "zone": 5
+      }
+    }
+  ],
+  "map_open_after_mapb": true,
+  "camp_screen": {
+    "ui": "camp",
+    "bg": "url(\"http://127.0.0.1:19420/art6/camp/camp-celebrating-human.webp\")",
+    "tabs": [
+      "Cook",
+      "Eat",
+      "Rest",
+      "Save",
+      "Return"
+    ]
+  },
+  "views": {
+    "01_maze_pbr_corridor_915x412.png": {
+      "pose": {
+        "x": 13,
+        "y": 58,
+        "f": 3,
+        "zone": 1
+      },
+      "frames_sampled": 9,
+      "hook_max_draw_calls": 17,
+      "hook_max_triangles": 80564,
+      "glStats": {
+        "active": true,
+        "drawCalls": 17,
+        "triangles": 80564,
+        "visibleChunks": 9,
+        "width": 1830,
+        "height": 824,
+        "dpr": 2,
+        "lightsActive": 0
+      },
+      "compass": {
+        "deg": 90,
+        "f": 3,
+        "art": "png"
+      },
+      "png_size": [
+        1830,
+        824
+      ],
+      "hud": {
+        "compass_btn": true,
+        "compass_rose": true,
+        "map_btn": true
+      }
+    },
+    "02_rune_door_closed_915x412.png": {
+      "pose": {
+        "x": 12,
+        "y": 58,
+        "f": 3,
+        "zone": 1
+      },
+      "frames_sampled": 8,
+      "hook_max_draw_calls": 17,
+      "hook_max_triangles": 80564,
+      "glStats": {
+        "active": true,
+        "drawCalls": 17,
+        "triangles": 80564,
+        "visibleChunks": 9,
+        "width": 1830,
+        "height": 824,
+        "dpr": 2,
+        "lightsActive": 0
+      },
+      "compass": {
+        "deg": 90,
+        "f": 3,
+        "art": "png"
+      },
+      "png_size": [
+        1830,
+        824
+      ],
+      "hud": {
+        "compass_btn": true,
+        "compass_rose": true,
+        "map_btn": true
+      }
+    },
+    "02z2_rune_door_zone2_closed_915x412.png": {
+      "pose": {
+        "x": 24,
+        "y": 42,
+        "f": 0,
+        "zone": 2
+      },
+      "frames_sampled": 9,
+      "hook_max_draw_calls": 17,
+      "hook_max_triangles": 113454,
+      "glStats": {
+        "active": true,
+        "drawCalls": 16,
+        "triangles": 113454,
+        "visibleChunks": 9,
+        "width": 1830,
+        "height": 824,
+        "dpr": 2,
+        "lightsActive": 2
+      },
+      "compass": {
+        "deg": 0,
+        "f": 0,
+        "art": "png"
+      },
+      "png_size": [
+        1830,
+        824
+      ],
+      "hud": {
+        "compass_btn": true,
+        "compass_rose": true,
+        "map_btn": true
+      }
+    },
+    "02z3_rune_door_zone3_closed_915x412.png": {
+      "pose": {
+        "x": 30,
+        "y": 5,
+        "f": 1,
+        "zone": 3
+      },
+      "frames_sampled": 9,
+      "hook_max_draw_calls": 16,
+      "hook_max_triangles": 113454,
+      "glStats": {
+        "active": true,
+        "drawCalls": 13,
+        "triangles": 75040,
+        "visibleChunks": 6,
+        "width": 1830,
+        "height": 824,
+        "dpr": 2,
+        "lightsActive": 0
+      },
+      "compass": {
+        "deg": -90,
+        "f": 1,
+        "art": "png"
+      },
+      "png_size": [
+        1830,
+        824
+      ],
+      "hud": {
+        "compass_btn": true,
+        "compass_rose": true,
+        "map_btn": true
+      }
+    },
+    "02z4_rune_door_zone4_closed_915x412.png": {
+      "pose": {
+        "x": 56,
+        "y": 34,
+        "f": 2,
+        "zone": 4
+      },
+      "frames_sampled": 6,
+      "hook_max_draw_calls": 19,
+      "hook_max_triangles": 80506,
+      "glStats": {
+        "active": true,
+        "drawCalls": 19,
+        "triangles": 80506,
+        "visibleChunks": 9,
+        "width": 1830,
+        "height": 824,
+        "dpr": 2,
+        "lightsActive": 2
+      },
+      "compass": {
+        "deg": -180,
+        "f": 2,
+        "art": "png"
+      },
+      "png_size": [
+        1830,
+        824
+      ],
+      "hud": {
+        "compass_btn": true,
+        "compass_rose": true,
+        "map_btn": true
+      }
+    },
+    "02z5_rune_door_zone5_closed_915x412.png": {
+      "pose": {
+        "x": 43,
+        "y": 44,
+        "f": 3,
+        "zone": 5
+      },
+      "frames_sampled": 7,
+      "hook_max_draw_calls": 22,
+      "hook_max_triangles": 113358,
+      "glStats": {
+        "active": true,
+        "drawCalls": 22,
+        "triangles": 113358,
+        "visibleChunks": 9,
+        "width": 1830,
+        "height": 824,
+        "dpr": 2,
+        "lightsActive": 4
+      },
+      "compass": {
+        "deg": -270,
+        "f": 3,
+        "art": "png"
+      },
+      "png_size": [
+        1830,
+        824
+      ],
+      "hud": {
+        "compass_btn": true,
+        "compass_rose": true,
+        "map_btn": true
+      }
+    },
+    "03_open_door_threshold_915x412.png": {
+      "pose": {
+        "x": 12,
+        "y": 58,
+        "f": 3,
+        "zone": 1
+      },
+      "frames_sampled": 8,
+      "hook_max_draw_calls": 22,
+      "hook_max_triangles": 113358,
+      "glStats": {
+        "active": true,
+        "drawCalls": 17,
+        "triangles": 80564,
+        "visibleChunks": 9,
+        "width": 1830,
+        "height": 824,
+        "dpr": 2,
+        "lightsActive": 0
+      },
+      "compass": {
+        "deg": -270,
+        "f": 3,
+        "art": "png"
+      },
+      "png_size": [
+        1830,
+        824
+      ],
+      "hud": {
+        "compass_btn": true,
+        "compass_rose": true,
+        "map_btn": true
+      }
+    },
+    "04_campfire_hearth_915x412.png": {
+      "pose": {
+        "x": 15,
+        "y": 51,
+        "f": 0,
+        "zone": 1
+      },
+      "frames_sampled": 8,
+      "hook_max_draw_calls": 20,
+      "hook_max_triangles": 112576,
+      "glStats": {
+        "active": true,
+        "drawCalls": 20,
+        "triangles": 112576,
+        "visibleChunks": 9,
+        "width": 1830,
+        "height": 824,
+        "dpr": 2,
+        "lightsActive": 3
+      },
+      "compass": {
+        "deg": -360,
+        "f": 0,
+        "art": "png"
+      },
+      "png_size": [
+        1830,
+        824
+      ],
+      "hud": {
+        "compass_btn": true,
+        "compass_rose": true,
+        "map_btn": true
+      }
+    },
+    "05_tavern_archway_915x412.png": {
+      "pose": {
+        "x": 14,
+        "y": 50,
+        "f": 0,
+        "zone": 1
+      },
+      "frames_sampled": 8,
+      "hook_max_draw_calls": 20,
+      "hook_max_triangles": 112576,
+      "glStats": {
+        "active": true,
+        "drawCalls": 19,
+        "triangles": 112564,
+        "visibleChunks": 9,
+        "width": 1830,
+        "height": 824,
+        "dpr": 2,
+        "lightsActive": 3
+      },
+      "compass": {
+        "deg": -360,
+        "f": 0,
+        "art": "png"
+      },
+      "png_size": [
+        1830,
+        824
+      ],
+      "hud": {
+        "compass_btn": true,
+        "compass_rose": true,
+        "map_btn": true
+      }
+    },
+    "05_arch0_prev_sign_915x412.png": {
+      "pose": {
+        "x": 14,
+        "y": 50,
+        "f": 0,
+        "zone": 1
+      },
+      "frames_sampled": 9,
+      "hook_max_draw_calls": 19,
+      "hook_max_triangles": 112564,
+      "glStats": {
+        "active": true,
+        "drawCalls": 19,
+        "triangles": 112564,
+        "visibleChunks": 9,
+        "width": 1830,
+        "height": 824,
+        "dpr": 2,
+        "lightsActive": 3
+      },
+      "compass": {
+        "deg": -360,
+        "f": 0,
+        "art": "png"
+      },
+      "png_size": [
+        1830,
+        824
+      ],
+      "hud": {
+        "compass_btn": true,
+        "compass_rose": true,
+        "map_btn": true
+      }
+    },
+    "05_arch0_next_sign_915x412.png": {
+      "pose": {
+        "x": 14,
+        "y": 47,
+        "f": 2,
+        "zone": 2
+      },
+      "frames_sampled": 9,
+      "hook_max_draw_calls": 19,
+      "hook_max_triangles": 112564,
+      "glStats": {
+        "active": true,
+        "drawCalls": 18,
+        "triangles": 112358,
+        "visibleChunks": 9,
+        "width": 1830,
+        "height": 824,
+        "dpr": 2,
+        "lightsActive": 3
+      },
+      "compass": {
+        "deg": -540,
+        "f": 2,
+        "art": "png"
+      },
+      "png_size": [
+        1830,
+        824
+      ],
+      "hud": {
+        "compass_btn": true,
+        "compass_rose": true,
+        "map_btn": true
+      }
+    },
+    "05_arch1_prev_sign_915x412.png": {
+      "pose": {
+        "x": 17,
+        "y": 24,
+        "f": 1,
+        "zone": 2
+      },
+      "frames_sampled": 6,
+      "hook_max_draw_calls": 18,
+      "hook_max_triangles": 113476,
+      "glStats": {
+        "active": true,
+        "drawCalls": 16,
+        "triangles": 113476,
+        "visibleChunks": 9,
+        "width": 1830,
+        "height": 824,
+        "dpr": 2,
+        "lightsActive": 4
+      },
+      "compass": {
+        "deg": -450,
+        "f": 1,
+        "art": "png"
+      },
+      "png_size": [
+        1830,
+        824
+      ],
+      "hud": {
+        "compass_btn": true,
+        "compass_rose": true,
+        "map_btn": true
+      }
+    },
+    "05_arch1_next_sign_915x412.png": {
+      "pose": {
+        "x": 20,
+        "y": 24,
+        "f": 3,
+        "zone": 3
+      },
+      "frames_sampled": 6,
+      "hook_max_draw_calls": 18,
+      "hook_max_triangles": 113500,
+      "glStats": {
+        "active": true,
+        "drawCalls": 18,
+        "triangles": 113500,
+        "visibleChunks": 9,
+        "width": 1830,
+        "height": 824,
+        "dpr": 2,
+        "lightsActive": 4
+      },
+      "compass": {
+        "deg": -630,
+        "f": 3,
+        "art": "png"
+      },
+      "png_size": [
+        1830,
+        824
+      ],
+      "hud": {
+        "compass_btn": true,
+        "compass_rose": true,
+        "map_btn": true
+      }
+    },
+    "05_arch2_prev_sign_915x412.png": {
+      "pose": {
+        "x": 51,
+        "y": 13,
+        "f": 2,
+        "zone": 3
+      },
+      "frames_sampled": 9,
+      "hook_max_draw_calls": 19,
+      "hook_max_triangles": 113500,
+      "glStats": {
+        "active": true,
+        "drawCalls": 19,
+        "triangles": 112716,
+        "visibleChunks": 9,
+        "width": 1830,
+        "height": 824,
+        "dpr": 2,
+        "lightsActive": 4
+      },
+      "compass": {
+        "deg": -540,
+        "f": 2,
+        "art": "png"
+      },
+      "png_size": [
+        1830,
+        824
+      ],
+      "hud": {
+        "compass_btn": true,
+        "compass_rose": true,
+        "map_btn": true
+      }
+    },
+    "05_arch2_next_sign_915x412.png": {
+      "pose": {
+        "x": 51,
+        "y": 16,
+        "f": 0,
+        "zone": 4
+      },
+      "frames_sampled": 8,
+      "hook_max_draw_calls": 19,
+      "hook_max_triangles": 113512,
+      "glStats": {
+        "active": true,
+        "drawCalls": 18,
+        "triangles": 113512,
+        "visibleChunks": 9,
+        "width": 1830,
+        "height": 824,
+        "dpr": 2,
+        "lightsActive": 4
+      },
+      "compass": {
+        "deg": -720,
+        "f": 0,
+        "art": "png"
+      },
+      "png_size": [
+        1830,
+        824
+      ],
+      "hud": {
+        "compass_btn": true,
+        "compass_rose": true,
+        "map_btn": true
+      }
+    },
+    "05_arch3_prev_sign_915x412.png": {
+      "pose": {
+        "x": 48,
+        "y": 48,
+        "f": 3,
+        "zone": 4
+      },
+      "frames_sampled": 7,
+      "hook_max_draw_calls": 23,
+      "hook_max_triangles": 113622,
+      "glStats": {
+        "active": true,
+        "drawCalls": 23,
+        "triangles": 113622,
+        "visibleChunks": 9,
+        "width": 1830,
+        "height": 824,
+        "dpr": 2,
+        "lightsActive": 4
+      },
+      "compass": {
+        "deg": -630,
+        "f": 3,
+        "art": "png"
+      },
+      "png_size": [
+        1830,
+        824
+      ],
+      "hud": {
+        "compass_btn": true,
+        "compass_rose": true,
+        "map_btn": true
+      }
+    },
+    "05_arch3_next_sign_915x412.png": {
+      "pose": {
+        "x": 45,
+        "y": 48,
+        "f": 1,
+        "zone": 5
+      },
+      "frames_sampled": 9,
+      "hook_max_draw_calls": 23,
+      "hook_max_triangles": 113622,
+      "glStats": {
+        "active": true,
+        "drawCalls": 22,
+        "triangles": 113452,
+        "visibleChunks": 9,
+        "width": 1830,
+        "height": 824,
+        "dpr": 2,
+        "lightsActive": 4
+      },
+      "compass": {
+        "deg": -810,
+        "f": 1,
+        "art": "png"
+      },
+      "png_size": [
+        1830,
+        824
+      ],
+      "hud": {
+        "compass_btn": true,
+        "compass_rose": true,
+        "map_btn": true
+      }
+    }
+  },
+  "console_errors": [],
+  "console_warnings": [
+    "Service Worker registration blocked by Playwright",
+    "The resource http://127.0.0.1:19420/art6/treasure-room.webp was preloaded using link preload but not used within a few seconds from the window's load event. Please make sure it has an appropriate `as` value and it is preloaded intentionally.",
+    "The resource http://127.0.0.1:19420/art6/treasure-room.webp was preloaded using link preload but not used within a few seconds from the window's load event. Please make sure it has an appropriate `as` value and it is preloaded intentionally.",
+    "The resource http://127.0.0.1:19420/art6/treasure-room.webp was preloaded using link preload but not used within a few seconds from the window's load event. Please make sure it has an appropriate `as` value and it is preloaded intentionally.",
+    "The resource http://127.0.0.1:19420/art6/treasure-room.webp was preloaded using link preload but not used within a few seconds from the window's load event. Please make sure it has an appropriate `as` value and it is preloaded intentionally.",
+    "The resource http://127.0.0.1:19420/art6/treasure-room.webp was preloaded using link preload but not used within a few seconds from the window's load event. Please make sure it has an appropriate `as` value and it is preloaded intentionally.",
+    "The resource http://127.0.0.1:19420/art6/treasure-room.webp was preloaded using link preload but not used within a few seconds from the window's load event. Please make sure it has an appropriate `as` value and it is preloaded intentionally.",
+    "The resource http://127.0.0.1:19420/art6/treasure-room.webp was preloaded using link preload but not used within a few seconds from the window's load event. Please make sure it has an appropriate `as` value and it is preloaded intentionally.",
+    "The resource http://127.0.0.1:19420/art6/treasure-room.webp was preloaded using link preload but not used within a few seconds from the window's load event. Please make sure it has an appropriate `as` value and it is preloaded intentionally."
+  ],
+  "page_errors": [],
+  "http_bad": [],
+  "maze_pbr_http": [
+    {
+      "url": "assets-v2/maze-pbr/door_z1_normal.webp",
+      "status": 200
+    },
+    {
+      "url": "assets-v2/maze-pbr/tavern_sign_emblem.webp",
+      "status": 200
+    },
+    {
+      "url": "assets-v2/maze-pbr/door_z1_albedo.webp",
+      "status": 200
+    },
+    {
+      "url": "assets-v2/maze-pbr/door_z1_rme.webp",
+      "status": 200
+    },
+    {
+      "url": "assets-v2/maze-pbr/door_z2_albedo.webp",
+      "status": 200
+    },
+    {
+      "url": "assets-v2/maze-pbr/door_z2_normal.webp",
+      "status": 200
+    },
+    {
+      "url": "assets-v2/maze-pbr/door_z2_rme.webp",
+      "status": 200
+    },
+    {
+      "url": "assets-v2/maze-pbr/door_z3_albedo.webp",
+      "status": 200
+    },
+    {
+      "url": "assets-v2/maze-pbr/door_z3_normal.webp",
+      "status": 200
+    },
+    {
+      "url": "assets-v2/maze-pbr/door_z3_rme.webp",
+      "status": 200
+    },
+    {
+      "url": "assets-v2/maze-pbr/door_z4_albedo.webp",
+      "status": 200
+    },
+    {
+      "url": "assets-v2/maze-pbr/door_z4_normal.webp",
+      "status": 200
+    },
+    {
+      "url": "assets-v2/maze-pbr/door_z5_albedo.webp",
+      "status": 200
+    },
+    {
+      "url": "assets-v2/maze-pbr/door_z4_rme.webp",
+      "status": 200
+    },
+    {
+      "url": "assets-v2/maze-pbr/door_z5_normal.webp",
+      "status": 200
+    },
+    {
+      "url": "assets-v2/maze-pbr/door_z5_rme.webp",
+      "status": 200
+    },
+    {
+      "url": "assets-v2/maze-pbr/camp_hearth_stone_normal.webp",
+      "status": 200
+    },
+    {
+      "url": "assets-v2/maze-pbr/camp_hearth_stone_albedo.webp",
+      "status": 200
+    },
+    {
+      "url": "assets-v2/maze-pbr/camp_hearth_stone_rme.webp",
+      "status": 200
+    },
+    {
+      "url": "assets-v2/maze-pbr/tavern_timber_albedo.webp",
+      "status": 200
+    },
+    {
+      "url": "assets-v2/maze-pbr/tavern_timber_normal.webp",
+      "status": 200
+    },
+    {
+      "url": "assets-v2/maze-pbr/tavern_timber_rme.webp",
+      "status": 200
+    },
+    {
+      "url": "assets-v2/maze-pbr/door_open_threshold_albedo.webp",
+      "status": 200
+    },
+    {
+      "url": "assets-v2/maze-pbr/door_open_threshold_normal.webp",
+      "status": 200
+    },
+    {
+      "url": "assets-v2/maze-pbr/door_open_threshold_rme.webp",
+      "status": 200
+    }
+  ],
+  "maze_pbr_http_200_count": 25,
+  "maze_pbr_http_distinct": [
+    "assets-v2/maze-pbr/camp_hearth_stone_albedo.webp",
+    "assets-v2/maze-pbr/camp_hearth_stone_normal.webp",
+    "assets-v2/maze-pbr/camp_hearth_stone_rme.webp",
+    "assets-v2/maze-pbr/door_open_threshold_albedo.webp",
+    "assets-v2/maze-pbr/door_open_threshold_normal.webp",
+    "assets-v2/maze-pbr/door_open_threshold_rme.webp",
+    "assets-v2/maze-pbr/door_z1_albedo.webp",
+    "assets-v2/maze-pbr/door_z1_normal.webp",
+    "assets-v2/maze-pbr/door_z1_rme.webp",
+    "assets-v2/maze-pbr/door_z2_albedo.webp",
+    "assets-v2/maze-pbr/door_z2_normal.webp",
+    "assets-v2/maze-pbr/door_z2_rme.webp",
+    "assets-v2/maze-pbr/door_z3_albedo.webp",
+    "assets-v2/maze-pbr/door_z3_normal.webp",
+    "assets-v2/maze-pbr/door_z3_rme.webp",
+    "assets-v2/maze-pbr/door_z4_albedo.webp",
+    "assets-v2/maze-pbr/door_z4_normal.webp",
+    "assets-v2/maze-pbr/door_z4_rme.webp",
+    "assets-v2/maze-pbr/door_z5_albedo.webp",
+    "assets-v2/maze-pbr/door_z5_normal.webp",
+    "assets-v2/maze-pbr/door_z5_rme.webp",
+    "assets-v2/maze-pbr/tavern_sign_emblem.webp",
+    "assets-v2/maze-pbr/tavern_timber_albedo.webp",
+    "assets-v2/maze-pbr/tavern_timber_normal.webp",
+    "assets-v2/maze-pbr/tavern_timber_rme.webp"
+  ],
+  "responses_total": 110,
+  "camp_art_http": [
+    {
+      "url": "art6/camp/camp-celebrating-human.webp",
+      "status": 200
+    }
+  ],
+  "open_door_threshold_region": {
+    "box_px": [
+      560,
+      120,
+      1120,
+      640
+    ],
+    "mean_lum": 171.5,
+    "p5_lum": 100.4,
+    "p95_lum": 229.5,
+    "min_lum": 22.3,
+    "pure_black_pct": 0.0,
+    "dark_lt16_pct": 0.0
+  }
+}

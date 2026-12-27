@@ -256,7 +256,9 @@ const REMIND_MS=6000;function remind(t){clearTimeout(remind.h);if(!t)return;cons
  if(open())wait();else{show();remind.h=setTimeout(()=>{if(open())wait();},120);}}
 // ---------- screens ----------
 const ov=$("s4");function openUI(kind){if(typeof portraitDock==="function")setTimeout(portraitDock,0);if(!/^(party|equip|stats|move-items|cookbook|skill)$/.test(kind))lockStats();ui=kind;document.documentElement.classList.add("s4open");ov.className="open "+kind;ov.dataset.kind=kind;document.documentElement.classList.remove("s5shop-open");closeBranch();}
-function closeUI(){lockStats();campVisit=null;ui=null;document.documentElement.classList.remove("s5shop-open");document.documentElement.classList.remove("s4open");ov.className="";ov.dataset.kind="";ov.dataset.result="";ov.innerHTML="";closeBranch();updBtn();}
+let lastOpenedRoomId=-1;
+function consumeRoomStepOut(){if(lastOpenedRoomId>=0){const rid=lastOpenedRoomId;lastOpenedRoomId=-1;if(S.stepOutDoor)S.stepOutDoor(rid);}}
+function closeUI(){lockStats();campVisit=null;ui=null;document.documentElement.classList.remove("s5shop-open");document.documentElement.classList.remove("s4open");ov.className="";ov.dataset.kind="";ov.dataset.result="";ov.innerHTML="";closeBranch();updBtn();consumeRoomStepOut();}
 S.uiOpen=()=>!!ui;
 function head(title,back){const h=el("div","s4head");h.appendChild(el("div","s4title",title));if(back)h.appendChild(tapBtn("Back",back,"s4back"));return h;}
 // typing in a stage 4 screen must never reach the walk/map keys (w a s d m and arrows were eaten before = fix round 1)
@@ -363,9 +365,17 @@ function slideTree(items,level){if(level===0){closeBranch();br=el("div","s4br sl
  items.forEach(it=>{const b=el("button","s4bi"+(it.off?" off":""),it.t);if(it.d){for(const k in it.d)b.dataset[k]=it.d[k];if(it.d.item||it.d.sell)withIc(b,it.d.item||it.d.sell);/* t2476u */if(it.d.sk&&it.skr)skMenuIc(b,it.d.sk,it.skr);/* t3335u phase 3 */}if(it.kids)b.classList.add("more");
   b.addEventListener("click",e=>{e.preventDefault();e.stopPropagation();if(it.off)return;[...col.children].forEach(x=>x.classList.remove("open"));
    if(it.kids){b.classList.add("open");const k=typeof it.kids==="function"?it.kids():it.kids;slideTree(k.length?k:[{t:"(none)",off:true}],level+1);}else{closeBranch();it.fn();}});col.appendChild(b);});
- // too wide for the screen: hide the oldest columns (Back brings them back)
- const cols=[...sl.querySelectorAll(".s4bcol")],need=()=>cols.filter(c=>c.style.display!=="none").reduce((s,c)=>s+c.offsetWidth+8,-8);for(const c of cols){if(need()<=sl.clientWidth||c===col)break;c.style.display="none";}
- if(level>0&&cols.every(c=>c===col||c.style.display==="none"))col.style.marginTop="0px";/* VER 83: wider HP/MP name tabs can hide the opener on a 360px phone; then sit beside the name */
+ // Clamp cleanly within [8px, innerWidth - 8px] on 390x844 portrait so target buttons and Back label never clip
+ const maxW=Math.max(180,innerWidth-16);
+ col.style.maxWidth=maxW+"px";
+ const cols=[...sl.querySelectorAll(".s4bcol")],need=()=>cols.filter(c=>c.style.display!=="none").reduce((s,c)=>s+c.offsetWidth+8,-8);
+ const avail=()=>Math.max(0,sl.clientWidth);
+ for(const c of cols){if(need()<=avail()||c===col)break;c.style.display="none";}
+ if(col.offsetWidth>avail()||col.getBoundingClientRect().left<8){
+  cols.forEach(c=>{if(c!==col)c.style.display="none";});
+  sl.style.left="8px";sl.style.right="8px";sl.style.maxWidth=maxW+"px";
+ }
+ if(level>0&&cols.every(c=>c===col||c.style.display==="none"))col.style.marginTop="0px";
  return col;}
 // ---- character creation ----
 const cc={name:"Hero",char:null,race:"human",cls:"warrior",add:{str:0,sta:0,con:0,man:0},skill:null,diff:"normal",warned:false,err:""};
@@ -381,13 +391,14 @@ const CS_CHARS=[
 function savePlayerChar(c){
  if(!CS_CHARS.some(x=>x.id===c))return false;
  return SOTA.party.setPlayerChar(c);}
-function csPick(id){const ch=CS_CHARS.find(x=>x.id===id);if(!ch)return;cc.char=id;cc.race=ch.race;cc.cls=ch.k;cc.add={str:0,sta:0,con:0,man:0};cc.skill=null;}
+function csDefaultName(id){const ch=CS_CHARS.find(x=>x.id===id);return !ch||ch.id==="hero"?"Hero":ch.name;}
+function csPick(id){const ch=CS_CHARS.find(x=>x.id===id);if(!ch)return;const defs=new Set(["","Hero","Mira","Sorrel","Brunn"]);if(defs.has((cc.name||"").trim()))cc.name=csDefaultName(id);cc.char=id;cc.race=ch.race;cc.cls=ch.k;cc.add={str:0,sta:0,con:0,man:0};cc.skill=null;}
 function ccSpent(){const b=R.RACES[cc.race].base;return ["str","sta","con","man"].reduce((t,k)=>t+R.spendCost(b[k],b[k]+cc.add[k]),0);}
 function ccChange(f){return ()=>{f();cc.warned=false;cc.err="";creation();};}
 function creation(){const w=page("create");w.classList.add("cc");w.appendChild(head("Make your hero"));
  w.appendChild(el("div","s4note","Pick a name and a character, spend 10 points, choose a skill, then Confirm."));
  w.appendChild(el("div","s4lab","1. Name"));const nm=el("input","s4name");nm.id="ccname";nm.maxLength=14;nm.placeholder="Type your hero's name";nm.value=cc.name;nm.autocomplete="off";nm.setAttribute("enterkeyhint","done");
- /* t2437u QA: "Hero" is only the default: tapping the box clears it so typing does not add to it; left empty it goes back to "Hero" */nm.addEventListener("focus",()=>{if(nm.value==="Hero"){nm.value="";cc.name="";}});nm.addEventListener("blur",()=>{if(!nm.value.trim()){nm.value="Hero";cc.name="Hero";}});nm.addEventListener("input",()=>{cc.name=nm.value;if(cc.err&&nm.value.trim()){cc.err="";const e=$("ccerr");if(e)e.textContent="";}});nm.addEventListener("keydown",e=>{if(e.key==="Enter")nm.blur();});w.appendChild(nm);
+ /* t2437u QA: "Hero" is only the default: tapping the box clears it so typing does not add to it; left empty it goes back to "Hero" */nm.addEventListener("focus",()=>{if(nm.value===csDefaultName(cc.char)){nm.value="";cc.name="";}});nm.addEventListener("blur",()=>{if(!nm.value.trim()){const dn=csDefaultName(cc.char);nm.value=dn;cc.name=dn;}});nm.addEventListener("input",()=>{cc.name=nm.value;if(cc.err&&nm.value.trim()){cc.err="";const e=$("ccerr");if(e)e.textContent="";}});nm.addEventListener("keydown",e=>{if(e.key==="Enter")nm.blur();});w.appendChild(nm);
  w.appendChild(el("div","s4lab","2. Character"));const cg=el("div","csgrid");cg.id="csgrid";cg.setAttribute("role","radiogroup");cg.setAttribute("aria-label","Choose your character");
  CS_CHARS.forEach(ch=>{const on=cc.char===ch.id,b=el("button","csCard"+(on?" sel":""));b.type="button";b.dataset.char=ch.id;b.setAttribute("role","radio");b.setAttribute("aria-checked",on?"true":"false");
   const im=el("img","csArt");im.src=ch.art;im.alt=ch.name+", "+ch.cls;im.draggable=false;im.width=768;im.height=1024;b.appendChild(im);
@@ -806,7 +817,7 @@ function say(t){const l=$("flog");if(l)l.textContent=displayText(t);}
 function nextAlive(){while(turnI<live.party.length&&live.party[turnI].hp<=0)turnI++;}
 // t2409u VER 88: a zone 4 status word after the name (shields others / shielded / enraged); zones 1-3 show nothing new
 function monTagText(m){const t=R.monTag?R.monTag(F,m):"";return t?" ("+t+")":"";}
-function targets(cmd,arg){return F.m.map((m,i)=>m.hp>0?{t:m.n+" · "+m.hp+monTagText(m),fn:()=>doAct(cmd,arg,i),d:{tgt:i}}:null).filter(Boolean);}
+function targets(cmd,arg){return F.m.map((m,i)=>m.hp>0?{t:m.n+" · "+Math.ceil(m.hp)+monTagText(m),fn:()=>doAct(cmd,arg,i),d:{tgt:i}}:null).filter(Boolean);}
 /* t3350u: Mend asks who to heal. A member at full HP with no venom or fire has nothing to heal; a knocked-out member needs a revive item. */
 function healable(j){const m=live.party[j];return !!m&&m.hp>0&&(m.hp<R.maxHp(m,hpMul())||!!(F&&F.venom&&F.venom[j]));}
 function healTargets(id){return live.party.map((m,j)=>({t:m.name+(m.hp<=0?" · knocked out":" · HP "+m.hp+"/"+R.maxHp(m,hpMul())),off:!healable(j),d:{ally:j},fn:()=>doAct("skill",id,0,j)}));}
@@ -822,10 +833,10 @@ let rotTop=0;
 // fight v4: tabs stack in turn order; the member whose turn it is is the top tab, the one who just acted goes to the bottom
 function turnOrder(){const n=live.party.length;if(F&&!F.over&&live.party[turnI]&&live.party[turnI].hp>0)rotTop=turnI;rotTop=Math.min(rotTop,n-1);return [...Array(n).keys()].map(k=>(rotTop+k)%n);}
 function drawParty(){const pr=$("fparty");if(!pr)return;const was=pr.dataset.top;pr.innerHTML="";const ord=turnOrder();pr.dataset.top=ord[0];if(was!==undefined&&was!==String(ord[0])){pr.classList.remove("rot");void pr.offsetWidth;pr.classList.add("rot");}ord.forEach(i=>{const c=live.party[i];const now=i===turnI&&!F.over&&c.hp>0,r=el("div","s4pr"+(now?" now":"")+(c.hp<=0?" dead":""));const mx=R.maxHp(c,hpMul());
- const nb=el("button","s4nl");nb.dataset.hero=i;nb.disabled=!now;const top=el("span","s4nlt");top.appendChild(el("span","s4arrow",now?"‹":""));top.appendChild(el("span","s4nn",c.name));/* t3335u: Smoke Veil hide shows on the tab */if(F.isHidden&&F.isHidden(i)){const hd=el("span","s4hid"," · hidden");hd.dataset.hidden=i;top.appendChild(hd);}nb.appendChild(top);
+ const nb=el("button","s4nl");nb.dataset.hero=i;nb.disabled=!now;const top=el("span","s4nlt");top.appendChild(el("span","s4arrow",now?"‹":""));{const nn=el("span","s4nn");nn.textContent=(window.CompanionDisplay&&CompanionDisplay.speakerLabel)?CompanionDisplay.speakerLabel(c,live):c.name;top.appendChild(nn);}/* t3335u: Smoke Veil hide shows on the tab */if(F.isHidden&&F.isHidden(i)){const hd=el("span","s4hid"," · hidden");hd.dataset.hidden=i;top.appendChild(hd);}nb.appendChild(top);
  const bars=el("span","s4bars");bars.appendChild(bar(c.hp,mx,"hp"));bars.appendChild(bar(c.mp,R.maxMp(c),"mp"));nb.appendChild(bars);/* t2432u: labelled HP and MP numbers for every member, under the bars */const vals=el("span","s4vals");vals.appendChild(el("span","s4hpv","HP "+c.hp+"/"+mx));vals.appendChild(el("span","s4mpv","MP "+c.mp+"/"+R.maxMp(c)));nb.appendChild(vals);nb.addEventListener("click",e=>{e.preventDefault();if(now)heroMenu(nb);});r.appendChild(nb);pr.appendChild(r);});
  const en=$("fen");if(en){en.textContent=F.m.filter(m=>m.hp>0).map(m=>m.n+monTagText(m)).join(" · ");}}
-function drawMenu(){drawParty();const mn=$("fmenu");if(!mn)return;mn.innerHTML="";const fw=document.querySelector(".s4fight");if(fw)fw.classList.toggle("over",!!F.over);if(F.over){endFight();return;}const c=live.party[turnI];mn.appendChild(el("div","s4who",c.name+"'s turn - tap the name"));}
+function drawMenu(){drawParty();const mn=$("fmenu");if(!mn)return;mn.innerHTML="";const fw=document.querySelector(".s4fight");if(fw)fw.classList.toggle("over",!!F.over);if(F.over){endFight();return;}const c=live.party[turnI];const whoEl=el("div","s4who",c.name+"'s turn - tap the name");whoEl.style.cursor="pointer";whoEl.addEventListener("click",e=>{e.preventDefault();const nb=document.querySelector("#fparty .s4pr.now .s4nl");if(nb)heroMenu(nb);});mn.appendChild(whoEl);requestAnimationFrame(()=>{if(F&&!F.over&&!br){const nb=document.querySelector("#fparty .s4pr.now .s4nl");if(nb)heroMenu(nb);}});}
 // Presentation events use the engine's actual target indices, never names or a second RNG roll.
 function motionTime(){return Math.max(performance.now(),motionEnd);}
 function doAct(cmd,arg,targ,ally){closeBranch();const c=live.party[turnI],before=F.m.map(m=>m.hp),s=cmd==="skill"&&R.SKILLS[c.cls].find(x=>x.id===arg),valid=s&&R.activeOf(c).includes(arg)&&c.mp>=R.skillMp(c,s);
@@ -1531,9 +1542,11 @@ function treasurePanel(l){const found=[],pending=l.items.slice();
  blockOpeningClick();tryFit();draw();
 }
 S.onRoomOpen=id=>{if(!live||DEV_OK&&localStorage.getItem(DEV_NOFIGHT)==="1")return;const r=M.rooms[id];
+ lastOpenedRoomId=id;
  if(r.k==="monster"){stepsSince=0;fightHere("room");}
  else if(r.k==="treasure"){const l=R.treasure(r.z,(live.seed^(id*2654435761))>>>0,R.partyLevel(live.party),live.party);live.gold+=l.gold;treasurePanel(l);}
  else if(r.k==="story")h6("wall",id);};
+S.onStoryDone=()=>{if(!ui)consumeRoomStepOut();};
 // t3335u phase 4: a known art room entered again (talk-picker.js decides; at most once per room per rest)
 S.onRoomRevisit=id=>{if(!live||ui||DEV_OK&&localStorage.getItem(DEV_NOFIGHT)==="1")return;const r=M.rooms[id];if(r&&r.k==="story")h6("wallAgain",id);};
 // ================= Stage 5: economy, shops, cooking, tent =================
@@ -1578,13 +1591,13 @@ function seamTav(x,y){return S.seamTavernAt?S.seamTavernAt(x,y):-1;}
 function tavIdx(x,y){const k=seamTav(x,y);return k>=0?k:M.taverns.findIndex(c=>c[0]===x&&c[1]===y);}
 // t2528u-t2539u: bumping or tapping a seam archway = arriving at that tavern (heal, companion, free save), then the tavern screen
 let archPending=false;
-S.onArchBump=t=>{if(!live||ui||hubBlocked()||archPending)return false;s5init();repairJoins();/* t3335u: an old save past a skipped join */let joined="";{const p=S.state();live.lastTav={t,x:p.x,y:p.y,f:p.f};}/* t2759u rope */clearMealBuffs();/* t2778u */h6("reachedTavern",t);
+S.onArchBump=(t,k)=>{if(!live||ui||hubBlocked()||archPending)return false;s5init();repairJoins();/* t3335u: an old save past a skipped join */let joined="";{const p=S.state();live.lastTav={t,x:p.x,y:p.y,f:p.f};}/* t2759u rope */clearMealBuffs();/* t2778u */h6("reachedTavern",t);
  const def=R.companionFor(t,live.party,h6("plan"));if(def){const c=R.makeCompanion(def,R.partyLevel(live.party));live.party.push(c);joined=c.name+" joined the party! ";h6("joined",c,t);}
  /* t3335u item 3: arriving no longer saves; save when leaving (slot picker) */const said=joined+(joined&&pointsReminder()?pointsReminder()+" ":"")+"Welcome to Tavern "+(t+1)+".";if(joined)remind(said);else toast(said);updBtn();
  let scene=!!(S.storyOpen&&S.storyOpen());
  archPending=true;const open=()=>{if(S.storyOpen&&S.storyOpen()){scene=true;setTimeout(open,200);return;}archPending=false;
   /* t2437u: after a join scene, leave the reminder on the maze (same as a live step-in). The here tab opens the tavern (heal + first-visit talk). With no scene, the bump still opens the tavern immediately. */
-  if(!ui&&!scene)tavernScreen(t);};open();return true;};
+  if(!ui&&!scene){if(k!=null&&k>=0&&S.stepIntoArch&&S.stepIntoArch(k)){setTimeout(()=>{if(!ui)tavernScreen(t);},240);}else tavernScreen(t);}};open();return true;};
 function campIdx(x,y){return M.camps.findIndex(c=>c[0]===x&&c[1]===y);}
 function hasTent(){return haveN("tent")>0;}
 /* t2778u: a meal buff (buff.meal) never counts down by fights; it lasts until the next cooked dish or a tavern */
@@ -2484,7 +2497,12 @@ html.s5shop-open #s6d{right:0;overflow:hidden;clip-path:inset(0);background:tran
 html.s5shop-open #s6d .s6box{left:8px;right:8px;bottom:calc(12px + env(safe-area-inset-bottom));max-height:40vh;overflow-y:auto;pointer-events:auto}
 html.s5shop-open:has(#s4 .s5shop .s5tabs) #s6d .s6box{bottom:calc(var(--s5tabsH,118px) + 8px)}/* t2522u: the talk sits above the bottom tabs */
 html.s5shop-open.s5shop-sub:not(:has(#s4 .s5shop .s5tabs)) #s6d .s6box{bottom:var(--shopTalkB,40vh);max-height:var(--shopTalkH,30vh)}/* t3335u E: shop lists: the talk stays in the owner band above the list */
-html.s5shop-open.s5shop-sub:not(:has(#s4 .s5shop .s5tabs)) #s6d .s6pf{display:none}
+html.s5shop-open.s5shop-sub:not(:has(#s4 .s5shop .s5tabs)) #s6d .s6pf{display:block;width:66px;height:88px !important;flex:none;align-self:flex-end;border-radius:6px}
+#s4 .s5shop{padding-bottom:136px}
+#s4 .s5shop .s4head{padding-right:96px}
+#s4 .s5scene.s5hub{background-color:#1a130e}
+#s4 .s5scene.s5hub::before{filter:blur(18px) brightness(.42) sepia(.28);transform:scale(1.14)}
+#s4 .s5scene.s5hub::after{inset:calc(68px + env(safe-area-inset-top)) 12px calc(122px + env(safe-area-inset-bottom)) 12px;border:5px solid #5c3c22;border-radius:10px;box-shadow:inset 0 0 0 2px #c49b56,0 10px 28px rgba(0,0,0,.72),0 0 0 3px #2b211b;background-color:#201610;background-size:cover;background-position:center}
 html.s6shop-closing #s6d .s6box{visibility:hidden}
 .s5camp .s5craftb{position:fixed;top:calc(10px + env(safe-area-inset-top));left:50%;transform:translateX(-50%);z-index:6;min-height:44px;min-width:92px;margin:0}
 #s4 .s5craftpop{top:9%;width:min(360px,92vw);max-height:84vh;overflow-y:auto;z-index:40}

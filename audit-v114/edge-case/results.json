@@ -1,0 +1,457 @@
+{
+ "work_order": "WO-SA-V114-QA (Edge Case & Crash Hunting Track)",
+ "target": "/workspace/projects/secret-adventures/ (repo root served; index.html + sw.js at root)",
+ "git": {
+  "branch": "main",
+  "head": "07933e528eeba4289fbb6575e7faee3a7baee5e9",
+  "note": "HEAD commit message says v113; working tree is the uncommitted v114 candidate (sw.js:1 Service Worker v114, VER=114). Working tree was dirty before the run (676 status lines)."
+ },
+ "browser": "Playwright + Google Chrome 157 headless, 412x915, DPR 2, SwiftShader WebGL",
+ "server": {
+  "kind": "python ThreadingHTTPServer on 127.0.0.1",
+  "port": 51775,
+  "pid": 2424165
+ },
+ "overall_verdict": "FAIL (incomplete): Probe 1 PASS with one offline finding, Probe 2 PASS, Probe 3 INCONCLUSIVE, Probe 4 NOT CHECKED",
+ "totals": {
+  "pageerrors_uncaught": 0,
+  "console_errors": 1,
+  "console_errors_detail": "1x Failed to load resource net::ERR_FAILED for art6/gear/anchors.json during PARTIAL-download offline reload + party screen (probe 1b partial)",
+  "crashes": 0,
+  "http_404": 0,
+  "http_ge_400": 0,
+  "requestfailed_unexpected": 1,
+  "requestfailed_note": "same anchors.json offline miss",
+  "corrupt_saves": 0
+ },
+ "probes": {
+  "probe1_sw": {
+   "verdict": "PASS with finding",
+   "legacy_seed": [
+    "sota-s1-v99",
+    "sota-s1-media",
+    "sota-s1-code-v113",
+    "sa-code-v113"
+   ],
+   "caches_after_activate": {
+    "sa-code-v114": 64,
+    "sa-media-v1": 216
+   },
+   "legacy_purged": true,
+   "migration": {
+    "legacy_camp_eating_migrated": true,
+    "legacy_menu_mp3_migrated": true,
+    "index_html_in_media": false
+   },
+   "save_identical_after_activate": true,
+   "save_compare": {
+    "sota.items": "same",
+    "sota.party": "same",
+    "sota.party.active": "same",
+    "sota.party.slot0": "same",
+    "sota.rooms": "same",
+    "sota.stage1.save": "same"
+   },
+   "interrupt": {
+    "progress_before": [
+     7.1,
+     42,
+     true
+    ],
+    "status_after_offline_interrupt": {
+     "cached": 69,
+     "total": 421,
+     "percent": 16,
+     "downloading": false,
+     "paused": true,
+     "done": false,
+     "error": "Failed to fetch",
+     "loaded": true
+    },
+    "label_after_interrupt": [
+     [
+      "Offline paused (69/421) \u2014 retry online",
+      "paused"
+     ]
+    ],
+    "turn_input_responsive": {
+     "x": 46,
+     "y": 47,
+     "f": 1,
+     "zone": 4
+    }
+   },
+   "resume": {
+    "cached_at_resume": 70,
+    "status_after_resume": {
+     "cached": 421,
+     "total": 421,
+     "percent": 100,
+     "downloading": false,
+     "paused": false,
+     "done": true,
+     "error": null,
+     "loaded": true
+    },
+    "tier2_after_resume": {
+     "t2": 421,
+     "cached": 421,
+     "t1": 166,
+     "t1cached": 166,
+     "media": 587
+    }
+   },
+   "partial_offline_reload": {
+    "status_partial": {
+     "cached": 136,
+     "total": 421,
+     "percent": 32,
+     "downloading": false,
+     "paused": true,
+     "done": false,
+     "error": null,
+     "loaded": true
+    },
+    "title_loaded": true,
+    "sw_controller": true,
+    "continued_into_game": true,
+    "walked_offline": {
+     "x": 47,
+     "y": 47,
+     "f": 1,
+     "zone": 4
+    },
+    "party_screen": "party",
+    "broken_images": [],
+    "save_compare": {
+     "sota.items": "same",
+     "sota.party": "same",
+     "sota.party.active": "same",
+     "sota.party.slot0": "same",
+     "sota.rooms": "same",
+     "sota.stage1.save": "changed"
+    },
+    "save_diffs": {
+     "sota.stage1.save": {
+      "f": [
+       0,
+       1
+      ],
+      "v": [
+       "str",
+       "str"
+      ],
+      "t": [
+       {
+        "s": 3101,
+        "m": ""
+       },
+       {
+        "s": 3101,
+        "m": "1"
+       }
+      ],
+      "x": [
+       46,
+       47
+      ]
+     }
+    },
+    "save_json_valid": true,
+    "finding": "anchors.json (Tier-2, sw.js:12; fetched by party.js:406) not cached after partial download, so the offline fetch fails (console error + requestfailed). Portraits still rendered; party screen usable."
+   },
+   "full_offline_reload": {
+    "status_full": {
+     "cached": 421,
+     "total": 421,
+     "percent": 100,
+     "downloading": false,
+     "paused": false,
+     "done": true,
+     "error": null,
+     "loaded": true
+    },
+    "caches": {
+     "sa-code-v114": 64,
+     "sa-media-v1": 587
+    },
+    "continued_into_game": true,
+    "walked_offline": {
+     "x": 47,
+     "y": 47,
+     "f": 1,
+     "zone": 4
+    },
+    "broken_images": [],
+    "save_compare": {
+     "sota.items": "same",
+     "sota.party": "same",
+     "sota.party.active": "same",
+     "sota.party.slot0": "same",
+     "sota.rooms": "same",
+     "sota.stage1.save": "changed"
+    },
+    "save_diffs": {
+     "sota.stage1.save": {
+      "f": [
+       0,
+       1
+      ],
+      "v": [
+       "str",
+       "str"
+      ],
+      "t": [
+       {
+        "s": 3101,
+        "m": ""
+       },
+       {
+        "s": 3101,
+        "m": "1"
+       }
+      ],
+      "x": [
+       46,
+       47
+      ]
+     }
+    },
+    "save_json_valid": true,
+    "mon": {
+     "console_errors": [],
+     "pageerrors": [],
+     "http_ge_400": [],
+     "requestfailed": []
+    }
+   },
+   "save_note": "sota.stage1.save changed only in position/facing/trail (x 46->47, f 0->1, trail '1') because the probe turned and stepped offline; sota.party and slots byte-identical; all JSON valid. Not corruption.",
+   "harness_note": "In probe1 sessions C/D the Continue tap hit a hidden duplicate Continue button; those screenshots show the title. Follow-up 1b tapped the visible Continue and entered the game offline."
+  },
+  "probe2_gear": {
+   "verdict": "PASS",
+   "hero": [
+    [
+     "RogueQA",
+     "human",
+     "rogue"
+    ]
+   ],
+   "helmet_swaps_via_touch": 32,
+   "chest_swaps": 16,
+   "confirms": 48,
+   "helmet_mismatch_count": 0,
+   "no_opt_count": 0,
+   "figure_canvases_max": 1,
+   "figure_missing_frames": 0,
+   "distinct_figure_hashes": 8,
+   "burst_24_synthetic_events": {
+    "burst": 24,
+    "helmet": "w_helm"
+   },
+   "burst_note": "Synthetic PointerEvents did not change the helmet (stayed w_helm); real touch swaps did. Treated as harness limitation.",
+   "anchors_human_rogue": {
+    "head": [
+     22,
+     19
+    ],
+    "torso": [
+     32,
+     45
+    ],
+    "handMain": [
+     14,
+     38
+    ],
+    "handOff": [
+     42,
+     46
+    ],
+    "feet": [
+     32,
+     63
+    ],
+    "armourOffsets": {
+     "helmet": [
+      -5,
+      9
+     ],
+     "chest": [
+      0,
+      0
+     ]
+    },
+    "weaponZ": "front",
+    "weaponZByFamily": {},
+    "heldRotation": {},
+    "rotMain": 0,
+    "rotOff": 0,
+    "footL": [
+     20,
+     60
+    ],
+    "footR": [
+     45,
+     61
+    ],
+    "crouch": true
+   },
+   "anchor_check": "Helmet/hood drawn on the head in screenshots; no detached, duplicate or missing helmet seen. NaN/Inf not directly instrumented.",
+   "save_json_valid": true,
+   "mon": {
+    "console_errors": [],
+    "pageerrors": [],
+    "http_ge_400": [],
+    "requestfailed": []
+   }
+  },
+  "probe3_fx": {
+   "verdict": "INCONCLUSIVE",
+   "multikill_rounds": 8,
+   "round_sizes": [
+    3,
+    5,
+    6,
+    4,
+    5,
+    3,
+    6,
+    5
+   ],
+   "method": "startFight with 3-6 monsters, then set every monster hp=0 in one JS turn",
+   "observation": "Monsters vanished after the FX window, but the shatter was not captured mid-animation. Because hp was poked directly, Fight.check (rules.js:739) never ran, so over stayed null and the fight stayed open in all 8 rounds; post-multikill responsiveness not shown.",
+   "ui_attack_kill": {
+    "over": "win",
+    "m": [
+     [
+      "Rat",
+      0,
+      16,
+      false
+     ]
+    ],
+    "ui": "fight",
+    "result": "win"
+   },
+   "ui_final": null,
+   "responsive_after": [
+    {
+     "x": 46,
+     "y": 47,
+     "f": 0,
+     "zone": 4
+    },
+    {
+     "x": 46,
+     "y": 47,
+     "f": 1,
+     "zone": 4
+    }
+   ],
+   "heap": [
+    113137302,
+    102727893
+   ],
+   "canvases": 2,
+   "save_invalid_json": [],
+   "mon": {
+    "console_errors": [],
+    "pageerrors": [],
+    "http_ge_400": [],
+    "requestfailed": []
+   },
+   "followup": "probe3b (real resolution) stopped unfinished on parent instruction; not counted."
+  },
+  "probe4_banter": {
+   "verdict": "NOT CHECKED",
+   "attempts": "Zone-4 save (Camp 26): camp -> Save -> slot picker, 8 rounds; again with tents added, 10 rounds",
+   "banter_opened": 0,
+   "cause": "Save-slot picker stayed open; slot never committed, so H.camp (story.js:125 via party.js:53) never ran. Harness issue suspected, not established as a game bug.",
+   "stress_done": "camp open/return churn; reload; turn input responsive",
+   "save_invalid_json": [],
+   "after_reload": {
+    "state": {
+     "x": 46,
+     "y": 47,
+     "f": 0,
+     "zone": 4
+    },
+    "party": [
+     "Tess",
+     "Mira",
+     "Sorrel"
+    ],
+    "story": false,
+    "seen": [
+     "opening",
+     "c8"
+    ]
+   },
+   "mon": {
+    "console_errors": [],
+    "pageerrors": [],
+    "http_ge_400": [],
+    "requestfailed": []
+   }
+  }
+ },
+ "code_refs": {
+  "sw_caches": "sw.js:5-7; install sw.js:40-55; activate sw.js:57-82 (sota-s1-* sw.js:62,78); fetch sw.js:112-161",
+  "download_all": "sw.js:237-291; messages sw.js:307-308; UI boot.js:6-73 (labels boot.js:10-16, toggle boot.js:41-49, offline guard boot.js:44); window.SOTA_OFFLINE boot.js:94",
+  "save_storage": "localStorage only: sota.party, sota.party.slot0-3, sota.party.active (party.js:6,22), sota.stage1.save (game.js:5), sota.rooms (game.js:77), sota.items (game.js:133); validSave party.js:20",
+  "gear": "party.js:403-427; helmet party.js:419; anchors fetch party.js:406; anchors.json:49-75; party.js:375",
+  "death_fx": "party.js:722-769; cleanup party.js:775-780",
+  "banter": "story.js:3, story.js:56, story.js:75; camp banter story.js:125 via party.js:53; zone4-banter.js; save picker party.js:93-94"
+ },
+ "repo_integrity": {
+  "git_head_before_after": "main 07933e528eeba4289fbb6575e7faee3a7baee5e9 unchanged",
+  "files": "All 1360 files present before are byte-identical after. Additions by other agents at 07:11 ET: assets-v2/dialogue-phase3/, assets-v2/voice-casting-r2/. Plus this audit output."
+ },
+ "shots": [
+  "shots/p1_A_after_legacy_activation.png",
+  "shots/p1_B_after_resume.png",
+  "shots/p1_B_downloading_before_interrupt.png",
+  "shots/p1_B_interrupted_offline.png",
+  "shots/p1_C_partial_download_paused.png",
+  "shots/p1_C_partial_offline_reload_ingame.png",
+  "shots/p1_C_partial_offline_reload_title.png",
+  "shots/p1_D_full_offline_after_walk.png",
+  "shots/p1_D_full_offline_reload_ingame.png",
+  "shots/p1_D_full_offline_reload_title.png",
+  "shots/p1b_full_offline_after_continue.png",
+  "shots/p1b_full_offline_after_walk.png",
+  "shots/p1b_full_offline_party.png",
+  "shots/p1b_partial_offline_after_continue.png",
+  "shots/p1b_partial_offline_after_walk.png",
+  "shots/p1b_partial_offline_party.png",
+  "shots/p2_gear_after_32_swaps.png",
+  "shots/p2_gear_after_burst_24.png",
+  "shots/p2_gear_sheet_start_no_helmet.png",
+  "shots/p2_gear_swap_07.png",
+  "shots/p2_gear_swap_19.png",
+  "shots/p3_after_all_rounds_maze.png",
+  "shots/p3_multikill_after.png",
+  "shots/p3_multikill_before.png",
+  "shots/p3_multikill_shatter_mid.png",
+  "shots/p3_rapid_sequential_kills_after.png",
+  "shots/p3_ui_attack_kill.png",
+  "shots/p3b_after_multikill_round1.png",
+  "shots/p4_after_8_camp_rounds.png",
+  "shots/p4_after_reload_persist.png",
+  "shots/p4_after_round3_spam.png",
+  "shots/p4_camp_save_banter_open.png",
+  "shots/p4b_after_10_rounds.png",
+  "shots/p4b_after_reload.png",
+  "shots/p4b_after_spam_round0.png",
+  "shots/p4b_camp_banter_open.png",
+  "shots/p4b_round4.png"
+ ],
+ "not_checked": [
+  "Probe 4 banter skips/advances/unlock persistence",
+  "Probe 3 shatter mid-animation, NaN instrumentation, boss death FX, post-multikill responsiveness after real resolution",
+  "Probe 2 direct NaN/Inf transform read",
+  "Download All via visible button tap and tap-to-pause",
+  "Real S24 device",
+  "IndexedDB (not used by game)"
+ ]
+}

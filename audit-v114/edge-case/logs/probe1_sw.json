@@ -1,0 +1,483 @@
+{
+ "probe": "1 SW split-cache, legacy cleanup, Download All interrupt/resume, offline reload partial vs full",
+ "shots": [
+  "shots/p1_A_after_legacy_activation.png",
+  "shots/p1_B_downloading_before_interrupt.png",
+  "shots/p1_B_interrupted_offline.png",
+  "shots/p1_B_after_resume.png",
+  "shots/p1_C_partial_download_paused.png",
+  "shots/p1_C_partial_offline_reload_title.png",
+  "shots/p1_C_partial_offline_reload_ingame.png",
+  "shots/p1_D_full_offline_reload_title.png",
+  "shots/p1_D_full_offline_reload_ingame.png",
+  "shots/p1_D_full_offline_after_walk.png"
+ ],
+ "steps": {
+  "A_seeded_caches": [
+   "sota-s1-v99",
+   "sota-s1-media",
+   "sota-s1-code-v113",
+   "sa-code-v113"
+  ],
+  "A_seeded_save_keys": [
+   "sota.items",
+   "sota.party",
+   "sota.party.active",
+   "sota.party.slot0",
+   "sota.rooms",
+   "sota.stage1.save"
+  ],
+  "A_sw": {
+   "active": "activated",
+   "script": "http://127.0.0.1:51775/sw.js",
+   "controller": true
+  },
+  "A_caches_after_activate": {
+   "sa-code-v114": 64,
+   "sa-media-v1": 216
+  },
+  "A_migration": {
+   "legacy_camp_eating_migrated": true,
+   "legacy_menu_mp3_migrated": true,
+   "index_html_in_media": false
+  },
+  "A_save_compare": {
+   "sota.items": "same",
+   "sota.party": "same",
+   "sota.party.active": "same",
+   "sota.party.slot0": "same",
+   "sota.rooms": "same",
+   "sota.stage1.save": "same"
+  },
+  "A_save_identical": true,
+  "A_legacy_purged": true,
+  "A_tier2": {
+   "t2": 421,
+   "cached": 50,
+   "t1": 166,
+   "t1cached": 166,
+   "media": 216
+  },
+  "A_mon": {
+   "console_errors": [],
+   "pageerrors": [],
+   "http_ge_400": [],
+   "requestfailed": []
+  },
+  "B_state_after_continue": {
+   "title": false,
+   "zone": 4
+  },
+  "B_saved_before": {
+   "sota.items": "[null,null,null,null]",
+   "sota.party": "{\"v\":1,\"party\":[{\"name\":\"Tess\",\"race\":\"human\",\"cls\":\"warrior\",\"lvl\":1,\"xp\":0,\"stats\":{\"str\":10,\"sta\":6,\"con\":5,\"man\":5},\"spent\":10,\"skills\":[\"cleave\"],\"equip\":{\"weapon\":\"sword\",\"offhand\":null,\"helmet\":null,\"chest\":\"leather\",\"gloves\":null,\"boots\":null,\"acc1\":null,\"acc2\":null},\"bag\":[\"potion\",\"potion\",\"potion\",\"ether\",\"ether\",\"p_hide\",\"p_hide\",\"p_hide\",\"p_silk\",\"p_silk\",\"p_silk\"],\"hp\":81,\"mp\":20,\"ranks\":{\"cleave\":1},\"active\":[\"cleave\"],\"slotv\":1,\"pk\":0}],\"gold\":20,\"diff\":\"normal\",\"seed\":838413798,\"vseed\":4103684566,\"vpools\":{\"story:camp:dark\":{\"o\":[\"c5\",\"c8\",\"c7\",\"c6\"],\"c\":2,\"n\":0,\"l\":\"c8\"}},\"vpick\":{},\"steps\":0,\"fresh\":{},\"recipes\":{},\"tentWear\":0,\"beasts\":[],\"mazeSlots\":[null,null,null,null],\"at\":{\"x\":46,\"y\":47,\"f\":0,\"name\":\"Camp 26\"},\"rooms\":{\"s\":[0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24,25,26,27,28,29,30,31,32,33,34,35,36,40],\"c\":[]},\"maze\":{\"x\":46,\"y\":47,\"f\":0,\"v\":\"0000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000200000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000010000000000000000\",\"t\":{\"s\":3101,\"m\":\"\"}},\"hpv\":1,\"story\":{\"v\":1,\"seen\":{\"opening\":1,\"c8\":1},\"walls\":{},\"told\":{},\"plan\":[{\"tavern\":0,\"role\":\"quirky\",\"name\":\"Mira\",\"race\":\"cat\",\"cls\":\"rogue\",\"note\":\"The quirky one: bored, a trouble maker, wants adventure\",\"alloc\":{\"sta\":3},\"skill\":\"stab\"},{\"tavern\":1,\"role\":\"scholar\",\"name\":\"Sorrel\",\"race\":\"elf\",\"cls\":\"mage\",\"note\":\"The scholar: just wants to know what is going on\",\"alloc\":{\"man\":3},\"skill\":\"mend\"},{\"tavern\":3,\"role\":\"angry\",\"name\":\"Brunn\",\"race\":\"dwarf\",\"cls\":\"archer\",\"note\":\"The angry one: joins to save the world when the tavern is too scared\",\"alloc\":{\"sta\":3},\"skill\":\"aimed\"}],\"revealed\":false,\"wifeMotive\":false,\"ending\":null},\"t38\":{\"rest\":1,\"rooms\":{},\"tav\":{}}}",
+   "sota.party.active": "0",
+   "sota.party.slot0": "{\"v\":1,\"party\":[{\"name\":\"Tess\",\"race\":\"human\",\"cls\":\"warrior\",\"lvl\":1,\"xp\":0,\"stats\":{\"str\":10,\"sta\":6,\"con\":5,\"man\":5},\"spent\":10,\"skills\":[\"cleave\"],\"equip\":{\"weapon\":\"sword\",\"offhand\":null,\"helmet\":null,\"chest\":\"leather\",\"gloves\":null,\"boots\":null,\"acc1\":null,\"acc2\":null},\"bag\":[\"potion\",\"potion\",\"potion\",\"ether\",\"ether\",\"p_hide\",\"p_hide\",\"p_hide\",\"p_silk\",\"p_silk\",\"p_silk\"],\"hp\":81,\"mp\":20,\"ranks\":{\"cleave\":1},\"active\":[\"cleave\"],\"slotv\":1,\"pk\":0}],\"gold\":20,\"diff\":\"normal\",\"seed\":838413798,\"vseed\":4103684566,\"vpools\":{\"story:camp:dark\":{\"o\":[\"c5\",\"c8\",\"c7\",\"c6\"],\"c\":2,\"n\":0,\"l\":\"c8\"}},\"vpick\":{},\"steps\":0,\"fresh\":{},\"recipes\":{},\"tentWear\":0,\"beasts\":[],\"mazeSlots\":[null,null,null,null],\"at\":{\"x\":46,\"y\":47,\"f\":0,\"name\":\"Camp 26\"},\"rooms\":{\"s\":[0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24,25,26,27,28,29,30,31,32,33,34,35,36,40],\"c\":[]},\"maze\":{\"x\":46,\"y\":47,\"f\":0,\"v\":\"0000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000200000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000010000000000000000\",\"t\":{\"s\":3101,\"m\":\"\"}},\"hpv\":1,\"story\":{\"v\":1,\"seen\":{\"opening\":1,\"c8\":1},\"walls\":{},\"told\":{},\"plan\":[{\"tavern\":0,\"role\":\"quirky\",\"name\":\"Mira\",\"race\":\"cat\",\"cls\":\"rogue\",\"note\":\"The quirky one: bored, a trouble maker, wants adventure\",\"alloc\":{\"sta\":3},\"skill\":\"stab\"},{\"tavern\":1,\"role\":\"scholar\",\"name\":\"Sorrel\",\"race\":\"elf\",\"cls\":\"mage\",\"note\":\"The scholar: just wants to know what is going on\",\"alloc\":{\"man\":3},\"skill\":\"mend\"},{\"tavern\":3,\"role\":\"angry\",\"name\":\"Brunn\",\"race\":\"dwarf\",\"cls\":\"archer\",\"note\":\"The angry one: joins to save the world when the tavern is too scared\",\"alloc\":{\"sta\":3},\"skill\":\"aimed\"}],\"revealed\":false,\"wifeMotive\":false,\"ending\":null},\"t38\":{\"rest\":1,\"rooms\":{},\"tav\":{}}}",
+   "sota.rooms": "{\"s\":[0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24,25,26,27,28,29,30,31,32,33,34,35,36,40],\"c\":[]}",
+   "sota.stage1.save": "{\"x\":46,\"y\":47,\"f\":0,\"v\":\"0000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000200000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000010000000000000000\",\"t\":{\"s\":3101,\"m\":\"\"}}"
+  },
+  "B_status_initial": {
+   "cached": 0,
+   "total": 421,
+   "percent": 0,
+   "downloading": false,
+   "paused": false,
+   "done": false,
+   "error": null,
+   "loaded": true
+  },
+  "B_progress_before_interrupt": [
+   7.1,
+   42,
+   true
+  ],
+  "B_offline_timeline": [
+   [
+    0.3,
+    69,
+    true,
+    false,
+    null
+   ],
+   [
+    0.8,
+    69,
+    false,
+    true,
+    "Failed to fetch"
+   ],
+   [
+    1.3,
+    69,
+    false,
+    true,
+    "Failed to fetch"
+   ],
+   [
+    1.8,
+    69,
+    false,
+    true,
+    "Failed to fetch"
+   ],
+   [
+    2.3,
+    69,
+    false,
+    true,
+    "Failed to fetch"
+   ],
+   [
+    2.3,
+    69,
+    false,
+    true,
+    "Failed to fetch"
+   ]
+  ],
+  "B_status_after_interrupt": {
+   "cached": 69,
+   "total": 421,
+   "percent": 16,
+   "downloading": false,
+   "paused": true,
+   "done": false,
+   "error": "Failed to fetch",
+   "loaded": true
+  },
+  "B_labels_after_interrupt": [
+   [
+    "Offline paused (69/421) \u2014 retry online",
+    "paused"
+   ]
+  ],
+  "B_tier2_after_interrupt": {
+   "t2": 421,
+   "cached": 70,
+   "t1": 166,
+   "t1cached": 166,
+   "media": 236
+  },
+  "B_responsive_js": 3,
+  "B_state_after_turn": {
+   "x": 46,
+   "y": 47,
+   "f": 1,
+   "zone": 4
+  },
+  "B_status_back_online_before_resume": {
+   "cached": 70,
+   "total": 421,
+   "percent": 17,
+   "downloading": false,
+   "paused": true,
+   "done": false,
+   "error": null,
+   "loaded": true
+  },
+  "B_resume_progress": [
+   [
+    0.0,
+    70,
+    false,
+    false,
+    true,
+    null
+   ],
+   [
+    6.1,
+    90,
+    true,
+    false,
+    false,
+    null
+   ],
+   [
+    12.3,
+    114,
+    true,
+    false,
+    false,
+    null
+   ],
+   [
+    18.4,
+    138,
+    true,
+    false,
+    false,
+    null
+   ],
+   [
+    24.5,
+    162,
+    true,
+    false,
+    false,
+    null
+   ],
+   [
+    30.7,
+    186,
+    true,
+    false,
+    false,
+    null
+   ],
+   [
+    36.8,
+    210,
+    true,
+    false,
+    false,
+    null
+   ],
+   [
+    42.9,
+    234,
+    true,
+    false,
+    false,
+    null
+   ],
+   [
+    49.1,
+    258,
+    true,
+    false,
+    false,
+    null
+   ],
+   [
+    55.2,
+    282,
+    true,
+    false,
+    false,
+    null
+   ],
+   [
+    61.3,
+    306,
+    true,
+    false,
+    false,
+    null
+   ],
+   [
+    67.5,
+    330,
+    true,
+    false,
+    false,
+    null
+   ],
+   [
+    73.6,
+    355,
+    true,
+    false,
+    false,
+    null
+   ],
+   [
+    79.7,
+    379,
+    true,
+    false,
+    false,
+    null
+   ],
+   [
+    85.9,
+    403,
+    true,
+    false,
+    false,
+    null
+   ],
+   [
+    90.0,
+    421,
+    false,
+    true,
+    false,
+    null
+   ],
+   [
+    90.0,
+    421,
+    false,
+    true,
+    false,
+    null
+   ]
+  ],
+  "B_cached_at_resume": 70,
+  "B_status_after_resume": {
+   "cached": 421,
+   "total": 421,
+   "percent": 100,
+   "downloading": false,
+   "paused": false,
+   "done": true,
+   "error": null,
+   "loaded": true
+  },
+  "B_tier2_after_resume": {
+   "t2": 421,
+   "cached": 421,
+   "t1": 166,
+   "t1cached": 166,
+   "media": 587
+  },
+  "B_mon": {
+   "console_errors": [],
+   "pageerrors": [],
+   "http_ge_400": [],
+   "requestfailed": []
+  },
+  "C_status_partial": {
+   "cached": 68,
+   "total": 421,
+   "percent": 16,
+   "downloading": false,
+   "paused": true,
+   "done": false,
+   "error": null,
+   "loaded": true
+  },
+  "C_tier2_partial": {
+   "t2": 421,
+   "cached": 68,
+   "t1": 166,
+   "t1cached": 166,
+   "media": 234
+  },
+  "C_caches_partial": {
+   "sa-code-v114": 64,
+   "sa-media-v1": 234
+  },
+  "C_offline_reload_title": {
+   "title": true,
+   "buttons": [
+    "Install app",
+    "Check for update",
+    "Resume Offline Pack (68/421 \u00b7 16%)",
+    "Continue",
+    "Load Game",
+    "New Game"
+   ]
+  },
+  "C_offline_reload_sw_controller": true,
+  "C_continue_err": "Locator.scroll_into_view_if_needed: Timeout 29937ms exceeded.\nCall log:\n  - attempting scroll into view action\n    2 \u00d7 waiting for element to be stable\n      - element is not visible\n    - retrying sc",
+  "C_offline_state": {
+   "state": {
+    "x": 46,
+    "y": 47,
+    "f": 0,
+    "zone": 4
+   },
+   "party": [
+    "Tess",
+    "Mira",
+    "Sorrel"
+   ]
+  },
+  "C_offline_status_label": {
+   "cached": 68,
+   "total": 421,
+   "percent": 16,
+   "downloading": false,
+   "paused": true,
+   "done": false,
+   "error": null,
+   "loaded": true
+  },
+  "C_save_compare": {
+   "sota.items": "same",
+   "sota.party": "same",
+   "sota.party.active": "same",
+   "sota.party.slot0": "same",
+   "sota.rooms": "same",
+   "sota.stage1.save": "same"
+  },
+  "C_save_identical": true,
+  "C_offline_images_broken": [],
+  "C_mon": {
+   "console_errors": [],
+   "pageerrors": [],
+   "http_ge_400": [],
+   "requestfailed": []
+  },
+  "D_status_full": {
+   "cached": 421,
+   "total": 421,
+   "percent": 100,
+   "downloading": false,
+   "paused": false,
+   "done": true,
+   "error": null,
+   "loaded": true
+  },
+  "D_tier2_full": {
+   "t2": 421,
+   "cached": 421,
+   "t1": 166,
+   "t1cached": 166,
+   "media": 587
+  },
+  "D_caches_full": {
+   "sa-code-v114": 64,
+   "sa-media-v1": 587
+  },
+  "D_offline_reload_title": {
+   "title": true,
+   "buttons": [
+    "Install app",
+    "Check for update",
+    "Offline Ready (100%)",
+    "Continue",
+    "Load Game",
+    "New Game"
+   ]
+  },
+  "D_offline_reload_sw_controller": true,
+  "D_continue_err": "Locator.scroll_into_view_if_needed: Timeout 29959ms exceeded.\nCall log:\n  - attempting scroll into view action\n    2 \u00d7 waiting for element to be stable\n      - element is not visible\n    - retrying sc",
+  "D_offline_state": {
+   "state": {
+    "x": 46,
+    "y": 47,
+    "f": 0,
+    "zone": 4
+   },
+   "party": [
+    "Tess",
+    "Mira",
+    "Sorrel"
+   ]
+  },
+  "D_offline_state_after_walk": {
+   "x": 47,
+   "y": 47,
+   "f": 0,
+   "zone": 4
+  },
+  "D_save_compare": {
+   "sota.items": "same",
+   "sota.party": "same",
+   "sota.party.active": "same",
+   "sota.party.slot0": "same",
+   "sota.rooms": "same",
+   "sota.stage1.save": "CHANGED/MISSING"
+  },
+  "D_save_identical": false,
+  "D_offline_images_broken": [],
+  "D_mon": {
+   "console_errors": [],
+   "pageerrors": [],
+   "http_ge_400": [],
+   "requestfailed": []
+  }
+ }
+}

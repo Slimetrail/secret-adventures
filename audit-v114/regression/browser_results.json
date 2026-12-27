@@ -1,0 +1,150 @@
+{
+ "console_errors": [],
+ "page_errors": [],
+ "http_errors": [],
+ "failed_requests": [],
+ "requests": 109,
+ "steps": [],
+ "base": "http://127.0.0.1:37823/",
+ "splash_before": "wait",
+ "splash_after": "done",
+ "title_state": {
+  "titleOpen": true,
+  "dpr": 2,
+  "touch": 1
+ },
+ "credits": [
+  {
+   "attr": "SlimeTrail Production. Tap to start|",
+   "tag": "DIV",
+   "id": "isplash",
+   "rect": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "visible": false
+  },
+  {
+   "attr": "|SlimeTrail Production",
+   "tag": "IMG",
+   "id": "",
+   "rect": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "visible": false
+  },
+  {
+   "exactInDOM": false,
+   "exactInHTML": false
+  }
+ ],
+ "update": [
+  {
+   "text": "Secret of the AdventureInstall appCheck for updateDownload All for OfflineTap \u22ee in Chrome, then Add to Home screen / Install app.Load GameNew Game",
+   "id": "ititle",
+   "cls": "ititle on",
+   "hidden": false,
+   "disabled": null,
+   "rect": [
+    0,
+    0,
+    412,
+    915
+   ],
+   "display": "flex",
+   "visibility": "visible",
+   "opacity": "1",
+   "visible": false,
+   "topElementAtCenter": "DIV#ititle.ititle on",
+   "hitIsSelf": true
+  },
+  {
+   "text": "Check for update",
+   "id": "",
+   "cls": "ink s4b small iupd",
+   "hidden": false,
+   "disabled": false,
+   "rect": [
+    210,
+    797,
+    180,
+    44
+   ],
+   "display": "block",
+   "visibility": "visible",
+   "opacity": "1",
+   "visible": true,
+   "topElementAtCenter": "BUTTON#ititle-new.ink s4b ititle-b",
+   "hitIsSelf": false
+  }
+ ],
+ "title_buttons": [
+  "",
+  "",
+  "",
+  "",
+  "",
+  "",
+  "",
+  "",
+  "Install app",
+  "Check for update",
+  "Download All for Offline",
+  "Load Game",
+  "New Game"
+ ],
+ "update_after_tap": {
+  "text": "Check for update",
+  "hidden": false
+ },
+ "enter": [
+  [
+   "newgame",
+   true
+  ],
+  [
+   "creation",
+   {
+    "confirmed": true,
+    "err": "",
+    "live": true
+   }
+  ],
+  [
+   "s6",
+   0,
+   null
+  ],
+  [
+   "s6",
+   8,
+   null
+  ],
+  [
+   "s6",
+   16,
+   null
+  ],
+  [
+   "cave",
+   21
+  ],
+  [
+   "maze",
+   22,
+   {
+    "s6Open": false,
+    "caveOpen": false,
+    "s4Open": false,
+    "live": true
+   }
+  ]
+ ],
+ "teleport_available": "function",
+ "camp_pos": null
+}

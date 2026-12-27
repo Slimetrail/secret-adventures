@@ -1,0 +1,118 @@
+{
+ "mood_live": [
+  {
+   "open": true,
+   "who": "H",
+   "emo": "calm",
+   "img": "art6/knight-calm.webp",
+   "nat": 240,
+   "pfEmo": "calm",
+   "text": "Mood check: calm",
+   "mood": "calm",
+   "closed_before": true,
+   "resolved": "calm"
+  },
+  {
+   "open": true,
+   "who": "H",
+   "emo": "happy",
+   "img": "art6/knight-happy.webp",
+   "nat": 240,
+   "pfEmo": "happy",
+   "text": "Mood check: happy",
+   "mood": "happy",
+   "closed_before": true,
+   "resolved": "happy"
+  },
+  {
+   "open": true,
+   "who": "H",
+   "emo": "laugh",
+   "img": "art6/knight-happy.webp",
+   "nat": 240,
+   "pfEmo": "happy",
+   "text": "Mood check: laugh",
+   "mood": "laugh",
+   "closed_before": true,
+   "resolved": "happy"
+  },
+  {
+   "open": true,
+   "who": "H",
+   "emo": "thinking",
+   "img": "art6/knight-calm.webp",
+   "nat": 240,
+   "pfEmo": "calm",
+   "text": "Mood check: thinking",
+   "mood": "thinking",
+   "closed_before": true,
+   "resolved": "calm"
+  },
+  {
+   "open": true,
+   "who": "H",
+   "emo": "sad",
+   "img": "art6/knight-calm.webp",
+   "nat": 240,
+   "pfEmo": "calm",
+   "text": "Mood check: sad",
+   "mood": "sad",
+   "closed_before": true,
+   "resolved": "calm"
+  },
+  {
+   "open": true,
+   "who": "H",
+   "emo": "scared",
+   "img": "art6/knight-shock.webp",
+   "nat": 240,
+   "pfEmo": "shock",
+   "text": "Mood check: scared",
+   "mood": "scared",
+   "closed_before": true,
+   "resolved": "shock"
+  },
+  {
+   "open": true,
+   "who": "H",
+   "emo": "shock",
+   "img": "art6/knight-shock.webp",
+   "nat": 240,
+   "pfEmo": "shock",
+   "text": "Mood check: shock",
+   "mood": "shock",
+   "closed_before": true,
+   "resolved": "shock"
+  },
+  {
+   "open": true,
+   "who": "H",
+   "emo": "angry",
+   "img": "art6/knight-angry.webp",
+   "nat": 240,
+   "pfEmo": "angry",
+   "text": "Mood check: angry",
+   "mood": "angry",
+   "closed_before": true,
+   "resolved": "angry"
+  },
+  {
+   "open": true,
+   "who": "H",
+   "emo": "tired",
+   "img": "art6/knight-calm.webp",
+   "nat": 240,
+   "pfEmo": "calm",
+   "text": "Mood check: tired",
+   "mood": "tired",
+   "closed_before": true,
+   "resolved": "calm"
+  }
+ ],
+ "net": {
+  "console": [],
+  "page": [],
+  "http": [],
+  "failed": []
+ }
+}

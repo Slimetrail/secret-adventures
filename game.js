@@ -33,7 +33,8 @@ SEAM_TAVERNS.forEach(t=>{const c=M.taverns[t];if(!c)return;const ci=c[1]*N+c[0],
 function archAhead(x,y,d){return seamEdge[(y*N+x)*4+d];}
 // archway texture: per-texture size (64 or 128), alpha = glow mask, stone tinted per zone of the PLAYER (t2558u)
 const ARCH={size:0,src:"",base:null,tint:[null],mode:"none",mask:"",tints:"",ready:false};
-const ARCH_SETS=[{size:128,tex:"art6/seam/archway-tavern-128.png",glow:"art6/seam/archway-tavern-glow-128.png",mask:"art6/seam/archway-stone-mask-128.png"},
+const ARCH_SETS=[{size:512,tex:"art6/seam/archway-tavern-512.png",glow:"art6/seam/archway-tavern-glow-512.png",mask:"art6/seam/archway-stone-mask-512.png"},
+ {size:128,tex:"art6/seam/archway-tavern-128.png",glow:"art6/seam/archway-tavern-glow-128.png",mask:"art6/seam/archway-stone-mask-128.png"},
  {size:64,tex:"art6/seam/archway-tavern-64.png",glow:"art6/seam/archway-tavern-glow-64.png",mask:"art6/seam/archway-stone-mask-64.png"}];
 const ARCH_TINTS="art6/seam/tints.json";
 function lum(r,g,b){return 0.299*r+0.587*g+0.114*b;}
@@ -162,19 +163,26 @@ function act(cmd){if(blocked())return; // logical state changes at once; the ani
   if(canMove(st.x,st.y,d)&&archAhead(st.x,st.y,d)>=0){if(mazeInputQuiet()){bump=performance.now();updHud();return;}bump=performance.now();updHud();archBump(archAhead(st.x,st.y,d));return;}
   if(canMove(st.x,st.y,d)){const ti=(st.y+DIRS[d][1])*N+st.x+DIRS[d][0],rid=roomAt[ti];
    if(!contentCap.allowsStep(st.x,st.y,st.x+DIRS[d][0],st.y+DIRS[d][1])){bump=performance.now();contentCapToast();updHud();return;}
-   if(rid>=0){bump=performance.now();updHud();return;}
+   if(rid>=0){if(cmd==="fwd"){enterDoor(rid);return;}bump=performance.now();updHud();return;}
    st.x+=DIRS[d][0];st.y+=DIRS[d][1];stepped();save();startAnim(150);if(rid>=0&&!clearedR[rid])showPanel(rid);if(window.SOTA&&SOTA.afterStep)SOTA.afterStep(rid);}else bump=performance.now();}
  else if(cmd==="left"){st.f=(st.f+3)%4;save();startAnim(160);}
  else if(cmd==="right"){st.f=(st.f+1)%4;save();startAnim(160);}
  updHud();}
 let bump=0;
+function stepIntoArch(k){const sm=SEAMS[k];if(!sm)return false;const side=(st.x===sm.prev.x&&st.y===sm.prev.y)?sm.prev:(st.x===sm.next.x&&st.y===sm.next.y)?sm.next:null;
+ if(!side||!animOn)return false;const d=side.toArch;anim.fx=vis.x;anim.fy=vis.y;anim.fa=vis.a;anim.tx=st.x+DIRS[d][0]*0.32;anim.ty=st.y+DIRS[d][1]*0.32;
+ let da=d*Math.PI/2-vis.a;da=((da%(2*Math.PI))+3*Math.PI)%(2*Math.PI)-Math.PI;anim.ta=vis.a+da;anim.t0=performance.now();anim.dur=240;anim.on=true;return true;}
+function stepOutDoor(rid){const d=dirToRoom(rid);if(d<0)return false;
+ // Pick an open corridor direction to turn toward after stepping out of the open 3D doorway
+ let outF=(d+2)%4;if(!canMove(st.x,st.y,outF)){for(const cand of [(d+1)%4,(d+3)%4,d])if(canMove(st.x,st.y,cand)){outF=cand;break;}}
+ vis.x=st.x+DIRS[d][0]*0.36;vis.y=st.y+DIRS[d][1]*0.36;vis.a=outF*Math.PI/2;st.f=outF;save();startAnim(420);updHud();return true;}
 function archBump(k){const sm=SEAMS[k];if(!sm)return false;if(window.SOTA&&SOTA.onArchBump)SOTA.onArchBump(sm.t,k);return true;}
-// tavern zone tab: one step across the seam edge if needed, then face away from the archway
+// tavern zone tab: start camera inside the recessed 3D archway threshold and smoothly step out into the live hallway (zero fade-to-black)
 function seamExit(t,z){const k=SEAMS.findIndex(s=>s.t===t);if(k<0)return false;const sm=SEAMS[k],side=z===sm.prev.zone?sm.prev:z===sm.next.zone?sm.next:null;if(!side)return false;
  const other=side===sm.prev?sm.next:sm.prev;
- if(st.x===side.x&&st.y===side.y){st.f=side.f;save();startAnim(160);}
- else if(st.x===other.x&&st.y===other.y){st.x=side.x;st.y=side.y;st.f=side.f;stepped();save();startAnim(150);}
- else{poseAt(side.x,side.y,side.f);trail=[st.y*N+st.x];visit(st.y*N+st.x);save();if(window.SOTA&&SOTA.onStep)SOTA.onStep();}
+ if(st.x===side.x&&st.y===side.y){st.f=side.f;vis.x=side.x+DIRS[side.toArch][0]*0.36;vis.y=side.y+DIRS[side.toArch][1]*0.36;vis.a=side.f*Math.PI/2;save();startAnim(380);}
+ else if(st.x===other.x&&st.y===other.y){st.x=side.x;st.y=side.y;st.f=side.f;vis.x=side.x+DIRS[side.toArch][0]*0.36;vis.y=side.y+DIRS[side.toArch][1]*0.36;vis.a=side.f*Math.PI/2;stepped();save();startAnim(380);}
+ else{poseAt(side.x,side.y,side.f);vis.x=side.x+DIRS[side.toArch][0]*0.36;vis.y=side.y+DIRS[side.toArch][1]*0.36;vis.a=side.f*Math.PI/2;trail=[st.y*N+st.x];visit(st.y*N+st.x);save();startAnim(380);if(window.SOTA&&SOTA.onStep)SOTA.onStep();}
  updHud();return true;}
 let pickCol=new Int16Array(1),pickY0=new Int32Array(1),pickY1=new Int32Array(1),pickArch=new Int8Array(1);
 function ensurePick(w){if(pickCol.length<w){pickCol=new Int16Array(w);pickY0=new Int32Array(w);pickY1=new Int32Array(w);pickArch=new Int8Array(w);}}
@@ -333,7 +341,7 @@ function onViewPointer(e){if(blocked()||e.button||mazeInputQuiet())return;const 
  if(x<0||y<0||x>=W||y>=H||x>=pickCol.length)return;const ak=pickArch[x];if(ak>=0&&y>=pickY0[x]&&y<pickY1[x]&&archAhead(st.x,st.y,st.f)===ak){e.preventDefault();archBump(ak);return;}const rid=pickCol[x];if(!(rid>=0)||y<pickY0[x]||y>=pickY1[x])return;e.preventDefault();enterDoor(rid);}
 cv.addEventListener("pointerup",onViewPointer);
 // test/debug hooks (read-only views + direct commands)
-window.SOTA={contentCap,seams:()=>SEAMS.map(s=>JSON.parse(JSON.stringify(s))),archAhead,seamExit,armMazeQuiet,mazeInputQuiet,seamTavernAt:(x,y)=>{const k=seamSide[y*N+x];return k>=0?SEAMS[k].t:-1;},
+window.SOTA={contentCap,seams:()=>SEAMS.map(s=>JSON.parse(JSON.stringify(s))),archAhead,seamExit,stepIntoArch,stepOutDoor,armMazeQuiet,mazeInputQuiet,seamTavernAt:(x,y)=>{const k=seamSide[y*N+x];return k>=0?SEAMS[k].t:-1;},
  archTex:()=>({ready:ARCH.ready,size:ARCH.size,src:ARCH.src,mode:ARCH.mode,mask:ARCH.mask,tints:ARCH.tints,flip:0,voff:0}),archLoad:()=>archLoad,archDrawn:()=>({ts:archDrawn.ts,cols:archDrawn.cols,wallTS:TS}),
  archTexel:(z,x,y)=>{if(!ARCH.ready)return null;const t=ARCH.tint[z],i=(y*ARCH.size+x)*4;return [t[i],t[i+1],t[i+2],t[i+3]];},
  floorMark:(x,y)=>{const i=mark[y*N+x];return i>=0?mkKind[i]:null;},sprites:()=>spriteLast.map(s=>Object.assign({},s)),spriteLift:(z,v)=>{if(v!=null&&z>=1&&z<=5)SPRITE_LIFT[z]=+v;return SPRITE_LIFT.slice();},postReady:()=>!!POST.d,

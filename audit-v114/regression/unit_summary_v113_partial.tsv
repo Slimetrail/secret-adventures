@@ -1,0 +1,78 @@
+alden_swap_test.js	node	rc=1	Node.js v24.24.0
+balance7.js	node	rc=0	}
+batch1_talks_test.js	node	rc=1	Node.js v24.24.0
+batch2_talks_test.js	node	rc=1	Node.js v24.24.0
+batch3_talks_test.js	node	rc=1	Node.js v24.24.0
+batch4_talks_test.js	node	rc=1	Node.js v24.24.0
+batch5_talks_test.js	node	rc=1	Node.js v24.24.0
+batch6_talks_test.js	node	rc=1	Node.js v24.24.0
+batch7_talks_test.js	node	rc=1	Node.js v24.24.0
+batch8_talks_test.js	node	rc=1	Node.js v24.24.0
+batch9_talks_test.js	node	rc=1	Node.js v24.24.0
+boss_door_locks_test.js	node:test	rc=1	tests=6 pass=4 fail=2
+content_cap_test.js	node:test	rc=1	tests=10 pass=9 fail=1
+dialogue_art_test.js	node	rc=1	Node.js v24.24.0
+dialogue_view_test.js	node	rc=0	dialogue_view_test: 3 talks match source exactly, <=2 speakers each: OK
+journal_install_test.js	node:test	rc=1	tests=18 pass=16 fail=2
+journal_split_test.js	node	rc=0	19 passed, 0 failed
+leveling_exp_test.js	node:test	rc=0	tests=21 pass=21 fail=0
+maze_music_cap_test.js	node:test	rc=0	tests=4 pass=4 fail=0
+package_dialogue_test.js	node:test	rc=1	tests=14 pass=13 fail=1
+package_scenes_test.js	node:test	rc=1	tests=14 pass=12 fail=2
+puzzle_swap_test.js	node:test	rc=1	tests=16 pass=15 fail=1
+qa_first_slice_fix_test.js	node:test	rc=1	tests=5 pass=4 fail=1
+shop_trim_t2793u_test.js	node:test	rc=1	tests=3 pass=1 fail=2
+starter_hero_wire_test.js	node:test	rc=1	tests=6 pass=1 fail=5
+story_gates_test.js	node:test	rc=1	tests=10 pass=8 fail=2
+t2103u_test.js	node	rc=1	Node.js v24.24.0
+t2103u_unpatch.js	skip-helper/sim	-	-
+t2255u_intro_test.js	node:test	rc=1	tests=11 pass=10 fail=1
+t2262u_camp_bg_test.js	node:test	rc=1	tests=17 pass=3 fail=14
+t2273u_journal_test.js	node:test	rc=0	tests=4 pass=4 fail=0
+t2287u_first_slice_bugs_test.js	node:test	rc=1	tests=10 pass=9 fail=1
+t2295u_maze_slots_test.js	node:test	rc=1	tests=17 pass=16 fail=1
+t2303u_beasts_detail_test.js	node:test	rc=1	tests=6 pass=5 fail=1
+t2306u_door_solve_test.js	node:test	rc=1	tests=4 pass=3 fail=1
+t2309u_t2310u_skip_and_side_tabs_test.js	node:test	rc=1	tests=7 pass=5 fail=2
+t2325u_combat_persist_test.js	node:test	rc=1	tests=10 pass=0 fail=10
+t2327u_room_deadends_test.js	node	rc=1	Node.js v24.24.0
+t2342u_camp_craft_test.js	node:test	rc=1	tests=28 pass=0 fail=28
+t2360u_con_crit_test.js	node:test	rc=0	tests=9 pass=9 fail=0
+t2361u_playtest_zones12.js	node	rc=0	   fights per level: L11:7.1 L12:7.5 L13:8.3 L14:8.5 L15:9.3 L16:9.8 L17:10.2 L18:10.5 L19:10.5 L20:11.5
+t2364u_title_test.js	node:test	rc=0	tests=3 pass=3 fail=0
+t2370u_playtest_zone3.js	node	rc=0	   fights per level: L21:9.9 L22:9.9 L23:10.0 L24:10.3 L25:11.3 L26:11.9 L27:11.4 L28:12.9 L29:12.3 L30:13.4
+t2370u_zone3_test.js	node:test	rc=1	tests=20 pass=13 fail=7
+t2386u_splash_test.js	node:test	rc=1	tests=6 pass=5 fail=1
+t2393u_credits_test.js	node:test	rc=0	tests=4 pass=4 fail=0
+t2404u_combined_test.js	node:test	rc=1	tests=13 pass=5 fail=8
+t2419u_playtest_zone4.js	node	rc=0	TOTAL zone 4: 18209 fights, win 85.6%; 15484 hallway fights, win 89.1%; 2725 room fights, win 65.4%
+t2419u_zone4_test.js	node:test	rc=1	tests=27 pass=17 fail=10
+t2476u_item_icons_test.js	node:test	rc=0	tests=5 pass=5 fail=0
+t2528u_seams_test.js	node:test	rc=1	tests=7 pass=6 fail=1
+t2574u_compass_test.js	node:test	rc=1	tests=2 pass=0 fail=2
+t2615u_levelminus_test.js	node:test	rc=1	tests=10 pass=9 fail=1
+t2645u_looks_test.js	node:test	rc=1	tests=14 pass=12 fail=2
+t2667u_zone4_banter_test.js	node:test	rc=1	tests=9 pass=8 fail=1
+t2675u_variety_test.js	node:test	rc=1	tests=11 pass=9 fail=2
+t2721u_fix1_test.js	node:test	rc=0	tests=10 pass=10 fail=0
+t2721u_playtest_zone5.js	node	rc=0	TOTAL Iron Golem: 600 fights, win 100.0%; avg rounds 6.7; avg party HP left after a win 70%; avg knocked out 0.13
+t2721u_zone5_test.js	node:test	rc=1	tests=11 pass=9 fail=2
+t2732u_golem_balance_sim.js	skip-helper/sim	-	-
+t2732u_golem_balance_test.js	node:test	rc=0	tests=6 pass=6 fail=0
+t2734u_weights_test.js	node:test	rc=0	tests=6 pass=6 fail=0
+t2759u_special_gear_party_test.js	node:test	rc=1	tests=11 pass=9 fail=2
+t2759u_special_gear_rules_test.js	node:test	rc=1	tests=9 pass=8 fail=1
+t2759u_special_gear_wiring_test.js	node:test	rc=1	tests=5 pass=4 fail=1
+t2766u_puzzle_tiers_test.js	node:test	rc=1	tests=14 pass=13 fail=1
+t2778u_eat_tab_test.js	node:test	rc=0	tests=14 pass=14 fail=0
+t3335u_boss_sim.js	skip-helper/sim	-	-
+t3335u_p4_story_undo.js	skip-helper/sim	-	-
+t3335u_phase1_test.js	node:test	rc=0	tests=18 pass=18 fail=0
+t3335u_phase2_test.js	node:test	rc=1	tests=35 pass=26 fail=9
+t3335u_phase3_test.js	node:test	rc=0	tests=8 pass=8 fail=0
+t3335u_pipes_z35_test.js	node:test	rc=0	tests=8 pass=8 fail=0
+t3335u_shop_talk_test.js	node:test	rc=1	tests=10 pass=9 fail=1
+t3335u_test_ids_check_test.js	node:test	rc=0	tests=13 pass=13 fail=0
+t3335u_title_fit_test.js	node:test	rc=1	tests=5 pass=4 fail=1
+t3338u_picker_test.js	node:test	rc=1	tests=11 pass=10 fail=1
+t3338u_repeat_sim.js	skip-helper/sim	-	-

@@ -1,0 +1,854 @@
+{
+  "work_order": "WO-SA-V114-QA",
+  "target_version": "v114",
+  "viewport": "412x915 DPR-2 (S24 Ultra portrait)",
+  "started_et": "2026-12-19 06:43:40 EST",
+  "console_errors": [],
+  "console_warnings": [
+    {
+      "type": "warning",
+      "text": "The resource http://127.0.0.1:35119/art6/treasure-room.webp was preloaded using link preload but not used within a few seconds from the window's load event. Please make sure it has an appropriate `as` value and it is preloaded intentionally."
+    },
+    {
+      "type": "warning",
+      "text": "The resource http://127.0.0.1:35119/art6/treasure-room.webp was preloaded using link preload but not used within a few seconds from the window's load event. Please make sure it has an appropriate `as` value and it is preloaded intentionally."
+    },
+    {
+      "type": "warning",
+      "text": "The resource http://127.0.0.1:35119/art6/treasure-room.webp was preloaded using link preload but not used within a few seconds from the window's load event. Please make sure it has an appropriate `as` value and it is preloaded intentionally."
+    },
+    {
+      "type": "warning",
+      "text": "The resource http://127.0.0.1:35119/art6/treasure-room.webp was preloaded using link preload but not used within a few seconds from the window's load event. Please make sure it has an appropriate `as` value and it is preloaded intentionally."
+    },
+    {
+      "type": "warning",
+      "text": "The resource http://127.0.0.1:35119/art6/treasure-room.webp was preloaded using link preload but not used within a few seconds from the window's load event. Please make sure it has an appropriate `as` value and it is preloaded intentionally."
+    },
+    {
+      "type": "warning",
+      "text": "The resource http://127.0.0.1:35119/art6/treasure-room.webp was preloaded using link preload but not used within a few seconds from the window's load event. Please make sure it has an appropriate `as` value and it is preloaded intentionally."
+    },
+    {
+      "type": "warning",
+      "text": "The resource http://127.0.0.1:35119/art6/treasure-room.webp was preloaded using link preload but not used within a few seconds from the window's load event. Please make sure it has an appropriate `as` value and it is preloaded intentionally."
+    },
+    {
+      "type": "warning",
+      "text": "The resource http://127.0.0.1:35119/art6/treasure-room.webp was preloaded using link preload but not used within a few seconds from the window's load event. Please make sure it has an appropriate `as` value and it is preloaded intentionally."
+    },
+    {
+      "type": "warning",
+      "text": "The resource http://127.0.0.1:35119/art6/treasure-room.webp was preloaded using link preload but not used within a few seconds from the window's load event. Please make sure it has an appropriate `as` value and it is preloaded intentionally."
+    },
+    {
+      "type": "warning",
+      "text": "The resource http://127.0.0.1:35119/art6/treasure-room.webp was preloaded using link preload but not used within a few seconds from the window's load event. Please make sure it has an appropriate `as` value and it is preloaded intentionally."
+    },
+    {
+      "type": "warning",
+      "text": "The resource http://127.0.0.1:35119/art6/treasure-room.webp was preloaded using link preload but not used within a few seconds from the window's load event. Please make sure it has an appropriate `as` value and it is preloaded intentionally."
+    },
+    {
+      "type": "warning",
+      "text": "The resource http://127.0.0.1:35119/art6/treasure-room.webp was preloaded using link preload but not used within a few seconds from the window's load event. Please make sure it has an appropriate `as` value and it is preloaded intentionally."
+    },
+    {
+      "type": "warning",
+      "text": "The resource http://127.0.0.1:35119/art6/treasure-room.webp was preloaded using link preload but not used within a few seconds from the window's load event. Please make sure it has an appropriate `as` value and it is preloaded intentionally."
+    },
+    {
+      "type": "warning",
+      "text": "The resource http://127.0.0.1:35119/art6/treasure-room.webp was preloaded using link preload but not used within a few seconds from the window's load event. Please make sure it has an appropriate `as` value and it is preloaded intentionally."
+    },
+    {
+      "type": "warning",
+      "text": "The resource http://127.0.0.1:35119/art6/treasure-room.webp was preloaded using link preload but not used within a few seconds from the window's load event. Please make sure it has an appropriate `as` value and it is preloaded intentionally."
+    }
+  ],
+  "page_errors": [],
+  "http_errors": [],
+  "http_200_count": 212,
+  "surfaces": {
+    "01_title": {
+      "screenshot": "/workspace/projects/secret-adventures/audit-v114/playtest/01_title_412x915.png",
+      "stats": {
+        "size": [
+          824,
+          1830
+        ],
+        "bytes": 2171357,
+        "mean_lum": 74.0,
+        "std_lum": 54.5,
+        "non_blank": true
+      },
+      "rotn": {
+        "exists": true,
+        "display": "none",
+        "hidden": true
+      },
+      "broken_imgs": [],
+      "button_rects": [
+        {
+          "text": "Install app",
+          "id": "",
+          "cls": "ink s4b small iinst",
+          "x": 22,
+          "y": 797,
+          "r": 202,
+          "b": 841,
+          "w": 180,
+          "h": 44
+        },
+        {
+          "text": "Check for update",
+          "id": "",
+          "cls": "ink s4b small iupd",
+          "x": 210,
+          "y": 797,
+          "r": 390,
+          "b": 841,
+          "w": 180,
+          "h": 44
+        },
+        {
+          "text": "Download All for Offline",
+          "id": "",
+          "cls": "ink s4b small ioff",
+          "x": 22,
+          "y": 849,
+          "r": 390,
+          "b": 893,
+          "w": 368,
+          "h": 44
+        },
+        {
+          "text": "Load Game",
+          "id": "ititle-load",
+          "cls": "ink s4b ititle-b",
+          "x": 12,
+          "y": 771,
+          "r": 202,
+          "b": 823,
+          "w": 190,
+          "h": 52
+        },
+        {
+          "text": "New Game",
+          "id": "ititle-new",
+          "cls": "ink s4b ititle-b",
+          "x": 210,
+          "y": 771,
+          "r": 400,
+          "b": 823,
+          "w": 190,
+          "h": 52
+        }
+      ],
+      "overlaps": [
+        {
+          "a": "Install app",
+          "b": "Load Game",
+          "ox": 180,
+          "oy": 26,
+          "a_rect": {
+            "text": "Install app",
+            "id": "",
+            "cls": "ink s4b small iinst",
+            "x": 22,
+            "y": 797,
+            "r": 202,
+            "b": 841,
+            "w": 180,
+            "h": 44
+          },
+          "b_rect": {
+            "text": "Load Game",
+            "id": "ititle-load",
+            "cls": "ink s4b ititle-b",
+            "x": 12,
+            "y": 771,
+            "r": 202,
+            "b": 823,
+            "w": 190,
+            "h": 52
+          }
+        },
+        {
+          "a": "Check for update",
+          "b": "New Game",
+          "ox": 180,
+          "oy": 26,
+          "a_rect": {
+            "text": "Check for update",
+            "id": "",
+            "cls": "ink s4b small iupd",
+            "x": 210,
+            "y": 797,
+            "r": 390,
+            "b": 841,
+            "w": 180,
+            "h": 44
+          },
+          "b_rect": {
+            "text": "New Game",
+            "id": "ititle-new",
+            "cls": "ink s4b ititle-b",
+            "x": 210,
+            "y": 771,
+            "r": 400,
+            "b": 823,
+            "w": 190,
+            "h": 52
+          }
+        }
+      ]
+    },
+    "02_intro": {
+      "screenshot": "/workspace/projects/secret-adventures/audit-v114/playtest/02_intro_412x915.png",
+      "stats": {
+        "size": [
+          824,
+          1830
+        ],
+        "bytes": 1068274,
+        "mean_lum": 37.3,
+        "std_lum": 30.4,
+        "non_blank": true
+      },
+      "rotn": {
+        "exists": true,
+        "display": "none",
+        "hidden": true
+      },
+      "broken_imgs": [],
+      "intro_state": {
+        "s6dVisible": true,
+        "icaveVisible": false,
+        "s6Text": "DadSit down, you're wearing a path in th\u25bcSkip",
+        "liveExists": true
+      },
+      "taps_to_maze": 22
+    },
+    "03_maze_3d": {
+      "screenshot": "/workspace/projects/secret-adventures/audit-v114/playtest/03_maze_3d_412x915.png",
+      "stats": {
+        "size": [
+          824,
+          1830
+        ],
+        "bytes": 1465805,
+        "mean_lum": 76.8,
+        "std_lum": 47.2,
+        "non_blank": true
+      },
+      "rotn": {
+        "exists": true,
+        "display": "none",
+        "hidden": true
+      },
+      "pos_before_turn": null,
+      "pos_after_turn": null
+    },
+    "03b_camp_signpost": {
+      "screenshot": "/workspace/projects/secret-adventures/audit-v114/playtest/03b_camp_signpost_412x915.png",
+      "stats": {
+        "size": [
+          824,
+          1830
+        ],
+        "bytes": 1496196,
+        "mean_lum": 96.9,
+        "std_lum": 47.8,
+        "non_blank": true
+      },
+      "rotn": {
+        "exists": true,
+        "display": "none",
+        "hidden": true
+      }
+    },
+    "04_dialogue": {
+      "screenshot": "/workspace/projects/secret-adventures/audit-v114/playtest/04_dialogue_412x915.png",
+      "stats": {
+        "size": [
+          824,
+          1830
+        ],
+        "bytes": 1957572,
+        "mean_lum": 63.0,
+        "std_lum": 46.7,
+        "non_blank": true
+      },
+      "rotn": {
+        "exists": true,
+        "display": "none",
+        "hidden": true
+      },
+      "broken_imgs": [],
+      "info": {
+        "open": true,
+        "text": "QuillHere. A grand, generous s\u25bc",
+        "imgs": [
+          {
+            "src": null,
+            "w": 0,
+            "h": 0
+          },
+          {
+            "src": null,
+            "w": 0,
+            "h": 0
+          }
+        ],
+        "btns": []
+      },
+      "taps_to_close": 3
+    },
+    "05_combat_party_monster": {
+      "screenshot": "/workspace/projects/secret-adventures/audit-v114/playtest/05_combat_party_monster_412x915.png",
+      "stats": {
+        "size": [
+          824,
+          1830
+        ],
+        "bytes": 897195,
+        "mean_lum": 63.4,
+        "std_lum": 34.6,
+        "non_blank": true
+      },
+      "rotn": {
+        "exists": true,
+        "display": "none",
+        "hidden": true
+      },
+      "broken_imgs": [],
+      "party_count": 4,
+      "monster_dim": {
+        "url": "http://127.0.0.1:35119/art6/fight/z1-crayfish.png",
+        "w": 512,
+        "h": 229
+      },
+      "fcv": [
+        824,
+        1830,
+        412,
+        915
+      ],
+      "heroes_count": 4
+    },
+    "05b_combat_shadow_smoke_shatter": {
+      "screenshot": "/workspace/projects/secret-adventures/audit-v114/playtest/05b_combat_shadow_smoke_shatter_412x915.png",
+      "stats": {
+        "size": [
+          824,
+          1830
+        ],
+        "bytes": 798497,
+        "mean_lum": 61.7,
+        "std_lum": 43.5,
+        "non_blank": true
+      },
+      "rotn": {
+        "exists": true,
+        "display": "none",
+        "hidden": true
+      },
+      "shatter_captured_on_lethal": true
+    },
+    "06_levelup_skills": {
+      "screenshot": "/workspace/projects/secret-adventures/audit-v114/playtest/06_levelup_skills_412x915.png",
+      "stats": {
+        "size": [
+          824,
+          1830
+        ],
+        "bytes": 290757,
+        "mean_lum": 69.1,
+        "std_lum": 88.8,
+        "non_blank": true
+      },
+      "rotn": {
+        "exists": true,
+        "display": "none",
+        "hidden": true
+      },
+      "broken_imgs": [],
+      "lvl_res": {
+        "name": "Hero",
+        "lvlBefore": 1,
+        "lvlAfter": 3,
+        "statPtsLeft": 8,
+        "pendingSkills": 1
+      },
+      "skills_tab_clicked": "Skills1",
+      "allocated": "1 pick ready"
+    },
+    "07_inventory_gear": {
+      "screenshot": "/workspace/projects/secret-adventures/audit-v114/playtest/07_inventory_gear_412x915.png",
+      "stats": {
+        "size": [
+          824,
+          1830
+        ],
+        "bytes": 696698,
+        "mean_lum": 69.3,
+        "std_lum": 79.3,
+        "non_blank": true
+      },
+      "rotn": {
+        "exists": true,
+        "display": "none",
+        "hidden": true
+      },
+      "broken_imgs": [],
+      "gear_before": {
+        "weapon": "axe",
+        "offhand": "towershield",
+        "helmet": "helm",
+        "chest": "leather",
+        "gloves": "gauntlets",
+        "boots": "greaves",
+        "acc1": null,
+        "acc2": null
+      },
+      "gear_action": "equipped:sword",
+      "gear_after": {
+        "weapon": "sword",
+        "offhand": "towershield",
+        "helmet": "helm",
+        "chest": "leather",
+        "gloves": "gauntlets",
+        "boots": "greaves",
+        "acc1": null,
+        "acc2": null
+      }
+    },
+    "08_tavern_shop": {
+      "screenshot": "/workspace/projects/secret-adventures/audit-v114/playtest/08_tavern_shop_412x915.png",
+      "stats": {
+        "size": [
+          824,
+          1830
+        ],
+        "bytes": 769790,
+        "mean_lum": 30.5,
+        "std_lum": 38.4,
+        "non_blank": true
+      },
+      "rotn": {
+        "exists": true,
+        "display": "none",
+        "hidden": true
+      },
+      "broken_imgs": [],
+      "tavern_buttons": [
+        "Zone 1",
+        "Shop",
+        "Zone 2"
+      ],
+      "shop_click": "Shop",
+      "shop_screenshot": "/workspace/projects/secret-adventures/audit-v114/playtest/08b_shop_buy_412x915.png",
+      "shop_stats": {
+        "size": [
+          824,
+          1830
+        ],
+        "bytes": 1235475,
+        "mean_lum": 41.3,
+        "std_lum": 38.7,
+        "non_blank": true
+      },
+      "back_in_maze": {
+        "s4Hidden": false,
+        "viewVisible": true
+      }
+    }
+  },
+  "webgl": {
+    "corridor": {
+      "canvas_css": [
+        412,
+        915
+      ],
+      "canvas_backing": [
+        824,
+        1830
+      ],
+      "dpr": 2,
+      "glStats": {
+        "active": true,
+        "drawCalls": 7,
+        "triangles": 28448,
+        "visibleChunks": 4,
+        "width": 824,
+        "height": 1830,
+        "dpr": 2,
+        "lightsActive": 0
+      },
+      "hook_frames": 0,
+      "hook_max_draws": 0,
+      "hook_max_tris": 0,
+      "compass": {
+        "deg": 90,
+        "f": 3,
+        "art": "png"
+      },
+      "mapBtnVisible": false,
+      "cmpBtnVisible": false
+    },
+    "camp_signpost": {
+      "glStats": {
+        "active": true,
+        "drawCalls": 17,
+        "triangles": 80732,
+        "visibleChunks": 9,
+        "width": 824,
+        "height": 1830,
+        "dpr": 2,
+        "lightsActive": 0
+      },
+      "hook_frames": 0,
+      "hook_max_draws": 0,
+      "hook_max_tris": 0
+    }
+  },
+  "monster_assets": [
+    {
+      "url": "http://127.0.0.1:35119/art6/fight/p-human-warrior.png",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:35119/art6/fight/z1-rat.png",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:35119/art6/fight/z1-slime.png",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:35119/art6/fight/z1-bigbug.png",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:35119/art6/fight/z1-bat.png",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:35119/art6/fight/z1-spider.png",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:35119/art6/fight/z1-toad.png",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:35119/art6/fight/z1-fungus.png",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:35119/art6/fight/z2-goblin.png",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:35119/art6/fight/z2-orc.png",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:35119/art6/fight/z2-fairy.png",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:35119/art6/fight/z2-kobold.png",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:35119/art6/fight/z2-boar.png",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:35119/art6/fight/z2-pixies.png",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:35119/art6/fight/z2-hobgoblin.png",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:35119/art6/fight/z3-werewolf.png",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:35119/art6/fight/z3-skeleton.png",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:35119/art6/fight/z3-centaur.png",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:35119/art6/fight/z1-crayfish.png",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:35119/art6/fight/z1-glowworm.png",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:35119/art6/fight/z1-mole.png",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:35119/art6/fight/z2-treant.png",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:35119/art6/fight/z2-wasp.png",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:35119/art6/fight/z2-vine.png",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:35119/art6/fight/z3-banshee.png",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:35119/art6/fight/z3-mimic.png",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:35119/art6/fight/z3-bonecrawler.png",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:35119/art6/fight/z4-lamia.png",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:35119/art6/fight/z3-ghoul.png",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:35119/art6/fight/z4-hellhound.png",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:35119/art6/fight/z4-cyclops.png",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:35119/art6/fight/z5-ashphoenix.png",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:35119/art6/fight/z5-gorgon.png",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:35119/art6/fight/z5-behemoth.png",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:35119/art6/fight/p-human-rogue.png",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:35119/art6/fight/p-human-archer.png",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:35119/art6/fight/p-human-mage.png",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:35119/art6/fight/p-elf-warrior.png",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:35119/art6/fight/p-elf-rogue.png",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:35119/art6/fight/p-elf-archer.png",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:35119/art6/fight/p-elf-mage.png",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:35119/art6/fight/p-dwarf-warrior.png",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:35119/art6/fight/p-dwarf-rogue.png",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:35119/art6/fight/p-dwarf-archer.png",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:35119/art6/fight/p-cat-warrior.png",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:35119/art6/fight/p-cat-rogue.png",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:35119/art6/fight/p-cat-mage.png",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:35119/art6/fight/z3-harpy.png",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:35119/art6/fight/z3-direwolf.png",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:35119/art6/fight/z3-wraith.png",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:35119/art6/fight/z4-minotaur.png",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:35119/art6/fight/z4-griffin.png",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:35119/art6/fight/z4-gargoyle.png",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:35119/art6/fight/z4-lizardman.png",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:35119/art6/fight/z4-ogre.png",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:35119/art6/fight/z4-manticore.png",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:35119/art6/fight/z5-basilisk.png",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:35119/art6/fight/z4-scorpion.png",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:35119/art6/fight/z5-hydra.png",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:35119/art6/fight/z5-dragon.png",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:35119/art6/fight/z5-wyvern.png",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:35119/art6/fight/z5-shadowdrake.png",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:35119/art6/fight/z5-salamander.png",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:35119/art6/fight/z5-chimera.png",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:35119/art6/fight/boss-golem.png",
+      "status": 200
+    }
+  ],
+  "stalls": [],
+  "defects": [
+    {
+      "id": "D1",
+      "surface": "01_title",
+      "severity": "UI overlap (blocking visual/tap clarity)",
+      "summary": "Title screen Load Game / New Game buttons overlap Install app / Check for update buttons in 412x915 portrait",
+      "overlaps": [
+        {
+          "a": "Install app",
+          "b": "Load Game",
+          "ox": 180,
+          "oy": 26,
+          "a_rect": {
+            "text": "Install app",
+            "id": "",
+            "cls": "ink s4b small iinst",
+            "x": 22,
+            "y": 797,
+            "r": 202,
+            "b": 841,
+            "w": 180,
+            "h": 44
+          },
+          "b_rect": {
+            "text": "Load Game",
+            "id": "ititle-load",
+            "cls": "ink s4b ititle-b",
+            "x": 12,
+            "y": 771,
+            "r": 202,
+            "b": 823,
+            "w": 190,
+            "h": 52
+          }
+        },
+        {
+          "a": "Check for update",
+          "b": "New Game",
+          "ox": 180,
+          "oy": 26,
+          "a_rect": {
+            "text": "Check for update",
+            "id": "",
+            "cls": "ink s4b small iupd",
+            "x": 210,
+            "y": 797,
+            "r": 390,
+            "b": 841,
+            "w": 180,
+            "h": 44
+          },
+          "b_rect": {
+            "text": "New Game",
+            "id": "ititle-new",
+            "cls": "ink s4b ititle-b",
+            "x": 210,
+            "y": 771,
+            "r": 400,
+            "b": 823,
+            "w": 190,
+            "h": 52
+          }
+        }
+      ]
+    }
+  ],
+  "finished_et": "2026-12-19 06:46:27 EST",
+  "summary": {
+    "console_error_count": 0,
+    "page_error_count": 0,
+    "http_error_count": 0,
+    "http_200_count": 212,
+    "stall_count": 0,
+    "defect_count": 1
+  }
+}

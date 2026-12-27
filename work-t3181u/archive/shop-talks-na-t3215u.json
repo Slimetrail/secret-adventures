@@ -1,0 +1,229 @@
+{
+  "note": "n/a per Game Builder 2026-12-24; kept unused.",
+  "version": 1,
+  "brief": "t3338u",
+  "batch": "shop-t3215u-z1z2-na-archive",
+  "talks": [
+    {
+      "id": "T38-shop-z1-hero-01",
+      "slot": "shop",
+      "place": null,
+      "room_id": null,
+      "zones": [
+        1
+      ],
+      "mix": "hero",
+      "brunn": null,
+      "visit": null,
+      "teller": null,
+      "moment": null,
+      "lines": [
+        [
+          "H",
+          "thinking",
+          "Healing potion, 20 gold. Mana potion, 25. Count twice before buying either."
+        ],
+        [
+          "H",
+          "calm",
+          "Medicine money stays in the pouch. Everything else can wait."
+        ]
+      ],
+      "journal": null
+    },
+    {
+      "id": "T38-shop-z1-hero-02",
+      "slot": "shop",
+      "place": null,
+      "room_id": null,
+      "zones": [
+        1
+      ],
+      "mix": "hero",
+      "brunn": null,
+      "visit": null,
+      "teller": null,
+      "moment": null,
+      "lines": [
+        [
+          "H",
+          "calm",
+          "Brannoc has honey for 3 gold. Tempting, but not today."
+        ],
+        [
+          "H",
+          "thinking",
+          "Potions first. Sweets after, if there's gold left."
+        ]
+      ],
+      "journal": null
+    },
+    {
+      "id": "T38-shop-z1-hero-03",
+      "slot": "shop",
+      "place": null,
+      "room_id": null,
+      "zones": [
+        1
+      ],
+      "mix": "hero",
+      "brunn": null,
+      "visit": null,
+      "teller": null,
+      "moment": null,
+      "lines": [
+        [
+          "H",
+          "sad",
+          "The tent costs 100 gold. That's five healing potions."
+        ],
+        [
+          "H",
+          "thinking",
+          "Better to build one from parts later. The medicine fund stays whole."
+        ]
+      ],
+      "journal": null
+    },
+    {
+      "id": "T38-shop-z1-hero-04",
+      "slot": "shop",
+      "place": null,
+      "room_id": null,
+      "zones": [
+        1
+      ],
+      "mix": "hero",
+      "brunn": null,
+      "visit": null,
+      "teller": null,
+      "moment": null,
+      "lines": [
+        [
+          "H",
+          "tired",
+          "Rations at 4 gold each. Cheap, dry, and they keep."
+        ],
+        [
+          "H",
+          "calm",
+          "Two rations, one potion held back. That should do."
+        ]
+      ],
+      "journal": null
+    },
+    {
+      "id": "T38-shop-z1-hero-05",
+      "slot": "shop",
+      "place": null,
+      "room_id": null,
+      "zones": [
+        1
+      ],
+      "mix": "hero",
+      "brunn": null,
+      "visit": null,
+      "teller": null,
+      "moment": null,
+      "lines": [
+        [
+          "H",
+          "thinking",
+          "Smelling salts, 30 gold. Pricey, but useful if things go wrong."
+        ],
+        [
+          "H",
+          "calm",
+          "Set the gold aside now, before it's spent on bread and butter."
+        ]
+      ],
+      "journal": null
+    },
+    {
+      "id": "T38-shop-z2-mira-01",
+      "slot": "shop",
+      "place": null,
+      "room_id": null,
+      "zones": [
+        2
+      ],
+      "mix": "mira",
+      "brunn": null,
+      "visit": null,
+      "teller": null,
+      "moment": null,
+      "lines": [
+        [
+          "Q",
+          "happy",
+          "Spice! Wynn sells spice! And oats! Spiced porridge, here we come!"
+        ],
+        [
+          "Q",
+          "laugh",
+          "6 gold for spice. I'd pay double. Don't tell Wynn."
+        ]
+      ],
+      "journal": null
+    },
+    {
+      "id": "T38-shop-z2-mira-02",
+      "slot": "shop",
+      "place": null,
+      "room_id": null,
+      "zones": [
+        2
+      ],
+      "mix": "mira",
+      "brunn": null,
+      "visit": null,
+      "teller": null,
+      "moment": null,
+      "lines": [
+        [
+          "Q",
+          "shock",
+          "Ooh, the fine shield! Even shinier than the last shop's!"
+        ],
+        [
+          "Q",
+          "sad",
+          "85 gold, though. My pouch is crying."
+        ],
+        [
+          "Q",
+          "happy",
+          "Still pretty."
+        ]
+      ],
+      "journal": null
+    },
+    {
+      "id": "T38-shop-z2-mira-03",
+      "slot": "shop",
+      "place": null,
+      "room_id": null,
+      "zones": [
+        2
+      ],
+      "mix": "mira",
+      "brunn": null,
+      "visit": null,
+      "teller": null,
+      "moment": null,
+      "lines": [
+        [
+          "Q",
+          "thinking",
+          "Hunter's jerky recipe, 45 gold. Or fish, for 6."
+        ],
+        [
+          "Q",
+          "happy",
+          "Jerky lasts forever. Jerky wins!"
+        ]
+      ],
+      "journal": null
+    }
+  ]
+}

@@ -1,0 +1,71 @@
+{
+  "work_order": "WO-SA-V114-QA",
+  "track": "regression",
+  "verdict": "FAIL",
+  "head": "07933e528eeba4289fbb6575e7faee3a7baee5e9",
+  "diff_vs_07933e5": {
+    "files_changed": 538,
+    "insertions": 3553,
+    "deletions": 3006,
+    "status_lines": 1085,
+    "modified": 368,
+    "deleted": 170,
+    "untracked": 547
+  },
+  "puzzles_rooms_untouched": true,
+  "guardrail_36": {
+    "identical": 18,
+    "changed": 18,
+    "changed_files": [
+      "story-data.js",
+      "dialogue-variants.js",
+      "batch1-talks.js..batch14-talks.js",
+      "intro-art-data.js",
+      "intro.js"
+    ],
+    "art_dialogue_webp_changed": 134
+  },
+  "zero_edits": {
+    "files_before": 1287,
+    "files_after": 1287,
+    "identical": true
+  },
+  "guards": {
+    "dialogue_art_data": "58/58 (47/47 batch1 + 11/11 dialogue-view)",
+    "t2103u_text": "50/50 (12/12 intro + 38/38 endings)",
+    "dialogue_art_test_js": "ERROR missing fixture manifest",
+    "t2103u_test_js": "FAIL story-data.js lock (also fails on v113)"
+  },
+  "unit": {
+    "node_test_files": 57,
+    "node_test_files_all_pass": 18,
+    "node_test_files_with_fail": 39,
+    "tests": 623,
+    "pass": 433,
+    "fail": 190,
+    "plain_node_scripts": 21,
+    "plain_node_rc0": 7,
+    "python_nonbrowser": 11,
+    "python_nonbrowser_fail": 11,
+    "browser_files_not_run": 56,
+    "treasure_scene": "timeout rc137"
+  },
+  "browser": {
+    "viewport": "412x915 DPR-2 touch",
+    "title_renders": "PASS",
+    "exact_credits": "FAIL - string absent from DOM/HTML and not visible",
+    "update_button_title": "FAIL - covered by New Game; tap opened hero creation",
+    "update_rect": [
+      210,
+      797,
+      180,
+      44
+    ],
+    "camp_signpost_M606063": "PASS - broad face square to approach at 15,51 facing N",
+    "console_errors": 0,
+    "page_errors": 0,
+    "http_errors": 0,
+    "failed_requests": 0,
+    "requests": 109
+  }
+}

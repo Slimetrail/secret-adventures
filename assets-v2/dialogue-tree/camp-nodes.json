@@ -1,0 +1,863 @@
+[
+  {
+    "id": "camp-hurt-q-01",
+    "category": "camp",
+    "trigger": "camp",
+    "partySubset": "Q",
+    "campState": "hurt",
+    "artId": null,
+    "companion": "Q",
+    "minBond": 0,
+    "minZone": 1,
+    "maxZone": 5,
+    "requiresRevealed": null,
+    "requiresFlags": [],
+    "opener": [["Q", "tired", "Ow. Okay. Sitting down was a mistake. My scraped palm stings way louder when I sit."], ["H", "calm", "Let me see that palm."]],
+    "choices": [
+      {
+        "id": "a",
+        "label": "Hold still. I'll wrap your palm.",
+        "tone": "warm",
+        "bondDelta": {"Q": 1},
+        "setFlags": ["camp_mira_bandaged"],
+        "reply": [["H", "calm", "Hold still."], ["Q", "calm", "I'm holding still! This is me, holding very still."], ["Q", "happy", "...Okay, that's actually nice. You're weirdly good at this, {H}."]]
+      },
+      {
+        "id": "b",
+        "label": "You jumped in front of me.",
+        "tone": "steady",
+        "bondDelta": {"Q": 1},
+        "setFlags": [],
+        "reply": [["H", "thinking", "You jumped in front of me."], ["Q", "laugh", "Did I? Huh. Must've tripped forward. Very fast."], ["Q", "calm", "Don't make it a thing, {H}. I'd do it again. Probably."]]
+      },
+      {
+        "id": "c",
+        "label": "Next fight, stay behind me.",
+        "tone": "protective",
+        "bondDelta": {"Q": -1},
+        "setFlags": [],
+        "reply": [["H", "calm", "Next fight, stay behind me."], ["Q", "angry", "Behind you? What am I, a spare cloak? I'm the fun one!"], ["Q", "tired", "Fine. Maybe beside you. Beside's allowed."]]
+      }
+    ]
+  },
+  {
+    "id": "camp-hurt-q-02",
+    "category": "camp",
+    "trigger": "camp",
+    "partySubset": "Q",
+    "campState": "hurt",
+    "artId": null,
+    "companion": "Q",
+    "minBond": 1,
+    "minZone": 1,
+    "maxZone": 5,
+    "requiresRevealed": null,
+    "requiresFlags": [],
+    "opener": [["Q", "sad", "My knee's all purple. Purple's my color, but not like this."], ["Q", "tired", "Can we just... sit here a bit? No questing. Questing's cancelled."]],
+    "choices": [
+      {
+        "id": "a",
+        "label": "Cancelled. We'll sit.",
+        "tone": "warm",
+        "bondDelta": {"Q": 1},
+        "setFlags": [],
+        "reply": [["H", "calm", "Cancelled."], ["Q", "happy", "Ha! You agreed. Somebody write it down, I'm framing it."], ["Q", "sad", "...Thanks, {H}. Really. Don't tell anyone I got mushy."]]
+      },
+      {
+        "id": "b",
+        "label": "Want me to carry you tomorrow?",
+        "tone": "teasing",
+        "bondDelta": {"Q": 1},
+        "setFlags": [],
+        "reply": [["H", "calm", "I could carry you tomorrow."], ["Q", "laugh", "Ooh, tempting. Bridal style? No, piggyback. I'm picky."], ["Q", "tired", "Nah. I'll limp. Limping looks heroic if you squint."]]
+      },
+      {
+        "id": "c",
+        "label": "We move at first light.",
+        "tone": "blunt",
+        "bondDelta": {"Q": -1},
+        "setFlags": [],
+        "reply": [["H", "calm", "We move at first light."], ["Q", "angry", "Ugh. You're made of stone, you know that?"], ["Q", "tired", "...Wake me when it's light. Or later. Later's good."]]
+      }
+    ]
+  },
+  {
+    "id": "camp-hurt-qs-01",
+    "category": "camp",
+    "trigger": "camp",
+    "partySubset": "QS",
+    "campState": "hurt",
+    "artId": null,
+    "companion": "S",
+    "minBond": 0,
+    "minZone": 2,
+    "maxZone": 5,
+    "requiresRevealed": null,
+    "requiresFlags": [],
+    "opener": [["S", "tired", "It is a scratch. I kept my sleeve over it all day."], ["S", "thinking", "{Q} is asleep. You, however, are bleeding through your glove, {H}."]],
+    "choices": [
+      {
+        "id": "a",
+        "label": "You first. Show me the arm.",
+        "tone": "steady",
+        "bondDelta": {"S": 1},
+        "setFlags": [],
+        "reply": [["H", "calm", "You first."], ["S", "calm", "Very well. Wrap it, then give me that glove. I insist."], ["S", "thinking", "There. Now neither of us is hiding anything."]]
+      },
+      {
+        "id": "b",
+        "label": "You hid it all day.",
+        "tone": "curious",
+        "bondDelta": {"S": 1},
+        "setFlags": ["camp_sorrel_hid_cut"],
+        "reply": [["H", "thinking", "You hid it all day."], ["S", "thinking", "There was nothing to report. A scratch is a scratch."], ["S", "calm", "...You noticed. Few do."]]
+      },
+      {
+        "id": "c",
+        "label": "Should I wake {Q} to help?",
+        "tone": "dry",
+        "bondDelta": {"S": -1},
+        "setFlags": [],
+        "reply": [["H", "calm", "Should I wake {Q}?"], ["S", "calm", "Please do not. {Q} would narrate the bandage."], ["S", "tired", "I would rather bleed quietly."]]
+      }
+    ]
+  },
+  {
+    "id": "camp-hurt-qs-02",
+    "category": "camp",
+    "trigger": "camp",
+    "partySubset": "QS",
+    "campState": "hurt",
+    "artId": null,
+    "companion": "Q",
+    "minBond": 0,
+    "minZone": 2,
+    "maxZone": 5,
+    "requiresRevealed": null,
+    "requiresFlags": [],
+    "opener": [["Q", "tired", "Ow, ow, ow. Who voted for the hallway with the spikes? Oh, right. Me. I'd like a recount."], ["S", "calm", "You did. Loudly."]],
+    "choices": [
+      {
+        "id": "a",
+        "label": "{S}, can you check {Q}'s side?",
+        "tone": "steady",
+        "bondDelta": {"S": 1, "Q": 1},
+        "setFlags": [],
+        "reply": [["H", "calm", "{S}. {Q}'s side."], ["S", "calm", "Bruised. No break. {Q} will be sore and, regrettably, talkative."], ["Q", "laugh", "See? {S} cares. In {S}'s own creepy doctor way."]]
+      },
+      {
+        "id": "b",
+        "label": "You picked the spikes, {Q}.",
+        "tone": "teasing",
+        "bondDelta": {"Q": -1, "S": 1},
+        "setFlags": [],
+        "reply": [["H", "calm", "You picked the spikes."], ["Q", "angry", "Hey! I picked the shiny hallway. The spikes weren't on the sign."], ["S", "calm", "The spikes were visible from the door."]]
+      },
+      {
+        "id": "c",
+        "label": "Rest. Both of you.",
+        "tone": "warm",
+        "bondDelta": {"Q": 1, "S": 1},
+        "setFlags": [],
+        "reply": [["H", "calm", "Rest. Both of you."], ["Q", "tired", "Yes, boss. Waking me up's forbidden. Tell {S} that."], ["S", "tired", "I intend to be asleep before {Q} finishes the sentence."]]
+      }
+    ]
+  },
+  {
+    "id": "camp-hurt-qsa-01",
+    "category": "camp",
+    "trigger": "camp",
+    "partySubset": "QSA",
+    "campState": "hurt",
+    "artId": null,
+    "companion": "A",
+    "minBond": 0,
+    "minZone": 4,
+    "maxZone": 5,
+    "requiresRevealed": null,
+    "requiresFlags": [],
+    "opener": [["A", "tired", "Shoulder strap's split where it hit. Leave the shoulder."], ["A", "calm", "Strap first. Then I stand watch."]],
+    "choices": [
+      {
+        "id": "a",
+        "label": "Hand me the strap. I'll stitch it.",
+        "tone": "steady",
+        "bondDelta": {"A": 1},
+        "setFlags": [],
+        "reply": [["H", "calm", "Hand me the strap."], ["A", "calm", "Fine. Tight stitch. It slips when I swing."]]
+      },
+      {
+        "id": "b",
+        "label": "You took that blow for {Q}.",
+        "tone": "curious",
+        "bondDelta": {"A": 1},
+        "setFlags": ["camp_brunn_took_blow"],
+        "reply": [["H", "thinking", "You took that blow for {Q}."], ["A", "angry", "{Q} was in the way. That's all."], ["A", "tired", "...Don't tell {Q}."]]
+      },
+      {
+        "id": "c",
+        "label": "You're still standing like it's coming back.",
+        "tone": "blunt",
+        "bondDelta": {"A": -1},
+        "setFlags": [],
+        "reply": [["H", "thinking", "You're still standing like it's coming back."], ["A", "angry", "It might."], ["A", "tired", "Sit down when it's dead. Not before."]]
+      }
+    ]
+  },
+  {
+    "id": "camp-hurt-qsa-02",
+    "category": "camp",
+    "trigger": "camp",
+    "partySubset": "QSA",
+    "campState": "hurt",
+    "artId": null,
+    "companion": "Q",
+    "minBond": 0,
+    "minZone": 4,
+    "maxZone": 5,
+    "requiresRevealed": null,
+    "requiresFlags": [],
+    "opener": [["Q", "tired", "Roll call! Everyone's hurt. Great. Love that for us."], ["A", "angry", "Quiet. Some of us are trying to bleed in peace."], ["S", "calm", "{Q} is hurt, {A}. So is everyone here."]],
+    "choices": [
+      {
+        "id": "a",
+        "label": "I'll take first watch. Sleep.",
+        "tone": "protective",
+        "bondDelta": {"Q": 1, "S": 1, "A": 1},
+        "setFlags": ["camp_hero_first_watch"],
+        "reply": [["H", "calm", "I'll take first watch."], ["Q", "tired", "Wake me for second. Or third. Third's nice."], ["A", "calm", "Wake me. I don't sleep long."]]
+      },
+      {
+        "id": "b",
+        "label": "Who's hurt worst?",
+        "tone": "steady",
+        "bondDelta": {"S": 1},
+        "setFlags": [],
+        "reply": [["H", "calm", "Who's worst?"], ["S", "thinking", "{A}. He has not sat down since we stopped, which tells me enough."], ["A", "angry", "I'm standing because sitting's worse."]]
+      },
+      {
+        "id": "c",
+        "label": "{Q}, stop poking {A}.",
+        "tone": "dry",
+        "bondDelta": {"Q": -1, "A": 1},
+        "setFlags": [],
+        "reply": [["H", "calm", "{Q}. Stop poking {A}."], ["Q", "laugh", "I poked him once! For science. Isn't that {S}'s thing?"], ["S", "calm", "I do not poke people for science."]]
+      }
+    ]
+  },
+  {
+    "id": "camp-happy-q-01",
+    "category": "camp",
+    "trigger": "camp",
+    "partySubset": "Q",
+    "campState": "happy",
+    "artId": null,
+    "companion": "Q",
+    "minBond": 0,
+    "minZone": 1,
+    "maxZone": 5,
+    "requiresRevealed": null,
+    "requiresFlags": [],
+    "opener": [["Q", "happy", "Okay, the fire's perfect, the stew's not burnt, and nobody's bleeding. Best day ever?"], ["H", "calm", "Best day so far."]],
+    "choices": [
+      {
+        "id": "a",
+        "label": "You cooked this?",
+        "tone": "curious",
+        "bondDelta": {"Q": 1},
+        "setFlags": [],
+        "reply": [["H", "thinking", "You cooked this?"], ["Q", "laugh", "Don't sound so shocked! I have hidden talents. Very hidden."], ["Q", "happy", "Okay, I mostly stirred. But stirring's the hard part."]]
+      },
+      {
+        "id": "b",
+        "label": "Best day so far. Agreed.",
+        "tone": "warm",
+        "bondDelta": {"Q": 1},
+        "setFlags": [],
+        "reply": [["H", "calm", "Agreed."], ["Q", "happy", "Ooh, a whole word of agreement! I'm stitching that on a banner."]]
+      },
+      {
+        "id": "c",
+        "label": "Save some for tomorrow.",
+        "tone": "steady",
+        "bondDelta": {"Q": 0},
+        "setFlags": [],
+        "reply": [["H", "calm", "Save some for tomorrow."], ["Q", "tired", "Boo. Tomorrow can find its own stew. I'm hungry now."], ["Q", "calm", "...Fine. One bowl. A small one. Tiny. I'll guard it."]]
+      }
+    ]
+  },
+  {
+    "id": "camp-happy-q-02",
+    "category": "camp",
+    "trigger": "camp",
+    "partySubset": "Q",
+    "campState": "happy",
+    "artId": null,
+    "companion": "Q",
+    "minBond": 1,
+    "minZone": 1,
+    "maxZone": 5,
+    "requiresRevealed": null,
+    "requiresFlags": [],
+    "opener": [["Q", "laugh", "Hey. Hey, {H}. Watch this. You're gonna love it."], ["Q", "happy", "I can make the fire crackle in rhythm if I poke it right. Listen!"]],
+    "choices": [
+      {
+        "id": "a",
+        "label": "I'm listening.",
+        "tone": "warm",
+        "bondDelta": {"Q": 1},
+        "setFlags": [],
+        "reply": [["H", "calm", "I'm listening."], ["Q", "happy", "See? Pop, pop, crack. That's a song. I wrote it. Just now."], ["Q", "calm", "...You're really listening. Huh."]]
+      },
+      {
+        "id": "b",
+        "label": "You'll poke your hand in.",
+        "tone": "teasing",
+        "bondDelta": {"Q": 1},
+        "setFlags": [],
+        "reply": [["H", "calm", "You'll poke your hand in."], ["Q", "laugh", "Only once! Well, twice. The second time was for the encore. That's art."]]
+      },
+      {
+        "id": "c",
+        "label": "Get some sleep, {Q}.",
+        "tone": "blunt",
+        "bondDelta": {"Q": -1},
+        "setFlags": [],
+        "reply": [["H", "tired", "Sleep, {Q}."], ["Q", "sad", "Hey! You didn't even wait for the chorus."], ["Q", "tired", "Fine. Goodnight, fire. Goodnight, grump. I'm sulking now."]]
+      }
+    ]
+  },
+  {
+    "id": "camp-happy-qs-01",
+    "category": "camp",
+    "trigger": "camp",
+    "partySubset": "QS",
+    "campState": "happy",
+    "artId": null,
+    "companion": "S",
+    "minBond": 1,
+    "minZone": 2,
+    "maxZone": 5,
+    "requiresRevealed": null,
+    "requiresFlags": [],
+    "opener": [["S", "calm", "{Q} fell asleep mid-sentence. A rare mercy."], ["H", "calm", "You look pleased."]],
+    "choices": [
+      {
+        "id": "a",
+        "label": "What were you smiling at?",
+        "tone": "curious",
+        "bondDelta": {"S": 1},
+        "setFlags": ["camp_sorrel_fire_smile"],
+        "reply": [["H", "thinking", "What were you smiling at?"], ["S", "thinking", "The fire. It burns the same way every night. I find that... steadying."]]
+      },
+      {
+        "id": "b",
+        "label": "Enjoy the quiet while it lasts.",
+        "tone": "dry",
+        "bondDelta": {"S": 1},
+        "setFlags": [],
+        "reply": [["H", "calm", "Enjoy the quiet."], ["S", "calm", "I intend to. {Q} snores in questions, you know."]]
+      },
+      {
+        "id": "c",
+        "label": "{Q} has grown on you.",
+        "tone": "teasing",
+        "bondDelta": {"S": -1},
+        "setFlags": [],
+        "reply": [["H", "calm", "{Q} has grown on you."], ["S", "calm", "Moss grows on stone. That does not mean the stone enjoys it."], ["S", "thinking", "...Ask me again after another zone."]]
+      }
+    ]
+  },
+  {
+    "id": "camp-happy-qs-02",
+    "category": "camp",
+    "trigger": "camp",
+    "partySubset": "QS",
+    "campState": "happy",
+    "artId": null,
+    "companion": "Q",
+    "minBond": 0,
+    "minZone": 2,
+    "maxZone": 5,
+    "requiresRevealed": null,
+    "requiresFlags": [],
+    "opener": [["Q", "happy", "Guess what! I found berries. Real ones! Probably. They're real, right?"], ["S", "thinking", "Those are redleaf. Edible. Fortunately for you."]],
+    "choices": [
+      {
+        "id": "a",
+        "label": "Good find, {Q}. Pass them round.",
+        "tone": "warm",
+        "bondDelta": {"Q": 1, "S": 1},
+        "setFlags": [],
+        "reply": [["H", "calm", "Good find."], ["Q", "laugh", "Hear that, {S}? Good find! Aren't you gonna write it in your notes?"], ["S", "calm", "I will note that the berries were edible. Nothing more."]]
+      },
+      {
+        "id": "b",
+        "label": "How did you know they were safe?",
+        "tone": "curious",
+        "bondDelta": {"Q": -1, "S": 1},
+        "setFlags": [],
+        "reply": [["H", "thinking", "How did you know?"], ["Q", "laugh", "I didn't! I was gonna ask {S} after. Or after eating. Same thing."], ["S", "tired", "It is not the same thing, {Q}."]]
+      },
+      {
+        "id": "c",
+        "label": "{S}, try one.",
+        "tone": "teasing",
+        "bondDelta": {"S": 1},
+        "setFlags": [],
+        "reply": [["H", "calm", "{S}. Try one."], ["S", "calm", "Very well. ...Sweet. Slightly sour. Acceptable."], ["Q", "happy", "Acceptable! From her, that's basically a standing ovation."]]
+      }
+    ]
+  },
+  {
+    "id": "camp-happy-qsa-01",
+    "category": "camp",
+    "trigger": "camp",
+    "partySubset": "QSA",
+    "campState": null,
+    "artId": null,
+    "companion": "A",
+    "minBond": 1,
+    "minZone": 4,
+    "maxZone": 5,
+    "requiresRevealed": null,
+    "requiresFlags": [],
+    "opener": [["A", "calm", "They're out cold. Fire's low."], ["H", "calm", "You haven't slept."]],
+    "choices": [
+      {
+        "id": "a",
+        "label": "I'll sit with you a while.",
+        "tone": "warm",
+        "bondDelta": {"A": 1},
+        "setFlags": ["camp_brunn_fireside"],
+        "reply": [["H", "calm", "I'll sit a while."], ["A", "calm", "Suit yourself."], ["A", "tired", "...Quiet suits you."]]
+      },
+      {
+        "id": "b",
+        "label": "Good meal tonight.",
+        "tone": "steady",
+        "bondDelta": {"A": 1},
+        "setFlags": [],
+        "reply": [["H", "calm", "Good meal tonight."], ["A", "calm", "Hot. That's enough."]]
+      },
+      {
+        "id": "c",
+        "label": "Rest. I'll keep watch.",
+        "tone": "protective",
+        "bondDelta": {"A": -1},
+        "setFlags": [],
+        "reply": [["H", "calm", "Rest. I'll watch."], ["A", "angry", "I keep my own watch."], ["A", "tired", "...Wake me if the fire dies."]]
+      }
+    ]
+  },
+  {
+    "id": "camp-happy-qsa-02",
+    "category": "camp",
+    "trigger": "camp",
+    "partySubset": "QSA",
+    "campState": null,
+    "artId": null,
+    "companion": "Q",
+    "minBond": 0,
+    "minZone": 4,
+    "maxZone": 5,
+    "requiresRevealed": null,
+    "requiresFlags": [],
+    "opener": [["Q", "laugh", "Camp games! Everybody plays. Grumbling's not allowed."], ["A", "angry", "No."], ["S", "calm", "What are the rules, {Q}? Briefly."]],
+    "choices": [
+      {
+        "id": "a",
+        "label": "I'll play.",
+        "tone": "warm",
+        "bondDelta": {"Q": 1},
+        "setFlags": [],
+        "reply": [["H", "calm", "I'll play."], ["Q", "happy", "Yes! Okay, so, you name a thing you saw today, and I guess if you're lying."], ["Q", "laugh", "You're terrible at lying, {H}. That's why you're fun."]]
+      },
+      {
+        "id": "b",
+        "label": "{A}, one round.",
+        "tone": "teasing",
+        "bondDelta": {"A": -1, "Q": 1},
+        "setFlags": [],
+        "reply": [["H", "calm", "{A}. One round."], ["A", "angry", "I said no."], ["S", "calm", "{Q} asked everyone, {A}. You were not singled out."], ["Q", "tired", "...It's fine. Maybe next camp."]]
+      },
+      {
+        "id": "c",
+        "label": "Deal me in too, {S}.",
+        "tone": "steady",
+        "bondDelta": {"S": 1, "Q": 1},
+        "setFlags": [],
+        "reply": [["H", "calm", "{S}?"], ["S", "thinking", "I will play. I intend to win."], ["Q", "shock", "Wait, she's competitive? Oh no. Oh no."]]
+      }
+    ]
+  },
+  {
+    "id": "camp-concerned-q-01",
+    "category": "camp",
+    "trigger": "camp",
+    "partySubset": "Q",
+    "campState": "concerned",
+    "artId": null,
+    "companion": "Q",
+    "minBond": 0,
+    "minZone": 1,
+    "maxZone": 5,
+    "requiresRevealed": null,
+    "requiresFlags": [],
+    "opener": [["Q", "scared", "Did you hear that? Something scraped. Out there. I don't like it."], ["H", "calm", "I heard it."]],
+    "choices": [
+      {
+        "id": "a",
+        "label": "Stay close to the fire.",
+        "tone": "protective",
+        "bondDelta": {"Q": 1},
+        "setFlags": [],
+        "reply": [["H", "calm", "Stay close to the fire."], ["Q", "scared", "Close is good. Closer's better. Can I sit on your side?"], ["Q", "tired", "...Just till it stops. I'm not scared. Mostly."]]
+      },
+      {
+        "id": "b",
+        "label": "Probably a loose stone.",
+        "tone": "steady",
+        "bondDelta": {"Q": 1},
+        "setFlags": [],
+        "reply": [["H", "thinking", "Probably a loose stone."], ["Q", "thinking", "Stones don't scrape on purpose. Do they? Don't answer that."]]
+      },
+      {
+        "id": "c",
+        "label": "I'll go look.",
+        "tone": "blunt",
+        "bondDelta": {"Q": -1},
+        "setFlags": [],
+        "reply": [["H", "calm", "I'll look."], ["Q", "scared", "Alone? Nope. Nope, nope. I'm coming. Quietly. Ish."]]
+      }
+    ]
+  },
+  {
+    "id": "camp-concerned-q-02",
+    "category": "camp",
+    "trigger": "camp",
+    "partySubset": "Q",
+    "campState": "concerned",
+    "artId": null,
+    "companion": "Q",
+    "minBond": 1,
+    "minZone": 1,
+    "maxZone": 5,
+    "requiresRevealed": null,
+    "requiresFlags": [],
+    "opener": [["Q", "thinking", "Hey, {H}. What if we get out of the maze and it's just... quiet? No campfire. No us."], ["Q", "sad", "I keep thinking about walking off alone after. Dumb, right?"]],
+    "choices": [
+      {
+        "id": "a",
+        "label": "Not dumb. Tell me more.",
+        "tone": "warm",
+        "bondDelta": {"Q": 1},
+        "setFlags": ["camp_mira_asked_weird"],
+        "reply": [["H", "calm", "Tell me more."], ["Q", "sad", "Just... I got used to hearing you all breathe at night. What do I do with quiet?"], ["Q", "thinking", "Forget it. It's fine. I'll find some noise."]]
+      },
+      {
+        "id": "b",
+        "label": "You'll be loud enough for both of us.",
+        "tone": "teasing",
+        "bondDelta": {"Q": 1},
+        "setFlags": [],
+        "reply": [["H", "calm", "You'll be loud enough for both of us."], ["Q", "laugh", "Rude! True. But rude."], ["Q", "sad", "...Okay. Maybe loud is a plan."]]
+      },
+      {
+        "id": "c",
+        "label": "Sleep on it.",
+        "tone": "guarded",
+        "bondDelta": {"Q": -1},
+        "setFlags": [],
+        "reply": [["H", "tired", "Sleep on it."], ["Q", "tired", "Yeah. Sure. I'll sleep on it. If the quiet lets me."]]
+      }
+    ]
+  },
+  {
+    "id": "camp-concerned-qs-01",
+    "category": "camp",
+    "trigger": "camp",
+    "partySubset": "QS",
+    "campState": "concerned",
+    "artId": null,
+    "companion": "S",
+    "minBond": 0,
+    "minZone": 2,
+    "maxZone": 5,
+    "requiresRevealed": null,
+    "requiresFlags": [],
+    "opener": [["S", "thinking", "The stone by the fire has marks. Fresh ones."], ["H", "calm", "{Q} is on watch. What do you see?"]],
+    "choices": [
+      {
+        "id": "a",
+        "label": "Show me.",
+        "tone": "curious",
+        "bondDelta": {"S": 1},
+        "setFlags": ["camp_sorrel_fresh_marks"],
+        "reply": [["H", "calm", "Show me."], ["S", "thinking", "Here. Three lines, cut clean. Nothing in this maze cuts clean by accident."]]
+      },
+      {
+        "id": "b",
+        "label": "Could {Q} have made them?",
+        "tone": "dry",
+        "bondDelta": {"S": 0},
+        "setFlags": [],
+        "reply": [["H", "calm", "Could {Q} have made them?"], ["S", "calm", "{Q} scratches initials on everything. These are not initials."]]
+      },
+      {
+        "id": "c",
+        "label": "We'll look in the morning.",
+        "tone": "steady",
+        "bondDelta": {"S": -1},
+        "setFlags": [],
+        "reply": [["H", "tired", "Morning."], ["S", "calm", "In the morning the light will differ. So might the marks."], ["S", "tired", "But very well."]]
+      }
+    ]
+  },
+  {
+    "id": "camp-concerned-qs-02",
+    "category": "camp",
+    "trigger": "camp",
+    "partySubset": "QS",
+    "campState": "concerned",
+    "artId": null,
+    "companion": "S",
+    "minBond": 1,
+    "minZone": 3,
+    "maxZone": 5,
+    "requiresRevealed": null,
+    "requiresFlags": [],
+    "opener": [["Q", "tired", "I'm gonna sleep. Wake me if anything eats anyone."], ["S", "thinking", "The next stretch is longer than the maps suggest, {H}."]],
+    "choices": [
+      {
+        "id": "a",
+        "label": "Long is fine. We'll make it fun, {Q}.",
+        "tone": "playful",
+        "bondDelta": {"Q": 1, "S": -1},
+        "setFlags": [],
+        "reply": [["H", "calm", "Long is fine. We'll make it fun."], ["Q", "happy", "See, {S}? Fun! I vote fun."], ["S", "tired", "Fun will not shorten the road, {H}. Planning might."]]
+      },
+      {
+        "id": "b",
+        "label": "You've come through worse.",
+        "tone": "steady",
+        "bondDelta": {"S": 1, "Q": -1},
+        "setFlags": ["camp_sorrel_through_worse"],
+        "reply": [["H", "calm", "You've come through worse."], ["S", "sad", "I have. Others did not."], ["Q", "sad", "Worse? Okay, now I'm not sleeping."], ["S", "calm", "...We will plan carefully. That is what I can offer."]]
+      },
+      {
+        "id": "c",
+        "label": "Then we ration.",
+        "tone": "blunt",
+        "bondDelta": {"S": 1},
+        "setFlags": ["camp_qs_ration_plan"],
+        "reply": [["H", "calm", "Then we ration."], ["S", "calm", "Agreed. I will count the stores at dawn."], ["Q", "tired", "Rationing. Ugh. Wake me after the counting."]]
+      }
+    ]
+  },
+  {
+    "id": "camp-concerned-qsa-01",
+    "category": "camp",
+    "trigger": "camp",
+    "partySubset": "QSA",
+    "campState": "concerned",
+    "artId": null,
+    "companion": "A",
+    "minBond": 1,
+    "minZone": 4,
+    "maxZone": 5,
+    "requiresRevealed": null,
+    "requiresFlags": [],
+    "opener": [["A", "thinking", "Something moved past the light. Twice."], ["H", "calm", "The others are sleeping."]],
+    "choices": [
+      {
+        "id": "a",
+        "label": "We'll watch together.",
+        "tone": "steady",
+        "bondDelta": {"A": 1},
+        "setFlags": [],
+        "reply": [["H", "calm", "We watch together."], ["A", "calm", "You take left."]]
+      },
+      {
+        "id": "b",
+        "label": "What do you think it was?",
+        "tone": "curious",
+        "bondDelta": {"A": 1},
+        "setFlags": [],
+        "reply": [["H", "thinking", "What was it?"], ["A", "thinking", "Big. Careful. It knew we were here."], ["A", "calm", "It didn't come closer. Yet."]]
+      },
+      {
+        "id": "c",
+        "label": "Wake the others.",
+        "tone": "protective",
+        "bondDelta": {"A": -1},
+        "setFlags": [],
+        "reply": [["H", "calm", "Wake them."], ["A", "angry", "And have them panic in the dark? No."], ["A", "tired", "Let them sleep. We watch."]]
+      }
+    ]
+  },
+  {
+    "id": "camp-concerned-qsa-02",
+    "category": "camp",
+    "trigger": "camp",
+    "partySubset": "QSA",
+    "campState": "concerned",
+    "artId": null,
+    "companion": "A",
+    "minBond": 0,
+    "minZone": 4,
+    "maxZone": 5,
+    "requiresRevealed": null,
+    "requiresFlags": [],
+    "opener": [["S", "thinking", "The corridor ahead splits three ways. None of them are marked."], ["Q", "scared", "Cool. I love a mystery. I hate a mystery. Both."], ["A", "calm", "Pick one. Standing here wastes the light."]],
+    "choices": [
+      {
+        "id": "a",
+        "label": "{S}, which way feels right?",
+        "tone": "curious",
+        "bondDelta": {"S": 1},
+        "setFlags": [],
+        "reply": [["H", "thinking", "{S}?"], ["S", "thinking", "The left slopes down. Down tends to lead deeper. That is all I can say."], ["Q", "tired", "Deeper. Great. That's my favorite direction. Said nobody."]]
+      },
+      {
+        "id": "b",
+        "label": "{A}, your call.",
+        "tone": "steady",
+        "bondDelta": {"A": 1},
+        "setFlags": [],
+        "reply": [["H", "calm", "{A}?"], ["A", "calm", "Middle. Wider. Room to swing."], ["S", "calm", "A reasonable choice, if not a proven one."]]
+      },
+      {
+        "id": "c",
+        "label": "We sleep. Decide at dawn.",
+        "tone": "warm",
+        "bondDelta": {"Q": 1, "A": -1},
+        "setFlags": [],
+        "reply": [["H", "tired", "Dawn."], ["Q", "tired", "Thank you. My brain's done for today."], ["A", "angry", "Dawn. Fine."]]
+      }
+    ]
+  },
+  {
+    "id": "camp-cb-mira-01",
+    "category": "camp",
+    "trigger": "camp",
+    "partySubset": "Q",
+    "campState": "happy",
+    "artId": null,
+    "companion": "Q",
+    "minBond": 1,
+    "minZone": 2,
+    "maxZone": 5,
+    "requiresRevealed": null,
+    "requiresFlags": ["camp_mira_bandaged"],
+    "opener": [["Q", "happy", "Sit. Nope, sit. You wrapped my palm that time, so tonight I'm returning the favor."], ["Q", "laugh", "Don't look so scared. I only tied it backwards once. Maybe twice."]],
+    "choices": [
+      {
+        "id": "a",
+        "label": "Alright. Your turn, {Q}.",
+        "tone": "warm",
+        "bondDelta": {"Q": 1},
+        "setFlags": ["camp_mira_returned_care"],
+        "reply": [["H", "calm", "Your turn."], ["Q", "happy", "Hold still. See? I can do the calm voice too."], ["Q", "laugh", "There. Tied it crooked on purpose. So you remember who did it."]]
+      },
+      {
+        "id": "b",
+        "label": "I'm fine. Really.",
+        "tone": "guarded",
+        "bondDelta": {"Q": -1},
+        "setFlags": [],
+        "reply": [["H", "calm", "I'm fine."], ["Q", "angry", "Uh-huh. That's what I said, with my palm all scraped. Sit."], ["Q", "tired", "...Please? I practiced the knot."]]
+      },
+      {
+        "id": "c",
+        "label": "How'd you learn to wrap like that?",
+        "tone": "curious",
+        "bondDelta": {"Q": 1},
+        "setFlags": [],
+        "reply": [["H", "thinking", "How'd you learn that?"], ["Q", "thinking", "Watched you. You go slow on the sore spots."], ["Q", "calm", "Don't say thanks. I'll get weird about it."]]
+      }
+    ]
+  },
+  {
+    "id": "camp-cb-sorrel-01",
+    "category": "camp",
+    "trigger": "camp",
+    "partySubset": "QS",
+    "campState": "happy",
+    "artId": null,
+    "companion": "S",
+    "minBond": 1,
+    "minZone": 2,
+    "maxZone": 5,
+    "requiresRevealed": null,
+    "requiresFlags": ["camp_sorrel_hid_cut"],
+    "opener": [["S", "calm", "The scratch you noticed has closed. I kept the cloth you used."], ["S", "thinking", "{Q} is busy with the fire. Here. My spare map copy. I do not hand these to many people."]],
+    "choices": [
+      {
+        "id": "a",
+        "label": "I'll keep it safe.",
+        "tone": "warm",
+        "bondDelta": {"S": 1},
+        "setFlags": ["camp_sorrel_trusted_map"],
+        "reply": [["H", "calm", "I'll keep it safe."], ["S", "calm", "I expect nothing less."], ["S", "thinking", "...Thank you, {H}. For noticing, and for saying little."]]
+      },
+      {
+        "id": "b",
+        "label": "Why trust me with it?",
+        "tone": "curious",
+        "bondDelta": {"S": 1},
+        "setFlags": [],
+        "reply": [["H", "thinking", "Why me?"], ["S", "calm", "Because you saw the cut, and you did not announce it to {Q}."], ["S", "thinking", "Discretion is rarer than courage."]]
+      },
+      {
+        "id": "c",
+        "label": "Keep your maps, {S}.",
+        "tone": "guarded",
+        "bondDelta": {"S": -1},
+        "setFlags": [],
+        "reply": [["H", "calm", "Keep your maps."], ["S", "calm", "As you wish. I will carry it myself."], ["S", "tired", "The offer stands. For now."]]
+      }
+    ]
+  },
+  {
+    "id": "camp-cb-brunn-01",
+    "category": "camp",
+    "trigger": "camp",
+    "partySubset": "QSA",
+    "campState": null,
+    "artId": null,
+    "companion": "A",
+    "minBond": 1,
+    "minZone": 4,
+    "maxZone": 5,
+    "requiresRevealed": null,
+    "requiresFlags": ["camp_brunn_took_blow"],
+    "opener": [["A", "calm", "Shoulder's stiff. Strap held."], ["Q", "laugh", "Wait. {A}, did you take that hit for me?"], ["A", "tired", "You were in the way. Sit down and eat."]],
+    "choices": [
+      {
+        "id": "a",
+        "label": "{Q} deserved to know, {A}.",
+        "tone": "steady",
+        "bondDelta": {"A": -1, "Q": 1},
+        "setFlags": [],
+        "reply": [["H", "calm", "{Q} deserved to know."], ["A", "angry", "Knew you'd tell."], ["Q", "happy", "Too late, grumpy. I know. Thanks."], ["A", "tired", "...Eat."]]
+      },
+      {
+        "id": "b",
+        "label": "Next time, call me first.",
+        "tone": "protective",
+        "bondDelta": {"A": 1},
+        "setFlags": [],
+        "reply": [["H", "calm", "Next time, call me first."], ["A", "calm", "Next time, be closer."], ["S", "calm", "That is as near to thanks as {A} comes."]]
+      },
+      {
+        "id": "c",
+        "label": "Pass {A} the good bowl.",
+        "tone": "warm",
+        "bondDelta": {"A": 1, "Q": 1},
+        "setFlags": ["camp_brunn_good_bowl"],
+        "reply": [["H", "calm", "{A} gets the good bowl."], ["Q", "happy", "Yes! Hero gets the good bowl. Don't argue."], ["A", "tired", "...Fine. One bowl."], ["S", "calm", "He is not scowling. Do not mention it."]]
+      }
+    ]
+  }
+]

@@ -1,0 +1,403 @@
+{
+  "work_order": "WO-SA2-ART-MAZE-PBR-1",
+  "parent_order": "WO-SA2-DOORS-CAMP-PUB-ART",
+  "seat": "Art \u00b7 Interior (SlimeTrail Productions)",
+  "date_et": "2026-12-18",
+  "target_pipeline": {
+    "renderer": "maze-gl.js (WO-SA2-MAZE-GFX WebGL2 TEXTURE_2D_ARRAY)",
+    "procedural_source": "maze-pbr.js (SOTA_PBR, 22 layers)",
+    "resolution": 512,
+    "uv_origin": "v=0 top, v=1 bottom (matches maze-gl.js makeBuilder box() UVs)"
+  },
+  "channel_packing": {
+    "albedo": "RGBA8 \u2014 RGB: sRGB albedo color (multiplied by vTint and emis in FS_PBR), A: Ambient Occlusion (0=occluded, 255=unoccluded)",
+    "normal": "RGB8 \u2014 Tangent-Space Normal, OpenGL +Y (green-up), matching maze-gl.js B = cross(N0, T) = +Y_world with v=0 top. Note: maze-pbr.js Sobel used ny=-dy; these maps use ny=+dy so upper bevels catch overhead torchlight accurately.",
+    "rme": "RGB8 \u2014 R: Roughness (clamped 0.12..0.98 in FS_PBR), G: Metallic (0=dielectric, 255=metal), B: Emissive (added as albedo * emis * 1.25 * uGlowMul * pulse)"
+  },
+  "assets": {
+    "door_z1": {
+      "layer": 15,
+      "role": "Zone 1 locked door (Sandstone Crypts)",
+      "dimensions": [
+        512,
+        512
+      ],
+      "tileable": false,
+      "files": {
+        "albedo": {
+          "png": "door_z1_albedo.png",
+          "webp": "door_z1_albedo.webp"
+        },
+        "normal": {
+          "png": "door_z1_normal.png",
+          "webp": "door_z1_normal.webp"
+        },
+        "rme": {
+          "png": "door_z1_rme.png",
+          "webp": "door_z1_rme.webp"
+        }
+      }
+    },
+    "door_z2": {
+      "layer": 16,
+      "role": "Zone 2 locked door (Mossy Catacombs)",
+      "dimensions": [
+        512,
+        512
+      ],
+      "tileable": false,
+      "files": {
+        "albedo": {
+          "png": "door_z2_albedo.png",
+          "webp": "door_z2_albedo.webp"
+        },
+        "normal": {
+          "png": "door_z2_normal.png",
+          "webp": "door_z2_normal.webp"
+        },
+        "rme": {
+          "png": "door_z2_rme.png",
+          "webp": "door_z2_rme.webp"
+        }
+      }
+    },
+    "door_z3": {
+      "layer": 17,
+      "role": "Zone 3 locked door (Frozen Depths)",
+      "dimensions": [
+        512,
+        512
+      ],
+      "tileable": false,
+      "files": {
+        "albedo": {
+          "png": "door_z3_albedo.png",
+          "webp": "door_z3_albedo.webp"
+        },
+        "normal": {
+          "png": "door_z3_normal.png",
+          "webp": "door_z3_normal.webp"
+        },
+        "rme": {
+          "png": "door_z3_rme.png",
+          "webp": "door_z3_rme.webp"
+        }
+      }
+    },
+    "door_z4": {
+      "layer": 18,
+      "role": "Zone 4 locked door (Volcanic Forge)",
+      "dimensions": [
+        512,
+        512
+      ],
+      "tileable": false,
+      "files": {
+        "albedo": {
+          "png": "door_z4_albedo.png",
+          "webp": "door_z4_albedo.webp"
+        },
+        "normal": {
+          "png": "door_z4_normal.png",
+          "webp": "door_z4_normal.webp"
+        },
+        "rme": {
+          "png": "door_z4_rme.png",
+          "webp": "door_z4_rme.webp"
+        }
+      }
+    },
+    "door_z5": {
+      "layer": 19,
+      "role": "Zone 5 locked door (Arcane Sanctum)",
+      "dimensions": [
+        512,
+        512
+      ],
+      "tileable": false,
+      "files": {
+        "albedo": {
+          "png": "door_z5_albedo.png",
+          "webp": "door_z5_albedo.webp"
+        },
+        "normal": {
+          "png": "door_z5_normal.png",
+          "webp": "door_z5_normal.webp"
+        },
+        "rme": {
+          "png": "door_z5_rme.png",
+          "webp": "door_z5_rme.webp"
+        }
+      }
+    },
+    "door_open_threshold": {
+      "layer": "overlay_or_layer_22",
+      "role": "Lit open-door threshold (replaces pure-black 0,0,0 open-door void)",
+      "dimensions": [
+        512,
+        512
+      ],
+      "tileable": false,
+      "files": {
+        "albedo": {
+          "png": "door_open_threshold_albedo.png",
+          "webp": "door_open_threshold_albedo.webp"
+        },
+        "normal": {
+          "png": "door_open_threshold_normal.png",
+          "webp": "door_open_threshold_normal.webp"
+        },
+        "rme": {
+          "png": "door_open_threshold_rme.png",
+          "webp": "door_open_threshold_rme.webp"
+        }
+      }
+    },
+    "camp_hearth_stone": {
+      "layer": 20,
+      "role": "Campsite fire-ring hearth stone & carved corridor/doorframe/voussoir trim",
+      "dimensions": [
+        512,
+        512
+      ],
+      "tileable": true,
+      "files": {
+        "albedo": {
+          "png": "camp_hearth_stone_albedo.png",
+          "webp": "camp_hearth_stone_albedo.webp"
+        },
+        "normal": {
+          "png": "camp_hearth_stone_normal.png",
+          "webp": "camp_hearth_stone_normal.webp"
+        },
+        "rme": {
+          "png": "camp_hearth_stone_rme.png",
+          "webp": "camp_hearth_stone_rme.webp"
+        }
+      }
+    },
+    "tavern_timber": {
+      "layer": 21,
+      "role": "Pub/tavern weathered oak timber beams, forged iron brackets & Safe signpost",
+      "dimensions": [
+        512,
+        512
+      ],
+      "tileable": true,
+      "files": {
+        "albedo": {
+          "png": "tavern_timber_albedo.png",
+          "webp": "tavern_timber_albedo.webp"
+        },
+        "normal": {
+          "png": "tavern_timber_normal.png",
+          "webp": "tavern_timber_normal.webp"
+        },
+        "rme": {
+          "png": "tavern_timber_rme.png",
+          "webp": "tavern_timber_rme.webp"
+        }
+      }
+    },
+    "tavern_sign_emblem": {
+      "layer": "overlay_rgba",
+      "role": "Pub/tavern hanging oak sign, gilded tankard & glowing amber lantern RGBA overlay",
+      "dimensions": [
+        512,
+        512
+      ],
+      "tileable": false,
+      "files": {
+        "rgba": {
+          "png": "tavern_sign_emblem.png",
+          "webp": "tavern_sign_emblem.webp"
+        }
+      }
+    },
+    "door_runes_atlas": {
+      "layer": "atlas_rgba",
+      "role": "Standalone 4x supersampled glowing Zone 1-5 door rune/seal atlas",
+      "dimensions": [
+        1024,
+        256
+      ],
+      "tileable": false,
+      "files": {
+        "rgba": {
+          "png": "door_runes_atlas.png",
+          "webp": "door_runes_atlas.webp"
+        }
+      },
+      "slots": {
+        "zone_1": {
+          "zone": 1,
+          "theme": "Sandstone Crypts",
+          "seal_rgb": [
+            255,
+            206,
+            98
+          ],
+          "px": [
+            2,
+            26,
+            204,
+            204
+          ],
+          "uv": [
+            0.001953,
+            0.101562,
+            0.201172,
+            0.898438
+          ]
+        },
+        "zone_2": {
+          "zone": 2,
+          "theme": "Mossy Catacombs",
+          "seal_rgb": [
+            148,
+            255,
+            138
+          ],
+          "px": [
+            206,
+            26,
+            204,
+            204
+          ],
+          "uv": [
+            0.201172,
+            0.101562,
+            0.400391,
+            0.898438
+          ]
+        },
+        "zone_3": {
+          "zone": 3,
+          "theme": "Frozen Depths",
+          "seal_rgb": [
+            142,
+            218,
+            255
+          ],
+          "px": [
+            410,
+            26,
+            204,
+            204
+          ],
+          "uv": [
+            0.400391,
+            0.101562,
+            0.599609,
+            0.898438
+          ]
+        },
+        "zone_4": {
+          "zone": 4,
+          "theme": "Volcanic Forge",
+          "seal_rgb": [
+            255,
+            126,
+            74
+          ],
+          "px": [
+            614,
+            26,
+            204,
+            204
+          ],
+          "uv": [
+            0.599609,
+            0.101562,
+            0.798828,
+            0.898438
+          ]
+        },
+        "zone_5": {
+          "zone": 5,
+          "theme": "Arcane Sanctum",
+          "seal_rgb": [
+            224,
+            146,
+            255
+          ],
+          "px": [
+            818,
+            26,
+            204,
+            204
+          ],
+          "uv": [
+            0.798828,
+            0.101562,
+            0.998047,
+            0.898438
+          ]
+        }
+      }
+    }
+  },
+  "contact_sheet": "sa_maze_pbr_contact_sheet.png",
+  "file_sizes_bytes": {
+    "camp_hearth_stone_albedo.png": 216349,
+    "camp_hearth_stone_albedo.webp": 43438,
+    "camp_hearth_stone_normal.png": 211346,
+    "camp_hearth_stone_normal.webp": 25908,
+    "camp_hearth_stone_rme.png": 86939,
+    "camp_hearth_stone_rme.webp": 10148,
+    "door_open_threshold_albedo.png": 161289,
+    "door_open_threshold_albedo.webp": 22670,
+    "door_open_threshold_normal.png": 172819,
+    "door_open_threshold_normal.webp": 20106,
+    "door_open_threshold_rme.png": 30869,
+    "door_open_threshold_rme.webp": 4398,
+    "door_runes_atlas.png": 141848,
+    "door_runes_atlas.webp": 80794,
+    "door_z1_albedo.png": 246489,
+    "door_z1_albedo.webp": 39926,
+    "door_z1_normal.png": 138532,
+    "door_z1_normal.webp": 21142,
+    "door_z1_rme.png": 112976,
+    "door_z1_rme.webp": 16192,
+    "door_z2_albedo.png": 233714,
+    "door_z2_albedo.webp": 36934,
+    "door_z2_normal.png": 139202,
+    "door_z2_normal.webp": 21208,
+    "door_z2_rme.png": 112716,
+    "door_z2_rme.webp": 15922,
+    "door_z3_albedo.png": 260221,
+    "door_z3_albedo.webp": 40306,
+    "door_z3_normal.png": 136467,
+    "door_z3_normal.webp": 21862,
+    "door_z3_rme.png": 108766,
+    "door_z3_rme.webp": 15488,
+    "door_z4_albedo.png": 212255,
+    "door_z4_albedo.webp": 34562,
+    "door_z4_normal.png": 131594,
+    "door_z4_normal.webp": 19942,
+    "door_z4_rme.png": 105824,
+    "door_z4_rme.webp": 14680,
+    "door_z5_albedo.png": 245763,
+    "door_z5_albedo.webp": 38194,
+    "door_z5_normal.png": 140862,
+    "door_z5_normal.webp": 22016,
+    "door_z5_rme.png": 114859,
+    "door_z5_rme.webp": 16592,
+    "sa_maze_pbr_contact_sheet.png": 1110087,
+    "tavern_sign_emblem.png": 84734,
+    "tavern_sign_emblem.webp": 26752,
+    "tavern_timber_albedo.png": 207083,
+    "tavern_timber_albedo.webp": 19542,
+    "tavern_timber_normal.png": 13025,
+    "tavern_timber_normal.webp": 3400,
+    "tavern_timber_rme.png": 79252,
+    "tavern_timber_rme.webp": 8746
+  },
+  "integration_notes_for_hephaestus": [
+    "Upload 512x512 layers 15..21 into TEXTURE_2D_ARRAY (or resize array from 256 to 512; WebP q90 copies provided alongside PNG for offline SW precache savings).",
+    "For door_open_threshold: render on a recessed interior quad behind each swinging door leaf (or add as layer 22 in TEXTURE_2D_ARRAY) so open doorways show warm torchlit interior depth instead of pure-black (0,0,0) void.",
+    "For tavern_sign_emblem: composite over/beside recessed tavern archway quads (Pass 3) with alpha blending; includes pre-baked warm lantern halo.",
+    "For door_runes_atlas: sample using exact normalized UV rects in assets.door_runes_atlas.slots for crisp 3D decals or UI door markers.",
+    "Do NOT flip Y on upload when using maze-gl.js box() UVs (v=0 top, v=1 bottom); texImage3D without UNPACK_FLIP_Y_WEBGL matches directly."
+  ]
+}

@@ -1,0 +1,12 @@
+function hideCave(){if(!cv||cv.dataset.titleShown!=="1")return;clearTimeout(cTitleTimer);clearInterval(cDialogWatch);cTitleTimer=0;cDialogWatch=0;cv.classList.remove("on");cOpen=false;document.documentElement.classList.remove("icave-open");}
+const H=window.S6H;if(H&&H.created){const orig=H.created;H.created=function(){const r=orig.apply(this,arguments);
+ const iv=setInterval(()=>{let l=null;try{l=S.rpg.s6.line();}catch(e){}if(l&&l.kind==="opening")return;clearInterval(iv);showCave();},150);return r;};}
+// ---------- Eve-approved t2103u text: wall-art edge notes, key moments, moods (t2103u-text.js) ----------
+const TX=window.T2103U_TEXT||{intro:[],endings:{},wall:{},journal:{}};
+const s6=()=>{try{return S.rpg.s6.st();}catch(e){return null;}};
+function wallNote(file){return TX.wall[file.slice(0,8)]||"";}
+intro.js:117:  cv.addEventListener("pointerup",e=>{e.preventDefault();e.stopPropagation();hideCave();});cv.addEventListener("click",e=>{e.preventDefault();e.stopPropagation();});document.body.appendChild(cv);}
+intro.js:121: clearTimeout(cTitleTimer);cv.dataset.titleShown="0";
+intro.js:130:  ti.hidden=false;tap.hidden=false;cv.dataset.titleShown="1";cTitleTimer=0;
+intro.js:134:function hideCave(){if(!cv||cv.dataset.titleShown!=="1")return;clearTimeout(cTitleTimer);clearInterval(cDialogWatch);cTitleTimer=0;cDialogWatch=0;cv.classList.remove("on");cOpen=false;document.documentElement.classList.remove("icave-open
+intro.js:227:S.intro={TITLE,titleOpen:()=>tOpen,caveOpen:()=>cOpen,showTitle,hideTitle,shortTap,longPress,showCave,hideCave,openJournal,closeJournal,keyMoments,wallNote,letterVar,moodFor,journalOpen:()=>!!(jb&&jb.classList.contains("on")),TABS:TABS.m

@@ -1,0 +1,608 @@
+{
+  "note": "n/a per Game Builder 2026-12-24 (no food before Tavern 1); reopens if the Hero gets starting food; kept unused.",
+  "version": 1,
+  "brief": "t3338u",
+  "batch": "meal-t3215u-z1z2-b2-na-archive",
+  "talks": [
+    {
+      "id": "T38-b2-after-food-z1-hero-01",
+      "slot": "after-food",
+      "place": null,
+      "room_id": null,
+      "zones": [
+        1
+      ],
+      "mix": "hero",
+      "brunn": null,
+      "visit": null,
+      "teller": null,
+      "moment": null,
+      "mealType": "boast",
+      "dish": "Toasted bread",
+      "mainSpeaker": "H",
+      "lines": [
+        [
+          "H",
+          "happy",
+          "Toasted bread, still warm from the fire. Simple, but it hits the spot."
+        ],
+        [
+          "H",
+          "calm",
+          "Butter soaked right in. Worth stopping for."
+        ]
+      ],
+      "journal": null
+    },
+    {
+      "id": "T38-b2-after-food-z1-hero-02",
+      "slot": "after-food",
+      "place": null,
+      "room_id": null,
+      "zones": [
+        1
+      ],
+      "mix": "hero",
+      "brunn": null,
+      "visit": null,
+      "teller": null,
+      "moment": null,
+      "mealType": "boast",
+      "dish": "Toasted bread",
+      "mainSpeaker": "H",
+      "lines": [
+        [
+          "H",
+          "happy",
+          "Crisp edges, soft middle. Best toast I've made on the road."
+        ],
+        [
+          "H",
+          "thinking",
+          "Quiet camp, warm bread. I'll take it."
+        ]
+      ],
+      "journal": null
+    },
+    {
+      "id": "T38-b2-after-food-z1-hero-03",
+      "slot": "after-food",
+      "place": null,
+      "room_id": null,
+      "zones": [
+        1
+      ],
+      "mix": "hero",
+      "brunn": null,
+      "visit": null,
+      "teller": null,
+      "moment": null,
+      "mealType": "boast",
+      "dish": "Mushroom skewer",
+      "mainSpeaker": "H",
+      "lines": [
+        [
+          "H",
+          "happy",
+          "Mushroom skewer, salted just right. Smoky and filling."
+        ],
+        [
+          "H",
+          "calm",
+          "Good fuel for the next stretch of halls."
+        ]
+      ],
+      "journal": null
+    },
+    {
+      "id": "T38-b2-after-food-z1-hero-04",
+      "slot": "after-food",
+      "place": null,
+      "room_id": null,
+      "zones": [
+        1
+      ],
+      "mix": "hero",
+      "brunn": null,
+      "visit": null,
+      "teller": null,
+      "moment": null,
+      "mealType": "boast",
+      "dish": "Toasted bread",
+      "mainSpeaker": "H",
+      "lines": [
+        [
+          "H",
+          "happy",
+          "Nothing beats toasted bread after a long walk alone."
+        ],
+        [
+          "H",
+          "calm",
+          "One more slice, then I'll pack up."
+        ]
+      ],
+      "journal": null
+    },
+    {
+      "id": "T38-b2-after-food-z1-hero-05",
+      "slot": "after-food",
+      "place": null,
+      "room_id": null,
+      "zones": [
+        1
+      ],
+      "mix": "hero",
+      "brunn": null,
+      "visit": null,
+      "teller": null,
+      "moment": null,
+      "mealType": "boast",
+      "dish": "Mushroom skewer",
+      "mainSpeaker": "H",
+      "lines": [
+        [
+          "H",
+          "happy",
+          "The mushrooms came out perfect. Golden and tender."
+        ],
+        [
+          "H",
+          "thinking",
+          "Maybe I'm getting better at this cooking thing."
+        ]
+      ],
+      "journal": null
+    },
+    {
+      "id": "T38-b2-after-food-z1-hero-06",
+      "slot": "after-food",
+      "place": null,
+      "room_id": null,
+      "zones": [
+        1
+      ],
+      "mix": "hero",
+      "brunn": null,
+      "visit": null,
+      "teller": null,
+      "moment": null,
+      "mealType": "boast",
+      "dish": "Toasted bread",
+      "mainSpeaker": "H",
+      "lines": [
+        [
+          "H",
+          "happy",
+          "Warm toast by the fire. Feels like a small victory."
+        ],
+        [
+          "H",
+          "calm",
+          "Eat slow. Enjoy it while it's hot."
+        ]
+      ],
+      "journal": null
+    },
+    {
+      "id": "T38-b2-after-food-z1-hero-07",
+      "slot": "after-food",
+      "place": null,
+      "room_id": null,
+      "zones": [
+        1
+      ],
+      "mix": "hero",
+      "brunn": null,
+      "visit": null,
+      "teller": null,
+      "moment": null,
+      "mealType": "boast",
+      "dish": "Mushroom skewer",
+      "mainSpeaker": "H",
+      "lines": [
+        [
+          "H",
+          "happy",
+          "Mushroom skewer tonight. Crunchy on the outside, soft inside."
+        ],
+        [
+          "H",
+          "calm",
+          "That'll keep me going till morning."
+        ]
+      ],
+      "journal": null
+    },
+    {
+      "id": "T38-b2-after-food-z1-hero-08",
+      "slot": "after-food",
+      "place": null,
+      "room_id": null,
+      "zones": [
+        1
+      ],
+      "mix": "hero",
+      "brunn": null,
+      "visit": null,
+      "teller": null,
+      "moment": null,
+      "mealType": "boast",
+      "dish": "Toasted bread",
+      "mainSpeaker": "H",
+      "lines": [
+        [
+          "H",
+          "happy",
+          "Buttered toast, crackling fire. Not a bad night."
+        ],
+        [
+          "H",
+          "thinking",
+          "Strange how good plain food tastes down here."
+        ]
+      ],
+      "journal": null
+    },
+    {
+      "id": "T38-b2-after-food-z1-hero-09",
+      "slot": "after-food",
+      "place": null,
+      "room_id": null,
+      "zones": [
+        1
+      ],
+      "mix": "hero",
+      "brunn": null,
+      "visit": null,
+      "teller": null,
+      "moment": null,
+      "mealType": "boast",
+      "dish": "Mushroom skewer",
+      "mainSpeaker": "H",
+      "lines": [
+        [
+          "H",
+          "happy",
+          "Salted mushroom skewer. Exactly what I wanted."
+        ],
+        [
+          "H",
+          "calm",
+          "Saving the last bite for later. Maybe."
+        ]
+      ],
+      "journal": null
+    },
+    {
+      "id": "T38-b2-after-food-z1-hero-10",
+      "slot": "after-food",
+      "place": null,
+      "room_id": null,
+      "zones": [
+        1
+      ],
+      "mix": "hero",
+      "brunn": null,
+      "visit": null,
+      "teller": null,
+      "moment": null,
+      "mealType": "boast",
+      "dish": "Toasted bread",
+      "mainSpeaker": "H",
+      "lines": [
+        [
+          "H",
+          "happy",
+          "Golden toast, fresh from the coals. Perfect."
+        ],
+        [
+          "H",
+          "calm",
+          "A quiet meal is still a good meal."
+        ]
+      ],
+      "journal": null
+    },
+    {
+      "id": "T38-b2-after-food-z1-hero-11",
+      "slot": "after-food",
+      "place": null,
+      "room_id": null,
+      "zones": [
+        1
+      ],
+      "mix": "hero",
+      "brunn": null,
+      "visit": null,
+      "teller": null,
+      "moment": null,
+      "mealType": "complaint",
+      "dish": "Herb broth",
+      "mainSpeaker": "H",
+      "lines": [
+        [
+          "H",
+          "sad",
+          "Herb broth. Thin, plain, and barely warm."
+        ],
+        [
+          "H",
+          "tired",
+          "Better than nothing, I suppose."
+        ]
+      ],
+      "journal": null
+    },
+    {
+      "id": "T38-b2-after-food-z1-hero-12",
+      "slot": "after-food",
+      "place": null,
+      "room_id": null,
+      "zones": [
+        1
+      ],
+      "mix": "hero",
+      "brunn": null,
+      "visit": null,
+      "teller": null,
+      "moment": null,
+      "mealType": "complaint",
+      "dish": "Ration",
+      "mainSpeaker": "H",
+      "lines": [
+        [
+          "H",
+          "tired",
+          "Dry rations again. My jaw is getting sore."
+        ],
+        [
+          "H",
+          "thinking",
+          "Should have cooked something instead."
+        ]
+      ],
+      "journal": null
+    },
+    {
+      "id": "T38-b2-after-food-z1-hero-13",
+      "slot": "after-food",
+      "place": null,
+      "room_id": null,
+      "zones": [
+        1
+      ],
+      "mix": "hero",
+      "brunn": null,
+      "visit": null,
+      "teller": null,
+      "moment": null,
+      "mealType": "complaint",
+      "dish": "Herb broth",
+      "mainSpeaker": "H",
+      "lines": [
+        [
+          "H",
+          "sad",
+          "This herb broth tastes like boiled grass."
+        ],
+        [
+          "H",
+          "tired",
+          "I'll finish it anyway. Waste nothing."
+        ]
+      ],
+      "journal": null
+    },
+    {
+      "id": "T38-b2-after-food-z1-hero-14",
+      "slot": "after-food",
+      "place": null,
+      "room_id": null,
+      "zones": [
+        1
+      ],
+      "mix": "hero",
+      "brunn": null,
+      "visit": null,
+      "teller": null,
+      "moment": null,
+      "mealType": "complaint",
+      "dish": "Berry mash",
+      "mainSpeaker": "H",
+      "lines": [
+        [
+          "H",
+          "tired",
+          "Berry mash. Too sweet for me, honestly."
+        ],
+        [
+          "H",
+          "calm",
+          "Filling, though. Can't complain too much."
+        ]
+      ],
+      "journal": null
+    },
+    {
+      "id": "T38-b2-after-food-z1-hero-15",
+      "slot": "after-food",
+      "place": null,
+      "room_id": null,
+      "zones": [
+        1
+      ],
+      "mix": "hero",
+      "brunn": null,
+      "visit": null,
+      "teller": null,
+      "moment": null,
+      "mealType": "complaint",
+      "dish": "Ration",
+      "mainSpeaker": "H",
+      "lines": [
+        [
+          "H",
+          "sad",
+          "Another ration brick. Crumbly and dull."
+        ],
+        [
+          "H",
+          "thinking",
+          "Next camp, I'll cook. Promise to myself."
+        ]
+      ],
+      "journal": null
+    },
+    {
+      "id": "T38-b2-after-food-z1-hero-16",
+      "slot": "after-food",
+      "place": null,
+      "room_id": null,
+      "zones": [
+        1
+      ],
+      "mix": "hero",
+      "brunn": null,
+      "visit": null,
+      "teller": null,
+      "moment": null,
+      "mealType": "complaint",
+      "dish": "Herb broth",
+      "mainSpeaker": "H",
+      "lines": [
+        [
+          "H",
+          "tired",
+          "Herb broth again. Barely warm, and it smells like wet grass."
+        ],
+        [
+          "H",
+          "tired",
+          "Still, it takes the chill off my hands."
+        ]
+      ],
+      "journal": null
+    },
+    {
+      "id": "T38-b2-after-food-z1-hero-17",
+      "slot": "after-food",
+      "place": null,
+      "room_id": null,
+      "zones": [
+        1
+      ],
+      "mix": "hero",
+      "brunn": null,
+      "visit": null,
+      "teller": null,
+      "moment": null,
+      "mealType": "complaint",
+      "dish": "Fried egg",
+      "mainSpeaker": "H",
+      "lines": [
+        [
+          "H",
+          "tired",
+          "Fried egg, overcooked and rubbery."
+        ],
+        [
+          "H",
+          "calm",
+          "My fault. Left it on too long."
+        ]
+      ],
+      "journal": null
+    },
+    {
+      "id": "T38-b2-after-food-z1-hero-18",
+      "slot": "after-food",
+      "place": null,
+      "room_id": null,
+      "zones": [
+        1
+      ],
+      "mix": "hero",
+      "brunn": null,
+      "visit": null,
+      "teller": null,
+      "moment": null,
+      "mealType": "complaint",
+      "dish": "Ration",
+      "mainSpeaker": "H",
+      "lines": [
+        [
+          "H",
+          "sad",
+          "Rations taste like dust and old bread."
+        ],
+        [
+          "H",
+          "tired",
+          "Chew, swallow, keep walking."
+        ]
+      ],
+      "journal": null
+    },
+    {
+      "id": "T38-b2-after-food-z1-hero-19",
+      "slot": "after-food",
+      "place": null,
+      "room_id": null,
+      "zones": [
+        1
+      ],
+      "mix": "hero",
+      "brunn": null,
+      "visit": null,
+      "teller": null,
+      "moment": null,
+      "mealType": "complaint",
+      "dish": "Herb broth",
+      "mainSpeaker": "H",
+      "lines": [
+        [
+          "H",
+          "tired",
+          "Plain herb broth. Bland all the way down."
+        ],
+        [
+          "H",
+          "calm",
+          "Tomorrow, toast. Definitely toast."
+        ]
+      ],
+      "journal": null
+    },
+    {
+      "id": "T38-b2-after-food-z1-hero-20",
+      "slot": "after-food",
+      "place": null,
+      "room_id": null,
+      "zones": [
+        1
+      ],
+      "mix": "hero",
+      "brunn": null,
+      "visit": null,
+      "teller": null,
+      "moment": null,
+      "mealType": "complaint",
+      "dish": "Berry mash",
+      "mainSpeaker": "H",
+      "lines": [
+        [
+          "H",
+          "sad",
+          "Berry mash is a purple smear all over my fingers. Too much honey."
+        ],
+        [
+          "H",
+          "tired",
+          "I'll stick to toast next time."
+        ]
+      ],
+      "journal": null
+    }
+  ]
+}

@@ -1,0 +1,52 @@
+{
+ "intro_cleared": true,
+ "heroArt_rogue": "human-rogue|hood|vest|wraps|softboot|dagger|dagger",
+ "fight_monsters": [
+  [
+   "Hollow treant",
+   2,
+   7,
+   532
+  ],
+  [
+   "Giant wasp",
+   2,
+   8,
+   266
+  ],
+  [
+   "Grave mimic",
+   3,
+   8,
+   1305
+  ]
+ ],
+ "deathfx_shot_ms_after_kill": [
+  4338,
+  8019,
+  11662
+ ],
+ "fight_after_fx": {
+  "over": null,
+  "m": [
+   [
+    "Hollow treant",
+    0
+   ],
+   [
+    "Giant wasp",
+    266
+   ],
+   [
+    "Grave mimic",
+    1305
+   ]
+  ]
+ },
+ "net_gates12": {
+  "console": [],
+  "page": [],
+  "http": [],
+  "failed": []
+ }
+}

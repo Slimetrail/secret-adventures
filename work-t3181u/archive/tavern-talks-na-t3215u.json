@@ -1,0 +1,552 @@
+{
+  "note": "n/a per Game Builder 2026-12-24 (recruit before tavern screen); kept unused.",
+  "version": 1,
+  "brief": "t3338u",
+  "batch": "tavern-t3215u-z1z2",
+  "talks": [
+    {
+      "id": "T38-tavern-t1-hero-01",
+      "slot": "tavern",
+      "place": "tavern:1",
+      "room_id": null,
+      "zones": [
+        1
+      ],
+      "mix": "hero",
+      "brunn": null,
+      "visit": "first",
+      "teller": null,
+      "moment": null,
+      "lines": [
+        [
+          "N",
+          "calm",
+          "Heat from Brannoc's hearth hits the doorway first, along with the smell of onion broth."
+        ],
+        [
+          "H",
+          "tired",
+          "Real roof, dry floor, warm fire. First quiet breath since the entrance."
+        ],
+        [
+          "H",
+          "calm",
+          "One bowl of soup, check the shelves, then back into the dark."
+        ]
+      ],
+      "journal": null
+    },
+    {
+      "id": "T38-tavern-t1-hero-02",
+      "slot": "tavern",
+      "place": "tavern:1",
+      "room_id": null,
+      "zones": [
+        1
+      ],
+      "mix": "hero",
+      "brunn": null,
+      "visit": "first",
+      "teller": null,
+      "moment": null,
+      "lines": [
+        [
+          "N",
+          "calm",
+          "Brannoc sets a chipped mug down and nods toward the corner benches without asking questions."
+        ],
+        [
+          "H",
+          "thinking",
+          "Nobody here asks why a stranger walked in alone. That suits me fine."
+        ],
+        [
+          "H",
+          "calm",
+          "Drink it hot while my hands are still steady."
+        ]
+      ],
+      "journal": null
+    },
+    {
+      "id": "T38-tavern-t1-hero-03",
+      "slot": "tavern",
+      "place": "tavern:1",
+      "room_id": null,
+      "zones": [
+        1
+      ],
+      "mix": "hero",
+      "brunn": null,
+      "visit": "first",
+      "teller": null,
+      "moment": null,
+      "lines": [
+        [
+          "N",
+          "calm",
+          "Two battered travelers at the next table trade quiet rumors about giant spiders past the north arch."
+        ],
+        [
+          "H",
+          "thinking",
+          "They're saying the deeper turns get tighter and the ceilings drop low."
+        ],
+        [
+          "H",
+          "calm",
+          "Good to know before I step back out."
+        ]
+      ],
+      "journal": null
+    },
+    {
+      "id": "T38-tavern-t1-hero-04",
+      "slot": "tavern",
+      "place": "tavern:1",
+      "room_id": null,
+      "zones": [
+        1
+      ],
+      "mix": "hero",
+      "brunn": null,
+      "visit": "first",
+      "teller": null,
+      "moment": null,
+      "lines": [
+        [
+          "N",
+          "calm",
+          "Brannoc's supply shelf holds neatly stacked bandages, dried meat, and small red vials."
+        ],
+        [
+          "H",
+          "sad",
+          "Every coin I spend here is a coin missing from the medicine pouch at home."
+        ],
+        [
+          "H",
+          "thinking",
+          "Buy only what keeps me standing. Leave the rest on the shelf."
+        ]
+      ],
+      "journal": null
+    },
+    {
+      "id": "T38-tavern-t1-hero-05",
+      "slot": "tavern",
+      "place": "tavern:1",
+      "room_id": null,
+      "zones": [
+        1
+      ],
+      "mix": "hero",
+      "brunn": null,
+      "visit": "first",
+      "teller": null,
+      "moment": null,
+      "lines": [
+        [
+          "N",
+          "calm",
+          "Thick dark bread and a ladle of barley stew arrive steaming on a scarred wooden tray."
+        ],
+        [
+          "H",
+          "happy",
+          "Salt, heat, and crust that doesn't crumble to dust. Better than cold rations by a mile."
+        ],
+        [
+          "H",
+          "calm",
+          "Finish the bowl. Long walk still ahead."
+        ]
+      ],
+      "journal": null
+    },
+    {
+      "id": "T38-tavern-t1-hero-06",
+      "slot": "tavern",
+      "place": "tavern:1",
+      "room_id": null,
+      "zones": [
+        1
+      ],
+      "mix": "hero",
+      "brunn": null,
+      "visit": "first",
+      "teller": null,
+      "moment": null,
+      "lines": [
+        [
+          "N",
+          "calm",
+          "Near the hearth, a scratched map pinned to a beam shows only the entrance halls and blank space beyond."
+        ],
+        [
+          "H",
+          "scared",
+          "Nobody even drew past the first few bends. Everyone who mapped further stopped coming back."
+        ],
+        [
+          "H",
+          "calm",
+          "Someone at home is waiting. I'll draw my own marks."
+        ]
+      ],
+      "journal": null
+    },
+    {
+      "id": "T38-tavern-t1-hero-07",
+      "slot": "tavern",
+      "place": "tavern:1",
+      "room_id": null,
+      "zones": [
+        1
+      ],
+      "mix": "hero",
+      "brunn": null,
+      "visit": "later",
+      "teller": null,
+      "moment": null,
+      "lines": [
+        [
+          "N",
+          "calm",
+          "Brannoc wipes the counter and pushes a dry rag across without a word as mud drips off the boots."
+        ],
+        [
+          "H",
+          "tired",
+          "Back at Brannoc's fire already. Outer cave mud sticks worse than tar."
+        ],
+        [
+          "H",
+          "calm",
+          "Scrape the soles clean, patch the straps, head back in."
+        ]
+      ],
+      "journal": null
+    },
+    {
+      "id": "T38-tavern-t1-hero-08",
+      "slot": "tavern",
+      "place": "tavern:1",
+      "room_id": null,
+      "zones": [
+        1
+      ],
+      "mix": "hero",
+      "brunn": null,
+      "visit": "later",
+      "teller": null,
+      "moment": null,
+      "lines": [
+        [
+          "N",
+          "calm",
+          "Half the stools sit empty tonight. A quiet patron by the lamp stares into an untouched cup."
+        ],
+        [
+          "H",
+          "sad",
+          "Plenty of people turn around right here at Brannoc's door. Can't say I blame them."
+        ],
+        [
+          "H",
+          "calm",
+          "Can't join them, either. Too much riding on this."
+        ]
+      ],
+      "journal": null
+    },
+    {
+      "id": "T38-tavern-t1-hero-09",
+      "slot": "tavern",
+      "place": "tavern:1",
+      "room_id": null,
+      "zones": [
+        1
+      ],
+      "mix": "hero",
+      "brunn": null,
+      "visit": "later",
+      "teller": null,
+      "moment": null,
+      "lines": [
+        [
+          "N",
+          "calm",
+          "Embers pop in Brannoc's grate while rain water drips somewhere behind the outer stone wall."
+        ],
+        [
+          "H",
+          "thinking",
+          "My pack feels lighter, my legs feel steadier. Getting used to the pace of these halls."
+        ],
+        [
+          "H",
+          "calm",
+          "One more rest by the fire, then push deeper."
+        ]
+      ],
+      "journal": null
+    },
+    {
+      "id": "T38-tavern-t2-mira-01",
+      "slot": "tavern",
+      "place": "tavern:2",
+      "room_id": null,
+      "zones": [
+        2
+      ],
+      "mix": "mira",
+      "brunn": null,
+      "visit": "first",
+      "teller": "Q",
+      "moment": null,
+      "lines": [
+        [
+          "N",
+          "calm",
+          "Wynn polishes a row of amber bottles behind a gleaming counter and offers a calm welcome."
+        ],
+        [
+          "Q",
+          "shock",
+          "Whoa, {H}, look at this place! Wynn actually sweeps the floor and polishes the glasses!"
+        ],
+        [
+          "Q",
+          "happy",
+          "Keep your elbows in, {Q}. We're trying to look classy for at least five minutes."
+        ]
+      ],
+      "journal": null
+    },
+    {
+      "id": "T38-tavern-t2-mira-02",
+      "slot": "tavern",
+      "place": "tavern:2",
+      "room_id": null,
+      "zones": [
+        2
+      ],
+      "mix": "mira",
+      "brunn": null,
+      "visit": "first",
+      "teller": "Q",
+      "moment": null,
+      "lines": [
+        [
+          "N",
+          "calm",
+          "Wynn sets two spiced ciders down on the counter with obvious pride in the house pour."
+        ],
+        [
+          "Q",
+          "happy",
+          "Ooh, spiced cider! Tastes like cinnamon and not getting chased by giant wasps!"
+        ],
+        [
+          "Q",
+          "laugh",
+          "Don't sip so slow, {H}, you're making me look greedy!"
+        ]
+      ],
+      "journal": null
+    },
+    {
+      "id": "T38-tavern-t2-mira-03",
+      "slot": "tavern",
+      "place": "tavern:2",
+      "room_id": null,
+      "zones": [
+        2
+      ],
+      "mix": "mira",
+      "brunn": null,
+      "visit": "first",
+      "teller": "Q",
+      "moment": null,
+      "lines": [
+        [
+          "N",
+          "calm",
+          "In a shadowed booth across Wynn's taproom, scouts whisper about strangle vines and hollow treants."
+        ],
+        [
+          "Q",
+          "tired",
+          "Ugh, even in here everyone's talking about walking trees and kobold snares."
+        ],
+        [
+          "Q",
+          "happy",
+          "Ignore them, {H}. We already made it past the brush in one piece. Mostly."
+        ]
+      ],
+      "journal": null
+    },
+    {
+      "id": "T38-tavern-t2-mira-04",
+      "slot": "tavern",
+      "place": "tavern:2",
+      "room_id": null,
+      "zones": [
+        2
+      ],
+      "mix": "mira",
+      "brunn": null,
+      "visit": "first",
+      "teller": "Q",
+      "moment": null,
+      "lines": [
+        [
+          "N",
+          "calm",
+          "Wynn's wares sit arranged along the counter in neat rows beside fresh bread and hot mugs."
+        ],
+        [
+          "Q",
+          "thinking",
+          "Wynn runs a tight counter, {H}. Every vial lined up like it's standing inspection."
+        ],
+        [
+          "Q",
+          "calm",
+          "Grab what we need for the overgrown halls. No rushing out half-stocked."
+        ]
+      ],
+      "journal": null
+    },
+    {
+      "id": "T38-tavern-t2-mira-05",
+      "slot": "tavern",
+      "place": "tavern:2",
+      "room_id": null,
+      "zones": [
+        2
+      ],
+      "mix": "mira",
+      "brunn": null,
+      "visit": "later",
+      "teller": "Q",
+      "moment": null,
+      "lines": [
+        [
+          "N",
+          "calm",
+          "Wynn nods warmly from behind the bar, already reaching for clean mugs before the pair sits."
+        ],
+        [
+          "Q",
+          "happy",
+          "Look at that service! Wynn remembers us, {H}, and didn't even ask for a stool deposit!"
+        ],
+        [
+          "Q",
+          "laugh",
+          "I'm telling you, we're practically regulars now."
+        ]
+      ],
+      "journal": null
+    },
+    {
+      "id": "T38-tavern-t2-mira-06",
+      "slot": "tavern",
+      "place": "tavern:2",
+      "room_id": null,
+      "zones": [
+        2
+      ],
+      "mix": "mira",
+      "brunn": null,
+      "visit": "later",
+      "teller": "Q",
+      "moment": null,
+      "lines": [
+        [
+          "Q",
+          "tired",
+          "My boots are full of briars and my hair smells like goblin smoke. Wynn's chairs feel heavenly."
+        ],
+        [
+          "Q",
+          "sad",
+          "You're quiet tonight, {H}. Thinking about whoever's waiting for you back home?"
+        ],
+        [
+          "Q",
+          "calm",
+          "You don't have to answer. Just sit by the warm counter a bit longer."
+        ]
+      ],
+      "journal": null
+    },
+    {
+      "id": "T38-tavern-t2-mira-07",
+      "slot": "tavern",
+      "place": "tavern:2",
+      "room_id": null,
+      "zones": [
+        2
+      ],
+      "mix": "mira",
+      "brunn": null,
+      "visit": "later",
+      "teller": "Q",
+      "moment": null,
+      "lines": [
+        [
+          "N",
+          "calm",
+          "A patron near Wynn's hearth sketches wild boar tracks onto a napkin and shakes a weary head."
+        ],
+        [
+          "Q",
+          "angry",
+          "Hey, {H}, that scout over there just said nobody clears the vine ring without losing a boot!"
+        ],
+        [
+          "Q",
+          "happy",
+          "Should I tap both my boots together real loud so they know we're pros?"
+        ]
+      ],
+      "journal": null
+    },
+    {
+      "id": "T38-tavern-t2-mira-08",
+      "slot": "tavern",
+      "place": "tavern:2",
+      "room_id": null,
+      "zones": [
+        2
+      ],
+      "mix": "mira",
+      "brunn": null,
+      "visit": "later",
+      "teller": "Q",
+      "moment": null,
+      "lines": [
+        [
+          "N",
+          "calm",
+          "Wynn slides two warm rolls across the counter with a quiet reminder that there is no rush to leave."
+        ],
+        [
+          "Q",
+          "happy",
+          "Wynn says no rush, {H}! Did you hear that? Official innkeeper permission to sit five more minutes!"
+        ],
+        [
+          "Q",
+          "calm",
+          "...Alright, five minutes, then we head back out. Glad you're my partner, {H}."
+        ]
+      ],
+      "journal": null
+    }
+  ]
+}

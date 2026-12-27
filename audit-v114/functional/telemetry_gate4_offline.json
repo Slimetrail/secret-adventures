@@ -1,0 +1,63 @@
+{
+ "sw_script": "http://127.0.0.1:8970/sw.js",
+ "sw_ver": "114",
+ "button_label_before": "Download All for Offline",
+ "cache_before": {
+  "keys": [
+   "sa-code-v114",
+   "sa-media-v1"
+  ],
+  "sa-code-v114": 64,
+  "sa-media-v1": 206,
+  "media_gear": 0,
+  "media_fight": 43
+ },
+ "progress": [
+  [
+   3,
+   "Offline Ready (100%)",
+   "done"
+  ]
+ ],
+ "download_seconds": 3.3,
+ "cache_after": {
+  "keys": [
+   "sa-code-v114",
+   "sa-media-v1"
+  ],
+  "sa-code-v114": 64,
+  "sa-media-v1": 587,
+  "media_gear": 82,
+  "media_fight": 65
+ },
+ "tier2_cached": {
+  "tier2": 421,
+  "cached": 421,
+  "missing": []
+ },
+ "net_online": {
+  "console": [],
+  "page": [],
+  "http": [],
+  "failed": []
+ },
+ "navigator_online_offline": null,
+ "offline_state": {
+  "online": false,
+  "controlled": true,
+  "title": true,
+  "hasSave": false,
+  "bodyText": "Zone 1 cell 0,64 facing N\nTap the sword to make your hero\nSecret of the Adventure\nInstall app\nCheck for update\nOffline Ready (100%)\nLoad Game\nNew Game"
+ },
+ "offline_after_continue": {
+  "live": false,
+  "story": false,
+  "title": false
+ },
+ "net_offline": {
+  "console": [],
+  "page": [],
+  "http": [],
+  "failed": []
+ }
+}

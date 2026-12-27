@@ -1,0 +1,948 @@
+{
+ "probe": "3 rapid/multi-kill Shadow-Smoke Shatter death FX",
+ "shots": [
+  "shots/p3_multikill_before.png",
+  "shots/p3_multikill_shatter_mid.png",
+  "shots/p3_multikill_after.png",
+  "shots/p3_rapid_sequential_kills_after.png",
+  "shots/p3_ui_attack_kill.png",
+  "shots/p3_after_all_rounds_maze.png"
+ ],
+ "steps": {
+  "loaded": {
+   "state": {
+    "x": 46,
+    "y": 47,
+    "f": 0,
+    "zone": 4
+   },
+   "party": [
+    "Tess",
+    "Mira",
+    "Sorrel"
+   ]
+  },
+  "heap_start": 113137302,
+  "sequential_kills": [
+   {
+    "over": null,
+    "m": [
+     [
+      "Minotaur",
+      0,
+      50,
+      false
+     ],
+     [
+      "Griffin",
+      50,
+      50,
+      false
+     ],
+     [
+      "Lizard man",
+      50,
+      50,
+      false
+     ],
+     [
+      "Minotaur",
+      50,
+      50,
+      false
+     ],
+     [
+      "Griffin",
+      50,
+      50,
+      false
+     ],
+     [
+      "Lizard man",
+      50,
+      50,
+      false
+     ]
+    ],
+    "ui": "fight",
+    "result": null
+   },
+   {
+    "over": null,
+    "m": [
+     [
+      "Minotaur",
+      0,
+      50,
+      false
+     ],
+     [
+      "Griffin",
+      0,
+      50,
+      false
+     ],
+     [
+      "Lizard man",
+      50,
+      50,
+      false
+     ],
+     [
+      "Minotaur",
+      50,
+      50,
+      false
+     ],
+     [
+      "Griffin",
+      50,
+      50,
+      false
+     ],
+     [
+      "Lizard man",
+      50,
+      50,
+      false
+     ]
+    ],
+    "ui": "fight",
+    "result": null
+   },
+   {
+    "over": null,
+    "m": [
+     [
+      "Minotaur",
+      0,
+      50,
+      false
+     ],
+     [
+      "Griffin",
+      0,
+      50,
+      false
+     ],
+     [
+      "Lizard man",
+      0,
+      50,
+      false
+     ],
+     [
+      "Minotaur",
+      50,
+      50,
+      false
+     ],
+     [
+      "Griffin",
+      50,
+      50,
+      false
+     ],
+     [
+      "Lizard man",
+      50,
+      50,
+      false
+     ]
+    ],
+    "ui": "fight",
+    "result": null
+   },
+   {
+    "over": null,
+    "m": [
+     [
+      "Minotaur",
+      0,
+      50,
+      false
+     ],
+     [
+      "Griffin",
+      0,
+      50,
+      false
+     ],
+     [
+      "Lizard man",
+      0,
+      50,
+      false
+     ],
+     [
+      "Minotaur",
+      0,
+      50,
+      false
+     ],
+     [
+      "Griffin",
+      50,
+      50,
+      false
+     ],
+     [
+      "Lizard man",
+      50,
+      50,
+      false
+     ]
+    ],
+    "ui": "fight",
+    "result": null
+   },
+   {
+    "over": null,
+    "m": [
+     [
+      "Minotaur",
+      0,
+      50,
+      false
+     ],
+     [
+      "Griffin",
+      0,
+      50,
+      false
+     ],
+     [
+      "Lizard man",
+      0,
+      50,
+      false
+     ],
+     [
+      "Minotaur",
+      0,
+      50,
+      false
+     ],
+     [
+      "Griffin",
+      0,
+      50,
+      false
+     ],
+     [
+      "Lizard man",
+      50,
+      50,
+      false
+     ]
+    ],
+    "ui": "fight",
+    "result": null
+   },
+   {
+    "over": null,
+    "m": [
+     [
+      "Minotaur",
+      0,
+      50,
+      false
+     ],
+     [
+      "Griffin",
+      0,
+      50,
+      false
+     ],
+     [
+      "Lizard man",
+      0,
+      50,
+      false
+     ],
+     [
+      "Minotaur",
+      0,
+      50,
+      false
+     ],
+     [
+      "Griffin",
+      0,
+      50,
+      false
+     ],
+     [
+      "Lizard man",
+      0,
+      50,
+      false
+     ]
+    ],
+    "ui": "fight",
+    "result": null
+   }
+  ],
+  "ui_after_sequential": "fight",
+  "ui_attack_kill": {
+   "over": "win",
+   "m": [
+    [
+     "Rat",
+     0,
+     16,
+     false
+    ]
+   ],
+   "ui": "fight",
+   "result": "win"
+  },
+  "ui_final": null,
+  "story_final": false,
+  "responsive_after": [
+   {
+    "x": 46,
+    "y": 47,
+    "f": 0,
+    "zone": 4
+   },
+   {
+    "x": 46,
+    "y": 47,
+    "f": 1,
+    "zone": 4
+   }
+  ],
+  "heap_end": 102727893,
+  "canvases": 2,
+  "save_invalid_json": [],
+  "mon": {
+   "console_errors": [],
+   "pageerrors": [],
+   "http_ge_400": [],
+   "requestfailed": []
+  }
+ },
+ "rounds": [
+  {
+   "label": "multi3",
+   "n": 3,
+   "before": {
+    "over": null,
+    "m": [
+     [
+      "Minotaur",
+      1,
+      1,
+      false
+     ],
+     [
+      "Griffin",
+      1,
+      1,
+      false
+     ],
+     [
+      "Lizard man",
+      1,
+      1,
+      false
+     ]
+    ],
+    "ui": "fight",
+    "result": null
+   },
+   "after": {
+    "over": null,
+    "m": [
+     [
+      "Minotaur",
+      0,
+      1,
+      false
+     ],
+     [
+      "Griffin",
+      0,
+      1,
+      false
+     ],
+     [
+      "Lizard man",
+      0,
+      1,
+      false
+     ]
+    ],
+    "ui": "fight",
+    "result": null
+   },
+   "heap": 100955712,
+   "closed": false,
+   "ui_after_close": "fight",
+   "story_after": false
+  },
+  {
+   "label": "multi5",
+   "n": 5,
+   "before": {
+    "over": null,
+    "m": [
+     [
+      "Minotaur",
+      1,
+      1,
+      false
+     ],
+     [
+      "Griffin",
+      1,
+      1,
+      false
+     ],
+     [
+      "Lizard man",
+      1,
+      1,
+      false
+     ],
+     [
+      "Minotaur",
+      1,
+      1,
+      false
+     ],
+     [
+      "Griffin",
+      1,
+      1,
+      false
+     ]
+    ],
+    "ui": "fight",
+    "result": null
+   },
+   "after": {
+    "over": null,
+    "m": [
+     [
+      "Minotaur",
+      0,
+      1,
+      false
+     ],
+     [
+      "Griffin",
+      0,
+      1,
+      false
+     ],
+     [
+      "Lizard man",
+      0,
+      1,
+      false
+     ],
+     [
+      "Minotaur",
+      0,
+      1,
+      false
+     ],
+     [
+      "Griffin",
+      0,
+      1,
+      false
+     ]
+    ],
+    "ui": "fight",
+    "result": null
+   },
+   "heap": 101296365,
+   "closed": false,
+   "ui_after_close": "fight",
+   "story_after": false
+  },
+  {
+   "label": "multi6",
+   "n": 6,
+   "before": {
+    "over": null,
+    "m": [
+     [
+      "Minotaur",
+      1,
+      1,
+      false
+     ],
+     [
+      "Griffin",
+      1,
+      1,
+      false
+     ],
+     [
+      "Lizard man",
+      1,
+      1,
+      false
+     ],
+     [
+      "Minotaur",
+      1,
+      1,
+      false
+     ],
+     [
+      "Griffin",
+      1,
+      1,
+      false
+     ],
+     [
+      "Lizard man",
+      1,
+      1,
+      false
+     ]
+    ],
+    "ui": "fight",
+    "result": null
+   },
+   "after": {
+    "over": null,
+    "m": [
+     [
+      "Minotaur",
+      0,
+      1,
+      false
+     ],
+     [
+      "Griffin",
+      0,
+      1,
+      false
+     ],
+     [
+      "Lizard man",
+      0,
+      1,
+      false
+     ],
+     [
+      "Minotaur",
+      0,
+      1,
+      false
+     ],
+     [
+      "Griffin",
+      0,
+      1,
+      false
+     ],
+     [
+      "Lizard man",
+      0,
+      1,
+      false
+     ]
+    ],
+    "ui": "fight",
+    "result": null
+   },
+   "heap": 100045514,
+   "closed": false,
+   "ui_after_close": "fight",
+   "story_after": false
+  },
+  {
+   "label": "multi4",
+   "n": 4,
+   "before": {
+    "over": null,
+    "m": [
+     [
+      "Minotaur",
+      1,
+      1,
+      false
+     ],
+     [
+      "Griffin",
+      1,
+      1,
+      false
+     ],
+     [
+      "Lizard man",
+      1,
+      1,
+      false
+     ],
+     [
+      "Minotaur",
+      1,
+      1,
+      false
+     ]
+    ],
+    "ui": "fight",
+    "result": null
+   },
+   "after": {
+    "over": null,
+    "m": [
+     [
+      "Minotaur",
+      0,
+      1,
+      false
+     ],
+     [
+      "Griffin",
+      0,
+      1,
+      false
+     ],
+     [
+      "Lizard man",
+      0,
+      1,
+      false
+     ],
+     [
+      "Minotaur",
+      0,
+      1,
+      false
+     ]
+    ],
+    "ui": "fight",
+    "result": null
+   },
+   "heap": 101656643,
+   "closed": false,
+   "ui_after_close": "fight",
+   "story_after": false
+  },
+  {
+   "label": "multi5b",
+   "n": 5,
+   "before": {
+    "over": null,
+    "m": [
+     [
+      "Minotaur",
+      1,
+      1,
+      false
+     ],
+     [
+      "Griffin",
+      1,
+      1,
+      false
+     ],
+     [
+      "Lizard man",
+      1,
+      1,
+      false
+     ],
+     [
+      "Minotaur",
+      1,
+      1,
+      false
+     ],
+     [
+      "Griffin",
+      1,
+      1,
+      false
+     ]
+    ],
+    "ui": "fight",
+    "result": null
+   },
+   "after": {
+    "over": null,
+    "m": [
+     [
+      "Minotaur",
+      0,
+      1,
+      false
+     ],
+     [
+      "Griffin",
+      0,
+      1,
+      false
+     ],
+     [
+      "Lizard man",
+      0,
+      1,
+      false
+     ],
+     [
+      "Minotaur",
+      0,
+      1,
+      false
+     ],
+     [
+      "Griffin",
+      0,
+      1,
+      false
+     ]
+    ],
+    "ui": "fight",
+    "result": null
+   },
+   "heap": 99949222,
+   "closed": false,
+   "ui_after_close": "fight",
+   "story_after": false
+  },
+  {
+   "label": "multi3b",
+   "n": 3,
+   "before": {
+    "over": null,
+    "m": [
+     [
+      "Minotaur",
+      1,
+      1,
+      false
+     ],
+     [
+      "Griffin",
+      1,
+      1,
+      false
+     ],
+     [
+      "Lizard man",
+      1,
+      1,
+      false
+     ]
+    ],
+    "ui": "fight",
+    "result": null
+   },
+   "after": {
+    "over": null,
+    "m": [
+     [
+      "Minotaur",
+      0,
+      1,
+      false
+     ],
+     [
+      "Griffin",
+      0,
+      1,
+      false
+     ],
+     [
+      "Lizard man",
+      0,
+      1,
+      false
+     ]
+    ],
+    "ui": "fight",
+    "result": null
+   },
+   "heap": 99593292,
+   "closed": false,
+   "ui_after_close": "fight",
+   "story_after": false
+  },
+  {
+   "label": "multi6b",
+   "n": 6,
+   "before": {
+    "over": null,
+    "m": [
+     [
+      "Minotaur",
+      1,
+      1,
+      false
+     ],
+     [
+      "Griffin",
+      1,
+      1,
+      false
+     ],
+     [
+      "Lizard man",
+      1,
+      1,
+      false
+     ],
+     [
+      "Minotaur",
+      1,
+      1,
+      false
+     ],
+     [
+      "Griffin",
+      1,
+      1,
+      false
+     ],
+     [
+      "Lizard man",
+      1,
+      1,
+      false
+     ]
+    ],
+    "ui": "fight",
+    "result": null
+   },
+   "after": {
+    "over": null,
+    "m": [
+     [
+      "Minotaur",
+      0,
+      1,
+      false
+     ],
+     [
+      "Griffin",
+      0,
+      1,
+      false
+     ],
+     [
+      "Lizard man",
+      0,
+      1,
+      false
+     ],
+     [
+      "Minotaur",
+      0,
+      1,
+      false
+     ],
+     [
+      "Griffin",
+      0,
+      1,
+      false
+     ],
+     [
+      "Lizard man",
+      0,
+      1,
+      false
+     ]
+    ],
+    "ui": "fight",
+    "result": null
+   },
+   "heap": 101642547,
+   "closed": false,
+   "ui_after_close": "fight",
+   "story_after": false
+  },
+  {
+   "label": "multi5c",
+   "n": 5,
+   "before": {
+    "over": null,
+    "m": [
+     [
+      "Minotaur",
+      1,
+      1,
+      false
+     ],
+     [
+      "Griffin",
+      1,
+      1,
+      false
+     ],
+     [
+      "Lizard man",
+      1,
+      1,
+      false
+     ],
+     [
+      "Minotaur",
+      1,
+      1,
+      false
+     ],
+     [
+      "Griffin",
+      1,
+      1,
+      false
+     ]
+    ],
+    "ui": "fight",
+    "result": null
+   },
+   "after": {
+    "over": null,
+    "m": [
+     [
+      "Minotaur",
+      0,
+      1,
+      false
+     ],
+     [
+      "Griffin",
+      0,
+      1,
+      false
+     ],
+     [
+      "Lizard man",
+      0,
+      1,
+      false
+     ],
+     [
+      "Minotaur",
+      0,
+      1,
+      false
+     ],
+     [
+      "Griffin",
+      0,
+      1,
+      false
+     ]
+    ],
+    "ui": "fight",
+    "result": null
+   },
+   "heap": 101065938,
+   "closed": false,
+   "ui_after_close": "fight",
+   "story_after": false
+  }
+ ]
+}

@@ -1,0 +1,822 @@
+[
+  {
+    "id": "zone1-talk-01",
+    "category": "camp",
+    "trigger": "camp",
+    "partySubset": "Q",
+    "campState": null,
+    "artId": null,
+    "companion": "Q",
+    "minBond": 0,
+    "minZone": 1,
+    "maxZone": 1,
+    "requiresRevealed": null,
+    "requiresFlags": [],
+    "opener": [["Q", "laugh", "Brannoc still looked relieved when we walked out of the tavern. Barely even blinked at my bar tumble."], ["H", "thinking", "Three mugs cleared on the way down, {Q}."], ["Q", "happy", "Four, if you count the empty one! Be honest, {H}. Already sorry you took on a tavern menace?"]],
+    "choices": [
+      {
+        "id": "a",
+        "label": "Stick close and we'll call it even.",
+        "tone": "warm",
+        "bondDelta": {"Q": 1},
+        "setFlags": ["z1_mira_bar_pact"],
+        "reply": [["H", "happy", "Stick close and keep your footing. We'll call it even."], ["Q", "happy", "Deal! Though I make zero promises about tavern furniture."], ["Q", "calm", "...Thanks for not leaving {Q} behind with Brannoc's broom."]]
+      },
+      {
+        "id": "b",
+        "label": "Next broken mug comes out of your share.",
+        "tone": "teasing",
+        "bondDelta": {"Q": 1},
+        "setFlags": ["z1_mira_tab_split"],
+        "reply": [["H", "calm", "Next mug you break comes straight out of your loot share."], ["Q", "shock", "Wait, we have shares? Nobody told me I'm getting paid to trip!"], ["Q", "laugh", "Ugh, fiiine. I'll fall onto soft monsters instead."]]
+      },
+      {
+        "id": "c",
+        "label": "I need focus here, not a tavern act.",
+        "tone": "blunt",
+        "bondDelta": {"Q": -1},
+        "setFlags": [],
+        "reply": [["H", "tired", "I need focus in these halls, not a tavern act."], ["Q", "sad", "Oof. Straight to the ribs, {H}."], ["Q", "calm", "Alright. Quiet {Q} mode. Watch how serious I can be."]]
+      }
+    ]
+  },
+  {
+    "id": "zone1-talk-02",
+    "category": "camp",
+    "trigger": "camp",
+    "partySubset": "Q",
+    "campState": null,
+    "artId": null,
+    "companion": "Q",
+    "minBond": 0,
+    "minZone": 1,
+    "maxZone": 1,
+    "requiresRevealed": null,
+    "requiresFlags": [],
+    "opener": [["Q", "tired", "Ugh. Slime on both boots and a glowworm dropped straight into my collar."], ["H", "tired", "Shake it out before we sleep. Fungus creepers love damp gear."]],
+    "choices": [
+      {
+        "id": "a",
+        "label": "Pass me your boots. I'll scrape the slime.",
+        "tone": "warm",
+        "bondDelta": {"Q": 1},
+        "setFlags": ["z1_mira_slime_boots"],
+        "reply": [["H", "happy", "Pass me your boots. I've got a dry rag left."], ["Q", "shock", "Seriously? You don't even gag at the green stuff?"], ["Q", "happy", "Well, {H}, you're officially too decent for this cave."]]
+      },
+      {
+        "id": "b",
+        "label": "Keep the glowworm. Saves us a torch.",
+        "tone": "dry",
+        "bondDelta": {"Q": 1},
+        "setFlags": [],
+        "reply": [["H", "calm", "Keep the glowworm. Saves us burning through oil."], ["Q", "laugh", "Ha! Look at {H}, cracking a joke with a straight face!"], ["Q", "happy", "Nope, flicking it off. If it glows in my soup I'm quitting."]]
+      },
+      {
+        "id": "c",
+        "label": "Watch where you step next hall.",
+        "tone": "guarded",
+        "bondDelta": {"Q": -1},
+        "setFlags": [],
+        "reply": [["H", "calm", "Watch the floor next hall. Slime's easy to spot."], ["Q", "angry", "Excuse you, the glowworm dropped first! I dodged!"], ["Q", "tired", "Hmph. I'll scrape my own boots. Grump."]]
+      }
+    ]
+  },
+  {
+    "id": "zone1-talk-03",
+    "category": "camp",
+    "trigger": "camp",
+    "partySubset": "Q",
+    "campState": null,
+    "artId": null,
+    "companion": "Q",
+    "minBond": 0,
+    "minZone": 1,
+    "maxZone": 1,
+    "requiresRevealed": null,
+    "requiresFlags": [],
+    "opener": [["Q", "scared", "Tell me straight, {H}. How many legs does a giant spider actually need?"], ["H", "scared", "Too many. They hang near the ceiling before they drop."], ["Q", "tired", "Yeah, I noticed when one nearly braided my hair near the tavern corridor."]],
+    "choices": [
+      {
+        "id": "a",
+        "label": "Two taps on my arm if you spot webs.",
+        "tone": "steady",
+        "bondDelta": {"Q": 1},
+        "setFlags": ["z1_mira_rafter_signal"],
+        "reply": [["H", "thinking", "Give my arm two quick taps if you spot silk overhead."], ["Q", "happy", "A secret signal! I'm gonna be the best lookout you've got."], ["Q", "calm", "Only lookout, sure, still counts."]]
+      },
+      {
+        "id": "b",
+        "label": "Even big ones fold fast once we swing.",
+        "tone": "direct",
+        "bondDelta": {"Q": 0},
+        "setFlags": [],
+        "reply": [["H", "thinking", "They look worse than they fight. One solid hit breaks their rush."], ["Q", "thinking", "Easy for you to say when you don't hate eight eyes staring down."], ["Q", "calm", "Swing first, shriek later. Promise."]]
+      },
+      {
+        "id": "c",
+        "label": "If spiders rattle you, wait at Brannoc's tavern.",
+        "tone": "blunt",
+        "bondDelta": {"Q": -1},
+        "setFlags": [],
+        "reply": [["H", "tired", "Spiders rattling you? Brannoc's fire is right back there."], ["Q", "angry", "Being creeped out doesn't mean I'm running!"], ["Q", "calm", "I'm staying, {H}. Just... let me gripe about the legs."]]
+      }
+    ]
+  },
+  {
+    "id": "zone1-talk-04",
+    "category": "camp",
+    "trigger": "camp",
+    "partySubset": "Q",
+    "campState": null,
+    "artId": null,
+    "companion": "Q",
+    "minBond": 0,
+    "minZone": 1,
+    "maxZone": 1,
+    "requiresRevealed": null,
+    "requiresFlags": ["art_z1_studied_rat"],
+    "opener": [["Q", "thinking", "Psst, {H}. Back by the entrance, you squinted at that shaky rat like it owed you answers."], ["H", "thinking", "Whoever drew those claws had their hand shaking the whole time."], ["Q", "happy", "You actually cared how it was painted. Most folks would've walked right past."]],
+    "choices": [
+      {
+        "id": "a",
+        "label": "Somebody left a warning. Worth reading.",
+        "tone": "solemn",
+        "bondDelta": {"Q": 1},
+        "setFlags": ["z1_rat_sketch_kept"],
+        "reply": [["H", "sad", "Somebody stayed in the dark to warn the next traveler. Worth looking."], ["Q", "sad", "Huh. When you put it like that, my welcome-rat joke feels kinda loud."], ["Q", "calm", "Next wall we find, I'll look twice too."]]
+      },
+      {
+        "id": "b",
+        "label": "You were the one calling me a critic.",
+        "tone": "teasing",
+        "bondDelta": {"Q": 1},
+        "setFlags": [],
+        "reply": [["H", "happy", "You were the one calling me a fancy critic earlier."], ["Q", "laugh", "Because you squinted so hard your eyebrows nearly met!"], ["Q", "happy", "Still, glad one of us notices the creepy details."]]
+      },
+      {
+        "id": "c",
+        "label": "Just checking if it marked a trap.",
+        "tone": "guarded",
+        "bondDelta": {"Q": -1},
+        "setFlags": [],
+        "reply": [["H", "thinking", "Nothing deep. I wanted to know if the paint hid a trap."], ["Q", "tired", "Right. All business. Silly me for thinking you had a soft spot."], ["Q", "calm", "Sleep, trap-checker. The fire's still good."]]
+      }
+    ]
+  },
+  {
+    "id": "zone2-talk-01",
+    "category": "camp",
+    "trigger": "camp",
+    "partySubset": "Q",
+    "campState": null,
+    "artId": null,
+    "companion": "Q",
+    "minBond": 0,
+    "minZone": 2,
+    "maxZone": 2,
+    "requiresRevealed": null,
+    "requiresFlags": [],
+    "opener": [["Q", "angry", "This stretch is cheating! Strangle vines grabbing my ankles while pixie swarms buzz my face!"], ["H", "thinking", "The hollow treants hide right beside the stonework too. Stay sharp."], ["Q", "tired", "Trees shouldn't walk, {H}. That's a basic rule of trees."]],
+    "choices": [
+      {
+        "id": "a",
+        "label": "Take my spare belt knife for the vines.",
+        "tone": "protective",
+        "bondDelta": {"Q": 1},
+        "setFlags": ["z2_vine_knife_share"],
+        "reply": [["H", "happy", "Take my spare belt knife. Cuts strangle vine faster than pulling."], ["Q", "happy", "Sharp! Look at you trusting {Q} with extra blades."], ["Q", "calm", "I'll keep it dry, {H}. Promise."]]
+      },
+      {
+        "id": "b",
+        "label": "At least the pixies are louder than rats.",
+        "tone": "dry",
+        "bondDelta": {"Q": 1},
+        "setFlags": [],
+        "reply": [["H", "calm", "At least you hear a pixie swarm before it reaches you."], ["Q", "laugh", "Oh sure, like an angry cloud of bells! So relaxing!"], ["Q", "happy", "Better than cave mud, I guess."]]
+      },
+      {
+        "id": "c",
+        "label": "Stop swinging wild and you won't tangle.",
+        "tone": "blunt",
+        "bondDelta": {"Q": -1},
+        "setFlags": [],
+        "reply": [["H", "tired", "Stop lunging into brush and the vines won't catch your boots."], ["Q", "angry", "The brush moved first! You saw that root twitch!"], ["Q", "tired", "Whatever. Next time I'll let the treant hug you instead."]]
+      }
+    ]
+  },
+  {
+    "id": "zone2-talk-02",
+    "category": "camp",
+    "trigger": "camp",
+    "partySubset": "Q",
+    "campState": null,
+    "artId": null,
+    "companion": "Q",
+    "minBond": 0,
+    "minZone": 2,
+    "maxZone": 2,
+    "requiresRevealed": null,
+    "requiresFlags": [],
+    "opener": [["Q", "thinking", "All those scratched Xs on these walls... whoever painted them hated dead ends."], ["H", "scared", "Every corner looks the same down here if you lose count."], ["Q", "scared", "Wait. You ARE keeping count, right, {H}? Tell me we aren't walking in circles."]],
+    "choices": [
+      {
+        "id": "a",
+        "label": "Every turn is marked. We won't get lost.",
+        "tone": "steady",
+        "bondDelta": {"Q": 1},
+        "setFlags": ["z2_chalk_marks"],
+        "reply": [["H", "thinking", "Each turn is marked. We're moving inward, step by step."], ["Q", "happy", "Phew. Good. Because my sense of direction runs purely on vibes."], ["Q", "calm", "Stick to the marks, {H}. I've got your back."]]
+      },
+      {
+        "id": "b",
+        "label": "Help me check the corners tomorrow.",
+        "tone": "open",
+        "bondDelta": {"Q": 1},
+        "setFlags": [],
+        "reply": [["H", "thinking", "Two sets of eyes beat one. Call out any hall that looks familiar."], ["Q", "happy", "Ooh, promotion! Official corner-checker {Q}, reporting in."], ["Q", "calm", "Actually... yeah. Having a job helps."]]
+      },
+      {
+        "id": "c",
+        "label": "Don't stare at the Xs. Keep moving.",
+        "tone": "guarded",
+        "bondDelta": {"Q": -1},
+        "setFlags": [],
+        "reply": [["H", "calm", "Staring at someone else's dead ends wastes light. Keep moving."], ["Q", "sad", "Sorry, sorry. Just asking."], ["Q", "calm", "I'll just follow your boots then."]]
+      }
+    ]
+  },
+  {
+    "id": "zone2-talk-03",
+    "category": "camp",
+    "trigger": "camp",
+    "partySubset": "Q",
+    "campState": null,
+    "artId": null,
+    "companion": "Q",
+    "minBond": 0,
+    "minZone": 2,
+    "maxZone": 2,
+    "requiresRevealed": null,
+    "requiresFlags": [],
+    "opener": [["Q", "tired", "Goblins, kobolds, and a hobgoblin brute the size of a door. My shoulders are cooked."], ["H", "happy", "The next tavern can't be far now. Wynn keeps a warm fire."], ["Q", "happy", "Ooh, real stew! Think Wynn lets {Q} sit on a stool without a deposit?"]],
+    "choices": [
+      {
+        "id": "a",
+        "label": "Sit on the bench and I'll buy the stew.",
+        "tone": "warm",
+        "bondDelta": {"Q": 1},
+        "setFlags": ["z2_stool_promise"],
+        "reply": [["H", "happy", "Pick a heavy bench instead of a stool, and stew's on me."], ["Q", "laugh", "Smart! Benches don't tip when I celebrate!"], ["Q", "happy", "Mm-hm. I can dodge ten more goblins for free stew."]]
+      },
+      {
+        "id": "b",
+        "label": "We rest, resupply, then press on.",
+        "tone": "direct",
+        "bondDelta": {"Q": 0},
+        "setFlags": [],
+        "reply": [["H", "tired", "Eat, patch gear, and move out. No long stops."], ["Q", "tired", "No tiny victory lap around Wynn's taproom?"], ["Q", "calm", "Fast stew, then back into the dark."]]
+      },
+      {
+        "id": "c",
+        "label": "Break one stool and you owe Wynn yourself.",
+        "tone": "blunt",
+        "bondDelta": {"Q": -1},
+        "setFlags": [],
+        "reply": [["H", "calm", "If you snap another stool, you're paying Wynn out of your own pocket."], ["Q", "angry", "That was ONE time! Okay, maybe twice!"], ["Q", "tired", "Floor seating for {Q}, then. Happy now?"]]
+      }
+    ]
+  },
+  {
+    "id": "zone2-talk-04",
+    "category": "camp",
+    "trigger": "camp",
+    "partySubset": "Q",
+    "campState": null,
+    "artId": null,
+    "companion": "Q",
+    "minBond": 0,
+    "minZone": 2,
+    "maxZone": 2,
+    "requiresRevealed": null,
+    "requiresFlags": ["art_z1_spider_watch"],
+    "opener": [["Q", "happy", "Remember back by the spider hallway when you promised to watch the rafters for me?"], ["H", "happy", "Still watching. Giant wasps dive from higher up than spiders did."], ["Q", "laugh", "I noticed! You shoved me clear before that stinger even buzzed."]],
+    "choices": [
+      {
+        "id": "a",
+        "label": "A promise holds past the first halls, {Q}.",
+        "tone": "warm",
+        "bondDelta": {"Q": 2},
+        "setFlags": ["z2_ceiling_watch_kept"],
+        "reply": [["H", "happy", "I said I'd check overhead. That didn't expire back at Brannoc's tavern."], ["Q", "shock", "Careful, {H}, keep talking like that and I'll actually trust you."], ["Q", "happy", "Deal. You watch the ceiling, I'll watch your blind side, just like last time."]]
+      },
+      {
+        "id": "b",
+        "label": "Wasps hit hard. Couldn't afford a sting.",
+        "tone": "dry",
+        "bondDelta": {"Q": 1},
+        "setFlags": [],
+        "reply": [["H", "thinking", "Giant wasp venom drains our supplies. Practical move."], ["Q", "laugh", "Uh-huh, totally practical. Sure, {H}. Keep telling yourself that."], ["Q", "happy", "Still counts as saving {Q}'s neck!"]]
+      },
+      {
+        "id": "c",
+        "label": "You should be looking up too by now.",
+        "tone": "blunt",
+        "bondDelta": {"Q": -1},
+        "setFlags": [],
+        "reply": [["H", "tired", "We've come a long way now. Check the ceiling yourself too."], ["Q", "sad", "Ouch. Fair, I guess, just... thought we had a thing."], ["Q", "calm", "Got it. Eyes up from now on."]]
+      }
+    ]
+  },
+  {
+    "id": "zone3-talk-01",
+    "category": "camp",
+    "trigger": "camp",
+    "partySubset": "QS",
+    "campState": null,
+    "artId": null,
+    "companion": "S",
+    "minBond": 0,
+    "minZone": 3,
+    "maxZone": 3,
+    "requiresRevealed": null,
+    "requiresFlags": [],
+    "opener": [["S", "calm", "This stretch punishes greedy hands, {H}. Grave mimics look identical to real chests until they bite."], ["Q", "shock", "But that chest looked super shiny! How was I supposed to know it had teeth?!"], ["S", "tired", "Wraiths and pale banshees are bad enough without {Q} waking the furniture."]],
+    "choices": [
+      {
+        "id": "a",
+        "label": "Tap every lid with steel before opening.",
+        "tone": "steady",
+        "bondDelta": {"S": 1, "Q": 0},
+        "setFlags": ["z3_chest_tap_rule"],
+        "reply": [["H", "thinking", "New rule. Nobody lifts a latch until steel taps the lid first."], ["S", "happy", "Sensible. A disciplined habit saves fingers."], ["Q", "tired", "Tap first, got it, {S}. There goes all the mystery."]]
+      },
+      {
+        "id": "b",
+        "label": "{Q} pulled back fast. Give some credit.",
+        "tone": "warm",
+        "bondDelta": {"Q": 1, "S": -1},
+        "setFlags": [],
+        "reply": [["H", "shock", "{Q} jumped clear before it snapped. Could've gone much worse."], ["Q", "happy", "Thank you! Reflexes like lightning, {S}!"], ["S", "calm", "Quick reflexes, {Q}, yes. Still a poor substitute for caution, {H}."]]
+      },
+      {
+        "id": "c",
+        "label": "Leave risky chests closed. Move faster.",
+        "tone": "blunt",
+        "bondDelta": {"S": 1, "Q": -1},
+        "setFlags": [],
+        "reply": [["H", "scared", "Any chest that looks off, we walk past. I need us intact."], ["Q", "angry", "Walk past loot?! Do you hear yourself right now?!"], ["S", "calm", "An admirably cool head. I approve."]]
+      }
+    ]
+  },
+  {
+    "id": "zone3-talk-02",
+    "category": "camp",
+    "trigger": "camp",
+    "partySubset": "QS",
+    "campState": null,
+    "artId": null,
+    "companion": "Q",
+    "minBond": 0,
+    "minZone": 3,
+    "maxZone": 3,
+    "requiresRevealed": null,
+    "requiresFlags": [],
+    "opener": [["Q", "thinking", "Explain something, {S}. You told us maps lie, yet you're still scribbling notes for Sylvaine."], ["S", "calm", "Sylvaine hears each survivor who limps back to the tavern. Comparing bad maps reveals where the stone shifted."], ["Q", "angry", "Then why snap at my doodles when I marked the ghoul hall?!"]],
+    "choices": [
+      {
+        "id": "a",
+        "label": "Both of you mark what you see. Compare.",
+        "tone": "steady",
+        "bondDelta": {"Q": 1, "S": 1},
+        "setFlags": ["z3_mira_map_notes"],
+        "reply": [["H", "thinking", "{S} tracks the walls, {Q} marks the ambushes. We compare at camp."], ["S", "thinking", "...An unexpectedly tidy division of labor. Very well."], ["Q", "happy", "Ha! Hear that, {S}? Official ambush cartographer!"]]
+      },
+      {
+        "id": "b",
+        "label": "{S} walked ten runs here. Let {S} chart.",
+        "tone": "direct",
+        "bondDelta": {"S": 1, "Q": -1},
+        "setFlags": ["z3_sorrel_map_trust"],
+        "reply": [["H", "tired", "{S} has walked these halls ten times. Let {S} keep the clean chart."], ["S", "calm", "Thank you, {H}. Precision matters when a wrong turn costs lives."], ["Q", "sad", "Sure, {S}. I'll just keep my totally awesome doodles to myself."]]
+      },
+      {
+        "id": "c",
+        "label": "Your map didn't warn us about the centaur.",
+        "tone": "teasing",
+        "bondDelta": {"Q": 1, "S": -1},
+        "setFlags": [],
+        "reply": [["H", "thinking", "To be fair, {S}, that centaur wasn't on your neat chart either."], ["Q", "laugh", "Boom! Got you there, {S}!"], ["S", "thinking", "True, {Q}. Centaurs have legs, {H}. Maps do not chase wandering hooves."]]
+      }
+    ]
+  },
+  {
+    "id": "zone3-talk-03",
+    "category": "camp",
+    "trigger": "camp",
+    "partySubset": "QS",
+    "campState": null,
+    "artId": null,
+    "companion": "S",
+    "minBond": 0,
+    "minZone": 3,
+    "maxZone": 3,
+    "requiresRevealed": null,
+    "requiresFlags": [],
+    "opener": [["Q", "scared", "Hear that clicking past the fire? Bone crawlers. And those painted hands on these walls..."], ["S", "thinking", "The crystal rooms follow a sequence, {Q}. First monster shapes, then eyes, then hands alone."], ["Q", "angry", "Could you sound just a tiny bit less thrilled about haunted rock?!"]],
+    "choices": [
+      {
+        "id": "a",
+        "label": "Keep tracking the sequence, {S}. It helps.",
+        "tone": "curious",
+        "bondDelta": {"S": 1, "Q": 0},
+        "setFlags": ["z3_crystal_sketch_book"],
+        "reply": [["H", "thinking", "Track the order of those rooms. Knowing what's ahead keeps us alive."], ["S", "happy", "Precisely. Fear fades once the pattern stands in plain sight."], ["Q", "tired", "Speak for yourself. Patterns with hands still creep me out."]]
+      },
+      {
+        "id": "b",
+        "label": "Drop the wall talk tonight. Rest first.",
+        "tone": "gentle",
+        "bondDelta": {"Q": 1, "S": -1},
+        "setFlags": [],
+        "reply": [["H", "tired", "Enough wall talk for tonight. We've got skeletons waiting at dawn."], ["Q", "calm", "Thank you, {H}. My nerves were about to pack a bag and leave."], ["S", "calm", "Very well, {Q}. The stone will still be there in the morning."]]
+      },
+      {
+        "id": "c",
+        "label": "Whatever broke down there, we still cross.",
+        "tone": "solemn",
+        "bondDelta": {"S": 1, "Q": 1},
+        "setFlags": [],
+        "reply": [["H", "tired", "Hands or monsters, the road still goes through these halls. We hold steady."], ["S", "calm", "Clear-eyed. I respect that, {H}."], ["Q", "calm", "...Deep breath. Let the bone crawlers click."]]
+      }
+    ]
+  },
+  {
+    "id": "zone3-talk-04",
+    "category": "camp",
+    "trigger": "camp",
+    "partySubset": "QS",
+    "campState": null,
+    "artId": null,
+    "companion": "S",
+    "minBond": 0,
+    "minZone": 3,
+    "maxZone": 3,
+    "requiresRevealed": null,
+    "requiresFlags": ["art_z2_vow_center"],
+    "opener": [["S", "sad", "At the painting of the figure left outside the maze, {H}, you vowed we would reach the center."], ["Q", "tired", "That was before harpies and dire wolves started tag-teaming us in the dark."], ["S", "calm", "The halls are steeper now. Does that vow still stand?"]],
+    "choices": [
+      {
+        "id": "a",
+        "label": "Every word of it. We reach the center.",
+        "tone": "steady",
+        "bondDelta": {"S": 1, "Q": 1},
+        "setFlags": ["z3_center_vow_held"],
+        "reply": [["H", "thinking", "Every word. I didn't come this far to turn back now."], ["S", "happy", "Good. My previous parties faltered right about here."], ["Q", "happy", "Hear that, {S}? Not this crew! Even if the werewolves bite my cloak again."]]
+      },
+      {
+        "id": "b",
+        "label": "Ask me after we clear Sylvaine's place.",
+        "tone": "guarded",
+        "bondDelta": {"S": 0, "Q": 1},
+        "setFlags": [],
+        "reply": [["H", "tired", "One stretch at a time. Let's reach Sylvaine's door first."], ["Q", "calm", "Honestly? One tavern at a time sounds way less terrifying."], ["S", "thinking", "Measured. Perhaps more honest than grand speeches."]]
+      },
+      {
+        "id": "c",
+        "label": "I don't need you testing my nerve, {S}.",
+        "tone": "blunt",
+        "bondDelta": {"S": -1, "Q": 0},
+        "setFlags": [],
+        "reply": [["H", "sad", "You saw how we fight. Stop testing my nerve like I'm party eleven."], ["S", "shock", "...Point taken. I spoke out of old habit."], ["Q", "calm", "Quiet, fire. Let's all just eat our rations."]]
+      }
+    ]
+  },
+  {
+    "id": "zone4-talk-01",
+    "category": "camp",
+    "trigger": "camp",
+    "partySubset": "QS",
+    "campState": null,
+    "artId": null,
+    "companion": "S",
+    "minBond": 0,
+    "minZone": 4,
+    "maxZone": 4,
+    "requiresRevealed": null,
+    "requiresFlags": [],
+    "opener": [["S", "thinking", "Creatures here fight with discipline, {H}. While a giant scorpion stands, its shell shields the pack."], ["Q", "tired", "And you skipped the minotaur, {S}. It stomps twice, then charges. My knees still ache."], ["S", "calm", "Brute rushing will get us buried here. We must call targets cleanly."]],
+    "choices": [
+      {
+        "id": "a",
+        "label": "Scorpion first, brace on the charge.",
+        "tone": "steady",
+        "bondDelta": {"S": 1, "Q": 1},
+        "setFlags": ["z4_scorpion_first"],
+        "reply": [["H", "thinking", "Scorpion drops first. When a minotaur stamps, everybody guards."], ["S", "happy", "Crisp and workable. We will bleed far less tomorrow."], ["Q", "calm", "Got it. Shell first, then duck the horns. Easy to remember."]]
+      },
+      {
+        "id": "b",
+        "label": "Hit hard enough and shells crack anyway.",
+        "tone": "blunt",
+        "bondDelta": {"Q": 1, "S": -1},
+        "setFlags": [],
+        "reply": [["H", "thinking", "Keep pressure high and break whoever's closest. Hesitating kills us."], ["Q", "happy", "Now that's a plan I don't need a diagram for!"], ["S", "tired", "Boldness against armored shells is an expensive preference, {H}."]]
+      },
+      {
+        "id": "c",
+        "label": "Watch the griffins and manticores too.",
+        "tone": "direct",
+        "bondDelta": {"S": 1, "Q": -1},
+        "setFlags": [],
+        "reply": [["H", "tired", "Don't forget the griffin dives and manticore venom. Stay tight."], ["S", "calm", "Noted, {H}. I will save antidotes for the front line."], ["Q", "tired", "Lovely, {S}, now I'm picturing venom while trying to sleep."]]
+      }
+    ]
+  },
+  {
+    "id": "zone4-talk-02",
+    "category": "camp",
+    "trigger": "camp",
+    "partySubset": "QS",
+    "campState": null,
+    "artId": null,
+    "companion": "Q",
+    "minBond": 0,
+    "minZone": 4,
+    "maxZone": 4,
+    "requiresRevealed": null,
+    "requiresFlags": [],
+    "opener": [["Q", "angry", "How can you write neat lines about dark robes and purple tendrils, {S}?! This whole wing feels suffocating!"], ["S", "angry", "Because panicking in the dark solves nothing, {Q}. Naming a danger is how people survive it."], ["Q", "sad", "I'm not panicking! I just hate that nobody looks scared except me."]],
+    "choices": [
+      {
+        "id": "a",
+        "label": "{S} is right. Clear heads keep us alive.",
+        "tone": "direct",
+        "bondDelta": {"S": 1, "Q": -1},
+        "setFlags": ["z4_sorrel_notes_backed"],
+        "reply": [["H", "tired", "Those painted circles mean something, {S}. We need clear heads."], ["S", "calm", "Thank you, {H}. We can feel shaken after we reach safety."], ["Q", "sad", "...Keep writing, then. I'll stare at the fire."]]
+      },
+      {
+        "id": "b",
+        "label": "I'm rattled too, {Q}. You're not alone.",
+        "tone": "warm",
+        "bondDelta": {"Q": 2, "S": 0},
+        "setFlags": ["z4_mira_breather_backed"],
+        "reply": [["H", "scared", "You're not the only one feeling it, {Q}. This wing sits heavy on me too."], ["Q", "calm", "...Weirdly, hearing you say that helps a lot."], ["S", "sad", "I did not mean to dismiss you, {Q}. My own hands are scarcely steady."]]
+      },
+      {
+        "id": "c",
+        "label": "Both of you, breathe. Save it for monsters.",
+        "tone": "steady",
+        "bondDelta": {"Q": 0, "S": 1},
+        "setFlags": [],
+        "reply": [["H", "tired", "No strength left to fight each other down here. Breathe."], ["S", "calm", "Fair. My apologies, {Q}. I snapped."], ["Q", "tired", "Me too. Stupid creepy robes."]]
+      }
+    ]
+  },
+  {
+    "id": "zone4-talk-03",
+    "category": "camp",
+    "trigger": "camp",
+    "partySubset": "QS",
+    "campState": null,
+    "artId": null,
+    "companion": "Q",
+    "minBond": 0,
+    "minZone": 4,
+    "maxZone": 4,
+    "requiresRevealed": null,
+    "requiresFlags": [],
+    "opener": [["Q", "sad", "Heard travelers back at Sylvaine's place say Miso's tavern is dead quiet these days."], ["S", "calm", "Stone gargoyles and bronze cyclopses turn plain steel aside. Most crews stop at Miso's tavern."], ["Q", "thinking", "We're still going past Miso's tavern, aren't we, {H}?"]],
+    "choices": [
+      {
+        "id": "a",
+        "label": "Past Miso's tavern and all the way in.",
+        "tone": "solemn",
+        "bondDelta": {"Q": 1, "S": 1},
+        "setFlags": ["z4_miso_push_pledge"],
+        "reply": [["H", "thinking", "We catch our breath at Miso's fire, then we press on deeper."], ["S", "calm", "Then I will prepare every countermeasure we have before that door."], ["Q", "calm", "Then I'm walking too. Wherever you're going, {H}, I'm beside you."]]
+      },
+      {
+        "id": "b",
+        "label": "If anyone wants to stop at Miso's, say so.",
+        "tone": "open",
+        "bondDelta": {"Q": 1, "S": 0},
+        "setFlags": [],
+        "reply": [["H", "sad", "Stopping at Miso's tavern is no shame if it gets too much. Tell me straight."], ["Q", "angry", "Hey! Don't even suggest leaving me behind! We finish what we started!"], ["S", "calm", "Nor I, {Q}. I have come too close to the truth to wait in a taproom."]]
+      },
+      {
+        "id": "c",
+        "label": "Don't borrow tomorrow's trouble yet.",
+        "tone": "guarded",
+        "bondDelta": {"Q": -1, "S": 1},
+        "setFlags": [],
+        "reply": [["H", "tired", "Ogre warlords still stand between us and Miso. Focus on tonight."], ["S", "calm", "Sound priority. One threshold at a time."], ["Q", "tired", "Sure. Just wanted to hear you say it, that's all."]]
+      }
+    ]
+  },
+  {
+    "id": "zone4-talk-04",
+    "category": "camp",
+    "trigger": "camp",
+    "partySubset": "QS",
+    "campState": null,
+    "artId": null,
+    "companion": "S",
+    "minBond": 0,
+    "minZone": 4,
+    "maxZone": 4,
+    "requiresRevealed": null,
+    "requiresFlags": ["art_z3_origin_seen"],
+    "opener": [["S", "sad", "Before the cracked crystal and its thin ribbon of smoke, {H}, you remarked how quietly disasters begin."], ["Q", "scared", "Not quiet anymore, {H}. On these walls, the smoke throws whole figures backward."], ["S", "thinking", "Whatever those robed figures tried around the crystal, it tore loose in an instant."]],
+    "choices": [
+      {
+        "id": "a",
+        "label": "Quiet start, loud bill. We still settle it.",
+        "tone": "solemn",
+        "bondDelta": {"S": 1, "Q": 1},
+        "setFlags": ["z4_smoke_reckoning"],
+        "reply": [["H", "sad", "One small split started all this. Somebody has to walk in and end it."], ["S", "sad", "You carry that weight with remarkable steadiness, {H}."], ["Q", "sad", "And you don't have to carry it alone. Not while we're here."]]
+      },
+      {
+        "id": "b",
+        "label": "Maybe they thought they could hold it.",
+        "tone": "curious",
+        "bondDelta": {"S": 1, "Q": -1},
+        "setFlags": [],
+        "reply": [["H", "thinking", "Look at the raised hands. Maybe they thought they could keep it steady."], ["S", "thinking", "Good intentions rarely soften a structural collapse, {Q}. Still, worth remembering."], ["Q", "angry", "Whatever they meant, we're the ones dodging ember hellhounds for it."]]
+      },
+      {
+        "id": "c",
+        "label": "Doesn't matter why now. Only what's ahead.",
+        "tone": "blunt",
+        "bondDelta": {"S": -1, "Q": 1},
+        "setFlags": [],
+        "reply": [["H", "tired", "History won't block a lamia strike. Only what's ahead matters now."], ["Q", "calm", "Honestly? Yeah. Let's survive first and argue later."], ["S", "sad", "Understanding why is the only way we avoid repeating the same ruin, {H}."]]
+      }
+    ]
+  },
+  {
+    "id": "zone5-talk-01",
+    "category": "camp",
+    "trigger": "camp",
+    "partySubset": "QSA",
+    "campState": null,
+    "artId": null,
+    "companion": "A",
+    "minBond": 0,
+    "minZone": 5,
+    "maxZone": 5,
+    "requiresRevealed": null,
+    "requiresFlags": [],
+    "opener": [["A", "tired", "Three locks on that great iron door, and an Iron Golem behind it. Plain steel barely chips iron skin."], ["S", "thinking", "Worse: after each wide sweep, it locks onto one target for a crushing blow. Guarding halves the impact."], ["Q", "scared", "So if that iron eye stares at me, {S}... I curl up behind my guard and pray?"]],
+    "choices": [
+      {
+        "id": "a",
+        "label": "When it locks on, guard. Others hit hard.",
+        "tone": "steady",
+        "bondDelta": {"A": 1, "S": 1, "Q": 1},
+        "setFlags": ["z5_golem_guard_plan"],
+        "reply": [["H", "thinking", "Whoever it locks onto guards. The rest of us pour in skills and heal."], ["A", "calm", "Good. Clean orders. I can work with that."], ["S", "happy", "Disciplined. That gives us a genuine margin."], ["Q", "calm", "Guard when stared at. I can do that."]]
+      },
+      {
+        "id": "b",
+        "label": "We break those three locks first. Stay sharp.",
+        "tone": "direct",
+        "bondDelta": {"A": 1, "S": 0, "Q": -1},
+        "setFlags": [],
+        "reply": [["H", "tired", "No point sweating the fight before we crack all three locks on the door."], ["A", "calm", "Fair. One wall at a time."], ["Q", "tired", "Three giant puzzles and THEN an iron mountain, {A}?"]]
+      },
+      {
+        "id": "c",
+        "label": "{A}, you take point when the door opens.",
+        "tone": "blunt",
+        "bondDelta": {"A": 1, "S": -1, "Q": 0},
+        "setFlags": [],
+        "reply": [["H", "calm", "{A}, you wanted to punch iron. You step in first when it opens."], ["A", "angry", "Gladly. Keep your heals ready and stay out of my swing."], ["S", "tired", "Bold, {A}. Still, bravado will not stop a sweep that hits all four of us, {H}."]]
+      }
+    ]
+  },
+  {
+    "id": "zone5-talk-02",
+    "category": "camp",
+    "trigger": "camp",
+    "partySubset": "QSA",
+    "campState": null,
+    "artId": null,
+    "companion": "A",
+    "minBond": 0,
+    "minZone": 5,
+    "maxZone": 5,
+    "requiresRevealed": null,
+    "requiresFlags": [],
+    "opener": [["Q", "tired", "Did that hydra seriously regrow its hide mid-swing? Rude! Even the wyverns had better manners."], ["A", "angry", "Shut up, {Q}. Half of Miso's tavern hides in fear while basilisks prowl outside, and you're cracking jokes."], ["S", "calm", "{Q} kept our flank clear through three ambushes, {A}."]],
+    "choices": [
+      {
+        "id": "a",
+        "label": "{Q} jokes to stay steady. Back off, {A}.",
+        "tone": "protective",
+        "bondDelta": {"Q": 2, "S": 1, "A": -1},
+        "setFlags": ["z5_brunn_mira_truce"],
+        "reply": [["H", "tired", "{Q} talks loud so the dark doesn't win. Leave {Q} be, {A}."], ["A", "tired", "...Fine. Just keep your eyes on the next shadow drake, {Q}."], ["Q", "calm", "...Thanks, {H}. And thanks, {S}. Didn't expect backup from you."]]
+      },
+      {
+        "id": "b",
+        "label": "Save your breath, {Q}. {A} is on edge.",
+        "tone": "guarded",
+        "bondDelta": {"A": 1, "Q": -1, "S": 0},
+        "setFlags": [],
+        "reply": [["H", "tired", "Easy tonight, {Q}. We've all taken heavy hits this deep."], ["Q", "sad", "Zipping it. Happy, {A}?"], ["A", "calm", "Sleep, then. While the ash phoenix stays out of this hall."]]
+      },
+      {
+        "id": "c",
+        "label": "We walked past Miso's together. Act like it.",
+        "tone": "steady",
+        "bondDelta": {"A": 1, "Q": 1, "S": 1},
+        "setFlags": [],
+        "reply": [["H", "tired", "Nobody from Miso's tavern came down here. We did. Don't tear the team apart now."], ["A", "calm", "Hmph. You're right. My temper's running hot."], ["Q", "calm", "Truce, {A}?"], ["A", "tired", "Truce. Get some sleep."]]
+      }
+    ]
+  },
+  {
+    "id": "zone5-talk-03",
+    "category": "camp",
+    "trigger": "camp",
+    "partySubset": "QSA",
+    "campState": null,
+    "artId": null,
+    "companion": "S",
+    "minBond": 0,
+    "minZone": 5,
+    "maxZone": 5,
+    "requiresRevealed": null,
+    "requiresFlags": [],
+    "opener": [["S", "thinking", "These paintings are unlike the outer rings. A council hall, a tavern toast, glowing stones in a shop."], ["Q", "sad", "Feels weird seeing warm cups painted right down here beside dragons and gorgons."], ["A", "calm", "Ordinary folk lived before this mess. Ordinary folk still pay for it."]],
+    "choices": [
+      {
+        "id": "a",
+        "label": "Someone wanted those moments remembered.",
+        "tone": "solemn",
+        "bondDelta": {"S": 1, "Q": 1, "A": 0},
+        "setFlags": ["z5_council_memory"],
+        "reply": [["H", "sad", "Somebody painted these because they missed normal days."], ["S", "sad", "A quiet record of what stood before the fall. Haunting work."], ["Q", "happy", "Makes me want a real toast with everyone when we climb back out."]]
+      },
+      {
+        "id": "b",
+        "label": "We're here so folks get normal days back.",
+        "tone": "steady",
+        "bondDelta": {"A": 1, "Q": 1, "S": 0},
+        "setFlags": [],
+        "reply": [["H", "thinking", "We finish the center, and people above ground get those days back."], ["A", "tired", "Now you're talking sense. That's the only reason I'm down here."], ["Q", "happy", "First round back up top is on me, {A}! ...Wait, maybe not. I'm broke."]]
+      },
+      {
+        "id": "c",
+        "label": "Pictures won't help us beat a grave behemoth.",
+        "tone": "blunt",
+        "bondDelta": {"A": 1, "S": -1, "Q": -1},
+        "setFlags": [],
+        "reply": [["H", "tired", "Nice paintings, still doesn't sharpen a blade against a grave behemoth."], ["A", "calm", "True enough. Rest your arms, not your imagination."], ["S", "tired", "Blades are not everything, {A}. Knowing what we fight for has value, {H}."]]
+      }
+    ]
+  },
+  {
+    "id": "zone5-talk-04",
+    "category": "camp",
+    "trigger": "camp",
+    "partySubset": "QSA",
+    "campState": null,
+    "artId": null,
+    "companion": "A",
+    "minBond": 0,
+    "minZone": 5,
+    "maxZone": 5,
+    "requiresRevealed": null,
+    "requiresFlags": ["art_z4_seal_question"],
+    "opener": [["A", "sad", "By the split crystal and the dark robes, you asked if stone could be closed again, {H}."], ["S", "thinking", "Soon, {A}. We are almost at the iron door now."], ["A", "angry", "Seal it or smash whatever guards it. Tell me straight. Are you ready to end it?"]],
+    "choices": [
+      {
+        "id": "a",
+        "label": "Whatever waits behind that door, I'm ready.",
+        "tone": "solemn",
+        "bondDelta": {"A": 2, "S": 1, "Q": 1},
+        "setFlags": ["z5_final_answer_steady"],
+        "reply": [["H", "thinking", "Seal it or break what's in the way. I'm not flinching now."], ["A", "tired", "...Good."], ["S", "calm", "Then we stand beside you, {H}. All the way."], ["Q", "happy", "All four of us. All the way in, all the way home."]]
+      },
+      {
+        "id": "b",
+        "label": "If it can be closed safely, we try first.",
+        "tone": "gentle",
+        "bondDelta": {"S": 1, "Q": 1, "A": -1},
+        "setFlags": [],
+        "reply": [["H", "thinking", "If there's a way to close the crack cleanly, I want to look before swinging."], ["S", "happy", "Wise. Wrecking what we do not grasp could worsen the break."], ["A", "angry", "Look fast, then. An Iron Golem doesn't wait for speeches."]]
+      },
+      {
+        "id": "c",
+        "label": "I'm tired, {A}. Still walking through.",
+        "tone": "open",
+        "bondDelta": {"A": 1, "Q": 1, "S": 0},
+        "setFlags": [],
+        "reply": [["H", "tired", "Honest answer? I'm worn thin. Still walking through that door."], ["A", "tired", "Anyone who isn't tired down here is lying. That's good enough for me."], ["Q", "sad", "Me too, {H}. Just one more push, okay?"]]
+      }
+    ]
+  }
+]

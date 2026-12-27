@@ -1,0 +1,1918 @@
+[
+  {
+    "id": "bond-mira-01",
+    "category": "bonding",
+    "trigger": "camp_bond",
+    "partySubset": "Q",
+    "campState": null,
+    "artId": null,
+    "companion": "Q",
+    "minBond": 0,
+    "minZone": 1,
+    "maxZone": 5,
+    "requiresRevealed": null,
+    "requiresFlags": [],
+    "opener": [
+      [
+        "Q",
+        "tired",
+        "Ugh, my boots are soaked through. I've slept in drier haylofts than this."
+      ],
+      [
+        "Q",
+        "happy",
+        "Three winters drifting, still never seen the ocean—when we're out, you owe me a coast trip!"
+      ],
+      [
+        "H",
+        "thinking",
+        "You've been drifting that long?"
+      ]
+    ],
+    "choices": [
+      {
+        "id": "a",
+        "label": "Ever stay in one town long?",
+        "tone": "open",
+        "bondDelta": {
+          "Q": 2
+        },
+        "setFlags": [
+          "bond_mira_road"
+        ],
+        "reply": [
+          [
+            "H",
+            "thinking",
+            "You ever stick around one place past winter?"
+          ],
+          [
+            "Q",
+            "tired",
+            "Nah. Soon as folks learn my name, it's rent day or the gossip starts."
+          ],
+          [
+            "Q",
+            "happy",
+            "It's way easier to slip out at dawn with a stolen apple and my pride intact!"
+          ],
+          [
+            "Q",
+            "sad",
+            "Though... a warm roof sounds pretty nice right now. Don't tell anybody I said that."
+          ]
+        ]
+      },
+      {
+        "id": "b",
+        "label": "Haylofts sound rougher than camp.",
+        "tone": "playful",
+        "bondDelta": {
+          "Q": 1
+        },
+        "setFlags": [
+          "bond_mira_hayloft"
+        ],
+        "reply": [
+          [
+            "H",
+            "happy",
+            "Haylofts sound itchier than dungeon stone."
+          ],
+          [
+            "Q",
+            "laugh",
+            "Ha! Depends if there's a baker's window right below the barn!"
+          ],
+          [
+            "Q",
+            "happy",
+            "I'd swipe a crust before sunrise and be two miles out before he yelled. You'd have caught me, huh?"
+          ],
+          [
+            "H",
+            "happy",
+            "Probably would've just handed you the loaf."
+          ]
+        ]
+      },
+      {
+        "id": "c",
+        "label": "Dry your boots before we move.",
+        "tone": "guarded",
+        "bondDelta": {
+          "Q": 2
+        },
+        "setFlags": [
+          "bond_mira_boots"
+        ],
+        "reply": [
+          [
+            "H",
+            "calm",
+            "Set them by the coals. Wet leather blisters fast."
+          ],
+          [
+            "Q",
+            "shock",
+            "Whoa, bossy! You're always this stern, or am I getting special treatment?"
+          ],
+          [
+            "Q",
+            "happy",
+            "Fine, fine, I'm taking 'em off. Look at me, obeying orders."
+          ],
+          [
+            "Q",
+            "sad",
+            "Nobody's ever checked if my feet are freezing before. So... thanks, I guess."
+          ]
+        ]
+      }
+    ]
+  },
+  {
+    "id": "bond-mira-02",
+    "category": "bonding",
+    "trigger": "camp_bond",
+    "partySubset": "Q",
+    "campState": null,
+    "artId": null,
+    "companion": "Q",
+    "minBond": 2,
+    "minZone": 2,
+    "maxZone": 5,
+    "requiresRevealed": null,
+    "requiresFlags": [],
+    "opener": [
+      [
+        "Q",
+        "shock",
+        "Wait—I've been talking for ten minutes straight, haven't I? Nobody even stopped me!"
+      ],
+      [
+        "Q",
+        "tired",
+        "Sorry, sorry. I can't keep my mouth shut whenever the hall gets too quiet."
+      ]
+    ],
+    "choices": [
+      {
+        "id": "a",
+        "label": "I don't mind the noise.",
+        "tone": "warm",
+        "bondDelta": {
+          "Q": 2
+        },
+        "setFlags": [
+          "bond_mira_noise"
+        ],
+        "reply": [
+          [
+            "H",
+            "calm",
+            "Keep talking. Beats listening to the pipes drip."
+          ],
+          [
+            "Q",
+            "shock",
+            "Wait, you're serious? Most folks tell me to put a cork in it by noon."
+          ],
+          [
+            "Q",
+            "scared",
+            "Between us? I'm joking fastest right when my knees start shaking."
+          ],
+          [
+            "Q",
+            "happy",
+            "So if I'm telling terrible puns, maybe grab my sleeve, okay?"
+          ]
+        ]
+      },
+      {
+        "id": "b",
+        "label": "Who taught you to fill the quiet?",
+        "tone": "curious",
+        "bondDelta": {
+          "Q": 2
+        },
+        "setFlags": [
+          "bond_mira_aunt"
+        ],
+        "reply": [
+          [
+            "H",
+            "thinking",
+            "You pick up that habit at home?"
+          ],
+          [
+            "Q",
+            "thinking",
+            "My aunt's kitchen. Thin walls, tiny room. If it got quiet, someone was sick or broke."
+          ],
+          [
+            "Q",
+            "sad",
+            "If you kept laughing, the room stayed warm a little longer. That's all."
+          ],
+          [
+            "H",
+            "sad",
+            "I know what a quiet house feels like."
+          ]
+        ]
+      },
+      {
+        "id": "c",
+        "label": "Save your breath. Noise draws trouble.",
+        "tone": "blunt",
+        "bondDelta": {
+          "Q": -1
+        },
+        "setFlags": [
+          "bond_mira_quiet_pause"
+        ],
+        "reply": [
+          [
+            "H",
+            "calm",
+            "Keep your voice down. Talking nonstop just gives away our camp."
+          ],
+          [
+            "Q",
+            "shock",
+            "...Oh. Right. Sorry for keeping the room from feeling like a tomb."
+          ],
+          [
+            "Q",
+            "angry",
+            "Didn't realize I was auditioning for statue duty. I'll zip it."
+          ],
+          [
+            "Q",
+            "sad",
+            "Wake me when it's my turn to scout, I guess."
+          ]
+        ]
+      }
+    ]
+  },
+  {
+    "id": "bond-mira-03",
+    "category": "bonding",
+    "trigger": "camp_bond",
+    "partySubset": "Q",
+    "campState": null,
+    "artId": null,
+    "companion": "Q",
+    "minBond": 4,
+    "minZone": 3,
+    "maxZone": 5,
+    "requiresRevealed": null,
+    "requiresFlags": [],
+    "opener": [
+      [
+        "Q",
+        "sad",
+        "Look at this dumb copper button. It's still hanging on by one thread."
+      ],
+      [
+        "Q",
+        "tired",
+        "Last town I left, a seamstress lent me her spare coat. I bolted before dawn and didn't give it back."
+      ]
+    ],
+    "choices": [
+      {
+        "id": "a",
+        "label": "Do you miss anyone back there?",
+        "tone": "open",
+        "bondDelta": {
+          "Q": 1
+        },
+        "setFlags": [
+          "bond_mira_goodbyes"
+        ],
+        "reply": [
+          [
+            "H",
+            "thinking",
+            "Ever wish you'd said goodbye?"
+          ],
+          [
+            "Q",
+            "sad",
+            "Sometimes. Mostly when I'm smelling soup on someone else's fire."
+          ],
+          [
+            "Q",
+            "tired",
+            "I'm awful at goodbyes, {H}. You stay five minutes too long and your feet get heavy."
+          ],
+          [
+            "Q",
+            "sad",
+            "Guess I figured nobody'd miss me if I beat 'em to the door."
+          ]
+        ]
+      },
+      {
+        "id": "b",
+        "label": "You didn't run on us.",
+        "tone": "direct",
+        "bondDelta": {
+          "Q": 2
+        },
+        "setFlags": [
+          "bond_mira_stayed"
+        ],
+        "reply": [
+          [
+            "H",
+            "calm",
+            "Plenty of exits back there. You're still here."
+          ],
+          [
+            "Q",
+            "shock",
+            "Hey—don't say stuff like that out of nowhere! You're gonna make me weird!"
+          ],
+          [
+            "Q",
+            "happy",
+            "I mean... yeah. I'm still here. Somebody's gotta keep your frowny face alive."
+          ],
+          [
+            "Q",
+            "calm",
+            "First time I've stuck around when things got scary. Feels kinda good."
+          ]
+        ]
+      },
+      {
+        "id": "c",
+        "label": "My house has been quiet too.",
+        "tone": "warm",
+        "bondDelta": {
+          "Q": 2
+        },
+        "setFlags": [
+          "bond_mira_sickroom"
+        ],
+        "reply": [
+          [
+            "H",
+            "sad",
+            "Left broth on the hearth and the lamp turned low. Hated shutting that door."
+          ],
+          [
+            "Q",
+            "sad",
+            "Oh, {H}... you've been carrying that the whole way down here, haven't you?"
+          ],
+          [
+            "Q",
+            "calm",
+            "Here. Take my dry scarf for tonight. I'm not making a single joke, I swear."
+          ],
+          [
+            "H",
+            "happy",
+            "Thanks, {Q}."
+          ]
+        ]
+      }
+    ]
+  },
+  {
+    "id": "bond-mira-04",
+    "category": "bonding",
+    "trigger": "camp_bond",
+    "partySubset": "Q",
+    "campState": null,
+    "artId": null,
+    "companion": "Q",
+    "minBond": 6,
+    "minZone": 4,
+    "maxZone": 5,
+    "requiresRevealed": null,
+    "requiresFlags": [],
+    "opener": [
+      [
+        "Q",
+        "calm",
+        "Hold still. Your pack strap's twisted again, and you're gonna wreck your shoulder."
+      ],
+      [
+        "Q",
+        "happy",
+        "When we're out of here, you still owe me that ocean trip. I'll even wait till you get home first."
+      ]
+    ],
+    "choices": [
+      {
+        "id": "a",
+        "label": "Come by my place once Dad's better.",
+        "tone": "warm",
+        "bondDelta": {
+          "Q": 2
+        },
+        "setFlags": [
+          "bond_mira_home_invite"
+        ],
+        "reply": [
+          [
+            "H",
+            "happy",
+            "Once Dad's back on his feet, stop by the house. Then we'll see the coast."
+          ],
+          [
+            "Q",
+            "shock",
+            "Wait—that's a real invite? With a roof and everything?"
+          ],
+          [
+            "Q",
+            "laugh",
+            "Ooh, you're stuck with me now! I'm eating half your pantry, fair warning."
+          ],
+          [
+            "Q",
+            "happy",
+            "I'll be right at your gate, {H}. Promise I won't bolt this time."
+          ]
+        ]
+      },
+      {
+        "id": "b",
+        "label": "Glad you fell off that bar.",
+        "tone": "open",
+        "bondDelta": {
+          "Q": 2
+        },
+        "setFlags": [
+          "bond_mira_barfall"
+        ],
+        "reply": [
+          [
+            "H",
+            "happy",
+            "Good thing you crashed off that barstool back in Tavern One."
+          ],
+          [
+            "Q",
+            "laugh",
+            "Hey, that's called a calculated landing! Pure grace!"
+          ],
+          [
+            "Q",
+            "calm",
+            "Picked the quietest stranger in the room, and somehow you're the one I trust."
+          ],
+          [
+            "Q",
+            "happy",
+            "We're walking out the same door, deal?"
+          ]
+        ]
+      },
+      {
+        "id": "c",
+        "label": "Don't get sloppy in the next hall.",
+        "tone": "guarded",
+        "bondDelta": {
+          "Q": -1
+        },
+        "setFlags": [
+          "bond_mira_next_hall"
+        ],
+        "reply": [
+          [
+            "H",
+            "calm",
+            "No jokes past this door. One slip and you're dead weight."
+          ],
+          [
+            "Q",
+            "shock",
+            "Dead weight? Wow. Real nice pep talk right before the worst room."
+          ],
+          [
+            "Q",
+            "angry",
+            "I've hauled my own neck through four zones without dropping once!"
+          ],
+          [
+            "Q",
+            "tired",
+            "Save the lecture. I know what's riding on this."
+          ]
+        ]
+      }
+    ]
+  },
+  {
+    "id": "bond-sorrel-01",
+    "category": "bonding",
+    "trigger": "camp_bond",
+    "partySubset": "S",
+    "campState": null,
+    "artId": null,
+    "companion": "S",
+    "minBond": 0,
+    "minZone": 2,
+    "maxZone": 5,
+    "requiresRevealed": null,
+    "requiresFlags": [],
+    "opener": [
+      [
+        "S",
+        "thinking",
+        "The Academy committee declined to fund a single lantern for this expedition."
+      ],
+      [
+        "S",
+        "angry",
+        "Seven elderly gentlemen in velvet chairs, lecturing me on corridors none of them have ever entered."
+      ]
+    ],
+    "choices": [
+      {
+        "id": "a",
+        "label": "Why did they turn you down?",
+        "tone": "curious",
+        "bondDelta": {
+          "S": 2
+        },
+        "setFlags": [
+          "bond_sorrel_committee"
+        ],
+        "reply": [
+          [
+            "H",
+            "thinking",
+            "What set them off?"
+          ],
+          [
+            "S",
+            "thinking",
+            "I corrected the Senior Archivist's map in front of three donors. With red ink."
+          ],
+          [
+            "S",
+            "happy",
+            "His teacup rattled for a full minute. Quite satisfying, though expensive for my stipend."
+          ],
+          [
+            "S",
+            "calm",
+            "So I packed my own ink and left them to their parlor theories."
+          ]
+        ]
+      },
+      {
+        "id": "b",
+        "label": "Mud seems to suit you better.",
+        "tone": "dry",
+        "bondDelta": {
+          "S": 2
+        },
+        "setFlags": [
+          "bond_sorrel_mud"
+        ],
+        "reply": [
+          [
+            "H",
+            "happy",
+            "You seem happier ankle-deep in dust than sitting with them."
+          ],
+          [
+            "S",
+            "shock",
+            "Happier is a generous word. My boots are ruined beyond all salvage."
+          ],
+          [
+            "S",
+            "happy",
+            "Still, at least these stone halls never interrupt me mid-sentence."
+          ],
+          [
+            "S",
+            "thinking",
+            "You have a dry streak when you bother to speak, {H}. Noted."
+          ]
+        ]
+      },
+      {
+        "id": "c",
+        "label": "Skip the notes. Ink won't keep us alive.",
+        "tone": "blunt",
+        "bondDelta": {
+          "S": -1
+        },
+        "setFlags": [
+          "bond_sorrel_ink"
+        ],
+        "reply": [
+          [
+            "H",
+            "calm",
+            "Leave the sketches for later. Ink won't stop what's in the dark."
+          ],
+          [
+            "S",
+            "angry",
+            "Spoken with the confidence of someone who has never read a floor plan."
+          ],
+          [
+            "S",
+            "calm",
+            "Three traps in the upper wing were marked in those margins you despise."
+          ],
+          [
+            "S",
+            "tired",
+            "Walk ahead, then. I shall take my notes without your permission."
+          ]
+        ]
+      }
+    ]
+  },
+  {
+    "id": "bond-sorrel-02",
+    "category": "bonding",
+    "trigger": "camp_bond",
+    "partySubset": "S",
+    "campState": null,
+    "artId": null,
+    "companion": "S",
+    "minBond": 2,
+    "minZone": 2,
+    "maxZone": 5,
+    "requiresRevealed": null,
+    "requiresFlags": [],
+    "opener": [
+      [
+        "S",
+        "sad",
+        "Ten columns. Dates, room counts, exit angles. Nothing else."
+      ],
+      [
+        "S",
+        "shock",
+        "You were looking at my ledger, {H}. Do not pretend otherwise."
+      ]
+    ],
+    "choices": [
+      {
+        "id": "a",
+        "label": "Why no names in that book?",
+        "tone": "direct",
+        "bondDelta": {
+          "S": 2
+        },
+        "setFlags": [
+          "bond_sorrel_names"
+        ],
+        "reply": [
+          [
+            "H",
+            "thinking",
+            "You wrote ten trips down without a single name."
+          ],
+          [
+            "S",
+            "calm",
+            "Names invite sentiment. Sentiment makes one careless at intersections."
+          ],
+          [
+            "S",
+            "sad",
+            "Though I still catch myself humming the fourth cook's marching tune when the halls go cold."
+          ],
+          [
+            "S",
+            "tired",
+            "A sloppy habit. I am working to break it."
+          ]
+        ]
+      },
+      {
+        "id": "b",
+        "label": "Does keeping score make it easier?",
+        "tone": "open",
+        "bondDelta": {
+          "S": 2
+        },
+        "setFlags": [
+          "bond_sorrel_score"
+        ],
+        "reply": [
+          [
+            "H",
+            "sad",
+            "Do the numbers actually make it lighter to carry?"
+          ],
+          [
+            "S",
+            "tired",
+            "No. They merely keep my hands steady while I hold the pen."
+          ],
+          [
+            "S",
+            "sad",
+            "Every trip, the ledger grows heavier, and the answers remain just out of reach."
+          ],
+          [
+            "S",
+            "calm",
+            "Let us leave the book closed for tonight."
+          ]
+        ]
+      },
+      {
+        "id": "c",
+        "label": "They deserve names, not cold tallies.",
+        "tone": "warm",
+        "bondDelta": {
+          "S": -1
+        },
+        "setFlags": [
+          "bond_sorrel_silence"
+        ],
+        "reply": [
+          [
+            "H",
+            "sad",
+            "Writing them down like cargo seems cold. They earned real names."
+          ],
+          [
+            "S",
+            "angry",
+            "Do not lecture me on grief you have not carried, {H}."
+          ],
+          [
+            "S",
+            "sad",
+            "If I write one name, I start remembering faces. Then I miss a tripwire."
+          ],
+          [
+            "S",
+            "calm",
+            "Close the subject. I am not asking for your absolution."
+          ]
+        ]
+      }
+    ]
+  },
+  {
+    "id": "bond-sorrel-03",
+    "category": "bonding",
+    "trigger": "camp_bond",
+    "partySubset": "S",
+    "campState": null,
+    "artId": null,
+    "companion": "S",
+    "minBond": 4,
+    "minZone": 3,
+    "maxZone": 5,
+    "requiresRevealed": null,
+    "requiresFlags": [],
+    "opener": [
+      [
+        "S",
+        "tired",
+        "My eyes are blurring on these rubbings. Even my handwriting is losing its symmetry."
+      ],
+      [
+        "S",
+        "sad",
+        "Ten parties walked ahead of me while I took notes. I treated them like escorts for my curiosity."
+      ]
+    ],
+    "choices": [
+      {
+        "id": "a",
+        "label": "You look out for {Q} more than you admit.",
+        "tone": "warm",
+        "bondDelta": {
+          "S": 1
+        },
+        "setFlags": [
+          "bond_sorrel_mira_care"
+        ],
+        "reply": [
+          [
+            "H",
+            "happy",
+            "You catch {Q} at every loose tile before a single boot slips."
+          ],
+          [
+            "S",
+            "shock",
+            "Pure survival arithmetic. If {Q} tumbles into a pit, I lose a lantern bearer."
+          ],
+          [
+            "S",
+            "tired",
+            "{Q} is loud, undisciplined, and completely allergic to quiet study."
+          ],
+          [
+            "S",
+            "happy",
+            "Still... the halls would be intolerable without {Q}."
+          ]
+        ]
+      },
+      {
+        "id": "b",
+        "label": "I'm here for someone at home.",
+        "tone": "open",
+        "bondDelta": {
+          "S": 2
+        },
+        "setFlags": [
+          "bond_sorrel_medicine"
+        ],
+        "reply": [
+          [
+            "H",
+            "sad",
+            "Someone at home needs medicine I can't afford. That's all."
+          ],
+          [
+            "S",
+            "shock",
+            "You walked into this maze for an apothecary bill?"
+          ],
+          [
+            "S",
+            "sad",
+            "That is far more sensible than my own pride. And far braver."
+          ],
+          [
+            "S",
+            "calm",
+            "Then we shall make certain you walk out with your pockets full, {H}."
+          ]
+        ]
+      },
+      {
+        "id": "c",
+        "label": "Stop reading. Get some sleep.",
+        "tone": "direct",
+        "bondDelta": {
+          "S": 2
+        },
+        "setFlags": [
+          "bond_sorrel_sleep"
+        ],
+        "reply": [
+          [
+            "H",
+            "calm",
+            "Put the folio down. Tired scholars step on pressure plates."
+          ],
+          [
+            "S",
+            "shock",
+            "Did you just give me an order?"
+          ],
+          [
+            "S",
+            "tired",
+            "...Very well. My vision has been doubling since the last stairwell."
+          ],
+          [
+            "S",
+            "calm",
+            "One hour of rest. Wake me if the torches shift."
+          ]
+        ]
+      }
+    ]
+  },
+  {
+    "id": "bond-sorrel-04",
+    "category": "bonding",
+    "trigger": "camp_bond",
+    "partySubset": "S",
+    "campState": null,
+    "artId": null,
+    "companion": "S",
+    "minBond": 6,
+    "minZone": 4,
+    "maxZone": 5,
+    "requiresRevealed": null,
+    "requiresFlags": [],
+    "opener": [
+      [
+        "S",
+        "calm",
+        "Take this folded sheet. It is my cleanest copy of every exit stairwell back to the surface."
+      ],
+      [
+        "S",
+        "thinking",
+        "I have followed louder leaders into these halls. None of them kept everyone breathing this deep."
+      ]
+    ],
+    "choices": [
+      {
+        "id": "a",
+        "label": "We are walking out together.",
+        "tone": "warm",
+        "bondDelta": {
+          "S": 2
+        },
+        "setFlags": [
+          "bond_sorrel_together"
+        ],
+        "reply": [
+          [
+            "H",
+            "calm",
+            "Keep your own copy. We're both taking those stairs back up."
+          ],
+          [
+            "S",
+            "happy",
+            "Ten parties failed, yet on this eleventh run the data actually supports that claim."
+          ],
+          [
+            "S",
+            "thinking",
+            "You do not boast, you do not panic, and you keep moving. Rare virtues."
+          ],
+          [
+            "S",
+            "happy",
+            "I am glad I chose your booth in Tavern Two, {H}."
+          ]
+        ]
+      },
+      {
+        "id": "b",
+        "label": "Is this you giving a compliment?",
+        "tone": "dry",
+        "bondDelta": {
+          "S": 1
+        },
+        "setFlags": [
+          "bond_sorrel_compliment"
+        ],
+        "reply": [
+          [
+            "H",
+            "happy",
+            "Careful, {S}. That almost sounded warm."
+          ],
+          [
+            "S",
+            "shock",
+            "Do not flatter yourself. An accurate measure of competence is simple rigor."
+          ],
+          [
+            "S",
+            "happy",
+            "Though if you insist on recording it as praise, I shall allow one footnote."
+          ],
+          [
+            "S",
+            "calm",
+            "Fold the map properly. Creasing the margin ruins the scale."
+          ]
+        ]
+      },
+      {
+        "id": "c",
+        "label": "Will you go back to the Academy?",
+        "tone": "open",
+        "bondDelta": {
+          "S": 2
+        },
+        "setFlags": [
+          "bond_sorrel_academy_future"
+        ],
+        "reply": [
+          [
+            "H",
+            "thinking",
+            "Once we're out, do you take this back to your committee?"
+          ],
+          [
+            "S",
+            "thinking",
+            "I intend to drop the finished manuscript onto their velvet table."
+          ],
+          [
+            "S",
+            "happy",
+            "Then I shall collect my coat and walk out before they finish clearing their throats."
+          ],
+          [
+            "S",
+            "calm",
+            "I have better company to keep than men who fear mud."
+          ]
+        ]
+      }
+    ]
+  },
+  {
+    "id": "bond-brunn-01",
+    "category": "bonding",
+    "trigger": "camp_bond",
+    "partySubset": "A",
+    "campState": null,
+    "artId": null,
+    "companion": "A",
+    "minBond": 0,
+    "minZone": 4,
+    "maxZone": 5,
+    "requiresRevealed": null,
+    "requiresFlags": [],
+    "opener": [
+      [
+        "A",
+        "thinking",
+        "Bad iron snaps when the cold hits. My grandfather's mountain forge taught me that by age ten."
+      ],
+      [
+        "A",
+        "angry",
+        "Down here, everything's cold. Stone, air, even the cowards back at that tavern."
+      ]
+    ],
+    "choices": [
+      {
+        "id": "a",
+        "label": "You worked a forge before this?",
+        "tone": "curious",
+        "bondDelta": {
+          "A": 1
+        },
+        "setFlags": [
+          "bond_brunn_forge"
+        ],
+        "reply": [
+          [
+            "H",
+            "thinking",
+            "You grew up swinging a hammer?"
+          ],
+          [
+            "A",
+            "tired",
+            "Hauled coal, shaped hinges, breathed soot till my lungs rattled."
+          ],
+          [
+            "A",
+            "thinking",
+            "Iron tells the truth when you hit it. Cracks show right away."
+          ],
+          [
+            "A",
+            "angry",
+            "Wish people were built half as honest."
+          ]
+        ]
+      },
+      {
+        "id": "b",
+        "label": "Let me check my edge too.",
+        "tone": "direct",
+        "bondDelta": {
+          "A": 2
+        },
+        "setFlags": [
+          "bond_brunn_whetstone"
+        ],
+        "reply": [
+          [
+            "H",
+            "calm",
+            "Toss me that whetstone when you're done."
+          ],
+          [
+            "A",
+            "calm",
+            "Catch. Watch your angle—you're grinding too steep."
+          ],
+          [
+            "A",
+            "thinking",
+            "Lower the wrist. Let the stone do the work, kid."
+          ],
+          [
+            "A",
+            "calm",
+            "Better. A dull edge gets you killed faster than a slow foot."
+          ]
+        ]
+      },
+      {
+        "id": "c",
+        "label": "Sparks carry in these halls.",
+        "tone": "guarded",
+        "bondDelta": {
+          "A": 2
+        },
+        "setFlags": [
+          "bond_brunn_sparks"
+        ],
+        "reply": [
+          [
+            "H",
+            "scared",
+            "Keep the sparks low. Sound and light travel down that arch."
+          ],
+          [
+            "A",
+            "shock",
+            "Hmph. Somebody in this party actually watches the dark."
+          ],
+          [
+            "A",
+            "calm",
+            "Fine. Stone's put away."
+          ],
+          [
+            "A",
+            "thinking",
+            "Good eye. Don't lose it."
+          ]
+        ]
+      }
+    ]
+  },
+  {
+    "id": "bond-brunn-02",
+    "category": "bonding",
+    "trigger": "camp_bond",
+    "partySubset": "A",
+    "campState": null,
+    "artId": null,
+    "companion": "A",
+    "minBond": 2,
+    "minZone": 4,
+    "maxZone": 5,
+    "requiresRevealed": null,
+    "requiresFlags": [],
+    "opener": [
+      [
+        "A",
+        "sad",
+        "Wrapped this pack buckle round my wrist four years back. Belonged to my scout."
+      ],
+      [
+        "A",
+        "angry",
+        "My whole crew went into the dark, and I'm the only boot still scraping stone."
+      ]
+    ],
+    "choices": [
+      {
+        "id": "a",
+        "label": "You should leave the past behind.",
+        "tone": "warm",
+        "bondDelta": {
+          "A": -1
+        },
+        "setFlags": [
+          "bond_brunn_debt"
+        ],
+        "reply": [
+          [
+            "H",
+            "calm",
+            "Holding onto a dead crew won't help us clear the next room."
+          ],
+          [
+            "A",
+            "angry",
+            "Watch your mouth, kid. You didn't bury 'em."
+          ],
+          [
+            "A",
+            "sad",
+            "Forget what killed your last team, and you'll walk straight into the same teeth."
+          ],
+          [
+            "A",
+            "calm",
+            "Keep your advice. Just keep your boots moving."
+          ]
+        ]
+      },
+      {
+        "id": "b",
+        "label": "I won't bolt if it gets ugly.",
+        "tone": "direct",
+        "bondDelta": {
+          "A": 2
+        },
+        "setFlags": [
+          "bond_brunn_stand"
+        ],
+        "reply": [
+          [
+            "H",
+            "calm",
+            "When the next room turns bad, I'm staying on my feet."
+          ],
+          [
+            "A",
+            "thinking",
+            "Saw how you held that last choke point. Feet planted, no yelping."
+          ],
+          [
+            "A",
+            "calm",
+            "Only reason I walked out of that tavern with you."
+          ],
+          [
+            "A",
+            "angry",
+            "Hold that line when it counts, and I'll break whatever hits it."
+          ]
+        ]
+      },
+      {
+        "id": "c",
+        "label": "I'll sit here if you want quiet.",
+        "tone": "guarded",
+        "bondDelta": {
+          "A": 2
+        },
+        "setFlags": [
+          "bond_brunn_quiet"
+        ],
+        "reply": [
+          [
+            "H",
+            "calm",
+            "I've got no speeches. I'll just sit by the fire."
+          ],
+          [
+            "A",
+            "sad",
+            "Good. Hate speeches."
+          ],
+          [
+            "A",
+            "tired",
+            "Half the folk back home wanted a story. I had nothing to give 'em."
+          ],
+          [
+            "A",
+            "calm",
+            "Sit. Fire's big enough for two."
+          ]
+        ]
+      }
+    ]
+  },
+  {
+    "id": "bond-brunn-03",
+    "category": "bonding",
+    "trigger": "camp_bond",
+    "partySubset": "A",
+    "campState": null,
+    "artId": null,
+    "companion": "A",
+    "minBond": 4,
+    "minZone": 4,
+    "maxZone": 5,
+    "requiresRevealed": null,
+    "requiresFlags": [],
+    "opener": [
+      [
+        "A",
+        "tired",
+        "Go back to your bedroll. My shift isn't over."
+      ],
+      [
+        "H",
+        "thinking",
+        "You've been sitting by that arch since the coals went white."
+      ]
+    ],
+    "choices": [
+      {
+        "id": "a",
+        "label": "Take a shift. You're exhausted.",
+        "tone": "direct",
+        "bondDelta": {
+          "A": 2
+        },
+        "setFlags": [
+          "bond_brunn_watch"
+        ],
+        "reply": [
+          [
+            "H",
+            "calm",
+            "I'm up now. Lean back and shut your eyes for an hour."
+          ],
+          [
+            "A",
+            "angry",
+            "Sleep gets people buried down here. I can hold my lids open."
+          ],
+          [
+            "A",
+            "tired",
+            "...Stubborn little mule, aren't you. Fine. One hour."
+          ],
+          [
+            "A",
+            "calm",
+            "Hear a pebble roll, kick my boot. Don't hesitate."
+          ]
+        ]
+      },
+      {
+        "id": "b",
+        "label": "I know what staying up feels like.",
+        "tone": "open",
+        "bondDelta": {
+          "A": 2
+        },
+        "setFlags": [
+          "bond_brunn_vigil"
+        ],
+        "reply": [
+          [
+            "H",
+            "sad",
+            "Spent plenty of nights awake at home, listening for a cough to stop."
+          ],
+          [
+            "A",
+            "shock",
+            "Hmph. Sickbed watch."
+          ],
+          [
+            "A",
+            "sad",
+            "Worst kind of vigil. Nothing there you can swing an axe at."
+          ],
+          [
+            "A",
+            "calm",
+            "Sit beside me then. Two pairs of eyes beat one."
+          ]
+        ]
+      },
+      {
+        "id": "c",
+        "label": "Relax. Nothing's creeping up on us.",
+        "tone": "playful",
+        "bondDelta": {
+          "A": -1
+        },
+        "setFlags": [
+          "bond_brunn_watch_pushback"
+        ],
+        "reply": [
+          [
+            "H",
+            "happy",
+            "You're jumping at shadows, {A}. Even the others are sleeping fine."
+          ],
+          [
+            "A",
+            "angry",
+            "They sleep like rocks 'cause someone's still watching the arch."
+          ],
+          [
+            "A",
+            "sad",
+            "Last man who told me to relax never woke up for morning rations."
+          ],
+          [
+            "A",
+            "calm",
+            "Go back to your bedroll if you're bored. I'm staying right here."
+          ]
+        ]
+      }
+    ]
+  },
+  {
+    "id": "bond-brunn-04",
+    "category": "bonding",
+    "trigger": "camp_bond",
+    "partySubset": "A",
+    "campState": null,
+    "artId": null,
+    "companion": "A",
+    "minBond": 6,
+    "minZone": 5,
+    "maxZone": 5,
+    "requiresRevealed": null,
+    "requiresFlags": [],
+    "opener": [
+      [
+        "A",
+        "calm",
+        "Tighten that buckle. Loose gear snags when you pivot."
+      ],
+      [
+        "A",
+        "thinking",
+        "First leader since my old crew who didn't fold when the walls got narrow. Figured I'd say it once."
+      ]
+    ],
+    "choices": [
+      {
+        "id": "a",
+        "label": "Stay on my flank in there.",
+        "tone": "direct",
+        "bondDelta": {
+          "A": 2
+        },
+        "setFlags": [
+          "bond_brunn_flank"
+        ],
+        "reply": [
+          [
+            "H",
+            "calm",
+            "Keep my left side clear in the next hall."
+          ],
+          [
+            "A",
+            "thinking",
+            "Where else would I be?"
+          ],
+          [
+            "A",
+            "angry",
+            "Whatever's waiting past this door, I'm meeting it on my feet."
+          ],
+          [
+            "A",
+            "calm",
+            "Lead on, {H}. I'm right behind you."
+          ]
+        ]
+      },
+      {
+        "id": "b",
+        "label": "When we're out, I owe you a meal.",
+        "tone": "open",
+        "bondDelta": {
+          "A": 1
+        },
+        "setFlags": [
+          "bond_brunn_meal"
+        ],
+        "reply": [
+          [
+            "H",
+            "happy",
+            "Once we're topside, hot stew's on me."
+          ],
+          [
+            "A",
+            "angry",
+            "Tavern stew tastes like boiled saddle leather."
+          ],
+          [
+            "A",
+            "tired",
+            "...Won't say no to a real chair by a real hearth, though."
+          ],
+          [
+            "A",
+            "calm",
+            "Hold that thought till we see daylight."
+          ]
+        ]
+      },
+      {
+        "id": "c",
+        "label": "Thanks for coming with us.",
+        "tone": "warm",
+        "bondDelta": {
+          "A": 2
+        },
+        "setFlags": [
+          "bond_brunn_thanks"
+        ],
+        "reply": [
+          [
+            "H",
+            "happy",
+            "Glad you walked out of Tavern Four with us, {A}."
+          ],
+          [
+            "A",
+            "tired",
+            "Keep your thanks. I came to finish a job."
+          ],
+          [
+            "A",
+            "sad",
+            "Crew'd have liked you, though. Quiet, steady, no bragging."
+          ],
+          [
+            "A",
+            "calm",
+            "Get home with your coin when the dust settles."
+          ]
+        ]
+      }
+    ]
+  },
+  {
+    "id": "bond-cb-mira-01",
+    "category": "bonding",
+    "trigger": "camp_bond",
+    "partySubset": "Q",
+    "campState": null,
+    "artId": null,
+    "companion": "Q",
+    "minBond": 2,
+    "minZone": 2,
+    "maxZone": 5,
+    "requiresRevealed": null,
+    "requiresFlags": [
+      "bond_mira_road"
+    ],
+    "opener": [
+      [
+        "Q",
+        "happy",
+        "Catch! Kept the dry half of that trail biscuit for you—you barely ate after the last fight."
+      ],
+      [
+        "Q",
+        "thinking",
+        "Hey, remember back when I said a warm roof sounded nice? You never teased me for it."
+      ]
+    ],
+    "choices": [
+      {
+        "id": "a",
+        "label": "Nothing funny about wanting a home.",
+        "tone": "warm",
+        "bondDelta": {
+          "Q": 2
+        },
+        "setFlags": [
+          "bond_cb_mira_roof"
+        ],
+        "reply": [
+          [
+            "H",
+            "calm",
+            "Everybody wants a door they can shut without checking the hinges."
+          ],
+          [
+            "Q",
+            "shock",
+            "Whoa, {H}, keep talking like that and I'll actually get sentimental."
+          ],
+          [
+            "Q",
+            "happy",
+            "Guess I'm used to folks laughing off a drifter's pipe dreams."
+          ],
+          [
+            "Q",
+            "calm",
+            "Eat your biscuit before I change my mind and swipe it back."
+          ]
+        ]
+      },
+      {
+        "id": "b",
+        "label": "I was saving my jokes for the stolen apples.",
+        "tone": "playful",
+        "bondDelta": {
+          "Q": 1
+        },
+        "setFlags": [
+          "bond_cb_mira_apple"
+        ],
+        "reply": [
+          [
+            "H",
+            "happy",
+            "Didn't want to ruin your grand confession about orchard crime."
+          ],
+          [
+            "Q",
+            "laugh",
+            "Ha! Hey, that baker had twenty pies cooling—one apple was practically charity!"
+          ],
+          [
+            "Q",
+            "happy",
+            "Still... glad you remembered. Nobody else keeps track of what I ramble about."
+          ],
+          [
+            "Q",
+            "calm",
+            "Now chew, boss. We've got more stone to stomp through."
+          ]
+        ]
+      },
+      {
+        "id": "c",
+        "label": "Save your rations. You need them too.",
+        "tone": "direct",
+        "bondDelta": {
+          "Q": 1
+        },
+        "setFlags": [
+          "bond_cb_mira_keep_moving"
+        ],
+        "reply": [
+          [
+            "H",
+            "calm",
+            "Split it with me. You're burning twice as much energy scouting ahead."
+          ],
+          [
+            "Q",
+            "shock",
+            "Wait, you noticed I'm running double laps? Look at you paying attention!"
+          ],
+          [
+            "Q",
+            "happy",
+            "Fine, halfsies. That way neither of us passes out on the next staircase."
+          ],
+          [
+            "Q",
+            "calm",
+            "Feels weird having someone split a crust with me. Good weird, though."
+          ]
+        ]
+      }
+    ]
+  },
+  {
+    "id": "bond-cb-sorrel-01",
+    "category": "bonding",
+    "trigger": "camp_bond",
+    "partySubset": "S",
+    "campState": null,
+    "artId": null,
+    "companion": "S",
+    "minBond": 2,
+    "minZone": 3,
+    "maxZone": 5,
+    "requiresRevealed": null,
+    "requiresFlags": [
+      "bond_sorrel_committee"
+    ],
+    "opener": [
+      [
+        "S",
+        "calm",
+        "Give me your hand, {H}. Your knuckles have been bleeding since that last ambush."
+      ],
+      [
+        "S",
+        "thinking",
+        "Wrap this clean linen tight. When I told you about the Senior Archivist's map, you did not laugh."
+      ]
+    ],
+    "choices": [
+      {
+        "id": "a",
+        "label": "Red ink in front of donors took nerve.",
+        "tone": "dry",
+        "bondDelta": {
+          "S": 2
+        },
+        "setFlags": [
+          "bond_cb_sorrel_redink"
+        ],
+        "reply": [
+          [
+            "H",
+            "happy",
+            "Anyone who makes an Archivist rattle his teacup earns my respect."
+          ],
+          [
+            "S",
+            "shock",
+            "That is a remarkably generous summary of professional suicide."
+          ],
+          [
+            "S",
+            "happy",
+            "Most colleagues called it arrogance. You treated it as an obvious correction."
+          ],
+          [
+            "S",
+            "calm",
+            "Keep the cloth dry. Infection is an unglamorous way to end an expedition."
+          ]
+        ]
+      },
+      {
+        "id": "b",
+        "label": "Thanks for noticing the scrape.",
+        "tone": "open",
+        "bondDelta": {
+          "S": 2
+        },
+        "setFlags": [
+          "bond_cb_sorrel_thanks"
+        ],
+        "reply": [
+          [
+            "H",
+            "calm",
+            "Didn't even feel it till you said something. Thanks, {S}."
+          ],
+          [
+            "S",
+            "tired",
+            "Do not make a spectacle of it. A wounded vanguard slows my pace."
+          ],
+          [
+            "S",
+            "thinking",
+            "Though... I do appreciate that you listened when I spoke of the committee."
+          ],
+          [
+            "S",
+            "happy",
+            "It is pleasant, travelling with someone who respects accuracy."
+          ]
+        ]
+      },
+      {
+        "id": "c",
+        "label": "It's just a scratch. Don't fuss.",
+        "tone": "guarded",
+        "bondDelta": {
+          "S": 0
+        },
+        "setFlags": [
+          "bond_cb_sorrel_fine"
+        ],
+        "reply": [
+          [
+            "H",
+            "calm",
+            "I've had worse splitting firewood. Save your linen for a real cut."
+          ],
+          [
+            "S",
+            "angry",
+            "Stubbornness is an extraordinarily dull trait, {H}."
+          ],
+          [
+            "S",
+            "calm",
+            "Take the strip anyway. I refuse to let petty pride ruin my measurements."
+          ],
+          [
+            "S",
+            "tired",
+            "Honestly, you are almost as mule-headed as those velvet chairs."
+          ]
+        ]
+      }
+    ]
+  },
+  {
+    "id": "bond-cb-brunn-01",
+    "category": "bonding",
+    "trigger": "camp_bond",
+    "partySubset": "A",
+    "campState": null,
+    "artId": null,
+    "companion": "A",
+    "minBond": 2,
+    "minZone": 4,
+    "maxZone": 5,
+    "requiresRevealed": null,
+    "requiresFlags": [
+      "bond_brunn_whetstone"
+    ],
+    "opener": [
+      [
+        "A",
+        "calm",
+        "Drink. Your canteen's been rattling empty since the last stairwell, and I packed two."
+      ],
+      [
+        "A",
+        "thinking",
+        "Saw you keeping that low whetstone angle after the fight. Most greenhorns forget by dusk."
+      ]
+    ],
+    "choices": [
+      {
+        "id": "a",
+        "label": "Good advice is worth keeping.",
+        "tone": "direct",
+        "bondDelta": {
+          "A": 2
+        },
+        "setFlags": [
+          "bond_cb_brunn_lesson"
+        ],
+        "reply": [
+          [
+            "H",
+            "calm",
+            "You showed me how to keep an edge without chewing up the steel. I listened."
+          ],
+          [
+            "A",
+            "thinking",
+            "Hmph. Rare enough down here that it almost caught me off guard."
+          ],
+          [
+            "A",
+            "calm",
+            "My old scout used to check his blade three times before every breach. Kept him quick."
+          ],
+          [
+            "A",
+            "tired",
+            "Drink the rest. Dry throats make sloppy swings."
+          ]
+        ]
+      },
+      {
+        "id": "b",
+        "label": "Appreciate the water, {A}.",
+        "tone": "warm",
+        "bondDelta": {
+          "A": 1
+        },
+        "setFlags": [
+          "bond_cb_brunn_canteen"
+        ],
+        "reply": [
+          [
+            "H",
+            "calm",
+            "Didn't realize how parched I was. Thanks for spotting it."
+          ],
+          [
+            "A",
+            "angry",
+            "Don't get soft on me. Half-dead leaders get everyone behind 'em clipped."
+          ],
+          [
+            "A",
+            "thinking",
+            "Still... you earned the extra weight I hauled down those steps."
+          ],
+          [
+            "A",
+            "calm",
+            "Hand it back when you're done. We move in ten."
+          ]
+        ]
+      },
+      {
+        "id": "c",
+        "label": "Didn't want another lecture on steel.",
+        "tone": "dry",
+        "bondDelta": {
+          "A": 2
+        },
+        "setFlags": [
+          "bond_cb_brunn_critic"
+        ],
+        "reply": [
+          [
+            "H",
+            "happy",
+            "Figured if I dulled the edge again, you'd throw the whetstone at my head."
+          ],
+          [
+            "A",
+            "shock",
+            "Hmph. Smart kid. Probably would've."
+          ],
+          [
+            "A",
+            "thinking",
+            "Your steel held clean on that last parry. Kept us both standing."
+          ],
+          [
+            "A",
+            "calm",
+            "Keep that wrist steady, and I won't have a single complaint."
+          ]
+        ]
+      }
+    ]
+  }
+]

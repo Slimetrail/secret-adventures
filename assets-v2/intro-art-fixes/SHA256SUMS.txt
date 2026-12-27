@@ -1,0 +1,12 @@
+8b10346cf6871d0883076d9be377325dd9a13ae847e40c3fd757c518103237c4  art-intro/cave/back-cat-mage.webp
+89752e372121cd71bb5b4d4ebc89437652ca0f0722d37e0e419ed5daa243921e  art-intro/cave/back-cat-rogue.webp
+b53d8d267129e787ea88332ec6ac0d9d135c5329fe41fc5c4a5d08dc9945958f  art-intro/cave/back-cat-warrior.webp
+e508f0cb76fc891d57d570432b6ba8ee166d94dc173fb02b8a13f2fe26154951  art-intro/cave/back-elf-archer.webp
+eb4fb648b1e6582d4eb7f14181bbda29140107b49615f2de82aecad7ce9a52fa  art-intro/cave/back-elf-mage.webp
+de27777b9d36fed009ae5778dd923eb8a3c538732ea086d90ef21595a62d541b  art-intro/cave/back-elf-rogue.webp
+cc1e33da483cf061d7b9997b8a2fa1a9a4ae76bfcb00ef8ed2424da31c792f16  art-intro/cave/back-elf-warrior.webp
+68622e22ef4c4807534ff6e0a4ac9b1c920f94872392672160c8e8b0072cda51  art-intro/cave/back-dwarf-rogue.webp
+348ee818617f3b9de1d3e6904feff4dee274efb2ae604b4992558dccc98c7f18  art-intro/cave/back-human-warrior.webp
+3ebea46e9b09eb780a91196ff75828e25ae84ddad0d6d5a6517e8dcc4d7dde15  art-intro/sickdad/sickdad-cat.webp
+704c2c720df3eceba0fb2e509d978480ccc33810f0f4ce39af99f18533845f09  art-intro/sickdad/sickdad-dwarf.webp
+65472d4f1c9b17746a1a17121fe4e9192c52b19381774945e5bd009b550f1b11  assets-v2/intro-art-fixes/sa_intro_art_fixes_before_after.png
