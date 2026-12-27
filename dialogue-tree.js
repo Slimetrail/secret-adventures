@@ -433,8 +433,11 @@ function playTreeNode(node,baseOpt){
           api.play("tree",rep,repOpt);
           if(typeof api.finish==="function")api.finish();
         }else{
-          if(typeof api.finish==="function")api.finish();
-          if(doneCb)doneCb();
+          if(sceneOpt.wall&&typeof api.finishTreeChoice==="function")api.finishTreeChoice(doneCb);
+          else{
+            if(typeof api.finish==="function")api.finish();
+            if(doneCb)doneCb();
+          }
         }
       });
       btnsEl.appendChild(b);

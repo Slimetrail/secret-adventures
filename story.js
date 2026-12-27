@@ -63,12 +63,37 @@ function build(){if(box)return box;box=el("div","s6d");box.id="s6d";
  box.addEventListener("pointerdown",tap);box.addEventListener("click",e=>{e.preventDefault();e.stopPropagation();});document.body.appendChild(box);return box;}
 function q(sel){return box.querySelector(sel);}
 function play(kind,lines,opt){opt=opt||{};if(!PARTIAL_OK[kind]&&!talkPresent(lines,opt.need)){if(opt.done)opt.done();return false;}const L=resolve(lines||[]);if(!L.length){if(opt.done)opt.done();return false;}if(opt.first)queue.unshift({kind,L,opt});else queue.push({kind,L,opt});if(!cur)nextScene();return true;}
-function nextScene(){const sc=queue.shift();if(!sc){close();return;}build();cur={kind:sc.kind,L:sc.L,opt:sc.opt,i:-1,typing:false};
+// t3482u: after all dialogue over a wall painting, let the player inspect the whole painting.
+function wallOf(sc){if(!sc||!sc.opt)return null;if(sc.opt.wall)return sc.opt.wall;
+ const bg=sc.opt.bg;return typeof bg==="string"&&/^(?:\.\/)?art6\/zone[1-5]-\d\d-.*\.webp$/.test(bg)?bg:null;}
+function clearWallReveal(){if(!box)return;box.classList.remove("vn-wall-reveal");
+ box.querySelectorAll(".vn-wall-full,.vn-wall-hint").forEach(e=>e.remove());
+ const p=box.querySelector(".s6box");if(p&&p.hasAttribute("data-wall-hidden")){p.removeAttribute("aria-hidden");p.removeAttribute("data-wall-hidden");}}
+function revealWall(after,extraDone){const sc=cur;if(sc.tm)clearTimeout(sc.tm);sc.typing=false;sc.ending=false;
+ if(sc.L.length)sc.i=sc.L.length-1;
+ sc.wallReveal=true;sc.wallAfter=after;sc.wallExtraDone=extraDone||null;clearWallReveal();
+ const full=el("div","vn-wall-full"),im=el("img");im.alt="";im.src=wallOf(sc);full.appendChild(im);
+ const hint=el("div","vn-wall-hint","Tap anywhere to continue");hint.setAttribute("role","status");
+ box.append(full,hint);box.classList.add("vn-wall-reveal");
+ const p=q(".s6box");p.setAttribute("aria-hidden","true");p.setAttribute("data-wall-hidden","1");}
+function moreOfSameWall(sc){const w=wallOf(sc);return !!(w&&queue.length&&wallOf(queue[0])===w&&queue[0].kind!=="boss");}
+function finishTreeChoice(doneCb){
+ const complete=()=>{finish();if(doneCb)doneCb();};
+ if(cur&&wallOf(cur)&&!moreOfSameWall(cur)){revealWall(()=>finish(),doneCb);return;}
+ complete();}
+function nextScene(){const sc=queue.shift();if(!sc){close();return;}build();clearWallReveal();cur={kind:sc.kind,L:sc.L,opt:sc.opt,i:-1,typing:false};
  box.className="s6d on"+(sc.opt.bg?" hasbg":"")+(sc.opt.wall?" haswall":"")+(sc.kind==="camp"&&/^art6\/camp\//.test(sc.opt.bg||"")?" camp-scene":"");box.dataset.scene=sc.kind;delete box.dataset.endScreen;
  q(".s6bg").style.backgroundImage=sc.opt.bg?'url("'+sc.opt.bg+'")':"none";const w=q(".s6wall");if(sc.opt.wall){w.src=sc.opt.wall;w.style.display="block";}else{w.removeAttribute("src");w.style.display="none";}
- q(".s6btns").innerHTML="";document.documentElement.classList.add("s6open");if(sc.opt.visualOnly){cur.ending=true;cur.typing=false;q(".s6name").textContent="";q(".s6name").style.visibility="hidden";q(".s6pf").className="s6pf none";q(".s6t").textContent="";btns([["Back to the maze",()=>finish(),"back"]]);if(window.DialogueVN)window.DialogueVN.show(box,cur);}else adv();}
-function adv(){if(!cur)return;cur.i++;if(cur.i>=cur.L.length){const sc=cur;cur=null;if(sc.opt.end){cur=sc;cur.i=sc.L.length-1;cur.ending=true;sc.opt.end();return;}
-  if(queue.length)nextScene();else close();if(sc.opt.done)sc.opt.done();return;}show();}
+ q(".s6btns").innerHTML="";document.documentElement.classList.add("s6open");if(sc.opt.visualOnly){cur.ending=true;cur.typing=false;q(".s6name").textContent="";q(".s6name").style.visibility="hidden";q(".s6pf").className="s6pf none";q(".s6t").textContent="";btns([["Back to the maze",()=>finish(),"back"]]);if(window.DialogueVN)window.DialogueVN.show(box,cur);revealWall(()=>finish());}else adv();}
+function adv(){if(!cur)return;
+ if(cur.wallReveal){const after=cur.wallAfter;cur.wallReveal=false;cur.wallAfter=null;clearWallReveal();after();return;}
+ cur.i++;if(cur.i>=cur.L.length){const sc=cur;
+  const complete=()=>{cur=null;if(sc.opt.end){cur=sc;cur.i=sc.L.length-1;cur.ending=true;sc.opt.end();return;}
+   if(queue.length)nextScene();else close();if(sc.opt.done)sc.opt.done();};
+  // The pre-boss letter is already displayed whole, without characters, and continues directly to the door locks.
+  // Dialogue trees show their choices first; consecutive segments over the same wall reveal it only once, at the end.
+  if(wallOf(sc)&&sc.kind!=="boss"&&!sc.opt.end&&!moreOfSameWall(sc)){revealWall(complete);return;}
+  complete();return;}show();}
 // only the current speaker's mood is loaded; on a load error: the same speaker's approved calm portrait (never the old art), then nothing
 function setPortrait(p,pt,ln){const PT=window.SA_PORTRAITS,tries=[[pt.src,pt.x2?pt.src+" 1x, "+pt.x2+" 2x":null]];if(pt.png)tries.push([pt.png,null]);
  if(pt.kind==="party"&&pt.calm&&pt.calm!==pt.src)tries.push([pt.calm,null]);
@@ -87,11 +112,11 @@ function show(){const ln=cur.L[cur.i],pf=q(".s6pf"),p=q(".s6p");box.dataset.line
  q(".s6name").textContent=ln.name;q(".s6name").style.visibility=ln.name?"visible":"hidden";q(".s6more").classList.remove("on");
  const tx=q(".s6t");tx.textContent="";tx.classList.toggle("note",ln.w==="N");cur.typing=true;let k=0,lastTick=Date.now();const me=cur;
  const step=()=>{if(cur!==me)return;const now=Date.now();if(k===0)k=1;else if(speed<=0)k=ln.t.length;else k=Math.min(ln.t.length,k+Math.max(1,Math.floor((now-lastTick)/speed)));lastTick=now;tx.textContent=ln.t.slice(0,k);if(k<ln.t.length)me.tm=setTimeout(step,speed);else{me.typing=false;q(".s6more").classList.add("on");}};step();if(window.DialogueVN)window.DialogueVN.show(box,cur);}
-function tap(e){e.preventDefault();e.stopPropagation();if(!cur||cur.typing||cur.ending)return;if(e.target&&e.target.closest&&e.target.closest(".s6btns button"))return;adv();}
-function close(){if(box){box.className="s6d";box.dataset.scene="";if(window.DialogueVN)window.DialogueVN.clear(box);}document.documentElement.classList.remove("s6open");}
-window.addEventListener("keydown",e=>{if(!cur)return;e.preventDefault();e.stopImmediatePropagation();if((e.key==="Enter"||e.key===" ")&&!cur.typing&&!cur.ending)adv();},true);
+function tap(e){e.preventDefault();e.stopPropagation();if(!cur||cur.typing||cur.ending)return;if(cur.wallReveal&&e.isPrimary===false)return;if(e.target&&e.target.closest&&e.target.closest(".s6btns button"))return;adv();}
+function close(){if(box){clearWallReveal();box.className="s6d";box.dataset.scene="";if(window.DialogueVN)window.DialogueVN.clear(box);}document.documentElement.classList.remove("s6open");}
+window.addEventListener("keydown",e=>{if(!cur)return;e.preventDefault();e.stopImmediatePropagation();if((e.key==="Enter"||e.key===" ")&&!cur.typing&&!cur.ending){if(cur.wallReveal&&e.repeat)return;adv();}},true);
 function btns(list){const b=q(".s6btns");b.innerHTML="";q(".s6more").classList.remove("on");list.forEach(([t,fn,id,off])=>{const x=el("button","ink s4b small",t);x.dataset.s6b=id;x.disabled=!!off;x.addEventListener("pointerdown",e=>{e.preventDefault();e.stopPropagation();fn();});b.appendChild(x);});}
-function finish(){const sc=cur;cur=null;if(queue.length)nextScene();else{close();if(S.onStoryDone)S.onStoryDone();}if(sc&&sc.opt.done)sc.opt.done();}
+function finish(){const sc=cur;cur=null;if(queue.length)nextScene();else{close();if(S.onStoryDone)S.onStoryDone();}if(sc&&sc.opt.done)sc.opt.done();if(sc&&sc.wallExtraDone){const cb=sc.wallExtraDone;sc.wallExtraDone=null;cb();}}
 function skipOpening(){if(!cur||cur.kind!=="opening")return false;if(cur.tm)clearTimeout(cur.tm);finish();return true;}
 // Local scripted scenes: Dialogue Lead's checked intro / reveal-and-endings sheets.
 // Sequential pairs only; the locked STORY data and all picker pools remain untouched.
@@ -222,7 +247,7 @@ function showEnding(){const s=st();if(!s)return;const k=endingFor(),E=D.ending[k
  const lines=endingLines(k);
  if(lines.length)play("ending",lines,{end:title});
  // A solo death has no speech. play([]) calls done, not end; open a title-only scene without a dummy line.
- else play("ending",[],{done:()=>{build();cur={kind:"ending",L:[],opt:{end:title},i:-1,typing:false,ending:true};
+ else play("ending",[],{done:()=>{build();clearWallReveal();cur={kind:"ending",L:[],opt:{end:title},i:-1,typing:false,ending:true};
   box.className="s6d on";box.dataset.scene="ending";box.dataset.line="";box.dataset.who="";box.dataset.emo="";
   q(".s6bg").style.backgroundImage="none";q(".s6wall").removeAttribute("src");q(".s6wall").style.display="none";
   document.documentElement.classList.add("s6open");if(window.DialogueVN)window.DialogueVN.show(box,cur);title();}});}
@@ -244,7 +269,7 @@ H.fightStart=()=>{fightNo++;fightLine("start");};
 H.fightEnd=how=>{fightLine("end",how);};
 window.S6H=H;
 S.storyOpen=()=>!!cur;
-S.rpg.s6={talkPresent,seenFirst,sceneEligible,sceneCompCount,sceneZoneOk,play,finish,fill,skipOpening,letterReading,letterLines,brunnVer,brunnJoinVersion,LETTER_KEYS,st,who,explored,endingFor,memUnlocked,WALL_ART_ROOMS,PIECES:()=>PIECES.length,DAD_FROM,pieceFor,roomArt:()=>JSON.parse(JSON.stringify(ROOM_ART)),artRooms:()=>WALLS.map(r=>r.id),TOTAL_P,TOTAL_W,MEM_STEP,showEnding,bossNote,open:()=>!!cur,line:()=>cur?{i:cur.i,typing:cur.typing,kind:cur.kind,who:cur.L[cur.i]&&cur.L[cur.i].w}:null,
+S.rpg.s6={finishTreeChoice,talkPresent,seenFirst,sceneEligible,sceneCompCount,sceneZoneOk,play,finish,fill,skipOpening,letterReading,letterLines,brunnVer,brunnJoinVersion,LETTER_KEYS,st,who,explored,endingFor,memUnlocked,WALL_ART_ROOMS,PIECES:()=>PIECES.length,DAD_FROM,pieceFor,roomArt:()=>JSON.parse(JSON.stringify(ROOM_ART)),artRooms:()=>WALLS.map(r=>r.id),TOTAL_P,TOTAL_W,MEM_STEP,showEnding,bossNote,open:()=>!!cur,line:()=>cur?{i:cur.i,typing:cur.typing,kind:cur.kind,who:cur.L[cur.i]&&cur.L[cur.i].w}:null,
  finalLock:()=>({pz:window.PUZ.clone(FINAL_LOCK.pz),s:window.PUZ.clone(lockState)}),finalLock2:()=>({pz:window.PUZ.clone(FINAL_LOCK2.pz),s:window.PUZ.clone(lockState2)}),finalLock3:()=>({pz:window.PUZ.clone(FINAL_LOCK3.pz),s:window.PUZ.clone(lockState3),sel:lockSel3}),setSpeed:v=>{speed=v;},queue:()=>queue.length,H,pair,picnicLines,bedsideLines,endingLines};
 // styles (portrait only, small name tab)
 const css=document.createElement("style");css.textContent=`
@@ -265,6 +290,13 @@ const css=document.createElement("style");css.textContent=`
 .s6t.note{font-style:italic;color:#d8cbb0}
 .s6more{position:absolute;right:14px;bottom:6px;font-size:12px;opacity:0}.s6more.on{opacity:.9;animation:s6b 1s infinite}@keyframes s6b{50%{opacity:.3}}
 .s6btns{display:flex;gap:8px;justify-content:flex-end;margin-top:8px}.s6btns:empty{display:none}
+.s6d .vn-wall-full{position:absolute;inset:0;z-index:1;box-sizing:border-box;padding:env(safe-area-inset-top,0px) 0 calc(58px + env(safe-area-inset-bottom,0px));background:radial-gradient(ellipse at 50% 40%,#39332d 0%,#24201d 55%,#121110 100%);pointer-events:none;animation:s6wallIn .32s ease both}
+.s6d .vn-wall-full img{display:block;width:100%;height:100%;max-width:none;max-height:none;object-fit:contain;object-position:center;border:0;border-radius:0;box-shadow:none;background:none}
+html body #s6d.vn-wall-reveal{background:#171513!important;pointer-events:auto!important}
+html body #s6d.vn-wall-reveal>.vn-stage,html body #s6d.vn-wall-reveal>.s6box,html body #s6d.vn-wall-reveal>.da-stage,html body #s6d.vn-wall-reveal>.ia-stage{opacity:0!important;visibility:hidden!important;pointer-events:none!important;transition:opacity .32s ease,visibility 0s linear .32s!important}
+.s6d .vn-wall-hint{position:absolute;z-index:10;left:50%;bottom:calc(16px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);padding:6px 14px;border:1px solid rgba(216,183,117,.28);border-radius:999px;background:rgba(12,10,9,.62);color:#f1dfb8;font:400 13px/1.3 Georgia,serif;white-space:nowrap;pointer-events:none;animation:s6wallIn .32s ease both}
+@keyframes s6wallIn{from{opacity:0}to{opacity:1}}
+@media(prefers-reduced-motion:reduce){.s6d .vn-wall-full,.s6d .vn-wall-hint{animation:none}html body #s6d.vn-wall-reveal>.vn-stage,html body #s6d.vn-wall-reveal>.s6box{transition:none!important}}
 .s6title{font:700 18px Georgia,serif;color:#ffe3a0;margin-bottom:6px}.s6cnt{font-size:14px;margin-top:4px}.s6cnt.dim{opacity:.7}
 .s6fl{position:absolute;left:8px;right:8px;top:38%;display:flex;align-items:center;gap:8px;padding:6px 10px;background:rgba(20,10,40,.9);border:1px solid #8f74e0;border-radius:10px;font:14px Georgia,serif;color:#efe0b8;z-index:3;pointer-events:none}
 .s6flp{width:36px;height:48px;border-radius:6px;object-fit:contain;object-position:50% 100%;flex:none;background:#140c22}.s6fln{font-weight:600;flex:none}

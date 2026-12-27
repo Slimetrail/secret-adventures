@@ -10,11 +10,11 @@ const SCRIPTS=[
  "package-pools-data.js?v=2",
  "package-rooms.js?v=5",
  "story-gates.js?v=2",
- "story.js?v=31",
+ "story.js?v=32",
  "dialogue-variants.js?v=1",
  "variety.js?v=3",
  "dialogue-art-data.js?v=1",
- "dialogue-art.js?v=5",
+ "dialogue-art.js?v=6",
  "batch1-talks.js?v=6",
  "batch2-talks.js?v=2",
  "batch3-talks.js?v=1",
@@ -53,7 +53,7 @@ const SCRIPTS=[
  "t3338u-talks-camp-tone.js?v=1",
  "t3338u-talks-thin-cells.js?v=1",
  "talk-picker.js?v=7",
- "dialogue-tree.js?v=2"
+ "dialogue-tree.js?v=3"
 ];
 let resolveReady=null,started=false,timer=0;
 const ready=new Promise(r=>{resolveReady=r;});

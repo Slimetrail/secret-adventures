@@ -300,6 +300,7 @@ function draw(st,chars){
 function layout(st){
  const h=st.host;
  if(!h.isConnected||(h.id==="s6d"&&!h.classList.contains("on")))return;
+ if(h.id==="s6d"&&h.classList.contains("vn-wall-reveal"))return;
  const p=panelOf(h);if(!p)return;
  const hr=h.getBoundingClientRect(),pr=p.getBoundingClientRect(),W=hr.width,H=hr.height;
  if(!W||!H||!pr.height)return;
