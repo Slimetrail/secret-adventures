@@ -66,7 +66,7 @@ function play(kind,lines,opt){opt=opt||{};if(!PARTIAL_OK[kind]&&!talkPresent(lin
 function nextScene(){const sc=queue.shift();if(!sc){close();return;}build();cur={kind:sc.kind,L:sc.L,opt:sc.opt,i:-1,typing:false};
  box.className="s6d on"+(sc.opt.bg?" hasbg":"")+(sc.opt.wall?" haswall":"")+(sc.kind==="camp"&&/^art6\/camp\//.test(sc.opt.bg||"")?" camp-scene":"");box.dataset.scene=sc.kind;delete box.dataset.endScreen;
  q(".s6bg").style.backgroundImage=sc.opt.bg?'url("'+sc.opt.bg+'")':"none";const w=q(".s6wall");if(sc.opt.wall){w.src=sc.opt.wall;w.style.display="block";}else{w.removeAttribute("src");w.style.display="none";}
- q(".s6btns").innerHTML="";document.documentElement.classList.add("s6open");if(sc.opt.visualOnly){cur.ending=true;cur.typing=false;q(".s6name").textContent="";q(".s6name").style.visibility="hidden";q(".s6pf").className="s6pf none";q(".s6t").textContent="";btns([["Back to the maze",()=>finish(),"back"]]);}else adv();}
+ q(".s6btns").innerHTML="";document.documentElement.classList.add("s6open");if(sc.opt.visualOnly){cur.ending=true;cur.typing=false;q(".s6name").textContent="";q(".s6name").style.visibility="hidden";q(".s6pf").className="s6pf none";q(".s6t").textContent="";btns([["Back to the maze",()=>finish(),"back"]]);if(window.DialogueVN)window.DialogueVN.show(box,cur);}else adv();}
 function adv(){if(!cur)return;cur.i++;if(cur.i>=cur.L.length){const sc=cur;cur=null;if(sc.opt.end){cur=sc;cur.i=sc.L.length-1;cur.ending=true;sc.opt.end();return;}
   if(queue.length)nextScene();else close();if(sc.opt.done)sc.opt.done();return;}show();}
 // only the current speaker's mood is loaded; on a load error: the same speaker's approved calm portrait (never the old art), then nothing
@@ -76,7 +76,7 @@ function setPortrait(p,pt,ln){const PT=window.SA_PORTRAITS,tries=[[pt.src,pt.x2?
  const put=()=>{const t=tries[k];p.setAttribute("srcset",t[1]||t[0]+" 1x");p.setAttribute("src",t[0]);};/* an explicit 1x: Chrome otherwise keeps the 2x density after a fallback */
  p.onerror=()=>{if(p.dataset.tries!==key)return;k++;if(k<tries.length)put();else{p.onerror=null;p.removeAttribute("srcset");p.removeAttribute("src");}};put();}
 function show(){const ln=cur.L[cur.i],pf=q(".s6pf"),p=q(".s6p");box.dataset.line=cur.i;box.dataset.who=ln.w;box.dataset.emo=ln.e;
- const paintedCamp=cur.kind==="camp"&&/^art6\/camp\//.test(cur.opt.bg||"");
+ const paintedCamp=false; /* vc18: camp dialogue also shows approved standing cutouts. */
  /* t3335u phase 4: the portrait comes from portraits-data.js (mood fallback table, owner slot K1-K4, tall box at the art's ratio, top anchored, WebP then PNG, 2x) */
  /* t3213u: the portrait comes only from the line's hidden tag: speaker role code ln.w (resolved to the party member who fills that role) + mood ln.e */
  const PT=window.SA_PORTRAITS,pt=PT&&!paintedCamp&&(/^[HQSA]$/.test(ln.w)||/^K[1-4]$/.test(ln.w))?PT.portrait(ln.w,ln.art,ln.race,ln.e):null;
@@ -85,10 +85,10 @@ function show(){const ln=cur.L[cur.i],pf=q(".s6pf"),p=q(".s6p");box.dataset.line
  else{pf.className="s6pf"+(ln.w==="D"?" dad":" none");p.removeAttribute("src");p.removeAttribute("srcset");p.dataset.art="";p.dataset.emo="";}/* portraits-data.js missing: no portrait, never the old art */
  pf.classList.remove("flash");void pf.offsetWidth;pf.classList.add("flash");
  q(".s6name").textContent=ln.name;q(".s6name").style.visibility=ln.name?"visible":"hidden";q(".s6more").classList.remove("on");
- const tx=q(".s6t");tx.textContent="";tx.classList.toggle("note",ln.w==="N");cur.typing=true;let k=0;const me=cur;
- const step=()=>{if(cur!==me)return;k++;tx.textContent=ln.t.slice(0,k);if(k<ln.t.length)me.tm=setTimeout(step,speed);else{me.typing=false;q(".s6more").classList.add("on");}};step();}
+ const tx=q(".s6t");tx.textContent="";tx.classList.toggle("note",ln.w==="N");cur.typing=true;let k=0,lastTick=Date.now();const me=cur;
+ const step=()=>{if(cur!==me)return;const now=Date.now();if(k===0)k=1;else if(speed<=0)k=ln.t.length;else k=Math.min(ln.t.length,k+Math.max(1,Math.floor((now-lastTick)/speed)));lastTick=now;tx.textContent=ln.t.slice(0,k);if(k<ln.t.length)me.tm=setTimeout(step,speed);else{me.typing=false;q(".s6more").classList.add("on");}};step();if(window.DialogueVN)window.DialogueVN.show(box,cur);}
 function tap(e){e.preventDefault();e.stopPropagation();if(!cur||cur.typing||cur.ending)return;if(e.target&&e.target.closest&&e.target.closest(".s6btns button"))return;adv();}
-function close(){if(box){box.className="s6d";box.dataset.scene="";}document.documentElement.classList.remove("s6open");}
+function close(){if(box){box.className="s6d";box.dataset.scene="";if(window.DialogueVN)window.DialogueVN.clear(box);}document.documentElement.classList.remove("s6open");}
 window.addEventListener("keydown",e=>{if(!cur)return;e.preventDefault();e.stopImmediatePropagation();if((e.key==="Enter"||e.key===" ")&&!cur.typing&&!cur.ending)adv();},true);
 function btns(list){const b=q(".s6btns");b.innerHTML="";q(".s6more").classList.remove("on");list.forEach(([t,fn,id,off])=>{const x=el("button","ink s4b small",t);x.dataset.s6b=id;x.disabled=!!off;x.addEventListener("pointerdown",e=>{e.preventDefault();e.stopPropagation();fn();});b.appendChild(x);});}
 function finish(){const sc=cur;cur=null;if(queue.length)nextScene();else{close();if(S.onStoryDone)S.onStoryDone();}if(sc&&sc.opt.done)sc.opt.done();}
@@ -215,7 +215,7 @@ function showEnding(){const s=st();if(!s)return;const k=endingFor(),E=D.ending[k
  const title=()=>{const t=q(".s6t");t.classList.remove("note");t.innerHTML="";t.appendChild(el("div","s6title","Ending: "+E.title));
   t.appendChild(el("div","s6cnt","Puzzles solved: "+(S.rooms().solved.length)+" / "+TOTAL_P+"  ·  Wall art found: "+Object.keys(s.walls).length+" / "+TOTAL_W));
   q(".s6name").style.visibility="hidden";q(".s6pf").className="s6pf none";box.dataset.ending=k;
-  box.dataset.endScreen="review";btns([["Continue",credits,"continue"]]);};
+  box.dataset.endScreen="review";if(window.DialogueVN)window.DialogueVN.clear(box);btns([["Continue",credits,"continue"]]);};
  // t2393u: the end-game review comes first; Continue opens the credits on their own screen, which keeps Back to the maze
  const credits=()=>{const t=q(".s6t");t.classList.remove("note");t.innerHTML="";box.dataset.endScreen="credits";
   if(window.SOTA_ENDING_CREDITS)window.SOTA_ENDING_CREDITS(box);btns([["Back to the maze",()=>finish(),"back"]]);};
@@ -225,7 +225,7 @@ function showEnding(){const s=st();if(!s)return;const k=endingFor(),E=D.ending[k
  else play("ending",[],{done:()=>{build();cur={kind:"ending",L:[],opt:{end:title},i:-1,typing:false,ending:true};
   box.className="s6d on";box.dataset.scene="ending";box.dataset.line="";box.dataset.who="";box.dataset.emo="";
   q(".s6bg").style.backgroundImage="none";q(".s6wall").removeAttribute("src");q(".s6wall").style.display="none";
-  document.documentElement.classList.add("s6open");title();}});}
+  document.documentElement.classList.add("s6open");if(window.DialogueVN)window.DialogueVN.show(box,cur);title();}});}
 // The note is one-shot; the centre door stays usable after "Not yet".
 const door=el("button","ink s4b small","‹ Centre door");door.id="s7door";door.style.cssText="display:none;position:fixed;top:64px;left:12px;z-index:12";document.body.appendChild(door);
 door.addEventListener("click",()=>{const s=st();if(!s||S.storyOpen()||S.uiOpen()||S.puzzleOpen()||S.mapOpen())return;if(s.golemDefeated)showEnding();else bossNote();});
