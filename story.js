@@ -37,8 +37,14 @@ function fill(t){const cd=window.CompanionDisplay;const out=t.replace(cd?/\{([QS
 // t2270u: a talk that has or needs a missing companion does not play at all (never a leftover fragment).
 const COMP_NAME={mira:"Q",sorrel:"S",brunn:"A"};
 function compCode(x){if(!x)return null;x=String(x);return /^[QSA]$/.test(x)?x:COMP_NAME[x.toLowerCase()]||null;}
-function talkPresent(lines,deps){const codes=[].concat(deps||[]).map(compCode);(lines||[]).forEach(l=>codes.push(compCode(Array.isArray(l)?l[0]:l&&(l.w||l.speaker))));
- return codes.every(c=>!c||!!who(c));}
+function lineCompCodes(lines,deps){const set=new Set();[].concat(deps||[]).forEach(d=>{const c=compCode(d);if(c)set.add(c);});
+ (lines||[]).forEach(l=>{const w=compCode(Array.isArray(l)?l[0]:l&&(l.w||l.speaker));if(w)set.add(w);
+  const txt=Array.isArray(l)?l[2]:l&&(l.t||l.text);if(typeof txt==="string"){let m;const re=/\{([QSA])\}/g;while((m=re.exec(txt)))set.add(m[1]);}});
+ return [...set];}
+function talkPresent(lines,deps){return lineCompCodes(lines,deps).every(c=>!!who(c));}
+function sceneCompCount(sc){return sc?lineCompCodes(sc.lines,sc.need).length:0;}
+function sceneZoneOk(sc,z){if(!sc)return false;z=z==null?zoneNow():z;return (!sc.minZ||z>=sc.minZ)&&(!sc.maxZ||z<=sc.maxZ);}
+function sceneEligible(sc,s,ignoreZone){return !!sc&&(!sc.need||!!who(sc.need))&&talkPresent(sc.lines,sc.need)&&(!sc.after||(s&&s.revealed))&&(ignoreZone||sceneZoneOk(sc));}
 const PARTIAL_OK={opening:1,wall:1,"art-room":1,boss:1,ending:1};
 function resolve(lines){return lines.filter(([w])=>w==="N"||w==="D"||/^K[1-4]$/.test(w)||who(w)).map(([w,e,t])=>{const m=w==="N"||w==="D"||/^K[1-4]$/.test(w)?null:who(w);
  return {w,e:e||"calm",t:fill(t),name:/^K[1-4]$/.test(w)?["Brannoc","Wynn","Sylvaine","Miso"][+w[1]-1]:w==="N"?"":w==="D"?"Dad":(window.CompanionDisplay?(window.CompanionDisplay.speakerLabel||window.CompanionDisplay.displayName)(m,live()):m.name),art:m?(SHEET[m.race]||"knight"):null,race:m?m.race:null};});}
@@ -122,7 +128,16 @@ function endingLines(k){const s=st(),Q=!!who("Q"),Sch=!!who("S"),A=!!who("A"),w=
 const tavBg=t=>S.rpg.s5.tavernBg(t);
 function wallArt(id){return "art6/"+ROOM_ART[id][1]+".webp";}
 function showArtOnly(id){queue.push({kind:"wall",L:[],opt:{wall:wallArt(id),visualOnly:true}});if(!cur)nextScene();}
-function seenFirst(pool,s){return pool.find(sc=>!s.seen[sc.id]&&(!sc.need||who(sc.need))&&talkPresent(sc.lines,sc.need)&&(!sc.after||s.revealed));}
+function seenFirst(pool,s){if(!Array.isArray(pool)||!pool.length||!s)return null;
+ let elig=pool.filter(sc=>sceneEligible(sc,s,false));
+ if(!elig.length)elig=pool.filter(sc=>sceneEligible(sc,s,true));
+ if(!elig.length)return null;
+ let unseen=elig.filter(sc=>!s.seen[sc.id]);
+ if(!unseen.length){elig.forEach(sc=>{delete s.seen[sc.id];});unseen=elig.filter(sc=>sc.id!==s.lastScene);if(!unseen.length)unseen=elig;}
+ let best=-1;unseen.forEach(sc=>{const n=sceneCompCount(sc);if(n>best)best=n;});
+ const pick=unseen.find(sc=>sceneCompCount(sc)===best)||unseen[0];
+ if(pick)s.lastScene=pick.id;
+ return pick;}
 const H={};
 H.plan=()=>{const s=st();return s?s.plan:null;};
 H.created=()=>{const s=st();if(!s)return;s.seen.opening=1;play("opening",INTRO_LINES,{bg:null});};
@@ -229,7 +244,7 @@ H.fightStart=()=>{fightNo++;fightLine("start");};
 H.fightEnd=how=>{fightLine("end",how);};
 window.S6H=H;
 S.storyOpen=()=>!!cur;
-S.rpg.s6={talkPresent,play,finish,fill,skipOpening,letterReading,letterLines,brunnVer,brunnJoinVersion,LETTER_KEYS,st,who,explored,endingFor,memUnlocked,WALL_ART_ROOMS,PIECES:()=>PIECES.length,DAD_FROM,pieceFor,roomArt:()=>JSON.parse(JSON.stringify(ROOM_ART)),artRooms:()=>WALLS.map(r=>r.id),TOTAL_P,TOTAL_W,MEM_STEP,showEnding,bossNote,open:()=>!!cur,line:()=>cur?{i:cur.i,typing:cur.typing,kind:cur.kind,who:cur.L[cur.i]&&cur.L[cur.i].w}:null,
+S.rpg.s6={talkPresent,seenFirst,sceneEligible,sceneCompCount,sceneZoneOk,play,finish,fill,skipOpening,letterReading,letterLines,brunnVer,brunnJoinVersion,LETTER_KEYS,st,who,explored,endingFor,memUnlocked,WALL_ART_ROOMS,PIECES:()=>PIECES.length,DAD_FROM,pieceFor,roomArt:()=>JSON.parse(JSON.stringify(ROOM_ART)),artRooms:()=>WALLS.map(r=>r.id),TOTAL_P,TOTAL_W,MEM_STEP,showEnding,bossNote,open:()=>!!cur,line:()=>cur?{i:cur.i,typing:cur.typing,kind:cur.kind,who:cur.L[cur.i]&&cur.L[cur.i].w}:null,
  finalLock:()=>({pz:window.PUZ.clone(FINAL_LOCK.pz),s:window.PUZ.clone(lockState)}),finalLock2:()=>({pz:window.PUZ.clone(FINAL_LOCK2.pz),s:window.PUZ.clone(lockState2)}),finalLock3:()=>({pz:window.PUZ.clone(FINAL_LOCK3.pz),s:window.PUZ.clone(lockState3),sel:lockSel3}),setSpeed:v=>{speed=v;},queue:()=>queue.length,H,pair,picnicLines,bedsideLines,endingLines};
 // styles (portrait only, small name tab)
 const css=document.createElement("style");css.textContent=`

@@ -58,13 +58,23 @@ root.Variety=API;
 const H=root.S6H;if(!S||!S.rpg||!S.rpg.s6||!H||!D)return;const api=S.rpg.s6;
 const zoneNow=()=>{try{return S.state().zone||1;}catch(e){return 1;}};
 // story.js seenFirst pools (camp / tavern / stay): same gates as seenFirst; only the order is per save.
-function storyOk(s){return sc=>!!sc&&!s.seen[sc.id]&&(!sc.need||api.who(sc.need))&&api.talkPresent(sc.lines,sc.need)&&(!sc.after||s.revealed);}
+function storyElig(arr,s){if(!Array.isArray(arr)||!arr.length||!s)return [];
+ const chk=(sc,ign)=>api.sceneEligible?api.sceneEligible(sc,s,ign):(!!sc&&(!sc.need||api.who(sc.need))&&api.talkPresent(sc.lines,sc.need)&&(!sc.after||s.revealed));
+ let elig=arr.filter(sc=>chk(sc,false));if(!elig.length)elig=arr.filter(sc=>chk(sc,true));return elig;}
+function storyBestIds(arr,s){const elig=storyElig(arr,s);if(!elig.length)return null;
+ let unseen=elig.filter(sc=>!s.seen[sc.id]);
+ if(!unseen.length){elig.forEach(sc=>{delete s.seen[sc.id];});unseen=elig.filter(sc=>sc.id!==s.lastScene);if(!unseen.length)unseen=elig;}
+ let best=-1;const cnt=sc=>api.sceneCompCount?api.sceneCompCount(sc):0;
+ unseen.forEach(sc=>{const n=cnt(sc);if(n>best)best=n;});
+ return new Set(unseen.filter(sc=>cnt(sc)===best).map(sc=>sc.id));}
 function viaOrder(key,arr,call){const s=api.st();if(!active()||!s||!Array.isArray(arr)||!arr.length)return call();
- const by={};arr.forEach(sc=>{by[sc.id]=sc;});const ids=arr.map(sc=>sc.id),ok=storyOk(s),id=peek(key,ids,i=>ok(by[i]));if(!id)return call();
+ const by={};arr.forEach(sc=>{by[sc.id]=sc;});const ids=arr.map(sc=>sc.id),okSet=storyBestIds(arr,s);if(!okSet||!okSet.size)return call();
+ const id=peek(key,ids,i=>okSet.has(i));if(!id)return call();
  const orig=arr.slice(),was=!!s.seen[id];arr.splice(0,arr.length,by[id],...orig.filter(x=>x!==by[id]));
  try{return call();}finally{arr.splice(0,arr.length,...orig);if(!was&&s.seen[id])commitId(key,ids,id);}}
-API.storyPick=(key,arr,s)=>{if(!active()||!Array.isArray(arr)||!arr.length)return undefined;const by={};arr.forEach(sc=>{by[sc.id]=sc;});const ok=storyOk(s);
- const id=walk(key,arr.map(sc=>sc.id),i=>ok(by[i]),true);return id?by[id]:null;};
+API.storyPick=(key,arr,s)=>{if(!active()||!Array.isArray(arr)||!arr.length)return undefined;const by={};arr.forEach(sc=>{by[sc.id]=sc;});
+ const okSet=storyBestIds(arr,s);if(!okSet||!okSet.size)return null;
+ const id=walk(key,arr.map(sc=>sc.id),i=>okSet.has(i),true);if(id&&s)s.lastScene=id;return id?by[id]:null;};
 const tone=()=>zoneNow()>=4?"dark":"fun";
 const oCamp=H.camp,oTav=H.tavern,oShop=H.shop,oJoin=H.joined,oWall=H.wall,oFight=H.fightStart;
 H.camp=function(k){const t=tone();return viaOrder("story:camp:"+t,D.camp&&D.camp[t],()=>oCamp.apply(this,arguments));};

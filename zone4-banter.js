@@ -63,7 +63,7 @@ function busy(){return !!((S.storyOpen&&S.storyOpen())||(api.queue&&api.queue()>
 function note(slot,tier,id){last.played.push({slot,tier,id,zone:zone()});if(last.played.length>40)last.played.shift();}
 const kind=slot=>slot==="after-fight"?"after-fight":slot==="camp"?"camp":"tavern";
 // 1. shadowed story-data zone 4 talks (same picker rule as story.js seenFirst)
-function storyFirst(pool,s){return (pool||[]).find(sc=>!s.seen[sc.id]&&(!sc.need||api.who(sc.need))&&api.talkPresent(sc.lines,sc.need)&&(!sc.after||s.revealed));}
+function storyFirst(pool,s){return api.seenFirst?api.seenFirst(pool,s):(pool||[]).find(sc=>!s.seen[sc.id]&&(!sc.need||api.who(sc.need))&&api.talkPresent(sc.lines,sc.need)&&(!sc.after||s.revealed));}
 function playStory(slot,pool,opt){const s=api.st();if(!s)return false;const V=root.Variety,vk=pool===(D.camp&&D.camp.dark)?"story:camp:dark":pool===(D.tavern&&D.tavern[3])?"story:tavern:3":"z4story:"+slot;
  const vs=V&&V.storyPick?V.storyPick(vk,pool,s):undefined;const sc=vs===undefined?storyFirst(pool,s):vs;if(!sc)return false;s.seen[sc.id]=1;note(slot,"story",sc.id);return api.play(kind(slot),sc.lines,opt(sc))!==false;}
 // 2. batch 14 by party mix
